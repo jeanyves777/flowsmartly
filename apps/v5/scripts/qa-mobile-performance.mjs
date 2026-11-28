@@ -40,8 +40,9 @@ function run() {
   for (let iteration = 1; iteration <= runs; iteration += 1) {
     for (const [name, path] of routes) {
       const file = `${name}-${iteration}.json`;
+      const target = new URL(path, origin);
       const result = spawnSync(values.lighthouse, [
-        new URL(path, origin).href,
+        target.href,
         '--quiet',
         '--form-factor=mobile',
         '--throttling-method=simulate',
@@ -54,7 +55,7 @@ function run() {
       const report = JSON.parse(readFileSync(join(output, file), 'utf8'));
       const score = report.categories?.performance?.score;
       if (report.runtimeError || typeof score !== 'number' || report.lighthouseVersion !== lighthouseVersion ||
-        new URL(report.finalDisplayedUrl).origin !== origin.origin) {
+        report.finalDisplayedUrl !== target.href) {
         throw new Error(`No matching Lighthouse observation for ${path}.`);
       }
       results.get(name).runs.push({
