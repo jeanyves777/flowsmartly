@@ -39,8 +39,8 @@
  * That is no longer what serves flowsmartly.com. Today the apex serves this
  * export as static files from the `current` link, and /login, /register and
  * /flowagent (the FlowAgent app, behind sign-in) as static files of the V5
- * portal, from the portal's own root. The export still has a /flowagent page,
- * reached only by in-app navigation. This mode checks
+ * portal, from the portal's own root. The public overview is exported at
+ * /platform/flowagent. This mode checks
  * exactly that, against the configuration Nginx loaded, and is what the publish
  * script runs for deploy and rollback alike:
  *   - the export half is unchanged and always runs;
@@ -54,10 +54,9 @@
  *     locations must use the read-only storefront proxy with exact Host and
  *     credential stripping. Only the known news templates get that exception;
  *     their exported HTML must still exist, and arbitrary nested blocks fail;
- *   - the shared asset prefix, /_expo/, must
- *     be exactly `^~ /_expo/` under the portal root, `try_files $uri
- *     @marketing_assets`, and that named location under the marketing root as
- *     `$uri =404`: portal first, this export second (see `assetChain`);
+ *   - the shared Expo asset route must try the portal root, current marketing
+ *     root, and optionally the previous marketing root before returning 404
+ *     (see `assetChain`);
  *   - /login, /register and /flowagent resolve to a static location whose root
  *     is the portal root — not this export, not a proxy, not a redirect.
  * The roots are operator values, passed at run time and never printed, so no
@@ -67,7 +66,7 @@
  * Exit code is 0 only if every check passes.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { join, resolve, dirname, relative, sep } from 'node:path';
+import { join, resolve, dirname, posix, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -133,11 +132,12 @@ function check(group, name, ok, detail) {
  * Hardcoded on purpose: they are the promise, not an observation, so they must
  * not be derived from anything that can drift with the code.
  */
+const FLOWAGENT_OVERVIEW = '/platform/flowagent';
 const CONTRACT_ROUTES = [
   '/',
   '/product',
   '/pricing',
-  '/flowagent',
+  FLOWAGENT_OVERVIEW,
   '/flow-ai',
   '/login',
   '/early-access',
@@ -291,11 +291,13 @@ function checkExport() {
     check('export', `/${dir}/`, ok, ok ? '' : 'missing');
   }
 
-  // /flow-ai is a redirect stub, not a page. Assert it points somewhere, so a
-  // rename cannot strand it as a blank page that still passes an existence test.
+  // The current edge may still serve the compatibility stub during cutover.
   const stub = join(DIST, 'flow-ai', 'index.html');
-  const stubOk = existsSync(stub) && readFileSync(stub, 'utf8').includes('/flowagent');
-  check('export', '/flow-ai stub redirects to /flowagent', stubOk, stubOk ? '' : 'stub missing or does not name /flowagent');
+  const stubOk = existsSync(stub) && readFileSync(stub, 'utf8')
+    .includes(`<meta http-equiv="refresh" content="0; url=${FLOWAGENT_OVERVIEW}">`);
+  check('export', `/flow-ai stub redirects to ${FLOWAGENT_OVERVIEW}`, stubOk,
+    stubOk ? '' : 'the refresh destination is missing or incorrect');
+  check('export', '/flowagent is reserved for the V5 portal', resolveInDist('/flowagent') === null);
 
   // An unexpanded dynamic template shipped as a real file is a page with full
   // site chrome and no content, reachable at a URL. apps/v5/scripts/agent-assets.js
@@ -405,7 +407,7 @@ function checkConf() {
   const at = (path) => behaviourOf(selectLocation(locations, path));
 
   /* -- 1. the V5 routes are actually claimed --------------------------- */
-  for (const route of CONTRACT_ROUTES) {
+  for (const route of [...CONTRACT_ROUTES, '/flowagent']) {
     const b = at(route);
     // /flow-ai is claimed as a redirect to /flowagent, which is still a claim.
     const ok = b.kind === 'static' || (b.kind === 'return' && b.status >= 300 && b.status < 400);
@@ -853,6 +855,10 @@ function governedNewsLocation(view, loc, firstParty = false) {
  *   location ^~ /_expo/        root = the PORTAL root,     try_files $uri @marketing_assets;
  *   location @marketing_assets root = the MARKETING root,  try_files $uri =404;
  *
+ * The marketing location may instead try the sibling `previous` link through
+ * `@marketing_previous_assets` before returning 404. This retains split-route
+ * files for tabs opened on the outgoing immutable export.
+ *
  * Both apps' exports put their bundles under /_expo/. The portal's are looked
  * up first and a miss goes on to this export's, so the portal keeps priority
  * and this export's bundles are still found. Losing the second lookup (no
@@ -864,7 +870,9 @@ function governedNewsLocation(view, loc, firstParty = false) {
  * rewrites, nests or falls back again. The exception is this one prefix: an
  * ordinary route that ends in a named fallback is refused by `servingOf`.
  */
-const ASSET_CHAIN = { modifier: '^~', prefix: '/_expo/', name: '@marketing_assets' };
+const ASSET_CHAIN = {
+  modifier: '^~', prefix: '/_expo/', name: '@marketing_assets', previous: '@marketing_previous_assets',
+};
 
 function assetChain(view, locations, serverRoot, path, roots) {
   const loc = selectLocation(locations, path);
@@ -882,11 +890,27 @@ function assetChain(view, locations, serverRoot, path, roots) {
   const named = locations.find((l) => l.modifier === '' && l.pattern === ASSET_CHAIN.name);
   if (!named) return `the named location ${ASSET_CHAIN.name} does not exist`;
   const second = servingOf(view, named, serverRoot);
-  if (second.kind !== 'static') return `the marketing lookup is lost: ${ASSET_CHAIN.name} is ${second.kind}`;
+  if (second.kind !== 'static' && second.kind !== 'named fallback') {
+    return `the marketing lookup is lost: ${ASSET_CHAIN.name} is ${second.kind}`;
+  }
   if (second.root !== roots.marketing) return `${ASSET_CHAIN.name} is rooted at ${roots(second)}, not the marketing root`;
   const tf2 = second.tryFiles;
-  if (!(tf2?.length === 2 && tf2[0] === '$uri' && tf2[1] === '=404')) {
-    return `${ASSET_CHAIN.name}'s try_files is not "$uri =404"`;
+  if (!(tf2?.length === 2 && tf2[0] === '$uri' && ['=404', ASSET_CHAIN.previous].includes(tf2[1]))) {
+    return `${ASSET_CHAIN.name}'s try_files is not "$uri =404" or "$uri ${ASSET_CHAIN.previous}"`;
+  }
+  if (tf2[1] === '=404') return null;
+  const previousLocation = locations.find((l) => l.modifier === '' && l.pattern === ASSET_CHAIN.previous);
+  if (!previousLocation) return `the named location ${ASSET_CHAIN.previous} does not exist`;
+  const previous = servingOf(view, previousLocation, serverRoot);
+  if (previous.kind !== 'static') return `${ASSET_CHAIN.previous} is ${previous.kind}`;
+  if (previous.root !== roots.previousMarketing) return `${ASSET_CHAIN.previous} is not rooted at the previous marketing release`;
+  const directives = children(view, previousLocation.start, previousLocation.end);
+  if (directives.some((d) => !['root', 'try_files', 'expires', 'add_header'].includes(d.name))) {
+    return `${ASSET_CHAIN.previous} has an unexpected directive`;
+  }
+  const tf3 = previous.tryFiles;
+  if (!(tf3?.length === 2 && tf3[0] === '$uri' && tf3[1] === '=404')) {
+    return `${ASSET_CHAIN.previous}'s try_files is not "$uri =404"`;
   }
   return null;
 }
@@ -935,7 +959,9 @@ function checkConfPublicStatic() {
   // Root values are operator-side: a detail says which root, never prints it.
   const rootName = (b) => (b.root === marketing ? 'marketing root' : b.root === portal ? 'portal root' : 'another root');
   const whose = (b) => (b.kind !== 'static' ? b.kind : rootName(b));
-  const roots = Object.assign(rootName, { marketing, portal });
+  const roots = Object.assign(rootName, {
+    marketing, portal, previousMarketing: posix.join(posix.dirname(marketing), 'previous'),
+  });
   const firstPartyNewsMode = locations.some(loc => loc.modifier === '=' && loc.pattern === '/news/article');
   const newsProxyMode = locations.some((loc) =>
     NEWS_LOCATIONS.some(([, pattern]) => loc.pattern === pattern) &&
@@ -965,14 +991,15 @@ function checkConfPublicStatic() {
     const r = fromMarketing(route);
     check('nginx', `${route} is served from the marketing root`, r.ok, r.detail);
   }
-  // /flow-ai is a redirect stub in the export; the apex may serve it, or answer
-  // with the same redirect itself. Either is a claim; anything else is not.
+  // The verified stub works before the new edge redirect. An older edge may
+  // redirect to the portal. Keep those routes working during marketing cutover.
   {
     const b = at('/flow-ai');
+    const target = b.target?.replace(/^https:\/\/flowsmartly\.com(?=\/)/, '').replace(/\$is_args\$args$/, '');
     const ok =
       (b.kind === 'static' && b.root === marketing) ||
-      (b.status >= 300 && b.status < 400 && /\/flowagent\b/.test(b.target ?? ''));
-    check('nginx', "/flow-ai is the export's stub or a redirect to /flowagent", ok, whose(b));
+      ([301, 302, 303, 307, 308].includes(b.status) && [FLOWAGENT_OVERVIEW, '/flowagent'].includes(target));
+    check('nginx', '/flow-ai serves the marketing stub or a reviewed FlowAgent redirect', ok, whose(b));
   }
   const { expected } = expectedRoutes();
   const exportRoutes = [...expected].filter((r) => !PORTAL_ROUTES.includes(r) && r !== '/flow-ai').sort();
@@ -990,7 +1017,7 @@ function checkConfPublicStatic() {
   }
   const chain = assetChain(view, locations, serverRoot, '/_expo/static/js/web/entry-abc123.js', roots);
   check('nginx', '/_expo/* is looked up under the portal root, then the marketing root', chain === null,
-    chain ?? 'portal root, then the marketing root, then 404');
+    chain ?? 'approved asset fallback');
 
   /* -- b. sign-in and account creation are the V5 portal's -------------- */
   for (const route of PORTAL_ROUTES) {

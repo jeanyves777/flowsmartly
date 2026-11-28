@@ -24,7 +24,7 @@
       "favicon": "./assets/images/favicon-mark.png"
     },
     "plugins": [
-      "expo-router",
+      ["expo-router", { "asyncRoutes": { "web": "production" } }],
       [
         "expo-splash-screen",
         {

@@ -18,6 +18,7 @@
 #   /var/www/flowsmartly-v5/
 #     releases/<utc-stamp>-<sha8>/  an immutable export, never written twice
 #     current -> releases/<utc-stamp>-<sha8>
+#     previous -> the outgoing release, for open tabs requesting split assets
 #
 # Usage:
 #   deploy-v5-public.sh deploy <commit>  build the full 40-hex <commit> + publish + activate
@@ -47,6 +48,8 @@ BUILD_ROOT="${BUILD_ROOT:-/var/tmp/flowsmartly-v5-build}"
 WEB_ROOT="${WEB_ROOT:-/var/www/flowsmartly-v5}"
 RELEASES_DIR="${RELEASES_DIR:-${WEB_ROOT}/releases}"
 CURRENT_LINK="${CURRENT_LINK:-${WEB_ROOT}/current}"
+# The nginx asset fallback uses the sibling of the configured current link.
+PREVIOUS_LINK="$(dirname -- "${CURRENT_LINK}")/previous"
 # Tracked files the build itself regenerates (apps/v5/scripts/build-content.js).
 # After the build these, and only these, may differ from <commit>.
 BUILD_GENERATED="apps/v5/src/content/changelog.generated.ts apps/v5/src/content/posts.generated.ts apps/v5/src/content/posts.index.json"
@@ -106,9 +109,10 @@ release_sha() {
   fi
 }
 
-active_release_name() {
-  [ -L "${CURRENT_LINK}" ] || return 0
-  basename "$(readlink -f "${CURRENT_LINK}")"
+linked_release_name() {
+  local link="$1"
+  [ -L "${link}" ] || return 0
+  basename "$(readlink -f "${link}")"
 }
 
 # --- scratch space --------------------------------------------------------------
@@ -245,7 +249,7 @@ cmd_deploy() {
 # Nginx is tested BEFORE the flip, not after. Testing afterwards leaves a failed
 # run with `current` already moved and Nginx never reloaded — the worst of both.
 activate() {
-  local release="$1"
+  local release="$1" outgoing=""
   [ -d "${release}" ] || die "no such release: ${release}"
 
   if ! nginx -t >/dev/null 2>&1; then
@@ -255,6 +259,16 @@ activate() {
 
   log "Activating $(basename "${release}")"
   ln -sfn "${release}" "${CURRENT_LINK}.tmp"
+  if [ -L "${CURRENT_LINK}" ]; then
+    outgoing="$(readlink -f "${CURRENT_LINK}" || true)"
+  fi
+  # Keep the departing immutable export available for late chunk requests.
+  # An initial install or a repeat activation has no new outgoing release.
+  if [ -d "${outgoing}" ] && [ "${outgoing}" != "$(readlink -f "${release}")" ] &&
+     [ "$(dirname -- "${outgoing}")" = "$(readlink -f "${RELEASES_DIR}")" ]; then
+    ln -sfn "${outgoing}" "${PREVIOUS_LINK}.tmp"
+    mv -Tf "${PREVIOUS_LINK}.tmp" "${PREVIOUS_LINK}"
+  fi
   mv -Tf "${CURRENT_LINK}.tmp" "${CURRENT_LINK}"
 
   systemctl reload nginx
@@ -266,7 +280,7 @@ cmd_rollback() {
   local release=""
   local active name
 
-  active="$(active_release_name)"
+  active="$(linked_release_name "${CURRENT_LINK}")"
 
   if [ -z "${target}" ]; then
     # No argument: the previous release, i.e. the newest one that is not the
@@ -308,18 +322,19 @@ cmd_rollback() {
 }
 
 prune_releases() {
-  local count active name
+  local count active previous name
   count="$(releases_oldest_first | wc -l)"
   [ "${count}" -gt "${KEEP_RELEASES}" ] || return 0
 
-  active="$(active_release_name)"
+  active="$(linked_release_name "${CURRENT_LINK}")"
+  previous="$(linked_release_name "${PREVIOUS_LINK}")"
 
   log "Pruning old releases (keeping ${KEEP_RELEASES} of ${count})"
   releases_oldest_first | head -n "-${KEEP_RELEASES}" | while read -r name; do
     [ -n "${name}" ] || continue
-    # Never delete what is currently being served, whatever the sort says.
-    if [ "${name}" = "${active}" ]; then
-      warn "skipping active release ${name}"
+    # Either link can serve a request, regardless of release age.
+    if [ "${name}" = "${active}" ] || [ "${name}" = "${previous}" ]; then
+      warn "skipping linked release ${name}"
       continue
     fi
     rm -rf "${RELEASES_DIR:?}/${name}"
@@ -343,14 +358,16 @@ health_check() {
 }
 
 cmd_status() {
-  local active
-  active="$(active_release_name)"
+  local active previous
+  active="$(linked_release_name "${CURRENT_LINK}")"
+  previous="$(linked_release_name "${PREVIOUS_LINK}")"
   echo "web root:  ${WEB_ROOT}"
   if [ -n "${active}" ]; then
     echo "active:    ${active}"
   else
     echo "active:    (none — ${CURRENT_LINK} is not a symlink)"
   fi
+  echo "previous:  ${previous:-(none)}"
   echo "keeping:   ${KEEP_RELEASES} releases"
   echo
   cmd_list
@@ -360,7 +377,7 @@ cmd_status() {
 
 cmd_list() {
   local active name
-  active="$(active_release_name)"
+  active="$(linked_release_name "${CURRENT_LINK}")"
   echo "releases (newest first):"
   releases_newest_first | while read -r name; do
     [ -n "${name}" ] || continue
