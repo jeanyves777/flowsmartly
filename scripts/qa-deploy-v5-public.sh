@@ -65,7 +65,7 @@ cat >"${T}/bin/nginx" <<'NGINX'
 case "$1" in
   -T) [ -z "${QA_NGINX_T_FAIL:-}" ] || { echo "nginx: [emerg] test failure" >&2; exit 1; }
       printf '# configuration file /etc/nginx/sites-enabled/apex:\nserver { listen 443 ssl; server_name flowsmartly.com; }\n' ;;
-  -t) exit 0 ;;
+  -t) [ -z "${QA_NGINX_CONFIG_FAIL:-}" ] ;;
 esac
 NGINX
 cat >"${T}/bin/systemctl" <<'SYSTEMCTL'
@@ -166,6 +166,7 @@ run() { # run <label> <args...> ; leaves $code and ${T}/<label>.err
 }
 releases() { ls "${T}/www/releases" | sort | tr '\n' ' '; }
 active() { [ -L "${T}/www/current" ] && basename "$(readlink -f "${T}/www/current")"; }
+previous() { [ -L "${T}/www/previous" ] && basename "$(readlink -f "${T}/www/previous")"; }
 err_has() { grep -qF -- "$2" "${T}/$1.err"; }
 
 # --- refusals before anything is built ------------------------------------------
@@ -185,6 +186,7 @@ rel="$(active)"
 marker="$(cat "${T}/www/current/index.html" 2>/dev/null)"
 arm "ALLOW deploy C2 while the checkout sits dirty on C1: publishes C2's bytes, gated by C2's gate" \
   $([[ ${code} == 0 && "${marker}" == "C2" ]]; echo $?) "exit ${code}; served '${marker}' from ${rel}"
+arm "first activation has no previous release" $([ ! -e "${T}/www/previous" ] && [ ! -L "${T}/www/previous" ]; echo $?) ""
 [[ "${rel}" =~ ^[0-9]{8}T[0-9]{6}Z-${C2:0:8}$ ]]; arm "the release is named <UTC stamp>-<sha8>, like the live ones" $? "${rel}"
 calls="$(grep -c . "${QA_GATE_LOG}")"
 node -e '
@@ -200,14 +202,15 @@ grep -q "npm ci" "${QA_LOG}"; arm "dependencies come from the lockfile (npm ci)"
 grep -Fxq 'systemctl reload nginx' "${QA_LOG}" && grep -Fxq 'curl fixture health' "${QA_LOG}"
 arm 'reload and health checks used only fixture commands' $? ''
 
-# --- refusals after the build: nothing is published, current is not moved ------
+# --- refusals after the build: nothing is published and neither link is moved --
 before_rel="$(releases)"
 before_active="$(active)"
+before_previous="$(previous)"
 deny_after() { # deny_after <name> <expected stderr> [env...]
   local name="$1" want="$2"; shift 2
   env "$@" bash "${SCRIPT}" deploy "${C2}" >"${T}/deny.out" 2>"${T}/deny.err"; code=$?
   err_has deny "${want}"; local r=$?
-  arm "DENY ${name}" $([[ ${code} != 0 && ${r} == 0 && "$(releases)" == "${before_rel}" && "$(active)" == "${before_active}" ]]; echo $?) \
+  arm "DENY ${name}" $([[ ${code} != 0 && ${r} == 0 && "$(releases)" == "${before_rel}" && "$(active)" == "${before_active}" && "$(previous)" == "${before_previous}" ]]; echo $?) \
     "exit ${code}; $(grep -o 'FATAL: .*' "${T}/deny.err" | cut -c1-110)"
 }
 deny_after "the build edits a tracked file" "differs from ${C2} after the build" QA_MUTATE=tracked
@@ -229,11 +232,20 @@ export PRECHECK="${T}/seed/scripts/precheck-v5-routes.mjs" # the rollback gate
 run rb1 rollback
 arm "rollback (no argument) picks the newest by TIME that is not active" \
   $([[ ${code} == 0 && "$(active)" == "ffffffff-20260901000000" ]]; echo $?) "exit ${code}; active $(active)"
+arm "rollback keeps the departing immutable export as previous" \
+  $([[ "$(previous)" == "${rel}" && "$(cat "${T}/www/previous/index.html")" == C2 ]]; echo $?) "previous $(previous)"
 grep -q '"publicStatic":true' "${QA_GATE_LOG}"; arm "rollback runs the gate --public-static too" $? ""
 run rb2 rollback 1a2b3c4d
 arm "rollback <sha8> finds a <stamp>-<sha> release" $([[ ${code} == 0 && "$(active)" == "20260101T000000Z-1a2b3c4d" ]]; echo $?) "exit ${code}; active $(active)"
 run rb3 rollback "${C2}"
 arm "rollback <full sha> finds the release named by its first 8" $([[ ${code} == 0 && "$(active)" == "${rel}" ]]; echo $?) "exit ${code}; active $(active)"
+expected_previous="$(previous)"
+run rb_same rollback "${rel}"
+arm "re-activating the same release preserves the distinct previous link" \
+  $([[ ${code} == 0 && -n "${expected_previous}" && "$(previous)" == "${expected_previous}" ]]; echo $?) "previous $(previous)"
+QA_NGINX_CONFIG_FAIL=1 bash "${SCRIPT}" rollback ffffffff-20260901000000 >"${T}/rb-config.out" 2>"${T}/rb-config.err"; code=$?
+arm "failed nginx activation test leaves both release links intact" \
+  $([[ ${code} != 0 && "$(active)" == "${rel}" && "$(previous)" == "${expected_previous}" ]]; echo $?) "exit ${code}"
 run rb4 rollback '1a2b3c4d|ff'
 err_has rb4 "not a sha"; r=$?
 arm "REFUSE a rollback argument that is neither a release nor a sha" $([[ ${code} != 0 && ${r} == 0 ]]; echo $?) "exit ${code}"
@@ -246,6 +258,16 @@ left="$(releases)"
 arm "prune removes the oldest by time and never an undatable name" \
   $([[ ${code} == 0 && "${left}" != *20250101T000000Z-aaaaaaaa* && "${left}" == *20260101T000000Z-1a2b3c4d* && "${left}" == *manual-copy* ]]; echo $?) \
   "exit ${code}; left: ${left}"
+arm "deploy points previous to the departing release" \
+  $([[ "$(previous)" == "${rel}" && "$(active)" != "${rel}" ]]; echo $?) "previous $(previous)"
+
+run rb_old rollback 20260101T000000Z-1a2b3c4d
+old_active="$(active)"
+sleep 1
+KEEP_RELEASES=2 bash "${SCRIPT}" deploy "${C2}" >"${T}/prune-previous.out" 2>"${T}/prune-previous.err"; code=$?
+arm "prune preserves a departing release older than the retention count" \
+  $([[ ${code} == 0 && "${old_active}" == 20260101T000000Z-1a2b3c4d && "$(previous)" == "${old_active}" && -d "${T}/www/previous" && -d "${T}/www/current" ]]; echo $?) \
+  "exit ${code}; previous $(previous)"
 
 echo
 echo "$pass/$((pass + fail)) arms behaved as stated"

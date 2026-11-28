@@ -106,6 +106,14 @@ const REDIRECT_ACTIVE = FIRST_PARTY.replace(LEGACY_FLOW_AI,
 
 const PORTAL_LOC = /location ~ \^\/\(login\|register\|flowagent\)\/\?\$ \{[\s\S]*?\n {4}\}/;
 const NAMED_LOC = /location @marketing_assets \{[\s\S]*?\n {4}\}/;
+const PREVIOUS_LOC = `location @marketing_previous_assets {
+    root /srv/example/marketing/previous;
+    expires 1y;
+    add_header Cache-Control "public, immutable" always;
+    try_files $uri =404;
+  }`;
+const RETAINED_ASSETS = REDIRECT_ACTIVE.replace(NAMED_LOC,
+  (loc) => `${loc.replace('try_files $uri =404;', 'try_files $uri @marketing_previous_assets;')}\n  ${PREVIOUS_LOC}`);
 const EXPO_LOC = `location ^~ /_expo/ { root ${PORTAL}; try_files $uri @marketing_assets; }`;
 const EARLY_LOC = /location ~ \^\/early-access\/\?\$ \{[\s\S]*?\n {4}\}/;
 const MAIN_SERVER = /server \{\n {4}listen 443[\s\S]*?#SERVER_EXTRA\n\}/;
@@ -155,6 +163,7 @@ try {
   for (const [name, edge] of [
     ['marketing release while the edge serves the compatibility stub', STATIC_FLOW_AI],
     ['marketing release after the edge redirects to the public overview', REDIRECT_ACTIVE],
+    ['marketing release with previous Expo assets available', RETAINED_ASSETS],
   ]) {
     const r = gate(edge);
     arm(`ALLOW ${name}`, r.status === 0, `exit ${r.status}; ${r.failed.join(' | ')}`);
@@ -165,6 +174,15 @@ try {
   denies('the public FlowAgent overview is served from the portal root',
     REDIRECT_ACTIVE.replace('location / {', `location = /platform/flowagent { root ${PORTAL}; ${TF} }\n location / {`),
     /every route of this export/, /\/platform\/flowagent: portal root/);
+  denies('previous assets location missing', RETAINED_ASSETS.replace(PREVIOUS_LOC, ''), CHAIN, /does not exist/);
+  denies('previous assets fetched from an unrelated root',
+    RETAINED_ASSETS.replace('/srv/example/marketing/previous', PORTAL), CHAIN, /not rooted at the previous marketing release/);
+  denies('previous assets fall back again',
+    RETAINED_ASSETS.replace(PREVIOUS_LOC, PREVIOUS_LOC.replace('=404', '@another_location')),
+    CHAIN, /@marketing_previous_assets is named fallback/);
+  denies('previous assets redirect on missing files',
+    RETAINED_ASSETS.replace(PREVIOUS_LOC, PREVIOUS_LOC.replace('expires 1y;', 'error_page 404 = /;')),
+    CHAIN, /unexpected directive/);
 
   const ownershipDist = join(work, 'flowagent-ownership-dist');
   cpSync(DIST, ownershipDist, { recursive: true });

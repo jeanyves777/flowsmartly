@@ -54,10 +54,9 @@
  *     locations must use the read-only storefront proxy with exact Host and
  *     credential stripping. Only the known news templates get that exception;
  *     their exported HTML must still exist, and arbitrary nested blocks fail;
- *   - the shared asset prefix, /_expo/, must
- *     be exactly `^~ /_expo/` under the portal root, `try_files $uri
- *     @marketing_assets`, and that named location under the marketing root as
- *     `$uri =404`: portal first, this export second (see `assetChain`);
+ *   - the shared Expo asset route must try the portal root, current marketing
+ *     root, and optionally the previous marketing root before returning 404
+ *     (see `assetChain`);
  *   - /login, /register and /flowagent resolve to a static location whose root
  *     is the portal root — not this export, not a proxy, not a redirect.
  * The roots are operator values, passed at run time and never printed, so no
@@ -67,7 +66,7 @@
  * Exit code is 0 only if every check passes.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { join, resolve, dirname, relative, sep } from 'node:path';
+import { join, resolve, dirname, posix, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -856,6 +855,10 @@ function governedNewsLocation(view, loc, firstParty = false) {
  *   location ^~ /_expo/        root = the PORTAL root,     try_files $uri @marketing_assets;
  *   location @marketing_assets root = the MARKETING root,  try_files $uri =404;
  *
+ * The marketing location may instead try the sibling `previous` link through
+ * `@marketing_previous_assets` before returning 404. This retains split-route
+ * files for tabs opened on the outgoing immutable export.
+ *
  * Both apps' exports put their bundles under /_expo/. The portal's are looked
  * up first and a miss goes on to this export's, so the portal keeps priority
  * and this export's bundles are still found. Losing the second lookup (no
@@ -867,7 +870,9 @@ function governedNewsLocation(view, loc, firstParty = false) {
  * rewrites, nests or falls back again. The exception is this one prefix: an
  * ordinary route that ends in a named fallback is refused by `servingOf`.
  */
-const ASSET_CHAIN = { modifier: '^~', prefix: '/_expo/', name: '@marketing_assets' };
+const ASSET_CHAIN = {
+  modifier: '^~', prefix: '/_expo/', name: '@marketing_assets', previous: '@marketing_previous_assets',
+};
 
 function assetChain(view, locations, serverRoot, path, roots) {
   const loc = selectLocation(locations, path);
@@ -885,11 +890,27 @@ function assetChain(view, locations, serverRoot, path, roots) {
   const named = locations.find((l) => l.modifier === '' && l.pattern === ASSET_CHAIN.name);
   if (!named) return `the named location ${ASSET_CHAIN.name} does not exist`;
   const second = servingOf(view, named, serverRoot);
-  if (second.kind !== 'static') return `the marketing lookup is lost: ${ASSET_CHAIN.name} is ${second.kind}`;
+  if (second.kind !== 'static' && second.kind !== 'named fallback') {
+    return `the marketing lookup is lost: ${ASSET_CHAIN.name} is ${second.kind}`;
+  }
   if (second.root !== roots.marketing) return `${ASSET_CHAIN.name} is rooted at ${roots(second)}, not the marketing root`;
   const tf2 = second.tryFiles;
-  if (!(tf2?.length === 2 && tf2[0] === '$uri' && tf2[1] === '=404')) {
-    return `${ASSET_CHAIN.name}'s try_files is not "$uri =404"`;
+  if (!(tf2?.length === 2 && tf2[0] === '$uri' && ['=404', ASSET_CHAIN.previous].includes(tf2[1]))) {
+    return `${ASSET_CHAIN.name}'s try_files is not "$uri =404" or "$uri ${ASSET_CHAIN.previous}"`;
+  }
+  if (tf2[1] === '=404') return null;
+  const previousLocation = locations.find((l) => l.modifier === '' && l.pattern === ASSET_CHAIN.previous);
+  if (!previousLocation) return `the named location ${ASSET_CHAIN.previous} does not exist`;
+  const previous = servingOf(view, previousLocation, serverRoot);
+  if (previous.kind !== 'static') return `${ASSET_CHAIN.previous} is ${previous.kind}`;
+  if (previous.root !== roots.previousMarketing) return `${ASSET_CHAIN.previous} is not rooted at the previous marketing release`;
+  const directives = children(view, previousLocation.start, previousLocation.end);
+  if (directives.some((d) => !['root', 'try_files', 'expires', 'add_header'].includes(d.name))) {
+    return `${ASSET_CHAIN.previous} has an unexpected directive`;
+  }
+  const tf3 = previous.tryFiles;
+  if (!(tf3?.length === 2 && tf3[0] === '$uri' && tf3[1] === '=404')) {
+    return `${ASSET_CHAIN.previous}'s try_files is not "$uri =404"`;
   }
   return null;
 }
@@ -938,7 +959,9 @@ function checkConfPublicStatic() {
   // Root values are operator-side: a detail says which root, never prints it.
   const rootName = (b) => (b.root === marketing ? 'marketing root' : b.root === portal ? 'portal root' : 'another root');
   const whose = (b) => (b.kind !== 'static' ? b.kind : rootName(b));
-  const roots = Object.assign(rootName, { marketing, portal });
+  const roots = Object.assign(rootName, {
+    marketing, portal, previousMarketing: posix.join(posix.dirname(marketing), 'previous'),
+  });
   const firstPartyNewsMode = locations.some(loc => loc.modifier === '=' && loc.pattern === '/news/article');
   const newsProxyMode = locations.some((loc) =>
     NEWS_LOCATIONS.some(([, pattern]) => loc.pattern === pattern) &&
@@ -994,7 +1017,7 @@ function checkConfPublicStatic() {
   }
   const chain = assetChain(view, locations, serverRoot, '/_expo/static/js/web/entry-abc123.js', roots);
   check('nginx', '/_expo/* is looked up under the portal root, then the marketing root', chain === null,
-    chain ?? 'portal root, then the marketing root, then 404');
+    chain ?? 'approved asset fallback');
 
   /* -- b. sign-in and account creation are the V5 portal's -------------- */
   for (const route of PORTAL_ROUTES) {
