@@ -1,7 +1,7 @@
 import FontAwesome6 from '@/components/public/font-awesome';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Link, usePathname } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { accentText, elevation, hexToRgba, type ThemeTokens } from '@/theme/tokens';
@@ -42,12 +42,22 @@ function isRouteActive(pathname: string, href: string): boolean {
 /** The skip link targets the focusable main landmark in PageShell. */
 export const MAIN_CONTENT_ID = 'fs-main';
 
-function SkipToContent() {
+function SkipToContent({ mainRef }: { mainRef: RefObject<View | null> }) {
   const styles = useHeaderStyles();
   if (Platform.OS !== 'web') return null;
 
-  // View renders a native anchor when given an href on web, including in the static export.
-  const link = { href: `#${MAIN_CONTENT_ID}` };
+  const link = {
+    // Leave a native fragment link in the static export. Once hydrated, focus
+    // this shell's landmark even when the router keeps an earlier page mounted.
+    href: `#${MAIN_CONTENT_ID}`,
+    onClick(event: MouseEvent<HTMLAnchorElement>) {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const main = mainRef.current;
+      if (!main) return;
+      event.preventDefault();
+      main.focus();
+    },
+  };
   return (
     <View {...link} nativeID="fs-skip-link" style={styles.skipLink}>
       <Text style={styles.skipLinkText}>Skip to main content</Text>
@@ -664,7 +674,7 @@ function MobileNavOverlay({
 
 /* ------------------------------------------------------------------ */
 
-export function SiteHeader() {
+export function SiteHeader({ mainRef }: { mainRef: RefObject<View | null> }) {
   const styles = useHeaderStyles();
   const t = useTokens();
   const l = useLayout();
@@ -696,7 +706,7 @@ export function SiteHeader() {
     <SafeAreaView edges={['top']} role="banner" style={styles.headerSafe}>
       {/* First focusable element on the page, and deliberately inside the
           banner so it is not itself a node outside every landmark. */}
-      <SkipToContent />
+      <SkipToContent mainRef={mainRef} />
       {/* The hover region spans the bar *and* the panel, so moving down into
           the menu keeps it open. */}
       <View onPointerLeave={() => setOpenMenu(null)}>

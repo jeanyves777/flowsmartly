@@ -546,6 +546,10 @@ export default function PricingPage() {
           ) : (
           <ScrollView
             horizontal
+            role="region"
+            accessibilityLabel="Plan comparison"
+            tabIndex={0}
+            style={styles.tableViewport}
             showsHorizontalScrollIndicator
             contentContainerStyle={styles.tableScroll}>
             <View style={styles.table}>
@@ -868,6 +872,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       padding: l.isPhone ? 10 : 0,
       overflow: 'hidden',
     },
+    tableViewport: { outlineOffset: -3 },
     tableScroll: { flexGrow: 0, flexShrink: 0 },
     table: { width: tableWidth, flexGrow: 0, flexShrink: 0 },
     tableHeadRow: {
