@@ -1,4 +1,4 @@
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import {

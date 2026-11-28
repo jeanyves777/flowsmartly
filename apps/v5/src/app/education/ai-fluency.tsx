@@ -1,4 +1,4 @@
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import FontAwesome6 from '@/components/public/font-awesome';
 // `Link` is already the connector-overlay type in this file, so the router's
 // anchor comes in under its own name.
 import { Link as RouterLink, useRouter } from 'expo-router';

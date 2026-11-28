@@ -1,6 +1,6 @@
 import { PUBLIC_BILLING_PLANS } from '@/content/public-billing-plans';
 import { BILLING_OFFERS } from '@/content/billing-offers';
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import FontAwesome6 from '@/components/public/font-awesome';
 import { useMemo, useState } from 'react';
 import { useRouter } from 'expo-router';
 import {

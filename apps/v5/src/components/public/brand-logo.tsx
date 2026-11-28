@@ -1,4 +1,4 @@
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import FontAwesome6 from '@/components/public/font-awesome';
 import { Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import brandLogos from '@/content/brand-logos.generated.json';

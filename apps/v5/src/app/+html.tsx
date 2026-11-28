@@ -32,6 +32,10 @@ const phoneLayout = resolveLayout(0);
 const phoneType = buildTypeScale(phoneLayout, palettes.light);
 
 const FONT_CSS = `
+/* Original Font Awesome Free 6.6.0 faces, matched to Expo's bundled glyphs. */
+@font-face { font-family: 'V5MarketingIcon-brands'; src: url('/fonts/font-awesome-6.6.0-brands.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'V5MarketingIcon-regular'; src: url('/fonts/font-awesome-6.6.0-regular.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'V5MarketingIcon-solid'; src: url('/fonts/font-awesome-6.6.0-solid.woff2') format('woff2'); font-display: block; }
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;

@@ -1,4 +1,4 @@
-import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
+import FontAwesome6 from "@/components/public/font-awesome";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -935,7 +935,8 @@ function Hero() {
 
       <View nativeID="fs-home-hero-layout" style={styles.heroTop}>
         <View nativeID="fs-home-hero-copy" style={styles.heroCopy}>
-          <Stagger mode="enter" step={75} distance={16}>
+          {/* Keep the server-rendered hero visible through hydration. */}
+          <Stagger step={75} distance={16}>
             {[
               <View key="eyebrow" nativeID="fs-home-hero-badge" style={styles.heroBadge}>
                 {/* A mark rather than a dot. The dot read as "live", which this

@@ -175,15 +175,20 @@ guard('Sitemap lists every indexable export exactly once',
 
 // Production-build regression cases for the initial response, independent of
 // SEO scoring or simulated network and CPU timings.
-const startupBudget = 1.5 * 1024 * 1024;
+const startupBudget = 768 * 1024;
 const startupSizes = new Map();
+const legacyIconFontScripts = [];
 const startup = perPage.map(({ route, html }) => {
   const sources = new Set([...html.matchAll(/<script\b[^>]*\bsrc="(\/_expo\/static\/js\/[\w/.-]+\.js)"/gi)]
     .map((match) => match[1]));
   const bytes = [...sources].reduce((total, src) => {
     if (!startupSizes.has(src)) {
       const file = path.join(DIST, src);
-      startupSizes.set(src, fs.existsSync(file) ? gzipSync(fs.readFileSync(file), { level: 6 }).length : Infinity);
+      const contents = fs.existsSync(file) ? fs.readFileSync(file) : null;
+      startupSizes.set(src, contents ? gzipSync(contents, { level: 6 }).length : Infinity);
+      if (contents && /FontAwesome6_(?:Brands|Regular|Solid)["']/i.test(contents.toString('utf8'))) {
+        legacyIconFontScripts.push(src);
+      }
     }
     return total + startupSizes.get(src);
   }, 0);
@@ -194,11 +199,17 @@ const incompleteSkipLinks = perPage.filter(({ html }) =>
   !/<a\b[^>]*\bhref="#fs-main"[^>]*>/i.test(html) ||
   !/<main\b(?=[^>]*\bid="fs-main")(?=[^>]*\btabindex="-1")[^>]*>/i.test(html));
 const home = perPage.find(({ route }) => route === '/')?.html ?? '';
+const iconFonts = ['brands', 'regular', 'solid'].map((family) => `/fonts/font-awesome-6.6.0-${family}.woff2`);
 const webChecks = [
   {
-    name: 'Initial first-party JavaScript fits the 1.5 MiB gzip budget',
+    name: 'Initial first-party JavaScript fits the 768 KiB gzip budget',
     ok: Boolean(largestStartup && largestStartup.bytes <= startupBudget),
     detail: largestStartup ? `${largestStartup.bytes.toLocaleString('en-US')} compressed bytes at ${largestStartup.route}` : 'No public routes',
+  },
+  {
+    name: 'Browser icon fonts load from the static stylesheet in WOFF2 format',
+    ok: iconFonts.every((src) => fs.existsSync(path.join(DIST, src)) && home.includes(src)) && legacyIconFontScripts.length === 0,
+    detail: legacyIconFontScripts.join(', '),
   },
   {
     name: 'Public pages provide a native keyboard skip link to the main landmark',

@@ -1,5 +1,5 @@
 import { PUBLIC_BILLING_PLANS, PUBLIC_ANNUAL_SUMMARY } from '@/content/public-billing-plans';
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import FontAwesome6 from '@/components/public/font-awesome';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Link, useRouter } from 'expo-router';
 import { Fragment, useMemo, useState } from 'react';

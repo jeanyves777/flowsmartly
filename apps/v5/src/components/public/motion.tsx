@@ -18,8 +18,8 @@ import Animated, {
  *    the HTML on the server, so a reveal that starts at `opacity: 0` would ship
  *    an invisible page to crawlers and to anyone whose bundle fails. Every
  *    element therefore renders *revealed*, and is only pushed back to its
- *    hidden state in a layout effect — client-side, before paint, and only when
- *    it is actually below the fold.
+ *    hidden state on the client's first intersection observation when it is
+ *    actually below the fold.
  * 2. **`prefers-reduced-motion` wins.** When it is set nothing moves at all;
  *    the content is simply there.
  */
@@ -98,10 +98,10 @@ export function Reveal({
     progress.value = withDelay(delay, withTiming(1, { duration, easing: EASE }));
   }, [delay, duration, progress]);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (reduced || !canObserve()) return;
-    const node = host.current as (Element & HostNode) | null;
-    if (!node || typeof node.getBoundingClientRect !== 'function') return;
+    const node = host.current as Element | null;
+    if (!node) return;
 
     if (mode === 'enter') {
       progress.value = 0;
@@ -109,16 +109,18 @@ export function Reveal({
       return;
     }
 
-    // Already on screen at load: leave it alone rather than hiding content the
-    // visitor is looking at and animating it back in.
-    const rect = node.getBoundingClientRect();
-    const viewport = typeof window === 'undefined' ? 0 : window.innerHeight;
-    if (rect.top < viewport * 0.92) return;
-
-    progress.value = 0;
+    // Read the browser's intersection result after layout. Reading every
+    // element's box between style writes during hydration forces reflows.
+    let initial = true;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          if (initial) {
+            initial = false;
+            if (entry.isIntersecting) observer.disconnect();
+            else progress.value = 0;
+            return;
+          }
           if (!entry.isIntersecting) return;
           play();
           observer.disconnect();
@@ -128,8 +130,7 @@ export function Reveal({
     );
     observer.observe(node);
     return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced, mode]);
+  }, [mode, play, progress, reduced]);
 
   const animated = useAnimatedStyle(() => {
     const p = progress.value;

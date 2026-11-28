@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { createContext, createElement, type ReactNode, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 
 /**
@@ -99,10 +99,11 @@ export function resolveLayout(width: number): Layout {
  * a phone never shows a frame of the desktop layout.
  */
 const SSR_WIDTH = 1280;
+const LayoutContext = createContext(resolveLayout(SSR_WIDTH));
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-export function useLayout(): Layout {
+export function V5LayoutProvider({ children }: { children: ReactNode }) {
   const { width } = useWindowDimensions();
   const [hydrated, setHydrated] = useState(Platform.OS !== 'web');
 
@@ -111,7 +112,12 @@ export function useLayout(): Layout {
   }, []);
 
   const effective = hydrated ? width : SSR_WIDTH;
-  return useMemo(() => resolveLayout(effective), [effective]);
+  const layout = useMemo(() => resolveLayout(effective), [effective]);
+  return createElement(LayoutContext.Provider, { value: layout }, children);
+}
+
+export function useLayout(): Layout {
+  return useContext(LayoutContext);
 }
 
 /**
