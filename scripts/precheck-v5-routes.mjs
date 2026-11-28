@@ -39,8 +39,8 @@
  * That is no longer what serves flowsmartly.com. Today the apex serves this
  * export as static files from the `current` link, and /login, /register and
  * /flowagent (the FlowAgent app, behind sign-in) as static files of the V5
- * portal, from the portal's own root. The export still has a /flowagent page,
- * reached only by in-app navigation. This mode checks
+ * portal, from the portal's own root. The public overview is exported at
+ * /platform/flowagent. This mode checks
  * exactly that, against the configuration Nginx loaded, and is what the publish
  * script runs for deploy and rollback alike:
  *   - the export half is unchanged and always runs;
@@ -133,11 +133,12 @@ function check(group, name, ok, detail) {
  * Hardcoded on purpose: they are the promise, not an observation, so they must
  * not be derived from anything that can drift with the code.
  */
+const FLOWAGENT_OVERVIEW = '/platform/flowagent';
 const CONTRACT_ROUTES = [
   '/',
   '/product',
   '/pricing',
-  '/flowagent',
+  FLOWAGENT_OVERVIEW,
   '/flow-ai',
   '/login',
   '/early-access',
@@ -291,11 +292,13 @@ function checkExport() {
     check('export', `/${dir}/`, ok, ok ? '' : 'missing');
   }
 
-  // /flow-ai is a redirect stub, not a page. Assert it points somewhere, so a
-  // rename cannot strand it as a blank page that still passes an existence test.
+  // The current edge may still serve the compatibility stub during cutover.
   const stub = join(DIST, 'flow-ai', 'index.html');
-  const stubOk = existsSync(stub) && readFileSync(stub, 'utf8').includes('/flowagent');
-  check('export', '/flow-ai stub redirects to /flowagent', stubOk, stubOk ? '' : 'stub missing or does not name /flowagent');
+  const stubOk = existsSync(stub) && readFileSync(stub, 'utf8')
+    .includes(`<meta http-equiv="refresh" content="0; url=${FLOWAGENT_OVERVIEW}">`);
+  check('export', `/flow-ai stub redirects to ${FLOWAGENT_OVERVIEW}`, stubOk,
+    stubOk ? '' : 'the refresh destination is missing or incorrect');
+  check('export', '/flowagent is reserved for the V5 portal', resolveInDist('/flowagent') === null);
 
   // An unexpanded dynamic template shipped as a real file is a page with full
   // site chrome and no content, reachable at a URL. apps/v5/scripts/agent-assets.js
@@ -405,7 +408,7 @@ function checkConf() {
   const at = (path) => behaviourOf(selectLocation(locations, path));
 
   /* -- 1. the V5 routes are actually claimed --------------------------- */
-  for (const route of CONTRACT_ROUTES) {
+  for (const route of [...CONTRACT_ROUTES, '/flowagent']) {
     const b = at(route);
     // /flow-ai is claimed as a redirect to /flowagent, which is still a claim.
     const ok = b.kind === 'static' || (b.kind === 'return' && b.status >= 300 && b.status < 400);
@@ -965,14 +968,15 @@ function checkConfPublicStatic() {
     const r = fromMarketing(route);
     check('nginx', `${route} is served from the marketing root`, r.ok, r.detail);
   }
-  // /flow-ai is a redirect stub in the export; the apex may serve it, or answer
-  // with the same redirect itself. Either is a claim; anything else is not.
+  // The verified stub works before the new edge redirect. An older edge may
+  // redirect to the portal. Keep those routes working during marketing cutover.
   {
     const b = at('/flow-ai');
+    const target = b.target?.replace(/^https:\/\/flowsmartly\.com(?=\/)/, '').replace(/\$is_args\$args$/, '');
     const ok =
       (b.kind === 'static' && b.root === marketing) ||
-      (b.status >= 300 && b.status < 400 && /\/flowagent\b/.test(b.target ?? ''));
-    check('nginx', "/flow-ai is the export's stub or a redirect to /flowagent", ok, whose(b));
+      ([301, 302, 303, 307, 308].includes(b.status) && [FLOWAGENT_OVERVIEW, '/flowagent'].includes(target));
+    check('nginx', '/flow-ai serves the marketing stub or a reviewed FlowAgent redirect', ok, whose(b));
   }
   const { expected } = expectedRoutes();
   const exportRoutes = [...expected].filter((r) => !PORTAL_ROUTES.includes(r) && r !== '/flow-ai').sort();

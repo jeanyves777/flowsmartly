@@ -7,7 +7,8 @@
 # a laptop cannot run is stood in for: npm (a build that copies a marker into
 # dist/ and regenerates one generated file), nginx, systemctl, and the route gate
 # (the gate is checked on its own by scripts/qa-precheck-public-static.mjs; here
-# it records how it was called). The health check hits a local server.
+# it records how it was called). The curl stand-in only contacts the fixture's
+# local health server.
 #
 # Where this machine cannot create symlinks (Windows without the right), `ln -s`
 # is stood in for by a directory junction, which reads as a link to `[ -L ]`
@@ -71,6 +72,19 @@ cat >"${T}/bin/systemctl" <<'SYSTEMCTL'
 #!/usr/bin/env bash
 echo "systemctl $*" >>"${QA_LOG}"
 SYSTEMCTL
+cat >"${T}/bin/curl" <<'CURL'
+#!/usr/bin/env bash
+[[ $# -gt 0 && "${!#}" == "${HEALTH_URL}" && "${!#}" =~ ^http://127\.0\.0\.1:[0-9]+/$ ]] || exit 1
+echo 'curl fixture health' >>"${QA_LOG}"
+node -e '
+  const request = require("node:http").get(process.argv[1], { agent: false, timeout: 10000 }, (response) => {
+    response.resume();
+    process.stdout.write(String(response.statusCode));
+  });
+  request.on("timeout", () => request.destroy(new Error("fixture health timed out")));
+  request.on("error", () => { process.exitCode = 1; });
+' "${!#}"
+CURL
 chmod +x "${T}/bin/"*
 
 mkdir -p "${T}/probe-target"
@@ -94,7 +108,7 @@ SERVER_PID=$!
 for _ in $(seq 1 50); do [ -s "${T}/port" ] && break; sleep 0.1; done
 
 # --- a repository with two commits, and a checkout parked on the older one -----
-G init -q --bare "${T}/origin.git"
+G init -q --bare --initial-branch=main "${T}/origin.git"
 G init -q "${T}/seed"
 (
   cd "${T}/seed" || exit 1
@@ -127,7 +141,14 @@ G clone -q "${T}/origin.git" "${T}/app"
 G -C "${T}/app" checkout -q --detach "${C1}"
 echo WORKTREE >"${T}/app/apps/v5/MARKER" # another deploy's checkout, parked and dirty
 
-export PATH="${T}/bin:${PATH}"
+# The publisher prepends host directories to PATH. Export Bash functions so
+# even when host binaries are installed, only the fixture commands can run.
+export QA_DEPLOY_SHIM_DIR="${T}/bin"
+npm() { "${QA_DEPLOY_SHIM_DIR}/npm" "$@"; }
+nginx() { "${QA_DEPLOY_SHIM_DIR}/nginx" "$@"; }
+systemctl() { "${QA_DEPLOY_SHIM_DIR}/systemctl" "$@"; }
+curl() { "${QA_DEPLOY_SHIM_DIR}/curl" "$@"; }
+export -f npm nginx systemctl curl
 export SOURCE_REPO="${T}/app" BUILD_ROOT="${T}/build" WEB_ROOT="${T}/www" V5_PORTAL_ROOT="/srv/example/portal"
 # A deploy must run the gate of the commit it builds. PRECHECK (the gate a
 # rollback uses) is pointed at one that always refuses, so a deploy that
@@ -176,6 +197,8 @@ parked="$(G -C "${T}/app" rev-parse HEAD) $(cat "${T}/app/apps/v5/MARKER")"
 arm "the parked checkout is untouched" $([ "${parked}" = "${C1} WORKTREE" ]; echo $?) ""
 arm "no build directory is left behind" $([ -z "$(ls -A "${T}/build" 2>/dev/null)" ]; echo $?) "$(ls -A "${T}/build" 2>/dev/null | tr '\n' ' ')"
 grep -q "npm ci" "${QA_LOG}"; arm "dependencies come from the lockfile (npm ci)" $? ""
+grep -Fxq 'systemctl reload nginx' "${QA_LOG}" && grep -Fxq 'curl fixture health' "${QA_LOG}"
+arm 'reload and health checks used only fixture commands' $? ''
 
 # --- refusals after the build: nothing is published, current is not moved ------
 before_rel="$(releases)"
