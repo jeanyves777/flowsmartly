@@ -26,6 +26,7 @@ const SECTIONS: DocSection[] = [
   { id: 'security', title: 'Security' },
   { id: 'children', title: "Children's Privacy" },
   { id: 'transfers', title: 'International Transfers' },
+  { id: 'google-user-data', title: 'Google User Data' },
   { id: 'changes', title: 'Changes' },
   { id: 'contact', title: 'Contact Us' },
 ];
@@ -151,6 +152,45 @@ const CCPA_CATEGORIES: readonly [string, string][] = [
   ],
 ];
 
+/**
+ * What each Google feature reaches and why — one line per scope the Google app asks
+ * for, because Google's verification reads this page against the consent screen.
+ */
+const GOOGLE_DATA: readonly [string, string][] = [
+  [
+    'YouTube —',
+    'your channel name and identifier and the videos on it, so you can choose the channel as a destination, upload the videos you pick to it, and see them in FlowSmartly.',
+  ],
+  [
+    'Google Business Profile —',
+    'your business locations, so the updates you write can be posted to them.',
+  ],
+  [
+    'Google Ads —',
+    'your ad accounts, campaigns and their results, so you can create and change the campaigns you approve and see how they perform.',
+  ],
+  [
+    'Google Calendar (read-only) —',
+    'events on calendars you own, so FlowAgent can tell you what is on your schedule and include it in your daily brief. We never change your calendar.',
+  ],
+  [
+    'Gmail (read-only) —',
+    'messages in your inbox, so FlowAgent can summarize new mail, find a message you ask about, and draft replies for you to review and send yourself. We never send, delete or change your email.',
+  ],
+  [
+    'Google Drive —',
+    'the files you ask FlowAgent about, so it can find, read and analyse them and, only after you confirm, save a result to a folder you choose.',
+  ],
+];
+
+const GOOGLE_LIMITS = [
+  'We do not sell Google user data.',
+  'We do not use Google user data for advertising, including retargeting, personalized or interest-based ads.',
+  'We do not use Google user data, or allow it to be used, to develop, improve or train generalized artificial-intelligence or machine-learning models.',
+  'We transfer Google user data to others only as needed to provide the feature you asked for, to comply with the law, or as part of a merger or acquisition with notice to you.',
+  'No person at FlowSmartly reads your Google user data unless you ask us to for a specific item, it is needed for security or to comply with the law, or it has been aggregated and anonymized for internal operations.',
+];
+
 const CCPA_RIGHTS: readonly [string, string][] = [
   ['Know and access —', 'the categories and specific pieces of personal information we hold about you.'],
   ['Delete —', 'personal information we collected from you, subject to the exceptions in the statute.'],
@@ -174,7 +214,7 @@ export default function PrivacyPolicyPage() {
       cta={false}>
       <LegalLayout
         title="Privacy Policy"
-        updated="November 15, 2026"
+        updated="November 29, 2026"
         intro="At FlowSmartly, your privacy is important to us. This Privacy Policy explains how we collect, use, share, and protect your information when you use our website, platform, and services."
         sections={SECTIONS}
         aside={
@@ -363,7 +403,34 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={13} title="Changes">
+        <LegalSection number={13} title="Google User Data">
+          <LegalText>
+            Some FlowSmartly features work with a Google account that you choose to connect. We reach
+            only the data that belongs to a feature you connected, and only after you allow it on
+            Google&apos;s own consent screen:
+          </LegalText>
+          <LegalBullets items={GOOGLE_DATA} />
+          <LegalText>
+            Google user data is used only to provide the feature you connected, for you, inside your
+            FlowSmartly workspace. Mail content stays visible to you alone unless you choose, in Email
+            settings, to let your workspace&apos;s shared chat use it.
+          </LegalText>
+          <LegalCallout icon="shield-halved">
+            FlowSmartly&apos;s use and transfer to any other app of information received from Google
+            APIs will adhere to the Google API Services User Data Policy
+            (https://developers.google.com/terms/api-services-user-data-policy), including the Limited
+            Use requirements.
+          </LegalCallout>
+          <LegalBullets items={GOOGLE_LIMITS} />
+          <LegalText>
+            Disconnecting the account in Connections ends our access straight away, and you can also
+            remove FlowSmartly&apos;s access at any time from your Google Account
+            (https://myaccount.google.com/permissions). To have Google user data that we hold deleted,
+            email privacy@flowsmartly.com; otherwise it follows the periods in section 7.
+          </LegalText>
+        </LegalSection>
+
+        <LegalSection number={14} title="Changes">
           <LegalText>
             We may update this policy from time to time. We will post the updated policy and update the
             &ldquo;Last updated&rdquo; date above. Material changes will be communicated where required
@@ -371,7 +438,7 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={14} title="Contact Us">
+        <LegalSection number={15} title="Contact Us">
           <LegalText>
             For questions about this Privacy Policy or our privacy practices, reach out to us:
           </LegalText>
