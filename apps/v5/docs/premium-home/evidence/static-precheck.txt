@@ -1,0 +1,62 @@
+PASS  ALLOW the current apex shape passes  — exit 0
+PASS  ALLOW final combined static + governed news routing  — exit 0; failed: 
+PASS  ALLOW first-party marketing hub + core API article/feeds  — exit 0; 
+PASS  ALLOW marketing release while the edge serves the compatibility stub  — exit 0; 
+PASS  ALLOW marketing release after the edge redirects to the public overview  — exit 0; 
+PASS  ALLOW marketing release with previous Expo assets available  — exit 0; 
+PASS  DENY the edge sends the old marketing URL to another host  — exit 1; failed: /flow-ai serves the marketing stub or a reviewed FlowAgent redirect
+PASS  DENY the public FlowAgent overview is served from the portal root  — exit 1; every route of this export is served from the marketing root (58 routes) or its explicit governed news proxy — /platform/flowagent: portal root
+PASS  DENY previous assets location missing  — exit 1; /_expo/* is looked up under the portal root, then the marketing root — the named location @marketing_previous_assets does not exist
+PASS  DENY previous assets fetched from an unrelated root  — exit 1; /_expo/* is looked up under the portal root, then the marketing root — @marketing_previous_assets is not rooted at the previous marketing release
+PASS  DENY previous assets fall back again  — exit 1; /_expo/* is looked up under the portal root, then the marketing root — @marketing_previous_assets is named fallback
+PASS  DENY previous assets redirect on missing files  — exit 1; /_expo/* is looked up under the portal root, then the marketing root — @marketing_previous_assets has an unexpected directive
+PASS  DENY a stale refresh target even with a canonical link to the new overview  — exit 1
+PASS  DENY a marketing export that republishes the portal path  — exit 1
+PASS  DENY a marketing export missing the overview before redirects activate  — exit 1
+PASS  DENY first-party projection points back to storefront  — exit 1; failed: /news/article uses the governed read-only news proxy | /_news/feed.json uses the governed read-only news proxy | /_news/sitemap.xml uses the governed read-only news proxy | every route of this export is served from the marketing root (58 routes) or its explicit governed news proxy
+PASS  DENY first-party projection allows POST  — exit 1; failed: /news/article uses the governed read-only news proxy | /_news/feed.json uses the governed read-only news proxy | /_news/sitemap.xml uses the governed read-only news proxy | every route of this export is served from the marketing root (58 routes) or its explicit governed news proxy
+PASS  DENY first-party projection passes credentials  — exit 1; failed: /news/article uses the governed read-only news proxy | /_news/feed.json uses the governed read-only news proxy | /_news/sitemap.xml uses the governed read-only news proxy | every route of this export is served from the marketing root (58 routes) or its explicit governed news proxy
+PASS  DENY first-party hub silently proxies to a customer runtime  — exit 1; failed: every route of this export is served from the marketing root (58 routes) or its explicit governed news proxy
+PASS  DENY news proxy points at another service  — exit 1; /news uses the governed read-only news proxy — proxy target, public headers or directives drift from the governed reader
+PASS  DENY news proxy rewrites the request path  — exit 1; /news uses the governed read-only news proxy — proxy target, public headers or directives drift from the governed reader
+PASS  DENY news allows POST  — exit 1; /news uses the governed read-only news proxy — method guard must allow only GET HEAD
+PASS  DENY news method guard missing  — exit 1; /news uses the governed read-only news proxy — method guard must allow only GET HEAD
+PASS  DENY news methods allow instead of deny  — exit 1; /news uses the governed read-only news proxy — other methods must deny all
+PASS  DENY news guard hides another nested directive  — exit 1; /news uses the governed read-only news proxy — other methods must deny all
+PASS  DENY news leaks owner authorization  — exit 1; /news uses the governed read-only news proxy — proxy target, public headers or directives drift from the governed reader
+PASS  DENY news passes owner cookies  — exit 1; /news uses the governed read-only news proxy — proxy target, public headers or directives drift from the governed reader
+PASS  DENY news no longer strips response cookies  — exit 1; /news uses the governed read-only news proxy — proxy target, public headers or directives drift from the governed reader
+PASS  DENY news nested rewrite outside the guard  — exit 1; /news uses the governed read-only news proxy — method guard must allow only GET HEAD
+PASS  DENY partial news rollout missing the feed proxy  — exit 1; failed: /_news/feed.json uses the governed read-only news proxy
+PASS  DENY news wildcard has weaker precedence  — exit 1; failed: /news/ uses the governed read-only news proxy | news namespace has no additional location overrides | every route of this export is served from the marketing root (58 routes) or its explicit governed news proxy
+PASS  DENY an exact override inside news  — exit 1; failed: news namespace has no additional location overrides
+PASS  DENY news exception cannot permit proxies on an ordinary marketing route  — exit 1; failed: /early-access is served from the marketing root | every route of this export is served from the marketing root (58 routes) or its explicit governed news proxy
+PASS  DENY news proxy with a missing exported rendering template  — exit 1
+PASS  ALLOW static routing on rollback after combined check  — exit 0
+PASS  DENY /login proxied somewhere  — exit 1; failed: /login is served by the V5 portal, not by this export | /register is served by the V5 portal, not by this export | /flowagent is served by the V5 portal, not by this export
+PASS  DENY /register funnelled to /early-access (the cutover-era rule)  — exit 1; failed: /register is served by the V5 portal, not by this export
+PASS  DENY /login and /register served by this export  — exit 1; failed: /login is served by the V5 portal, not by this export | /register is served by the V5 portal, not by this export | /flowagent is served by the V5 portal, not by this export
+PASS  DENY /early-access proxied to an old app  — exit 1; failed: /early-access is served from the marketing root | every route of this export is served from the marketing root (58 routes) or its explicit governed news proxy
+PASS  DENY marketing served from a fixed release, not the flipped link  — exit 1; failed: / is served from the marketing root | /early-access is served from the marketing root | every route of this export is served from the marketing root (58 routes) or its explicit governed news proxy | /solutions/* is served from the marketing root | /platform/* is served from the marketing root | /resources/* is served from the marketing root | /company/* is served from the marketing root | /legal/* is served from the marketing root | /education/* is served from the marketing root | /robots.txt is served from the marketing root | /sitemap.xml is served from the marketing root | /llms.txt is served from the marketing root | /ai.txt is served from the marketing root | /feed.xml is served from the marketing root
+PASS  DENY a section claimed by nothing static  — exit 1; failed: every route of this export is served from the marketing root (58 routes) or its explicit governed news proxy | /solutions/* is served from the marketing root
+PASS  DENY /flowagent served by this export  — exit 1; failed: /flowagent is served by the V5 portal, not by this export
+PASS  DENY /_expo/ first lookup under the marketing root (order reversed)  — exit 1; /_expo/* is looked up under the portal root, then the marketing root — the asset lookup starts at marketing root, not the portal root
+PASS  DENY /_expo/ fallback rooted at the portal, not the marketing export  — exit 1; /_expo/* is looked up under the portal root, then the marketing root — @marketing_assets is rooted at portal root, not the marketing root
+PASS  DENY /_expo/ marketing lookup replaced by return 404  — exit 1; /_expo/* is looked up under the portal root, then the marketing root — the marketing lookup is lost: @marketing_assets is return 404
+PASS  DENY /_expo/ with no marketing lookup at all  — exit 1; /_expo/* is looked up under the portal root, then the marketing root — the marketing lookup is lost: portal root with no named fallback
+PASS  DENY /_expo/ falls back to another named location  — exit 1; /_expo/* is looked up under the portal root, then the marketing root — try_files is not "$uri @marketing_assets" (2 arguments, ends in @elsewhere)
+PASS  DENY /_expo/ fallback hides a proxy  — exit 1; /_expo/* is looked up under the portal root, then the marketing root — the marketing lookup is lost: @marketing_assets is proxy
+PASS  DENY /_expo/ fallback named but missing  — exit 1; /_expo/* is looked up under the portal root, then the marketing root — the named location @marketing_assets does not exist
+PASS  DENY a marketing route may not use the asset fallback  — exit 1; /early-access is served from the marketing root — named fallback
+PASS  DENY two apex servers on 443  — exit 1; failed: exactly one apex server block listens on 443
+PASS  DENY an include inside the apex 443 server  — exit 1; failed: the apex 443 server has no include inside it
+PASS  DENY a server-level if the emulation cannot see through  — exit 1; failed: nothing at server level runs before location matching
+PASS  DENY unbalanced braces  — exit 1; failed: loaded config parses
+PASS  DENY the export half still runs (empty dist)  — exit 1; failed: every expected route resolves (60 routes) | section /solutions/* has pages
+PASS  REFUSE --public-static with --skip-conf  — exit 2
+PASS  REFUSE --public-static with --skip-export  — exit 2
+PASS  REFUSE --public-static without --conf (no repo fallback)  — exit 2
+PASS  REFUSE --public-static without --portal-root  — exit 2
+PASS  the roots are never printed
+
+60/60 arms behaved as stated

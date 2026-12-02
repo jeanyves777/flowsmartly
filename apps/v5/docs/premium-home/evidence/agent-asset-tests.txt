@@ -1,0 +1,15 @@
+
+> v5@1.0.0 test:agent-assets
+> node --test scripts/agent-assets.test.cjs
+
+✔ static link checks find a missing public target and allow portal and published news links (33.26678ms)
+✔ indexes omit the slugless template but retain news/article.html for rendering (186.010025ms)
+✔ indexes omit the slugless template but retain news/article/index.html for rendering (151.635285ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 506.679531

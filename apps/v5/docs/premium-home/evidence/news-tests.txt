@@ -1,0 +1,28 @@
+
+> v5@1.0.0 test:news
+> node --experimental-strip-types --test scripts/news.test.mjs
+
+(node:14639) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/flowsmartly-public-source/apps/v5/src/lib/news.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/flowsmartly-public-source/apps/v5/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the decoder accepts a core feed item of mode reporting (6.243048ms)
+✔ the decoder accepts a core feed item of mode analysis (0.392012ms)
+✔ the decoder accepts a core feed item of mode source_summary (0.70082ms)
+✔ the decoder accepts a feed of every core mode at once, and a headline with no source date (24.081534ms)
+✔ the decoder still refuses a mode the core contract does not have (7.29326ms)
+✔ an empty feed decodes to no articles — the empty state — not a failure (1.452501ms)
+✔ a missing or broken feed is the only thing that fails (0.2463ms)
+✔ a headline is labelled by its publisher, not as reporting or analysis (0.516303ms)
+✔ the newsroom words come from _newsroom, with the first-party words as the default (0.912133ms)
+✔ customer article indexing follows the published Site without changing first-party canonicals (4.1476ms)
+✔ the first-party words never say FlowAgent, original reporting or analysis (1.177493ms)
+✔ the nav names the newsroom FlowSmartly News, headlines from public sources (7.174333ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 510.285788

@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "803658209e867470b5a8e669240aa085e53323b4",
+  "baselineCommit": "de060c341fd4817a37ec07cf78b347009a618fac",
+  "integrationBranch": "completion/billing-public-offers",
+  "integrationCommit": "fdebd0f8baf960f6b2563fca53e1f4f1e67f84a5",
+  "qualityBranch": "codex/v5-web-quality",
+  "qualityCommit": "5c980895cb6f992943ac65d59005e0e6db5078b0",
+  "publicExportPages": 55,
+  "newsTestsPassed": 12,
+  "agentAssetTestsPassed": 3,
+  "routePrechecksPassed": 72,
+  "staticPrechecksPassed": 60,
+  "browserScenariosPassed": 8,
+  "axeViolations": 0,
+  "desktopVideo": {
+    "width": 1536,
+    "height": 1000,
+    "durationSeconds": 44.88
+  },
+  "mobileVideo": {
+    "width": 390,
+    "height": 844,
+    "durationSeconds": 40.32
+  },
+  "performanceMedians": {
+    "before": {
+      "lcpMs": 5508.67925,
+      "fcpMs": 951.44495,
+      "tbtMs": 1243,
+      "cls": 0.0005137613137680564,
+      "transferBytes": 1140758,
+      "performance": 54.0
+    },
+    "after": {
+      "lcpMs": 8826.45305,
+      "fcpMs": 1208.5736,
+      "tbtMs": 746.5,
+      "cls": 9.475598555760579e-05,
+      "transferBytes": 1457862,
+      "performance": 55.00000000000001
+    }
+  }
+}

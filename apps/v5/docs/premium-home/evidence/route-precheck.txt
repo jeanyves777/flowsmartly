@@ -1,0 +1,78 @@
+
+export  /workspace/flowsmartly-public-source/apps/v5/dist
+  ok    dist exists  — /workspace/flowsmartly-public-source/apps/v5/dist
+  ok    every expected route resolves (60 routes)  — contract 7, source 55, blog 4
+  ok    the expectation came from source, not from dist  — 55 route files
+  ok    blog posts are enumerated  — 4 slugs in posts.index.json
+  ok    section /solutions/* has pages  — 14/14 resolve
+  ok    section /platform/* has pages  — 7/7 resolve
+  ok    section /resources/* has pages  — 11/11 resolve
+  ok    section /company/* has pages  — 8/8 resolve
+  ok    section /legal/* has pages  — 5/5 resolve
+  ok    section /education/* has pages  — 1/1 resolve
+  ok    /robots.txt
+  ok    /sitemap.xml
+  ok    /llms.txt
+  ok    /ai.txt
+  ok    /feed.xml
+  ok    /_expo/
+  ok    /assets/
+  ok    /flow-ai stub redirects to /platform/flowagent
+  ok    /flowagent is reserved for the V5 portal
+  ok    no unexpanded [param] templates in dist
+  ok    page count is plausible (>= 40)  — 61 HTML pages
+
+nginx   /workspace/flowsmartly-public-source/deploy/nginx-flowsmartly-v5.conf
+  ok    config parses into location blocks  — 33 blocks
+  ok    / is claimed by a V5 rule  — static
+  ok    /product is claimed by a V5 rule  — static
+  ok    /pricing is claimed by a V5 rule  — static
+  ok    /platform/flowagent is claimed by a V5 rule  — static
+  ok    /flow-ai is claimed by a V5 rule  — return 301
+  ok    /login is claimed by a V5 rule  — static
+  ok    /early-access is claimed by a V5 rule  — static
+  ok    /flowagent is claimed by a V5 rule  — static
+  ok    /solutions/* is claimed  — static
+  ok    /platform/* is claimed  — static
+  ok    /resources/* is claimed  — static
+  ok    /company/* is claimed  — static
+  ok    /legal/* is claimed  — static
+  ok    /education/* is claimed  — static
+  ok    /robots.txt is claimed  — static
+  ok    /sitemap.xml is claimed  — static
+  ok    /llms.txt is claimed  — static
+  ok    /ai.txt is claimed  — static
+  ok    /feed.xml is claimed  — static
+  ok    /_expo/* is claimed  — static
+  ok    /flowagent.html is redirected, never served  — 301 /$1$is_args$args
+  ok    /product.html is redirected, never served  — 301 /$1$is_args$args
+  ok    /solutions/flowshop.html is redirected, never served  — 301 /$1$is_args$args
+  ok    /index.html is redirected, never served  — 301 /$is_args$args
+  ok    the .html redirect targets the clean URL  — /$1$is_args$args
+  ok    /sites/acme/index.html is left alone (customer-published URL)  — proxy
+  ok    /store/widget.html is left alone (customer-published URL)  — proxy
+  ok    /api/social/facebook/callback still reaches V4  — proxy http://v4_app
+  ok    /api/webhooks/stripe still reaches V4  — proxy http://v4_app
+  ok    /api/cron/subscriptions still reaches V4  — proxy http://v4_app
+  ok    /api/twilio/sms still reaches V4  — proxy http://v4_app
+  ok    /api/v1/* is a distinct namespace  — proxy
+  ok    POST /api/v1/leads has an explicit rule  — proxy
+  ok    /api/v1/leads is matched exactly, not by the /api/ catch-all  — = /api/v1/leads
+  ok    the leads bridge is marked TEMPORARY  — a bridge nobody knows is a bridge never gets removed
+  ok    the leads rule does not rewrite the path to a legacy endpoint  — a rewrite here would put the V4 path back into the V5 contract
+  ok    /reset-password -> legacy host with the query preserved  — https://legacy.flowsmartly.com$request_uri
+  ok    /verify-email -> legacy host with the query preserved  — https://legacy.flowsmartly.com$request_uri
+  ok    /forgot-password -> legacy host with the query preserved  — https://legacy.flowsmartly.com$request_uri
+  ok    /teams/invite/abc123 -> legacy host with the query preserved  — https://legacy.flowsmartly.com$request_uri
+  ok    /register -> /early-access  — 302 /early-access$is_args$args
+  ok    /signup -> /early-access  — 302 /early-access$is_args$args
+  ok    /get-started -> /early-access  — 302 /early-access$is_args$args
+  ok    an unclaimed path 404s instead of reaching V4  — return 404
+  ok    the apex vhost does not declare the shared V4 upstream  — it belongs in deploy/nginx-upstream-v4.conf so a rollback cannot take the legacy host with it
+  ok    the shared upstream file declares v4_app and both rate-limit zones  — every zone referenced by a limit_req in the vhost must be declared in http{}
+  ok    every limit_req zone the vhost uses is declared  — 2 zone(s)
+  ok    the checklist still forbids repointing NEXT_PUBLIC_APP_URL  — 26 files build OAuth redirect_uri values from it
+  ok    no deploy config instructs anyone to move NEXT_PUBLIC_APP_URL  — 5 config file(s) scanned
+  ok    no config uses the nginx 1.25+ standalone http2 directive  — 5 config file(s) scanned - http2 belongs on the listen line
+
+PASS: 72/72 checks passed

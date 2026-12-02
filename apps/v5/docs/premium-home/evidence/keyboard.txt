@@ -1,0 +1,1 @@
+Pass: chromium 156.0.8078.79 moved focus into Pricing and scrolled the tablet plan comparison by keyboard.
