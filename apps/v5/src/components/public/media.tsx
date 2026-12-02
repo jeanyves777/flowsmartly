@@ -346,8 +346,10 @@ export function ResponsiveArt({ name, alt, priority = false, fit = 'contain', st
   if (Platform.OS !== 'web' || source === undefined || small === undefined) {
     return <Media name={`${name}-1280`} alt={alt} contentFit={fit} style={style as ImageStyle} radius={0} />;
   }
-  return <View style={style}><img src={Asset.fromModule(source).uri}
-    srcSet={`${Asset.fromModule(small).uri} 640w, ${Asset.fromModule(source).uri} 1280w`}
+  const largeAsset = Asset.fromModule(source);
+  const smallAsset = Asset.fromModule(small);
+  return <View style={style}><img src={largeAsset.uri}
+    srcSet={`${smallAsset.uri} ${smallAsset.width ?? 640}w, ${largeAsset.uri} ${largeAsset.width ?? 1280}w`}
     sizes="(max-width: 639px) 94vw, (max-width: 1119px) 86vw, 55vw"
     alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async"
     style={{ display:'block',width:'100%',height:'100%',objectFit:fit }} /></View>;
