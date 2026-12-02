@@ -13,6 +13,9 @@ import { SectionSequence } from '@/components/public/ui';
 
 export type PageShellProps = Omit<SeoProps, 'title' | 'description'> & {
   children: React.ReactNode;
+  presentation?: 'premium';
+  overlay?: React.ReactNode;
+  onAskFlowAgent?: () => void;
   /** browser tab title; " — FlowSmartly" is appended */
   title: string;
   description?: string;
@@ -36,19 +39,23 @@ export function PageShell({
   description,
   cta = true,
   footer = 'compact',
+  presentation,
+  overlay,
+  onAskFlowAgent,
   ...seo
 }: PageShellProps) {
   const t = useTokens();
   const styles = useMemo(() => createStyles(t), [t]);
   const mainRef = useRef<View>(null);
+  const [scrolled,setScrolled] = useState(false);
   useRoutePageView(title);
 
   return (
-    <View style={styles.page}>
+    <View nativeID={presentation === 'premium' && scrolled ? 'premium-scrolled' : undefined} testID={presentation === 'premium' ? 'premium-home' : undefined} style={styles.page}>
       <Seo title={title} description={description} {...seo} />
-      <SiteHeader mainRef={mainRef} />
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <View style={styles.content}>
+      <SiteHeader mainRef={mainRef} presentation={presentation} onAskFlowAgent={onAskFlowAgent} />
+      <ScrollView testID="public-page-scroll" onScroll={presentation === 'premium' ? (event) => setScrolled(event.nativeEvent.contentOffset.y > 24) : undefined} scrollEventThrottle={32} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <View style={[styles.content,presentation === 'premium' && {paddingBottom:160}] }>
           {/*
             THE PAGE'S ONE `<main>`.
 
@@ -69,7 +76,7 @@ export function PageShell({
                 between two of them is drawn without every route asking. */}
             <SectionSequence>{children}</SectionSequence>
             <V5PageEnd
-              showProof={footer === 'full'}
+              showProof={footer === 'full' && presentation !== 'premium'}
               showIntegrations={false}
               showPricing={footer === 'full'}
               showCta={cta}
@@ -80,6 +87,7 @@ export function PageShell({
       </ScrollView>
       {/* Outside the ScrollView so the notice pins to the viewport rather than
           to the bottom of a 6,000px page. */}
+      {overlay}
       <ConsentNotice />
     </View>
   );

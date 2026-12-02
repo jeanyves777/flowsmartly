@@ -20,6 +20,20 @@ import { isArtboard, isCutout } from './media-cutouts';
  * referenced.
  */
 const REGISTRY: Record<string, number> = {
+  /* Owner-authorized GPT Image artwork, premium Home review, 2026-12-02. */
+  'premium/flowagent-orbit-640': require('../../../assets/images/v5w/premium/flowagent-orbit-640.webp'),
+  'premium/flowagent-orbit-1280': require('../../../assets/images/v5w/premium/flowagent-orbit-1280.webp'),
+  'premium/creative-bloom-640': require('../../../assets/images/v5w/premium/creative-bloom-640.webp'),
+  'premium/creative-bloom-1280': require('../../../assets/images/v5w/premium/creative-bloom-1280.webp'),
+  'premium/film-gateway-640': require('../../../assets/images/v5w/premium/film-gateway-640.webp'),
+  'premium/film-gateway-1280': require('../../../assets/images/v5w/premium/film-gateway-1280.webp'),
+  'premium/video-velocity-640': require('../../../assets/images/v5w/premium/video-velocity-640.webp'),
+  'premium/video-velocity-1280': require('../../../assets/images/v5w/premium/video-velocity-1280.webp'),
+  'premium/automation-orbit-640': require('../../../assets/images/v5w/premium/automation-orbit-640.webp'),
+  'premium/automation-orbit-1280': require('../../../assets/images/v5w/premium/automation-orbit-1280.webp'),
+  'premium/commerce-glass-640': require('../../../assets/images/v5w/premium/commerce-glass-640.webp'),
+  'premium/commerce-glass-1280': require('../../../assets/images/v5w/premium/commerce-glass-1280.webp'),
+
   /* brand */
   'flowsmartly-logo': require('../../../assets/images/v5w/flowsmartly-logo.png'),
   'flowsmartly-mark': require('../../../assets/images/v5w/flowsmartly-mark.png'),
@@ -320,4 +334,21 @@ function createStyles(t: ThemeTokens) {
       backgroundColor: t.surfaceMuted,
     },
   });
+}
+
+/** Native responsive artwork, resolved through the existing registry. The browser
+ * selects an optimized source before hydration; no generation runs for visitors. */
+export function ResponsiveArt({ name, alt, priority = false, fit = 'contain', style }: {
+  name: string; alt: string; priority?: boolean; fit?: 'contain' | 'cover'; style?: ViewStyle;
+}) {
+  const source = REGISTRY[`${name}-1280`];
+  const small = REGISTRY[`${name}-640`];
+  if (Platform.OS !== 'web' || source === undefined || small === undefined) {
+    return <Media name={`${name}-1280`} alt={alt} contentFit={fit} style={style as ImageStyle} radius={0} />;
+  }
+  return <View style={style}><img src={Asset.fromModule(source).uri}
+    srcSet={`${Asset.fromModule(small).uri} 640w, ${Asset.fromModule(source).uri} 1280w`}
+    sizes="(max-width: 639px) 94vw, (max-width: 1119px) 86vw, 55vw"
+    alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async"
+    style={{ display:'block',width:'100%',height:'100%',objectFit:fit }} /></View>;
 }

@@ -117,7 +117,9 @@ function NavTrigger({
   open,
   onOpen,
   onMeasure,
+  premium = false,
 }: {
+  premium?: boolean;
   item: MainNavItem;
   active: boolean;
   open: boolean;
@@ -131,6 +133,11 @@ function NavTrigger({
 
   return (
     <View
+      {...(premium && Platform.OS === 'web' ? { onKeyDown: (event: {key:string;preventDefault:()=>void}) => {
+        if(event.key !== 'ArrowDown' || !item.columns) return;
+        event.preventDefault(); onOpen();
+        setTimeout(() => document.querySelector<HTMLElement>('[data-testid="public-mega-panel"] a')?.focus(), 80);
+      }} : {})}
       style={styles.navItemWrap}
       onPointerEnter={() => {
         setHovered(true);
@@ -207,6 +214,7 @@ function MegaPanel({
 
   return (
     <View
+      testID="public-mega-panel"
       style={[styles.mega, { left, opacity: width ? 1 : 0 }]}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
       <View style={[styles.megaCaret, { left: caret }]} />
@@ -674,7 +682,7 @@ function MobileNavOverlay({
 
 /* ------------------------------------------------------------------ */
 
-export function SiteHeader({ mainRef }: { mainRef: RefObject<View | null> }) {
+export function SiteHeader({ mainRef, presentation, onAskFlowAgent }: { mainRef: RefObject<View | null>; presentation?: 'premium'; onAskFlowAgent?: () => void }) {
   const styles = useHeaderStyles();
   const t = useTokens();
   const l = useLayout();
@@ -683,11 +691,19 @@ export function SiteHeader({ mainRef }: { mainRef: RefObject<View | null> }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [centres, setCentres] = useState<Record<string, number>>({});
   const [navWidth, setNavWidth] = useState(0);
-  const compact = l.isCompact;
+  const compact = l.isCompact || (presentation === 'premium' && !l.isDesktop);
   const web = Platform.OS === 'web';
   const openItem = MAIN_NAV.find((item) => item.label === openMenu && item.columns);
   const menuTriggerRef = useRef<View | null>(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useEffect(() => {
+    if(presentation !== 'premium' || Platform.OS !== 'web') return;
+    const key = (event: KeyboardEvent) => { if(event.key === 'Escape') setOpenMenu(null); };
+    const focus = (event: FocusEvent) => { if(!document.getElementById('fs-header-navigation')?.contains(event.target as Node)) setOpenMenu(null); };
+    document.addEventListener('keydown',key); document.addEventListener('focusin',focus);
+    return () => {document.removeEventListener('keydown',key);document.removeEventListener('focusin',focus);};
+  }, [presentation]);
+
 
   // A viewport that grows past the compact breakpoint while the sheet is open
   // (rotation, a resized desktop window) hands the IA back to the mega menu,
@@ -716,6 +732,7 @@ export function SiteHeader({ mainRef }: { mainRef: RefObject<View | null> }) {
               header variant before hydration on web. */}
           {web || compact ? (
             <View nativeID="fs-header-compact" style={styles.headerActions}>
+              {presentation === 'premium' && <Pressable testID="ask-flowagent-nav" accessibilityRole="button" onPress={onAskFlowAgent} style={{minHeight:44,paddingHorizontal:14,borderRadius:30,justifyContent:'center',borderWidth:1,borderColor:t.violet}}><Text style={{fontFamily:FONT_SANS,color:t.text,fontSize:13,fontWeight:'700'}}>Ask FlowAgent</Text></Pressable>}
               <ThemeToggle />
               <Pressable
                 ref={menuTriggerRef}
@@ -742,6 +759,7 @@ export function SiteHeader({ mainRef }: { mainRef: RefObject<View | null> }) {
                     <NavTrigger
                       key={item.label}
                       item={item}
+                      premium={presentation === 'premium'}
                       open={openMenu === item.label}
                       onOpen={() => setOpenMenu(item.columns ? item.label : null)}
                       onMeasure={(centre) =>
@@ -769,7 +787,8 @@ export function SiteHeader({ mainRef }: { mainRef: RefObject<View | null> }) {
                 ) : null}
               </View>
               <View nativeID="fs-header-desktop" style={styles.headerActions}>
-                <ThemeToggle />
+                {presentation === 'premium' && <Pressable testID="ask-flowagent-nav" accessibilityRole="button" onPress={onAskFlowAgent} style={{minHeight:44,paddingHorizontal:14,borderRadius:30,justifyContent:'center',borderWidth:1,borderColor:t.violet}}><Text style={{fontFamily:FONT_SANS,color:t.text,fontSize:13,fontWeight:'700'}}>Ask FlowAgent</Text></Pressable>}
+              <ThemeToggle />
                 <Pressable
                   {...(web ? { href: AUTH.login } : {})}
                   accessibilityRole="link"

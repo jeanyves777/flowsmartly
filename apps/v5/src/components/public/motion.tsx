@@ -1,4 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useTokens } from '@/theme/v5-theme-provider';
+import { premiumTokens, hexToRgba } from '@/theme/tokens';
+import {
+  createElement,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { Platform, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   Easing,
@@ -29,16 +39,22 @@ const EASE = Easing.out(Easing.cubic);
 
 export { useReducedMotion };
 
-type HostNode = { getBoundingClientRect?: () => { top: number; bottom: number } };
+type HostNode = {
+  getBoundingClientRect?: () => { top: number; bottom: number };
+};
 
-const canObserve = () => Platform.OS === 'web' && typeof IntersectionObserver !== 'undefined';
+const canObserve = () =>
+  Platform.OS === 'web' && typeof IntersectionObserver !== 'undefined';
 
 /**
  * Fires once when the node first scrolls into view. `IntersectionObserver` with
  * a null root already accounts for clipping by the ScrollView, so there is no
  * need to hunt for the scroll container.
  */
-export function useInView(onEnter: () => void, { threshold = 0.15, once = true } = {}) {
+export function useInView(
+  onEnter: () => void,
+  { threshold = 0.15, once = true } = {},
+) {
   const ref = useRef<unknown>(null);
   const handler = useRef(onEnter);
   handler.current = onEnter;
@@ -95,7 +111,10 @@ export function Reveal({
   const host = useRef<unknown>(null);
 
   const play = useCallback(() => {
-    progress.value = withDelay(delay, withTiming(1, { duration, easing: EASE }));
+    progress.value = withDelay(
+      delay,
+      withTiming(1, { duration, easing: EASE }),
+    );
   }, [delay, duration, progress]);
 
   useEffect(() => {
@@ -143,7 +162,11 @@ export function Reveal({
   }, [distance, scale]);
 
   return (
-    <Animated.View ref={host as never} testID={testID} style={[style, animated]}>
+    <Animated.View
+      ref={host as never}
+      testID={testID}
+      style={[style, animated]}
+    >
       {children}
     </Animated.View>
   );
@@ -162,7 +185,10 @@ export function Stagger({
   delay = 0,
   distance = 20,
   mode = 'scroll',
-}: Omit<RevealProps, 'children'> & { children: React.ReactNode[]; step?: number }) {
+}: Omit<RevealProps, 'children'> & {
+  children: React.ReactNode[];
+  step?: number;
+}) {
   return (
     <>
       {children.map((child, index) => (
@@ -171,7 +197,8 @@ export function Stagger({
           style={style}
           delay={delay + index * step}
           distance={distance}
-          mode={mode}>
+          mode={mode}
+        >
           {child}
         </Reveal>
       ))}
@@ -186,7 +213,10 @@ export function Stagger({
  * The final value is the initial state, so a non-JS render shows the real
  * figure rather than a zero.
  */
-export function useCountUp(target: number, { duration = 1100, decimals = 0 } = {}) {
+export function useCountUp(
+  target: number,
+  { duration = 1100, decimals = 0 } = {},
+) {
   const reduced = useReducedMotion();
   const [value, setValue] = useState(target);
   const started = useRef(false);
@@ -246,7 +276,10 @@ export function useGrowIn({ duration = 700, delay = 0 } = {}) {
     const rect = node.getBoundingClientRect();
     const viewport = typeof window === 'undefined' ? 0 : window.innerHeight;
     const run = () => {
-      progress.value = withDelay(delay, withTiming(1, { duration, easing: EASE }));
+      progress.value = withDelay(
+        delay,
+        withTiming(1, { duration, easing: EASE }),
+      );
     };
     progress.value = 0;
     if (rect.top < viewport * 0.92) {
@@ -272,3 +305,165 @@ export function useGrowIn({ duration = 700, delay = 0 } = {}) {
 }
 
 export { Animated };
+
+/** Shared premium motion vocabulary. Scoped to the Home review presentation so
+ * other public routes retain their approved presentation until the owner gate. */
+export function PremiumMotionStyles({
+  paused = false,
+}: { paused?: boolean } = {}) {
+  const t = useTokens();
+  const p = premiumTokens(t);
+  if (Platform.OS !== 'web') return null;
+  const scope = '[data-testid="premium-home"]';
+  return createElement(
+    'style',
+    { 'data-premium-motion': true },
+    `
+    ${scope} { background: ${p.canvas} !important; }
+    ${scope} main { background:
+      radial-gradient(ellipse 70% 600px at 20% 0%, ${hexToRgba(p.blue, t.ground === 'dark' ? 0.23 : 0.1)}, transparent),
+      radial-gradient(ellipse 60% 650px at 85% 200px, ${hexToRgba(p.violet, t.ground === 'dark' ? 0.22 : 0.09)}, transparent), ${p.canvas}; }
+    ${scope} header { background: ${hexToRgba(t.surface, 0.82)} !important; backdrop-filter: blur(22px); transition: box-shadow .3s, background .3s; box-shadow: 0 3px 30px ${p.shadow}; }
+    ${scope} #fs-header-row { min-height: 78px; transition: min-height .25s; }
+    ${scope}#premium-scrolled #fs-header-row { min-height: 68px; }
+    ${scope}#premium-scrolled header { box-shadow: 0 8px 35px ${p.shadow}; }
+    ${scope} [data-testid="public-growth-cta"] { background-image: linear-gradient(115deg, ${p.navy}, ${p.blue}, ${p.violet}) !important; border: 1px solid ${p.line}; border-radius: 24px; }
+    ${scope} [data-testid="public-growth-copy"] * { color: ${p.buttonInk} !important; }
+
+    ${scope} [data-testid="public-mega-panel"] { backdrop-filter: blur(24px); background: ${hexToRgba(t.surface, 0.96)}; animation: fs-menu-in .22s ease both; box-shadow: 0 20px 65px ${p.shadow}; }
+    ${scope} #fs-header-navigation a { transition: background .2s, transform .2s; }
+    ${scope} #fs-header-navigation a:hover { transform: translateY(-1px); }
+    ${scope} [data-testid="public-primary-button"], ${scope} [data-testid="public-secondary-button"] { isolation: isolate; border-radius: 12px !important; transition: transform .22s, box-shadow .22s; }
+    ${scope} [data-testid="public-primary-button"] { border: 1px solid ${hexToRgba(p.blue, 0.5)}; box-shadow: 0 5px 20px ${hexToRgba(p.blue, 0.2)}; }
+    ${scope} [data-testid="public-primary-button"] > div { background-image: linear-gradient(110deg, ${p.blue}, ${p.violet}, ${p.blue}) !important; background-size: 200% 100%; transition: background-position .5s; }
+    ${scope} [data-testid="public-primary-button"] > div > * { color: ${p.buttonInk} !important; }
+    ${scope} [data-testid="public-primary-button"]::after { content: ''; pointer-events: none; position: absolute; inset: 0; z-index: 1; background: linear-gradient(110deg, transparent 30%, ${hexToRgba(p.buttonInk, 0.22)} 50%, transparent 70%); transform: translateX(-120%); transition: transform .6s; }
+    ${scope} [data-testid="public-primary-button"]:hover::after { transform: translateX(120%); }
+    ${scope} [data-testid="public-primary-button"]:hover > div { background-position: 100% 0; }
+    ${scope} [data-testid="public-primary-button"]:hover, ${scope} [data-testid="public-secondary-button"]:hover { transform: translateY(-3px); box-shadow: 0 9px 26px ${p.shadow}; }
+    ${scope} [data-testid="public-primary-button"]:active, ${scope} [data-testid="public-secondary-button"]:active { transform: translateY(1px) scale(.98); }
+    ${scope} [aria-disabled="true"] { opacity: .5; pointer-events: none; }
+    ${scope} [data-testid="premium-demo-result"] { animation: fs-menu-in .3s ease both; }
+    ${scope} [data-testid="premium-orb"] { animation: fs-orb-breathe 5s ease-in-out 1; }
+    ${scope} [data-testid="premium-chart-line"] { stroke-dasharray: 700; animation: fs-chart-draw 1.8s ease both; }
+    ${scope} [data-testid="premium-doughnut"] { transition: transform .6s; }
+    ${scope} [data-testid="premium-doughnut"]:hover { transform: rotateX(8deg) rotateZ(-12deg) translateY(-4px); }
+    ${scope} [data-testid="premium-dashboard"] { backdrop-filter: blur(18px); position: relative; }
+    ${scope} [data-testid="premium-metric"], ${scope} [data-testid="premium-capability-card"], ${scope} [data-testid="public-pricing-plan"] { transition: box-shadow .25s, border-color .25s; }
+    ${scope} [data-testid="premium-metric"]:hover, ${scope} [data-testid="premium-capability-card"]:hover, ${scope} [data-testid="public-pricing-plan"]:hover { border-color: ${p.accent}; box-shadow: 0 12px 35px ${p.shadow}; }
+    ${scope} [data-testid="public-pricing-plan"] { border-radius: 22px; background: ${p.glass}; box-shadow: 0 10px 45px ${p.shadow}; }
+    ${scope} footer { margin-top: 48px; padding-top: 48px; border-top: 1px solid ${p.line}; }
+    ${scope} button:focus-visible, ${scope} a:focus-visible, ${scope} [role="button"]:focus-visible { outline: 3px solid ${p.accent}; outline-offset: 4px; }
+    ${scope} [data-testid="premium-atmosphere"] { background: radial-gradient(circle at 13% 22%, ${hexToRgba(p.blue, 0.4)} 0 2px, transparent 3px), radial-gradient(circle at 88% 42%, ${hexToRgba(p.violet, 0.4)} 0 2px, transparent 3px), radial-gradient(circle at 22% 74%, ${hexToRgba(p.amber, 0.4)} 0 2px, transparent 3px); animation: fs-light-drift 5s ease-in-out 1; }
+    @keyframes fs-light-drift { 0%,100% { transform: translateY(0); opacity: .45; } 50% { transform: translateY(-15px); opacity: 1; } }
+    @media (max-width: 1023px) { ${scope} [data-testid="premium-sidebar"] { display: none; } }
+    @media (max-width: 1119px) {
+      ${scope} [data-testid="premium-bento"], ${scope} [data-testid="premium-split"], ${scope} [data-testid="premium-panels"] { flex-direction: column !important; }
+    }
+    @media (max-width: 1119px) {
+      ${scope} [data-testid="premium-bento"] > div, ${scope} [data-testid="premium-split"] > div, ${scope} [data-testid="premium-panels"] > div { flex-basis: auto !important; flex-shrink: 0 !important; }
+    }
+    @media (max-width: 639px) {
+      ${scope} [data-testid="premium-hero"] h1 { font-size: 43px !important; line-height: 49px !important; letter-spacing: -2px !important; }
+      ${scope} [data-testid="premium-metrics"] { flex-direction: column !important; }
+      ${scope} #premium-stage-flow { flex-direction: column !important; }
+      ${scope} #premium-stage-flow > button, ${scope} [data-testid="premium-metrics"] > div { flex-basis: auto !important; flex-shrink: 0 !important; }
+    }
+    ${scope} [data-testid="premium-border-beam"]::before { content:''; position:absolute; inset:-100%; background:conic-gradient(from 0deg, ${p.blue}, ${p.violet}, ${p.buttonInk}, ${p.blue}, ${p.violet}); animation:fs-beam-turn 8s linear infinite; }
+    ${scope} [data-testid="ask-flowagent-nav"] { border:2px solid transparent !important; background:linear-gradient(${t.surface},${t.surface}) padding-box,conic-gradient(from var(--fs-beam-angle),${p.blue},${p.violet},${p.blue}) border-box; animation:fs-beam-angle 5s linear infinite; box-shadow:0 3px 20px ${hexToRgba(p.violet, 0.12)}; }
+    ${scope} [data-testid="premium-hero-rebuilt"] { position:relative; }
+    ${scope} [data-testid="premium-aurora"], ${scope} [data-testid="premium-closing-glow"] { background:radial-gradient(ellipse at 45% 40%,${hexToRgba(p.blue, 0.2)},transparent 60%),radial-gradient(ellipse at 65% 65%,${hexToRgba(p.violet, 0.23)},transparent 65%); animation:fs-aurora 12s ease-in-out infinite alternate; }
+    ${scope} [data-testid="premium-floating-art"] { animation:fs-sculpture-float 9s ease-in-out infinite; }
+    ${scope} [data-testid="premium-hero-float-a"] { animation:fs-glass-float 8s ease-in-out infinite; backdrop-filter:blur(20px); }
+    ${scope} [data-testid="premium-hero-float-b"] { animation:fs-glass-float 9s -3s ease-in-out infinite reverse; backdrop-filter:blur(20px); }
+    ${scope} [data-testid="premium-carousel"] { scroll-snap-type:x mandatory; scroll-behavior:smooth; }
+    ${scope} [data-testid="premium-editorial-card"] { scroll-snap-align:start; transition:translate .35s,box-shadow .35s; }
+    ${scope} [data-testid="premium-editorial-card"]:hover { translate:0 -6px; box-shadow:0 25px 65px ${p.shadow}; }
+    ${scope} [data-testid="premium-editorial-card"] img { transition:transform .8s; }
+    ${scope} [data-testid="premium-editorial-card"]:hover img { transform:scale(1.035); }
+    ${scope} [data-testid="premium-cinematic-playing"] img { animation:fs-cinematic-pan 9s ease-in-out infinite alternate; }
+    ${scope} [data-testid="premium-wave-active"] { animation:fs-wave .8s ease-in-out infinite alternate; transform-origin:center; }
+    ${scope} [data-testid="premium-wave-active"]:nth-child(3n) { animation-delay:-.4s; }
+    ${scope} [data-testid="premium-wave-active"]:nth-child(3n+1) { animation-delay:-.2s; }
+    ${scope} [data-testid="premium-channel-preview"] { animation:fs-menu-in .35s ease both; }
+    ${scope} [data-testid="flowagent-composer-panel"] { transition:opacity .22s, transform .22s; }
+    @starting-style { ${scope} [data-testid="flowagent-composer-panel"] { opacity:0; transform:translateY(12px); } }
+    ${scope} [data-testid="flowagent-composer-frame"] { backdrop-filter:blur(24px); }
+    ${scope} [data-testid="public-primary-button"] { border-radius:50px !important; }
+    ${scope} [data-testid="public-secondary-button"] { border-radius:50px !important; }
+    ${scope} footer { padding-bottom:110px; }
+    ${scope} [data-testid="public-page-scroll"] { scroll-padding:100px 0 145px; }
+    ${scope} a, ${scope} button, ${scope} input { scroll-margin-top:100px; scroll-margin-bottom:145px; }
+
+    @property --fs-beam-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+    @keyframes fs-beam-angle { to { --fs-beam-angle:360deg; } }
+    @keyframes fs-beam-turn { to { transform:rotate(360deg); } }
+    @keyframes fs-sculpture-float { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-18px) rotate(2deg); } }
+    @keyframes fs-glass-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(12px); } }
+    @keyframes fs-aurora { from { transform:translate(-4%,0) scale(.96); opacity:.6; } to { transform:translate(4%,4%) scale(1.06); opacity:1; } }
+    @keyframes fs-cinematic-pan { from { transform:scale(1); } to { transform:scale(1.15) translateX(-2%); } }
+    @keyframes fs-wave { from { transform:scaleY(.35); } to { transform:scaleY(1); } }
+    ${paused ? `${scope} *, ${scope} *::before, ${scope} *::after { animation-play-state:paused !important; }` : ''}
+    @media (max-width:1439px) {
+      ${scope} #fs-header-navigation, ${scope} #fs-header-desktop { display:none !important; }
+      ${scope} #fs-header-compact { display:flex !important; }
+    }
+    @media (min-width:1440px) { ${scope} #fs-header-compact { display:none !important; } }
+    @media (max-width:1119px) {
+      ${scope} [data-testid="premium-hero-composition"], ${scope} [data-testid="marketing-theater"], ${scope} [data-testid="premium-phone-scene"], ${scope} [data-testid="premium-scene-split"] { flex-direction:column !important; align-items:stretch !important; }
+      ${scope} [data-testid="premium-hero-composition"] > div, ${scope} [data-testid="marketing-theater"] > div, ${scope} [data-testid="premium-phone-scene"] > div, ${scope} [data-testid="premium-scene-split"] > div { flex-basis:auto !important; width:100% !important; flex-shrink:0 !important; }
+    }
+    @media (max-width:639px) {
+      ${scope} :has(> [data-testid="premium-hero-rebuilt"]) { padding-left:14px !important; padding-right:14px !important; padding-top:42px !important; padding-bottom:42px !important; }
+      ${scope} [data-testid="premium-hero-composition"] { gap:24px !important; }
+      ${scope} [data-testid="premium-hero-copy"] { display:contents !important; }
+      ${scope} [data-testid="premium-hero-eyebrow"] { order:0; }
+      ${scope} [data-testid="premium-hero-title"] { order:1; }
+      ${scope} [data-testid="premium-hero-stage"] { order:2; flex-grow:0 !important; }
+      ${scope} [data-testid="premium-hero-body"] { order:3; font-size:18px !important; line-height:29px !important; }
+      ${scope} [data-testid="premium-hero-actions"] { order:4; }
+      ${scope} [data-testid="premium-hero-note"] { order:5; }
+      ${scope} [data-testid="premium-hero-actions"] > div { flex-direction:column !important; align-items:stretch !important; }
+      ${scope} [data-testid="premium-hero-actions"] > div > * { width:100% !important; }
+      ${scope} [data-testid="premium-hero-rebuilt"] h1 { font-size:58px !important; line-height:61px !important; letter-spacing:-3.2px !important; }
+      ${scope} h2 { font-size:44px !important; line-height:49px !important; letter-spacing:-2px !important; }
+      ${scope} [data-testid="premium-hero-stage"] { height:350px !important; }
+      ${scope} [data-testid="premium-editorial-card"] { width:calc(100vw - 48px) !important; }
+      ${scope} [data-testid="premium-pricing-row"] { flex-direction:column !important; }
+      ${scope} [data-testid="premium-pricing-row"] > div { flex-basis:auto !important; }
+      ${scope} [data-testid="flowagent-composer"] { left:12px !important; right:12px !important; width:auto !important; }
+      ${scope} [data-testid="premium-hero-float-a"], ${scope} [data-testid="premium-hero-float-b"] { display:none !important; }
+      ${scope} [data-testid="premium-hero-mobile-tag-a"], ${scope} [data-testid="premium-hero-mobile-tag-b"] { display:flex !important; }
+      ${scope} [data-testid="premium-phone-halo"] { width:310px !important; height:310px !important; }
+      ${scope} [data-testid="premium-phone-device"] { width:270px !important; transform:rotate(-4deg) !important; }
+      ${scope} [data-testid="premium-dash-main"] { padding:14px !important; }
+      ${scope} [data-testid="premium-activity-tabs"] { flex-wrap:wrap; max-width:100%; }
+      ${scope} [data-testid="premium-editorial-section"] { padding-left:22px !important; padding-right:22px !important; }
+      ${scope} #fs-header-row { gap:8px; padding-left:16px; padding-right:16px; }
+      ${scope} #fs-header-row > a { width:clamp(100px,32vw,134px); }
+      ${scope} #fs-header-row > a > div { width:100% !important; }
+      ${scope} #fs-header-row img { width:100% !important; }
+      ${scope} #fs-header-compact { gap:6px; }
+      ${scope} [data-testid="ask-flowagent-nav"] { padding-left:9px !important; padding-right:9px !important; }
+      ${scope} #fs-header-compact > button[aria-label^="Theme:"] { display:none; }
+    }
+    @keyframes fs-menu-in { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes fs-orb-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+    @keyframes fs-chart-draw { from { stroke-dashoffset: 700; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      ${scope} *, ${scope} *::before, ${scope} *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      ${scope} [data-testid="public-primary-button"]:hover, ${scope} [data-testid="public-secondary-button"]:hover { transform: none; }
+    }
+  `,
+  );
+}
+
+/** A hydration-safe client snapshot for motion-related labels and review preferences. */
+const subscribeHydration = () => () => {};
+export function useClientHydrated() {
+  return useSyncExternalStore(
+    subscribeHydration,
+    () => true,
+    () => false,
+  );
+}

@@ -1076,6 +1076,8 @@ const SIZES: Record<ButtonSize, { height: number; padding: number; font: number;
 
 type ButtonProps = {
   label: string;
+  disabled?: boolean;
+  loading?: boolean;
   onPress?: () => void;
   /**
    * Stable id for the analytics event. Set it on anything a visitor can click
@@ -1104,6 +1106,8 @@ type ButtonProps = {
  */
 export function PrimaryButton({
   label,
+  disabled = false,
+  loading = false,
   onPress,
   size = 'md',
   full,
@@ -1115,14 +1119,18 @@ export function PrimaryButton({
 }: ButtonProps & { webHref?: string }) {
   const t = useTokens();
   const s = SIZES[size];
-  const href = Platform.OS === 'web' ? webHref : undefined;
+  const href = Platform.OS === 'web' && !disabled && !loading ? webHref : undefined;
   const handlePress = () => {
+    if (disabled || loading) return;
     trackCta(trackId ?? label, { variant: 'primary' });
     if (!href) onPress?.();
   };
   return (
     <Pressable
+      testID="public-primary-button"
       {...(href ? { href } : {})}
+      disabled={disabled || loading}
+      accessibilityState={{ disabled: disabled || loading, busy: loading }}
       onPress={handlePress}
       accessibilityRole={href ? 'link' : 'button'}
       accessibilityLabel={accessibilityLabel ?? label}
@@ -1132,7 +1140,7 @@ export function PrimaryButton({
           borderRadius: s.radius,
           overflow: 'hidden',
           alignSelf: full ? 'stretch' : 'flex-start',
-          opacity: pressed ? 0.88 : 1,
+          opacity: disabled || loading ? 0.5 : pressed ? 0.88 : 1,
         },
         full ? { width: '100%' } : null,
         elevation(t, 1) as ViewStyle,
@@ -1150,7 +1158,7 @@ export function PrimaryButton({
           gap: 9,
         }}>
         {icon && !iconRight ? <FontAwesome6 name={icon as never} size={s.font} color={t.textOnBrand}  aria-hidden={true}/> : null}
-        <Text style={{ color: t.textOnBrand, fontSize: s.font, fontWeight: '700' , fontFamily: FONT_SANS }}>{label}</Text>
+        <Text style={{ color: t.textOnBrand, fontSize: s.font, fontWeight: '700' , fontFamily: FONT_SANS }}>{loading ? 'Working…' : label}</Text>
         {icon && iconRight ? <FontAwesome6 name={icon as never} size={s.font} color={t.textOnBrand}  aria-hidden={true}/> : null}
       </LinearGradient>
     </Pressable>
@@ -1159,6 +1167,8 @@ export function PrimaryButton({
 
 export function SecondaryButton({
   label,
+  disabled = false,
+  loading = false,
   onPress,
   size = 'md',
   full,
@@ -1170,11 +1180,15 @@ export function SecondaryButton({
   const t = useTokens();
   const s = SIZES[size];
   const handlePress = () => {
+    if (disabled || loading) return;
     trackCta(trackId ?? label, { variant: 'secondary' });
     onPress?.();
   };
   return (
     <Pressable
+      testID="public-secondary-button"
+      disabled={disabled || loading}
+      accessibilityState={{ disabled: disabled || loading, busy: loading }}
       onPress={handlePress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
@@ -1191,12 +1205,12 @@ export function SecondaryButton({
           justifyContent: 'center',
           gap: 9,
           alignSelf: full ? 'stretch' : 'flex-start',
-          opacity: pressed ? 0.85 : 1,
+          opacity: disabled || loading ? 0.5 : pressed ? 0.85 : 1,
         },
         full ? { width: '100%' } : null,
       ]}>
       {icon && !iconRight ? <FontAwesome6 name={icon as never} size={s.font} color={t.text}  aria-hidden={true}/> : null}
-      <Text style={{ color: t.text, fontSize: s.font, fontWeight: '700' , fontFamily: FONT_SANS }}>{label}</Text>
+      <Text style={{ color: t.text, fontSize: s.font, fontWeight: '700' , fontFamily: FONT_SANS }}>{loading ? 'Working…' : label}</Text>
       {icon && iconRight ? <FontAwesome6 name={icon as never} size={s.font} color={t.text}  aria-hidden={true}/> : null}
     </Pressable>
   );

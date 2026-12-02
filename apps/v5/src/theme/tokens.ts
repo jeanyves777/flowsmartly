@@ -754,3 +754,21 @@ const SOFT_FILL_ALPHA: Record<V5ThemeMode, number> = { light: 0.1, grey: 0.13, d
 export function softFill(hex: string, t: ThemeTokens): string {
   return hexToRgba(hex, SOFT_FILL_ALPHA[t.mode]);
 }
+
+/** Home review presentation. Brand constants mirror the V5 design-token authority;
+ * kept here (never imported across repositories) under the clean-room contract. */
+export function premiumTokens(t: ThemeTokens) {
+  const dark = t.ground === 'dark';
+  return {
+    accent: dark ? t.brand : '#0A63D6',
+    glass: hexToRgba(t.surface, dark ? 0.78 : 0.86),
+    line: hexToRgba(dark ? t.brand : t.text, dark ? 0.22 : 0.12),
+    soft: hexToRgba(t.brand, dark ? 0.10 : 0.05),
+    shadow: hexToRgba(t.shadowColor, dark ? 0.32 : 0.12),
+    ringShadow: dark ? '#17366D' : '#C0D4F5',
+    navy: '#071449', violet: '#6C2CFF', blue: '#0A63D6', amber: '#FCA620',
+    canvas: dark ? t.background : '#F7F9FD',
+    lavender: '#F0ECFF',
+    buttonInk: '#FFFFFF',
+  };
+}

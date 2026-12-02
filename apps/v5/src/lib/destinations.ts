@@ -155,3 +155,7 @@ export const CONTACT_TOPIC_LABEL: Record<ContactTopic, string> = {
 export function isContactTopic(value: string | null | undefined): value is ContactTopic {
   return !!value && value in CONTACT_TOPIC_LABEL;
 }
+
+/** The existing authenticated V5 FlowAgent destination, reserved by the edge. */
+export const FLOWAGENT_APP = '/flowagent';
+export function goToFlowAgent() { hardNavigate(FLOWAGENT_APP); }

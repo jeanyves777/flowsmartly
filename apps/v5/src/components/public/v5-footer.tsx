@@ -327,6 +327,7 @@ export function PricingShelf({ onStartFree }: Pick<V5PublicFooterProps, 'onStart
         {plans.map((plan, index) => (
           <Reveal
             key={plan.name}
+            testID="public-pricing-plan"
             delay={index * 100}
             scale={plan.featured}
             style={plan.featured ? [styles.plan, styles.planFeatured] : styles.plan}>
@@ -440,6 +441,7 @@ export function GrowthCta({ onStartFree, onBookDemo }: Pick<V5PublicFooterProps,
         colors={[t.ctaGradient[0], t.ctaGradient[1], t.ctaGradient[2]]}
         start={{ x: 0, y: 0.5 }}
         end={{ x: 1, y: 0.5 }}
+        testID="public-growth-cta"
         style={styles.cta}>
         {/* Deepens the gradient so the copy clears 4.5:1 on the lightest stop
           (light's #008cf8 scored 3.44:1 under white on its own). Painted first,
@@ -449,7 +451,7 @@ export function GrowthCta({ onStartFree, onBookDemo }: Pick<V5PublicFooterProps,
         <View style={styles.ctaScrim} pointerEvents="none" />
         {/* Signature swoosh, painted over the scrim but under the copy/panel. */}
         <SignatureMark width={signature.width} height={signature.height} />
-        <View style={styles.ctaCopy}>
+        <View testID="public-growth-copy" style={styles.ctaCopy}>
           <View style={styles.ctaSpark}>
             <FontAwesome6 name="wand-magic-sparkles" size={l.isPhone ? 22 : 26} color={t.textOnBrand}  aria-hidden={true}/>
           </View>

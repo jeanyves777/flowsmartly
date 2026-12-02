@@ -217,8 +217,13 @@ const webChecks = [
     detail: incompleteSkipLinks.map(({ route }) => route).join(', '),
   },
   {
-    name: 'The homepage hero image is available to the initial browser fetch',
-    ok: /<img\b(?=[^>]*\bloading="eager")(?=[^>]*\bfetchpriority="high")(?=[^>]*\bsrc="\/assets\/)[^>]*>/i.test(home),
+    // The premium Home has an original generated sculpture plus real product UI.
+    // Check the finished server content for it; keep the original eager-image
+    // invariant when building the reversible classic presentation.
+    name: 'The homepage hero content is available before JavaScript',
+    ok: home.includes('data-testid="premium-home"')
+      ? /<h1\b[^>]*>[^]*?Your next/.test(home) && home.includes('data-testid="premium-dashboard"') && home.includes('Interactive demo') && home.includes('Sample data')
+      : /<img\b(?=[^>]*\bloading="eager")(?=[^>]*\bfetchpriority="high")(?=[^>]*\bsrc="\/assets\/)[^>]*>/i.test(home),
   },
 ];
 
