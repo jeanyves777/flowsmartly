@@ -252,12 +252,12 @@ function Hero() {
               <Icon name="wand-magic-sparkles" size={14} />
               <Text style={s.label}>BUSINESS, REIMAGINED.</Text>
             </View>
-            <Reveal testID="premium-hero-title" mode="enter" distance={18}>
+            <View testID="premium-hero-title">
               <Heading level={1} style={s.display}>
                 Your next{'\n'}big thing.{'\n'}
                 <Text style={{ color: p.accent }}>Already in motion.</Text>
               </Heading>
-            </Reveal>
+            </View>
             <Text
               testID="premium-hero-body"
               style={[s.body, { maxWidth: 590 }]}

@@ -447,6 +447,8 @@ export function PremiumMotionStyles({
       ${scope} [data-testid="ask-flowagent-nav"] { padding-left:9px !important; padding-right:9px !important; }
       ${scope} #fs-header-compact > button[aria-label^="Theme:"] { display:none; }
     }
+    ${scope} [data-testid="premium-hero-title"] { animation:fs-title-rise .8s ease both; }
+    @keyframes fs-title-rise { from { transform:translateY(14px); } to { transform:translateY(0); } }
     @keyframes fs-menu-in { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
     @keyframes fs-orb-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
     @keyframes fs-chart-draw { from { stroke-dashoffset: 700; } to { stroke-dashoffset: 0; } }

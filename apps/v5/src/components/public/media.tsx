@@ -20,6 +20,20 @@ import { isArtboard, isCutout } from './media-cutouts';
  * referenced.
  */
 const REGISTRY: Record<string, number> = {
+  /* AVIF delivery with the original WebP fallbacks retained. */
+  'premium/flowagent-orbit-640-avif': require('../../../assets/images/v5w/premium/flowagent-orbit-640.avif'),
+  'premium/flowagent-orbit-1280-avif': require('../../../assets/images/v5w/premium/flowagent-orbit-1280.avif'),
+  'premium/creative-bloom-640-avif': require('../../../assets/images/v5w/premium/creative-bloom-640.avif'),
+  'premium/creative-bloom-1280-avif': require('../../../assets/images/v5w/premium/creative-bloom-1280.avif'),
+  'premium/film-gateway-640-avif': require('../../../assets/images/v5w/premium/film-gateway-640.avif'),
+  'premium/film-gateway-1280-avif': require('../../../assets/images/v5w/premium/film-gateway-1280.avif'),
+  'premium/video-velocity-640-avif': require('../../../assets/images/v5w/premium/video-velocity-640.avif'),
+  'premium/video-velocity-1280-avif': require('../../../assets/images/v5w/premium/video-velocity-1280.avif'),
+  'premium/automation-orbit-640-avif': require('../../../assets/images/v5w/premium/automation-orbit-640.avif'),
+  'premium/automation-orbit-1280-avif': require('../../../assets/images/v5w/premium/automation-orbit-1280.avif'),
+  'premium/commerce-glass-640-avif': require('../../../assets/images/v5w/premium/commerce-glass-640.avif'),
+  'premium/commerce-glass-1280-avif': require('../../../assets/images/v5w/premium/commerce-glass-1280.avif'),
+
   /* Owner-authorized GPT Image artwork, premium Home review, 2026-12-02. */
   'premium/flowagent-orbit-640': require('../../../assets/images/v5w/premium/flowagent-orbit-640.webp'),
   'premium/flowagent-orbit-1280': require('../../../assets/images/v5w/premium/flowagent-orbit-1280.webp'),
@@ -348,9 +362,12 @@ export function ResponsiveArt({ name, alt, priority = false, fit = 'contain', st
   }
   const largeAsset = Asset.fromModule(source);
   const smallAsset = Asset.fromModule(small);
-  return <View style={style}><img src={largeAsset.uri}
+  const avif = Asset.fromModule(REGISTRY[`${name}-1280-avif`]);
+  const smallAvif = Asset.fromModule(REGISTRY[`${name}-640-avif`]);
+  const sizes = '(max-width: 639px) 94vw, (max-width: 1119px) 86vw, 55vw';
+  return <View style={style}><picture style={{display:'block',width:'100%',height:'100%'}}><source type="image/avif" sizes={sizes} srcSet={`${smallAvif.uri} ${smallAsset.width ?? 640}w, ${avif.uri} ${largeAsset.width ?? 1280}w`} /><img src={largeAsset.uri}
     srcSet={`${smallAsset.uri} ${smallAsset.width ?? 640}w, ${largeAsset.uri} ${largeAsset.width ?? 1280}w`}
-    sizes="(max-width: 639px) 94vw, (max-width: 1119px) 86vw, 55vw"
+    sizes={sizes}
     alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async"
-    style={{ display:'block',width:'100%',height:'100%',objectFit:fit }} /></View>;
+    style={{ display:'block',width:'100%',height:'100%',objectFit:fit }} /></picture></View>;
 }

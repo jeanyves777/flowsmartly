@@ -4,7 +4,7 @@ Generated during development with OpenAI GPT Image through the authorized `image
 
 The owner's additional premium artwork directive explicitly supersedes the older `apps/v5/AGENTS.md` prohibition on generating image assets for this Home task. No artwork is imported from V4.
 
-All runtime files are in `assets/images/v5w/premium/`, registered in the existing media authority. Each has 640px and 1280px WebP variants. Transparent sculpture variants preserve alpha. `ResponsiveArt` emits native `srcset`, `sizes`, async decoding and browser lazy loading; the hero sculpture is eager/high priority. Source PNG originals are retained in the task's `/workspace/generated_images` directory.
+All runtime files are in `assets/images/v5w/premium/`, registered in the existing media authority. Each has up-to-640px and up-to-1280px AVIF variants with WebP fallbacks; originals are never enlarged. Transparent sculpture variants preserve alpha. `ResponsiveArt` emits native `srcset`, `sizes`, async decoding and browser lazy loading; the hero sculpture is eager/high priority. Source PNG originals are retained in the task's `/workspace/generated_images` directory.
 
 | Name | Art direction | Runtime use |
 | --- | --- | --- |
