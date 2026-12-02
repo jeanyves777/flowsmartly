@@ -20,6 +20,7 @@ import { isArtboard, isCutout } from './media-cutouts';
  * referenced.
  */
 const REGISTRY: Record<string, number> = {
+  'premium/flowagent-orbit-960-avif': require('../../../assets/images/v5w/premium/flowagent-orbit-960.avif'),
   'premium/flowagent-orbit-960': require('../../../assets/images/v5w/premium/flowagent-orbit-960.webp'),
   /* AVIF delivery with the original WebP fallbacks retained. */
   'premium/flowagent-orbit-640-avif': require('../../../assets/images/v5w/premium/flowagent-orbit-640.avif'),
@@ -367,12 +368,14 @@ export function ResponsiveArt({ name, alt, priority = false, fit = 'contain', st
   const mediumAsset = medium === undefined ? null : Asset.fromModule(medium);
   const avif = Asset.fromModule(REGISTRY[`${name}-1280-avif`]);
   const smallAvif = Asset.fromModule(REGISTRY[`${name}-640-avif`]);
+  const mediumAvifSource = REGISTRY[`${name}-960-avif`];
+  const mediumAvif = mediumAvifSource === undefined ? null : Asset.fromModule(mediumAvifSource);
   const sizes = '(max-width: 639px) 94vw, (max-width: 1119px) 86vw, 55vw';
   const webpSources = `${smallAsset.uri} ${smallAsset.width ?? 640}w, ${mediumAsset ? `${mediumAsset.uri} ${mediumAsset.width ?? 960}w, ` : ''}${largeAsset.uri} ${largeAsset.width ?? 1280}w`;
   const image = <img src={largeAsset.uri} srcSet={webpSources} sizes={sizes}
     alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding={priority ? 'sync' : 'async'}
     style={{display:'block',width:'100%',height:'100%',objectFit:fit}} />;
-  // The first-paint sculpture uses a direct, synchronously decoded WebP image;
-  // lower-page artwork negotiates AVIF with the same WebP fallbacks.
-  return <View style={style}>{priority ? image : <picture style={{display:'block',width:'100%',height:'100%'}}><source type="image/avif" sizes={sizes} srcSet={`${smallAvif.uri} ${smallAsset.width ?? 640}w, ${avif.uri} ${largeAsset.width ?? 1280}w`} />{image}</picture>}</View>;
+  // Browser-native source selection starts before hydration; the critical hero
+  // decodes synchronously, while lower-page scenes decode lazily.
+  return <View style={style}><picture style={{display:'block',width:'100%',height:'100%'}}><source type="image/avif" sizes={sizes} srcSet={`${smallAvif.uri} ${smallAsset.width ?? 640}w, ${mediumAvif ? `${mediumAvif.uri} ${mediumAsset?.width ?? 960}w, ` : ''}${avif.uri} ${largeAsset.width ?? 1280}w`} />{image}</picture></View>;
 }
