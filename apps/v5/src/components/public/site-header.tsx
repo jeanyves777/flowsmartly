@@ -198,32 +198,183 @@ function MegaPanel({
   onNavigate,
   triggerCentre,
   navWidth,
+  premium = false,
 }: {
   columns: NavGroup[];
   overview?: NavLink[];
   onNavigate: () => void;
   triggerCentre: number;
   navWidth: number;
+  premium?: boolean;
 }) {
   const styles = useHeaderStyles();
+  const t = useTokens();
   const [width, setWidth] = useState(0);
   // Centre the card on the nav, then point the caret at whichever trigger is
   // open — measured, so it stays accurate whatever the labels are.
   const left = width && navWidth ? Math.round((navWidth - width) / 2) : 0;
   const caret = Math.max(18, Math.min(width - 30, triggerCentre - left - 7));
 
+  if (premium)
+    return (
+      <View
+        testID="public-mega-panel"
+        style={[
+          styles.mega,
+          { left, opacity: width ? 1 : 0, width: 1080, maxWidth: 1080 },
+        ]}
+        onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+      >
+        <View testID="premium-menu-heading">
+          <Text style={styles.megaColumnTitle}>EXPLORE YOUR BUSINESS OS</Text>
+          <Text style={styles.megaLinkText}>
+            One connected system. Endless possibilities.
+          </Text>
+        </View>
+        <View testID="premium-menu-layout">
+          <View testID="premium-menu-groups">
+            {columns.map((column) => (
+              <View key={column.title} testID="premium-menu-group">
+                <Text style={styles.megaColumnTitle}>{column.title}</Text>
+                {column.links.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href as never}
+                    onPress={onNavigate}
+                    testID="premium-capability-link"
+                    style={{ textDecorationLine: "none" }}
+                  >
+                    <View testID="premium-menu-icon">
+                      <FontAwesome6
+                        name={(link.icon ?? "layer-group") as never}
+                        size={20}
+                        color={t.brand}
+                        aria-hidden
+                      />
+                    </View>
+                    <View style={{ flex: 1, minWidth: 0, gap: 5 }}>
+                      <Text style={styles.megaLinkText}>{link.label}</Text>
+                      <Text
+                        style={{
+                          fontFamily: FONT_SANS,
+                          fontSize: 12,
+                          lineHeight: 18,
+                          color: t.textMuted,
+                        }}
+                      >
+                        {link.description ??
+                          "Explore this part of your connected workspace."}
+                      </Text>
+                    </View>
+                  </Link>
+                ))}
+              </View>
+            ))}
+          </View>
+          <Link
+            href={ROUTES.flowAgent as never}
+            onPress={onNavigate}
+            testID="premium-menu-feature"
+            style={{ textDecorationLine: "none" }}
+          >
+            <View testID="premium-menu-orbit">
+              <FontAwesome6
+                name="wand-magic-sparkles"
+                size={32}
+                color={t.brand}
+                aria-hidden
+              />
+            </View>
+            <Text style={styles.megaColumnTitle}>YOUR NEXT MOVE</Text>
+            <Text
+              style={{
+                fontFamily: FONT_SANS,
+                fontSize: 27,
+                lineHeight: 32,
+                fontWeight: "700",
+                color: t.text,
+              }}
+            >
+              Start with FlowAgent.
+            </Text>
+            <Text
+              style={{
+                fontFamily: FONT_SANS,
+                fontSize: 13,
+                lineHeight: 21,
+                color: t.textMuted,
+              }}
+            >
+              Give your business a direction. Discover how your tools work
+              together.
+            </Text>
+            <View style={{ gap: 9 }}>
+              {[
+                "Set a goal",
+                "Coordinate your tools",
+                "Review the outcome",
+              ].map((label, i) => (
+                <View
+                  key={label}
+                  style={{
+                    flexDirection: "row",
+                    gap: 10,
+                    alignItems: "center",
+                  }}
+                >
+                  <Text style={{ color: t.brand, fontSize: 12 }}>0{i + 1}</Text>
+                  <Text
+                    style={{
+                      color: t.textMuted,
+                      fontFamily: FONT_SANS,
+                      fontSize: 12,
+                    }}
+                  >
+                    {label}
+                  </Text>
+                </View>
+              ))}
+            </View>
+            <Text
+              style={{
+                fontFamily: FONT_SANS,
+                fontWeight: "700",
+                color: t.brand,
+                marginTop: 10,
+              }}
+            >
+              Meet FlowAgent{" "}
+              <FontAwesome6 name="arrow-right" size={13} aria-hidden />
+            </Text>
+          </Link>
+        </View>
+        <View style={styles.megaFoot}>
+          {overview?.map((link) => (
+            <MegaFootLink key={link.href} link={link} onNavigate={onNavigate} />
+          ))}
+        </View>
+      </View>
+    );
   return (
     <View
       testID="public-mega-panel"
       style={[styles.mega, { left, opacity: width ? 1 : 0 }]}
-      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+    >
       <View style={[styles.megaCaret, { left: caret }]} />
       <View style={styles.megaInner}>
         {columns.map((column, index) => (
-          <View key={column.title} style={[styles.megaColumn, index > 0 && styles.megaColumnDivided]}>
+          <View
+            key={column.title}
+            style={[styles.megaColumn, index > 0 && styles.megaColumnDivided]}
+          >
             <Text style={styles.megaColumnTitle}>{column.title}</Text>
             {column.links.map((link) => (
-              <MegaLink key={`${column.title}-${link.label}`} link={link} onNavigate={onNavigate} />
+              <MegaLink
+                key={`${column.title}-${link.label}`}
+                link={link}
+                onNavigate={onNavigate}
+              />
             ))}
           </View>
         ))}
@@ -462,12 +613,36 @@ function OverlayChildRow({
  * the sheet, and Escape → `onRequestClose`.
  */
 function MobileNavOverlay({
-  onClose,
+  premium = false,
+  onAskFlowAgent,
+  onClose: onDismiss,
   triggerRef,
 }: {
   onClose: () => void;
+  premium?: boolean;
+  onAskFlowAgent?: () => void;
   triggerRef: { current: unknown };
 }) {
+  const [closing, setClosing] = useState(false);
+  const exitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const onClose = useCallback(() => {
+    if (
+      !premium ||
+      (Platform.OS === "web" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      onDismiss();
+      return;
+    }
+    setClosing(true);
+    if (!exitTimer.current) exitTimer.current = setTimeout(onDismiss, 180);
+  }, [onDismiss, premium]);
+  useEffect(
+    () => () => {
+      if (exitTimer.current) clearTimeout(exitTimer.current);
+    },
+    [],
+  );
   const styles = useHeaderStyles();
   const t = useTokens();
   const pathname = usePathname();
@@ -479,7 +654,9 @@ function MobileNavOverlay({
   // export, so there is no server markup for it to disagree with.
   const [expanded, setExpanded] = useState<string | null>(() => {
     const match = MAIN_NAV.find((item) =>
-      item.columns?.some((column) => column.links.some((link) => isRouteActive(pathname, link.href))),
+      item.columns?.some((column) =>
+        column.links.some((link) => isRouteActive(pathname, link.href)),
+      ),
     );
     return match?.label ?? null;
   });
@@ -498,7 +675,8 @@ function MobileNavOverlay({
       // mounted. In Safari a tap does not focus a button, so that restore
       // targets <body>; letting it run first and then claiming focus is what
       // makes the trigger the reliable landing point on every browser.
-      if (Platform.OS === 'web') requestAnimationFrame(() => focusNode(triggerRef));
+      if (Platform.OS === "web")
+        requestAnimationFrame(() => focusNode(triggerRef));
       else focusNode(triggerRef);
     };
   }, [triggerRef]);
@@ -506,15 +684,15 @@ function MobileNavOverlay({
   // Modal's own Escape handler only arms once it has marked itself active;
   // this one is armed from the first frame and is idempotent with it.
   useEffect(() => {
-    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    if (Platform.OS !== "web" || typeof document === "undefined") return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         event.stopPropagation();
         onClose();
       }
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
 
   const renderGroup = (title: string, links: NavLink[]) => (
@@ -543,14 +721,23 @@ function MobileNavOverlay({
       transparent
       animationType="none"
       aria-label="Navigation menu"
-      onRequestClose={onClose}>
-      <View id={NAV_ID.root} style={styles.overlay}>
+      onRequestClose={onClose}
+    >
+      <View
+        id={NAV_ID.root}
+        testID={premium ? "premium-mobile-menu" : undefined}
+        {...(Platform.OS === 'web' ? { dataSet: { closing: String(closing) } } : {})}
+        style={styles.overlay}
+      >
         {/* FlowSmartly's own gradient, kept as a wash rather than a fill so no
             label ever reads on top of a mid-tone. Painted first, so the rows
             sit above it. */}
         <LinearGradient
           pointerEvents="none"
-          colors={[hexToRgba(t.brand, t.ground === 'light' ? 0.09 : 0.18), hexToRgba(t.brand, 0)]}
+          colors={[
+            hexToRgba(t.brand, t.ground === "light" ? 0.09 : 0.18),
+            hexToRgba(t.brand, 0),
+          ]}
           start={{ x: 0, y: 0 }}
           end={{ x: 0.6, y: 1 }}
           style={styles.overlayWash}
@@ -561,9 +748,10 @@ function MobileNavOverlay({
             href={ROUTES.home as never}
             onPress={onClose}
             accessibilityLabel="FlowSmartly home"
-            style={styles.overlayBrandLink as never}>
+            style={styles.overlayBrandLink as never}
+          >
             <ImageAsset
-              source={require('../../../assets/images/v5w/flowsmartly-logo.png')}
+              source={require("../../../assets/images/v5w/flowsmartly-logo.png")}
               style={styles.overlayLogo}
               contentFit="contain"
               contentPosition="left"
@@ -580,8 +768,14 @@ function MobileNavOverlay({
               style={({ pressed }) => [
                 styles.plainIconButton,
                 pressed && styles.plainIconButtonPressed,
-              ]}>
-              <FontAwesome6 name="xmark" size={22} color={t.text}  aria-hidden={true}/>
+              ]}
+            >
+              <FontAwesome6
+                name="xmark"
+                size={22}
+                color={t.text}
+                aria-hidden={true}
+              />
             </Pressable>
           </View>
         </View>
@@ -598,8 +792,66 @@ function MobileNavOverlay({
           aria-label="Main"
           style={styles.overlayScroll}
           contentContainerStyle={styles.overlayScrollContent}
-          showsVerticalScrollIndicator={false}>
-          {MAIN_NAV.map((item) => {
+          showsVerticalScrollIndicator={false}
+        >
+          {premium && (
+            <Pressable
+              testID="premium-mobile-agent"
+              accessibilityRole="button"
+                onPress={() => {
+                onClose();
+                onAskFlowAgent?.();
+              }}
+            >
+              <View testID="premium-menu-icon">
+                <FontAwesome6
+                  name="wand-magic-sparkles"
+                  size={24}
+                  color={t.brand}
+                  aria-hidden
+                />
+              </View>
+              <View style={{ flex: 1, gap: 7 }}>
+                <Text
+                  style={{
+                    fontFamily: FONT_SANS,
+                    fontSize: 12,
+                    letterSpacing: 1.5,
+                    color: t.brand,
+                  }}
+                >
+                  YOUR BUSINESS, CONNECTED
+                </Text>
+                <Text
+                  style={{
+                    fontFamily: FONT_SANS,
+                    fontSize: 25,
+                    fontWeight: "700",
+                    color: t.text,
+                  }}
+                >
+                  Start with FlowAgent
+                </Text>
+                <Text
+                  style={{
+                    fontFamily: FONT_SANS,
+                    fontSize: 13,
+                    lineHeight: 20,
+                    color: t.textMuted,
+                  }}
+                >
+                  One goal. Your next move, prepared.
+                </Text>
+              </View>
+              <FontAwesome6
+                name="arrow-up-right-from-square"
+                size={16}
+                color={t.brand}
+                aria-hidden
+              />
+            </Pressable>
+          )}
+          {MAIN_NAV.map((item, index) => {
             const open = expanded === item.label;
             const active = isRouteActive(pathname, item.href);
 
@@ -607,16 +859,30 @@ function MobileNavOverlay({
             // straight there, and carry no affordance to promise otherwise.
             if (!item.columns) {
               return (
-                <View key={item.label} style={styles.overlaySection}>
+                <View
+                  key={item.label}
+                  testID={premium ? "premium-mobile-group" : undefined}
+                  style={styles.overlaySection}
+                >
                   <Link
                     href={item.href as never}
                     onPress={onClose}
                     accessibilityRole="link"
                     accessibilityState={{ selected: active }}
-                    aria-current={active ? 'page' : undefined}
-                    accessibilityLabel={active ? `${item.label}, current page` : undefined}
-                    style={styles.overlayRow as never}>
-                    <Text style={[styles.overlayLabel, active && styles.overlayLabelActive]}>
+                    aria-current={active ? "page" : undefined}
+                    accessibilityLabel={
+                      active ? `${item.label}, current page` : undefined
+                    }
+                    style={styles.overlayRow as never}
+                  >
+                    {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={t.brand} aria-hidden />}
+                    <Text
+                      style={[
+                        styles.overlayLabel,
+                        premium && {flex:1},
+                        active && styles.overlayLabelActive,
+                      ]}
+                    >
                       {item.label}
                     </Text>
                   </Link>
@@ -625,7 +891,11 @@ function MobileNavOverlay({
             }
 
             return (
-              <View key={item.label} style={styles.overlaySection}>
+              <View
+                key={item.label}
+                testID={premium ? "premium-mobile-group" : undefined}
+                style={styles.overlaySection}
+              >
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={item.label}
@@ -634,17 +904,36 @@ function MobileNavOverlay({
                   // react-native-web actually emits.
                   accessibilityState={{ expanded: open }}
                   aria-expanded={open}
-                  onPress={() => setExpanded((current) => (current === item.label ? null : item.label))}
-                  style={({ pressed }) => [styles.overlayRow, pressed && styles.overlayRowPressed]}>
-                  <Text style={[styles.overlayLabel, active && styles.overlayLabelActive]}>
+                  onPress={() =>
+                    setExpanded((current) =>
+                      current === item.label ? null : item.label,
+                    )
+                  }
+                  style={({ pressed }) => [
+                    styles.overlayRow,
+                    pressed && styles.overlayRowPressed,
+                  ]}
+                >
+                  {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={t.brand} aria-hidden />}
+                    <Text
+                    style={[
+                      styles.overlayLabel,
+                        premium && {flex:1},
+                      active && styles.overlayLabelActive,
+                    ]}
+                  >
                     {item.label}
                   </Text>
                   <NavAffordance open={open} />
                 </Pressable>
                 {open ? (
                   <View style={styles.overlayChildren}>
-                    {item.columns.map((column) => renderGroup(column.title, column.links))}
-                    {item.overview?.length ? renderGroup('Overview', item.overview) : null}
+                    {item.columns.map((column) =>
+                      renderGroup(column.title, column.links),
+                    )}
+                    {item.overview?.length
+                      ? renderGroup("Overview", item.overview)
+                      : null}
                   </View>
                 ) : null}
               </View>
@@ -783,6 +1072,7 @@ export function SiteHeader({ mainRef, presentation, onAskFlowAgent }: { mainRef:
                     onNavigate={() => setOpenMenu(null)}
                     triggerCentre={centres[openItem.label] ?? 0}
                     navWidth={navWidth}
+                    premium={presentation === 'premium'}
                   />
                 ) : null}
               </View>
@@ -813,7 +1103,7 @@ export function SiteHeader({ mainRef, presentation, onAskFlowAgent }: { mainRef:
       </View>
 
       {compact && menuOpen ? (
-        <MobileNavOverlay onClose={closeMenu} triggerRef={menuTriggerRef} />
+        <MobileNavOverlay onClose={closeMenu} triggerRef={menuTriggerRef} premium={presentation === 'premium'} onAskFlowAgent={onAskFlowAgent} />
       ) : null}
     </SafeAreaView>
   );

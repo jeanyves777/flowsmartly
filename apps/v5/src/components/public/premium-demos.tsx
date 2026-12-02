@@ -9,6 +9,7 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, {
   Defs,
+  Circle,
   LinearGradient as SvgGradient,
   Path,
   Stop,
@@ -508,7 +509,6 @@ function Icon({ name, size = 17 }: { name: string; size?: number }) {
 }
 export function Dashboard() {
   const s = usePremiumStyles();
-  const l = useLayout();
   const t = useTokens();
   const p = premiumTokens(t);
   const [active, setActive] = useState(0);
@@ -526,34 +526,13 @@ export function Dashboard() {
         </View>
       </View>
       <View style={s.dashBody}>
-        {!l.isCompact && (
-          <View testID="premium-sidebar" style={s.side}>
-            <Text style={s.label}>YOUR WORKSPACE</Text>
-            {[
-              ['chart-line', 'Overview'],
-              ['wand-magic-sparkles', 'FlowAgent'],
-              ['images', 'Creative studio'],
-              ['calendar-days', 'Campaigns'],
-              ['users', 'Customers'],
-              ['chart-pie', 'Analytics'],
-            ].map(([icon, name]) => (
-              <View key={name} style={s.sideItem}>
-                <Icon name={icon} size={14} />
-                <Text style={s.tiny}>{name}</Text>
-              </View>
-            ))}
-            <View style={{ flexGrow: 1 }} />
-            <View style={s.insight}>
-              <Icon name="shield-halved" />
-              <Text style={s.tiny}>You’re in control</Text>
-            </View>
-          </View>
-        )}
         <View testID="premium-dash-main" style={s.dashMain}>
           <View style={s.between}>
-            <View style={{ minWidth: 0, flexShrink: 1, maxWidth: '100%' }}>
-              <Text style={s.chartValue}>Your next chapter, in motion.</Text>
-              <Text style={s.muted}>A clear view of your business.</Text>
+            <View style={{ minWidth: 0, flexShrink: 1, maxWidth: "100%" }}>
+              <Text style={s.chartValue}>Your business. In sync.</Text>
+              <Text style={s.muted}>
+                Signals, decisions and momentum — connected.
+              </Text>
             </View>
             <Text style={s.tiny}>This month · Sample data</Text>
           </View>
@@ -572,7 +551,7 @@ export function Dashboard() {
                 onPress={() => setActive(i)}
                 style={[s.tab, i === active && s.tabActive]}
               >
-                <Text style={[s.text, i === active && { fontWeight: '700' }]}>
+                <Text style={[s.text, i === active && { fontWeight: "700" }]}>
                   {item.label}
                 </Text>
               </Pressable>
@@ -580,19 +559,29 @@ export function Dashboard() {
           </View>
           <View testID="premium-metrics" style={s.metrics}>
             {[
-              ['Revenue', a.revenue, '+18.6%'],
-              ['Campaign reach', a.reach, '+24.2%'],
-              ['Customers', a.customers, '+12.8%'],
+              ["Revenue", a.revenue, "+18.6%"],
+              ["Campaign reach", a.reach, "+24.2%"],
+              ["Customers", a.customers, "+12.8%"],
             ].map(([name, value, delta]) => (
               <View key={name} testID="premium-metric" style={s.metric}>
+                <View testID="premium-signal-spark" aria-hidden>
+                  <Svg width="100%" height="48" viewBox="0 0 450 170">
+                    <Path
+                      d={a.points}
+                      fill="none"
+                      stroke={p.accent}
+                      strokeWidth="7"
+                    />
+                  </Svg>
+                </View>
                 <Text style={s.muted}>{name}</Text>
                 <Text style={s.metricValue}>{value}</Text>
-                <Text style={s.delta}>↗ {delta} · sample change</Text>
+                <Text style={s.delta}>{delta} · sample change</Text>
               </View>
             ))}
           </View>
           <View testID="premium-panels" style={s.panels}>
-            <View style={s.chart}>
+            <View testID="premium-growth-panel" style={s.chart}>
               <View style={s.between}>
                 <Text style={s.dashTitle}>Growth across your business</Text>
                 <Text style={s.tiny}>Revenue · Sample data</Text>
@@ -641,36 +630,165 @@ export function Dashboard() {
                 </Svg>
               </View>
               <View style={s.axis}>
-                {['01', '07', '14', '21', '28'].map((day) => (
+                {["01", "07", "14", "21", "28"].map((day) => (
                   <Text style={s.tiny} key={day}>
                     {day}
                   </Text>
                 ))}
               </View>
             </View>
-            <View style={s.mix}>
-              <Text style={s.dashTitle}>Every channel. One picture.</Text>
-              <View style={s.doughnutRow}>
-                <View testID="premium-doughnut" style={s.doughnut}>
-                  <Text style={[s.text, { fontWeight: '700' }]}>100%</Text>
-                </View>
-                <View style={{ gap: 12 }}>
-                  {[
-                    ['Social', p.accent],
-                    ['Email', t.violet],
-                    ['Store', t.orange],
-                  ].map(([name, color]) => (
-                    <View key={name} style={s.row}>
-                      <View style={[s.dot, { backgroundColor: color }]} />
-                      <Text style={s.tiny}>{name}</Text>
-                    </View>
-                  ))}
-                </View>
+            <View testID="premium-readiness-panel" style={s.mix}>
+              <View style={s.between}>
+                <Text style={s.dashTitle}>Launch readiness</Text>
+                <Icon name="satellite-dish" />
               </View>
-              <Text style={s.tiny}>Illustrative channel mix</Text>
+              <View
+                testID="premium-radial-gauge"
+                style={{
+                  alignSelf: "center",
+                  width: 180,
+                  height: 180,
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Svg
+                  width="180"
+                  height="180"
+                  viewBox="0 0 180 180"
+                  style={{ position: "absolute" }}
+                  aria-hidden
+                >
+                  <Defs>
+                    <SvgGradient id="readiness-glow">
+                      <Stop offset="0" stopColor={p.accent} />
+                      <Stop offset="1" stopColor={t.violet} />
+                    </SvgGradient>
+                  </Defs>
+                  <Circle
+                    cx="90"
+                    cy="90"
+                    r="74"
+                    stroke={p.line}
+                    strokeWidth="12"
+                    fill="none"
+                  />
+                  <Circle
+                    cx="90"
+                    cy="90"
+                    r="74"
+                    stroke="url(#readiness-glow)"
+                    strokeWidth="12"
+                    fill="none"
+                    strokeDasharray={`${[381, 409, 353][active]} 465`}
+                    strokeLinecap="round"
+                    rotation="-90"
+                    origin="90,90"
+                  />
+                  <Circle
+                    cx="90"
+                    cy="90"
+                    r="57"
+                    stroke={p.line}
+                    strokeWidth="1"
+                    strokeDasharray="2 7"
+                    fill="none"
+                  />
+                </Svg>
+                <Text style={[s.metricValue, { fontSize: 40, lineHeight: 48 }]}>
+                  {[82, 88, 76][active]}%
+                </Text>
+                <Text style={s.tiny}>Sample readiness</Text>
+              </View>
+              <Text style={s.muted}>Prepared. Waiting for your approval.</Text>
+              <View style={s.row}>
+                {[
+                  ["instagram", "Social"],
+                  ["envelope", "Email"],
+                  ["bag-shopping", "Store"],
+                ].map(([icon, label]) => (
+                  <View
+                    key={label}
+                    testID="premium-connected-channel"
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 6,
+                    }}
+                  >
+                    <Icon name={icon} />
+                    <Text style={s.tiny}>{label}</Text>
+                  </View>
+                ))}
+              </View>
             </View>
           </View>
-          <View style={s.insight}>
+          <View testID="premium-operations-grid">
+            <View testID="premium-approval-panel">
+              <View style={s.between}>
+                <Text style={s.dashTitle}>Your decision desk</Text>
+                <Text style={s.label}>03 READY</Text>
+              </View>
+              {[
+                ["images", "Spring campaign creative", "Creative review"],
+                [
+                  "envelope-open-text",
+                  "Collection launch email",
+                  "Message review",
+                ],
+                ["calendar-check", "Social publishing plan", "Schedule review"],
+              ].map(([icon, title, detail], i) => (
+                <View key={title} testID="premium-approval-row">
+                  <Icon name={icon} />
+                  <View style={{ flex: 1, gap: 4 }}>
+                    <Text style={s.text}>{title}</Text>
+                    <Text style={s.tiny}>{detail} · sample</Text>
+                  </View>
+                  <View style={{ flexDirection: "row", gap: 3 }}>
+                    {[0, 1, 2, 3, 4].map((n) => (
+                      <View
+                        key={n}
+                        style={{
+                          width: 5,
+                          height: 12 + ((n * 7 + i * 3) % 18),
+                          borderRadius: 3,
+                          backgroundColor: n > 2 ? t.violet : p.accent,
+                          opacity: 0.4 + n * 0.12,
+                        }}
+                      />
+                    ))}
+                  </View>
+                </View>
+              ))}
+            </View>
+            <View testID="premium-orchestration-panel">
+              <View style={s.between}>
+                <Text style={s.dashTitle}>One goal. Connected execution.</Text>
+                <Icon name="diagram-project" />
+              </View>
+              <View testID="premium-orchestration-path">
+                {[
+                  ["bullseye", "Goal"],
+                  ["wand-magic-sparkles", "Create"],
+                  ["check-double", "Review"],
+                  ["paper-plane", "Publish"],
+                ].map(([icon, label], i) => (
+                  <View key={label} testID="premium-orchestration-node">
+                    <View testID="premium-orchestration-icon">
+                      <Icon name={icon} />
+                    </View>
+                    <Text style={s.tiny}>{label}</Text>
+                    {i < 3 && <View testID="premium-flow-connector" />}
+                  </View>
+                ))}
+              </View>
+              <Text style={s.muted}>
+                Illustrative workflow. Publishing requires your review and
+                connected platforms.
+              </Text>
+            </View>
+          </View>
+          <View testID="premium-agent-insight" style={s.insight}>
             <Orb />
             <View style={{ flexShrink: 1, gap: 3 }}>
               <Text style={s.dashTitle}>FlowAgent insight</Text>
