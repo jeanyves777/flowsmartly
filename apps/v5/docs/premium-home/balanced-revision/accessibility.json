@@ -1,0 +1,42 @@
+[
+  {
+    "label": "dropdown-dark",
+    "violations": []
+  },
+  {
+    "label": "dashboard-1536-dark",
+    "violations": []
+  },
+  {
+    "label": "dropdown-light",
+    "violations": []
+  },
+  {
+    "label": "dashboard-1536-light",
+    "violations": []
+  },
+  {
+    "label": "mobile-menu-dark",
+    "violations": []
+  },
+  {
+    "label": "dashboard-390-dark",
+    "violations": []
+  },
+  {
+    "label": "mobile-menu-light",
+    "violations": []
+  },
+  {
+    "label": "dashboard-390-light",
+    "violations": []
+  },
+  {
+    "label": "dashboard-768-dark",
+    "violations": []
+  },
+  {
+    "label": "dashboard-768-light",
+    "violations": []
+  }
+]

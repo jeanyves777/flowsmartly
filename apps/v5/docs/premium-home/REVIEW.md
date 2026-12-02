@@ -1,6 +1,6 @@
 # FlowSmartly V5 premium Home — owner review
 
-> Latest owner revision: [Home glass surfaces, navigation and business OS showcase](SURFACE-REVISION.md). The original review evidence below is retained for comparison.
+> Latest owner revision: [Balanced materials and richer color](BALANCED-REVISION.md). Earlier evidence below is retained for comparison.
 
 [Open the isolated Home preview](https://3f3106f25abc819194795593fdcfb465--3000--preview.chatgpt.site/)
 

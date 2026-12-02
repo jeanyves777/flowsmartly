@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "0593120f4d493cf22e456e430c076cce40a735f4",
+  "rule": "../VISUAL-DIRECTION.md",
+  "homeScenarios": 8,
+  "expandedAccessibilityScans": 10,
+  "automatedViolations": 0,
+  "controlsViewports": [
+    390,
+    1536
+  ],
+  "publicExportPages": 55,
+  "noBackendApiDatabaseChanges": true,
+  "productionActivated": false,
+  "videos": {
+    "desktop": {
+      "width": 1536,
+      "height": 1000,
+      "duration": 18.88
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "duration": 14.88
+    }
+  },
+  "performanceMedians": {
+    "before": {
+      "lcpMs": 5508.67925,
+      "fcpMs": 951.44495,
+      "tbtMs": 1243,
+      "cls": 0.0005137613137680564,
+      "score": 54
+    },
+    "after": {
+      "lcpMs": 8837.20265,
+      "fcpMs": 1141.6914000000002,
+      "tbtMs": 591,
+      "cls": 9.475598555760579e-05,
+      "score": 59
+    }
+  }
+}
