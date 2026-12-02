@@ -1,0 +1,44 @@
+{
+  "sourceCommit": "9d5e87f8c84640cc4003fb7410590aad49ae5a29",
+  "previousReviewCommit": "f8c6e7bd8a16b9c1e3f0ff198e054f0c40aa265c",
+  "viewportWidths": [
+    390,
+    768,
+    1536
+  ],
+  "browserScenarios": 8,
+  "expandedAccessibilityChecks": 10,
+  "expandedAccessibilityViolations": 0,
+  "publicPages": 55,
+  "readinessScore": 100,
+  "backendApiDatabaseChanges": false,
+  "productionActivation": false,
+  "videos": {
+    "desktop": {
+      "width": 1536,
+      "height": 1000,
+      "duration": 15.04
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "duration": 11.72
+    }
+  },
+  "performanceMedians": {
+    "before": {
+      "lcpMs": 5508.67925,
+      "fcpMs": 951.44495,
+      "tbtMs": 1243,
+      "cls": 0.0005137613137680564,
+      "score": 54
+    },
+    "after": {
+      "lcpMs": 8727.9821,
+      "fcpMs": 1065.82925,
+      "tbtMs": 548.5,
+      "cls": 9.475598555760579e-05,
+      "score": 61
+    }
+  }
+}

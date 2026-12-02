@@ -1,5 +1,7 @@
 # FlowSmartly V5 premium Home — owner review
 
+> Latest owner revision: [Home glass surfaces, navigation and business OS showcase](SURFACE-REVISION.md). The original review evidence below is retained for comparison.
+
 [Open the isolated Home preview](https://3f3106f25abc819194795593fdcfb465--3000--preview.chatgpt.site/)
 
 This is an owner-only Cloud preview of the existing Expo application. Production has not been activated. The review is **Home only**; no other public-page redesign or authenticated-workspace redesign is authorized by this delivery.
