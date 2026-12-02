@@ -422,7 +422,7 @@ function CreativeCarousel() {
               s.portraitCard,
               {
                 width,
-                backgroundColor: i === 3 ? p.violet : p.navy,
+                backgroundColor: p.studioSurfaces[i],
                 borderColor: hexToRgba(p.buttonInk, 0.15),
               },
             ]}
@@ -633,7 +633,7 @@ function MarketingScene() {
   return (
     <Band
       art="none"
-      style={{ backgroundColor: p.blue, paddingVertical: l.isPhone ? 76 : 110 }}
+      style={{ backgroundColor: p.navy, paddingVertical: l.isPhone ? 76 : 110 }}
     >
       <View
         testID="marketing-theater"

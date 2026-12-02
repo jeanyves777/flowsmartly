@@ -760,6 +760,12 @@ export function softFill(hex: string, t: ThemeTokens): string {
 export function premiumTokens(t: ThemeTokens) {
   const dark = t.ground === 'dark';
   return {
+    // Owner-approved display accents. Blue/violet remain the brand and CTA authority.
+    // Bright fills are for charts; signalInk supplies readable labels in each theme.
+    signals: { turquoise: '#39D4C0', emerald: '#54C996', amber: '#FCA620', lavender: '#AA8BF5', electric: '#4295FF', coral: '#F58084', champagne: '#DDC48C' },
+    signalInk: { turquoise: dark ? '#39D4C0' : '#08766C', emerald: dark ? '#54C996' : '#19734F', amber: dark ? '#FCA620' : '#8D5600', lavender: dark ? '#B49AF9' : '#7045BD', electric: dark ? '#64A6FF' : '#0A63D6', coral: dark ? '#F99599' : '#AF3E4A', champagne: dark ? '#DDC48C' : '#7C602C' },
+    studioSurfaces: ['#241D31', '#0E2340', '#30251A', '#102D2C'],
+    materials: { matte: t.surface, raised: t.surfaceRaised, smoke: hexToRgba(t.surface, .94), glass: hexToRgba(t.surface, .8), edge: hexToRgba(t.text, dark ? .12 : .10) },
     accent: dark ? t.brand : '#0A63D6',
     glass: hexToRgba(t.surface, dark ? 0.78 : 0.86),
     line: hexToRgba(dark ? t.brand : t.text, dark ? 0.22 : 0.12),

@@ -289,3 +289,14 @@ layout work:
   Only treat element overflow as a fault when the *page* scrolls sideways
 - `/flow-ai` is a redirect stub: little text and no `<h1>` is correct there,
   so exempt it rather than fixing it
+
+## Owner-directed premium redesign rule (December 2, 2026)
+
+For the isolated `design/v5-premium-experience` redesign, follow
+[`docs/premium-home/VISUAL-DIRECTION.md`](docs/premium-home/VISUAL-DIRECTION.md).
+The owner requires balanced matte, smoked/glass and selective glossy materials,
+with purposeful multicolored visualization and capability accents defined through
+the existing theme authority. Do not apply an identical blue-violet gloss to every
+surface. This is a rule for the entire new-build visual direction; implementation
+remains Home-only until the owner explicitly approves broader scope. It does not
+authorize backend, API, auth, billing, workflow or production changes.
