@@ -404,6 +404,23 @@ export function PremiumMotionStyles({
     @keyframes fs-cinematic-pan { from { transform:scale(1); } to { transform:scale(1.15) translateX(-2%); } }
     @keyframes fs-wave { from { transform:scaleY(.35); } to { transform:scaleY(1); } }
     ${paused ? `${scope} *, ${scope} *::before, ${scope} *::after { animation-play-state:paused !important; }` : ''}
+    ${scope} [data-testid="premium-hero-composition"] { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:22px !important; row-gap:24px !important; }
+    ${scope} [data-testid="premium-hero-eyebrow"] { grid-column:1; grid-row:1; justify-self:start; width:fit-content !important; max-width:100%; }
+    ${scope} [data-testid="premium-hero-title"] { grid-column:1; grid-row:2; min-width:0; }
+    ${scope} [data-testid="premium-hero-body"] { grid-column:1; grid-row:3; min-width:0; }
+    ${scope} [data-testid="premium-hero-actions"] { grid-column:1; grid-row:4; min-width:0; }
+    ${scope} [data-testid="premium-hero-note"] { grid-column:1; grid-row:5; }
+    ${scope} [data-testid="premium-hero-stage"] { grid-column:2; grid-row:1 / span 5; }
+    @media (max-width:1119px) {
+      ${scope} [data-testid="premium-hero-composition"] { grid-template-columns:minmax(0,1fr); }
+      ${scope} [data-testid="premium-hero-stage"] { grid-column:1; grid-row:6; }
+    }
+    @media (max-width:639px) {
+      ${scope} [data-testid="premium-hero-stage"] { grid-row:3; }
+      ${scope} [data-testid="premium-hero-body"] { grid-row:4; }
+      ${scope} [data-testid="premium-hero-actions"] { grid-row:5; }
+      ${scope} [data-testid="premium-hero-note"] { grid-row:6; }
+    }
     @media (max-width:1439px) {
       ${scope} #fs-header-navigation, ${scope} #fs-header-desktop { display:none !important; }
       ${scope} #fs-header-compact { display:flex !important; }
@@ -416,7 +433,7 @@ export function PremiumMotionStyles({
     @media (max-width:639px) {
       ${scope} :has(> [data-testid="premium-hero-rebuilt"]) { padding-left:14px !important; padding-right:14px !important; padding-top:42px !important; padding-bottom:42px !important; }
       ${scope} [data-testid="premium-hero-composition"] { gap:24px !important; }
-      ${scope} [data-testid="premium-hero-copy"] { display:contents !important; }
+
       ${scope} [data-testid="premium-hero-eyebrow"] { order:0; }
       ${scope} [data-testid="premium-hero-title"] { order:1; }
       ${scope} [data-testid="premium-hero-stage"] { order:2; flex-grow:0 !important; }
@@ -447,8 +464,8 @@ export function PremiumMotionStyles({
       ${scope} [data-testid="ask-flowagent-nav"] { padding-left:9px !important; padding-right:9px !important; }
       ${scope} #fs-header-compact > button[aria-label^="Theme:"] { display:none; }
     }
-    ${scope} [data-testid="premium-hero-title"] { animation:fs-title-rise .8s ease both; }
-    @keyframes fs-title-rise { from { transform:translateY(14px); } to { transform:translateY(0); } }
+    /* Paint the critical text/image before decorative motion begins. */
+    ${scope} [data-testid="premium-hero-stage"] [data-testid="premium-floating-art"] { animation-delay:3s; }
     @keyframes fs-menu-in { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
     @keyframes fs-orb-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
     @keyframes fs-chart-draw { from { stroke-dashoffset: 700; } to { stroke-dashoffset: 0; } }

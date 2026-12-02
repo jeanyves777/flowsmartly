@@ -4,7 +4,7 @@ Generated during development with OpenAI GPT Image through the authorized `image
 
 The owner's additional premium artwork directive explicitly supersedes the older `apps/v5/AGENTS.md` prohibition on generating image assets for this Home task. No artwork is imported from V4.
 
-All runtime files are in `assets/images/v5w/premium/`, registered in the existing media authority. Each has up-to-640px and up-to-1280px AVIF variants with WebP fallbacks; originals are never enlarged. Transparent sculpture variants preserve alpha. `ResponsiveArt` emits native `srcset`, `sizes`, async decoding and browser lazy loading; the hero sculpture is eager/high priority. Source PNG originals are retained in the task's `/workspace/generated_images` directory.
+All runtime files are in `assets/images/v5w/premium/`, registered in the existing media authority. Each has up-to-640px and up-to-1280px AVIF variants with WebP fallbacks; originals are never enlarged. Transparent sculpture variants preserve alpha. `ResponsiveArt` emits native `srcset` and `sizes`. Lower-page scenes use async decoding and browser lazy loading. The critical hero uses eager/high-priority, synchronous WebP decoding, with an additional 960px source for mobile displays. Source PNG originals are retained in the task's `/workspace/generated_images` directory.
 
 | Name | Art direction | Runtime use |
 | --- | --- | --- |
@@ -16,3 +16,12 @@ All runtime files are in `assets/images/v5w/premium/`, registered in the existin
 | commerce-glass | Transparent violet glass shopping bag with chrome handles, blue cube and amber sphere | FlowShop and commerce promotion |
 
 Artwork was requested without text, logos or UI. All headings, controls, campaign text, graphs, metric values, cards and navigation remain real frontend elements. Cinematic previews are explicitly identified as illustrative generated artwork/motion studies; they do not claim to be live generated videos. Call, campaign and analytics demonstrations use only fictional sample data.
+
+## Open the optimized artwork
+
+- [flowagent-orbit — WebP preview](../../assets/images/v5w/premium/flowagent-orbit-1280.webp) · [AVIF](../../assets/images/v5w/premium/flowagent-orbit-1280.avif)
+- [creative-bloom — WebP preview](../../assets/images/v5w/premium/creative-bloom-1280.webp) · [AVIF](../../assets/images/v5w/premium/creative-bloom-1280.avif)
+- [film-gateway — WebP preview](../../assets/images/v5w/premium/film-gateway-1280.webp) · [AVIF](../../assets/images/v5w/premium/film-gateway-1280.avif)
+- [video-velocity — WebP preview](../../assets/images/v5w/premium/video-velocity-1280.webp) · [AVIF](../../assets/images/v5w/premium/video-velocity-1280.avif)
+- [automation-orbit — WebP preview](../../assets/images/v5w/premium/automation-orbit-1280.webp) · [AVIF](../../assets/images/v5w/premium/automation-orbit-1280.avif)
+- [commerce-glass — WebP preview](../../assets/images/v5w/premium/commerce-glass-1280.webp) · [AVIF](../../assets/images/v5w/premium/commerce-glass-1280.avif)

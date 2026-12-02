@@ -107,14 +107,14 @@ function HeroArtwork() {
         testID="premium-floating-art"
         style={{ position: 'absolute', inset: 0 } as ViewStyle}
       >
-        <Animated.View style={[{ width: '100%', height: '100%' }, tilt]}>
+        <View style={{ width: '100%', height: '100%' }}>
           <ResponsiveArt
             name="premium/flowagent-orbit"
             priority
             alt="Original FlowAgent intelligence sculpture: a luminous blue glass sphere, polished chrome orbit and amber core"
             style={{ width: '100%', height: '100%' }}
           />
-        </Animated.View>
+        </View>
       </View>
       <View
         testID="premium-hero-mobile-tag-a"
@@ -164,10 +164,11 @@ function HeroArtwork() {
         </View>
         <Text style={s.note}>Demonstration preview</Text>
       </View>
-      <View
+      <Animated.View
         testID="premium-hero-float-a"
         style={[
           s.glass,
+          tilt,
           {
             position: 'absolute',
             top: l.isPhone ? 32 : 90,
@@ -186,7 +187,7 @@ function HeroArtwork() {
           <Text style={s.text}>Your next move, prepared.</Text>
           <Text style={s.note}>FlowAgent · Illustrative preview</Text>
         </View>
-      </View>
+      </Animated.View>
       <View
         testID="premium-hero-float-b"
         style={[
@@ -244,50 +245,41 @@ function Hero() {
           testID="premium-hero-composition"
           style={[s.split, { gap: l.isPhone ? 0 : 22, alignItems: 'center' }]}
         >
-          <View
-            testID="premium-hero-copy"
-            style={[s.copy, { zIndex: 2, gap: 24 }]}
-          >
-            <View testID="premium-hero-eyebrow" style={s.pill}>
-              <Icon name="wand-magic-sparkles" size={14} />
-              <Text style={s.label}>BUSINESS, REIMAGINED.</Text>
-            </View>
-            <View testID="premium-hero-title">
-              <Heading level={1} style={s.display}>
-                Your next{'\n'}big thing.{'\n'}
-                <Text style={{ color: p.accent }}>Already in motion.</Text>
-              </Heading>
-            </View>
-            <Text
-              testID="premium-hero-body"
-              style={[s.body, { maxWidth: 590 }]}
-            >
-              The AI-powered business operating system for your next chapter.
-              Create, connect and grow — with FlowAgent bringing it all
-              together.
-            </Text>
-            <View testID="premium-hero-actions">
-              <ButtonRow>
-                <PrimaryButton
-                  label="Create your account"
-                  icon="arrow-right"
-                  iconRight
-                  size="lg"
-                  webHref={AUTH.register}
-                  onPress={goToRegister}
-                />
-                <SecondaryButton
-                  label="See it in motion"
-                  icon="play"
-                  size="lg"
-                  onPress={() => goToScene('home-workflow', reduced)}
-                />
-              </ButtonRow>
-            </View>
-            <Text testID="premium-hero-note" style={s.caption}>
-              One workspace. Your brand. Your control.
-            </Text>
+          <View testID="premium-hero-eyebrow" style={s.pill}>
+            <Icon name="wand-magic-sparkles" size={14} />
+            <Text style={s.label}>THE AI BUSINESS OS</Text>
           </View>
+          <View testID="premium-hero-title">
+            <Heading level={1} style={s.display}>
+              Your next{'\n'}big thing.{'\n'}
+              <Text style={{ color: p.accent }}>Already in motion.</Text>
+            </Heading>
+          </View>
+          <Text testID="premium-hero-body" style={[s.body, { maxWidth: 590 }]}>
+            The AI-powered business operating system for your next chapter.
+            Create, connect and grow — with FlowAgent bringing it all together.
+          </Text>
+          <View testID="premium-hero-actions">
+            <ButtonRow>
+              <PrimaryButton
+                label="Create your account"
+                icon="arrow-right"
+                iconRight
+                size="lg"
+                webHref={AUTH.register}
+                onPress={goToRegister}
+              />
+              <SecondaryButton
+                label="See it in motion"
+                icon="play"
+                size="lg"
+                onPress={() => goToScene('home-workflow', reduced)}
+              />
+            </ButtonRow>
+          </View>
+          <Text testID="premium-hero-note" style={s.caption}>
+            One workspace. Your brand. Your control.
+          </Text>
           <HeroArtwork />
         </View>
         <View
