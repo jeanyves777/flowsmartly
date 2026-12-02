@@ -483,6 +483,8 @@ export function PremiumMotionStyles({
     ${scope} [data-testid="premium-phone-device"] { background:var(--fs-glass-light),${hexToRgba(p.navy,.95)} !important; box-shadow:inset 0 2px 0 ${hexToRgba('#FFFFFF',.3)},0 40px 100px ${p.shadow}; }
     ${scope} [data-testid="premium-editorial-section"] { background-image:radial-gradient(ellipse at 100% 30%,${hexToRgba(p.violet,.08)},transparent 65%); }
     ${scope} [data-testid="public-mega-panel"] { background:var(--fs-glass-light),${hexToRgba(t.surface,.98)} !important; border:1px solid var(--fs-glass-edge); border-radius:28px; padding:24px; backdrop-filter:blur(26px); box-shadow:inset 0 1px 0 ${hexToRgba('#FFFFFF',.25)},0 30px 80px ${p.shadow}; }
+    /* A nested backdrop root otherwise leaves the hero sharp through the menu. */
+    ${scope} header:has([data-testid="public-mega-panel"]) { backdrop-filter:none !important; }
     ${scope} [data-testid="premium-menu-heading"] { gap:6px; padding:0 4px 22px; }
     ${scope} [data-testid="premium-menu-layout"] { display:grid; grid-template-columns:minmax(0,1fr) 240px; gap:22px; }
     ${scope} [data-testid="premium-menu-groups"] { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
