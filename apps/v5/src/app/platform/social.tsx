@@ -1,4 +1,4 @@
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { Fragment, useCallback, useMemo } from 'react';
 import { Linking, StyleSheet, Text, View, type ImageStyle, type ViewStyle } from 'react-native';

@@ -17,7 +17,7 @@
  * Exit 0 only when every arm behaves as stated.
  */
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync, cpSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -98,10 +98,22 @@ const FIRST_PARTY = ALLOW.replace('#SERVER_EXTRA', NEWS.replaceAll(':3230;', ':3
   .replace(/location = \/news \{[\s\S]*?\n {2}\}/, `location = /news { ${TF} }`)
   .replace(/location \^~ \/news\/ \{[\s\S]*?\n {2}\}/, `location ^~ /news/ { ${TF} }`)
   + `\n location = /news/article { limit_except GET HEAD { deny all; } proxy_pass http://127.0.0.1:3210; proxy_set_header Host $host; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_hide_header Set-Cookie; proxy_read_timeout 30s; }`);
+const LEGACY_FLOW_AI = 'location = /flow-ai { return 301 /flowagent; }';
+const STATIC_FLOW_AI = FIRST_PARTY.replace(LEGACY_FLOW_AI, `location = /flow-ai { ${TF} }`);
+const REDIRECT_ACTIVE = FIRST_PARTY.replace(LEGACY_FLOW_AI,
+  'location = /flow-ai { return 301 /platform/flowagent$is_args$args; }');
 
 
 const PORTAL_LOC = /location ~ \^\/\(login\|register\|flowagent\)\/\?\$ \{[\s\S]*?\n {4}\}/;
 const NAMED_LOC = /location @marketing_assets \{[\s\S]*?\n {4}\}/;
+const PREVIOUS_LOC = `location @marketing_previous_assets {
+    root /srv/example/marketing/previous;
+    expires 1y;
+    add_header Cache-Control "public, immutable" always;
+    try_files $uri =404;
+  }`;
+const RETAINED_ASSETS = REDIRECT_ACTIVE.replace(NAMED_LOC,
+  (loc) => `${loc.replace('try_files $uri =404;', 'try_files $uri @marketing_previous_assets;')}\n  ${PREVIOUS_LOC}`);
 const EXPO_LOC = `location ^~ /_expo/ { root ${PORTAL}; try_files $uri @marketing_assets; }`;
 const EARLY_LOC = /location ~ \^\/early-access\/\?\$ \{[\s\S]*?\n {4}\}/;
 const MAIN_SERVER = /server \{\n {4}listen 443[\s\S]*?#SERVER_EXTRA\n\}/;
@@ -148,6 +160,52 @@ try {
   const NEWS_CHECK = /uses the governed read-only news proxy/;
   const firstParty = gate(FIRST_PARTY);
   arm('ALLOW first-party marketing hub + core API article/feeds', firstParty.status === 0, `exit ${firstParty.status}; ${firstParty.failed.join(' | ')}`);
+  for (const [name, edge] of [
+    ['marketing release while the edge serves the compatibility stub', STATIC_FLOW_AI],
+    ['marketing release after the edge redirects to the public overview', REDIRECT_ACTIVE],
+    ['marketing release with previous Expo assets available', RETAINED_ASSETS],
+  ]) {
+    const r = gate(edge);
+    arm(`ALLOW ${name}`, r.status === 0, `exit ${r.status}; ${r.failed.join(' | ')}`);
+  }
+  denies('the edge sends the old marketing URL to another host',
+    REDIRECT_ACTIVE.replace('/platform/flowagent$is_args$args', 'https://example.invalid/platform/flowagent$is_args$args'),
+    /^\/flow-ai serves the marketing stub/);
+  denies('the public FlowAgent overview is served from the portal root',
+    REDIRECT_ACTIVE.replace('location / {', `location = /platform/flowagent { root ${PORTAL}; ${TF} }\n location / {`),
+    /every route of this export/, /\/platform\/flowagent: portal root/);
+  denies('previous assets location missing', RETAINED_ASSETS.replace(PREVIOUS_LOC, ''), CHAIN, /does not exist/);
+  denies('previous assets fetched from an unrelated root',
+    RETAINED_ASSETS.replace('/srv/example/marketing/previous', PORTAL), CHAIN, /not rooted at the previous marketing release/);
+  denies('previous assets fall back again',
+    RETAINED_ASSETS.replace(PREVIOUS_LOC, PREVIOUS_LOC.replace('=404', '@another_location')),
+    CHAIN, /@marketing_previous_assets is named fallback/);
+  denies('previous assets redirect on missing files',
+    RETAINED_ASSETS.replace(PREVIOUS_LOC, PREVIOUS_LOC.replace('expires 1y;', 'error_page 404 = /;')),
+    CHAIN, /unexpected directive/);
+
+  const ownershipDist = join(work, 'flowagent-ownership-dist');
+  cpSync(DIST, ownershipDist, { recursive: true });
+  const stub = join(ownershipDist, 'flow-ai', 'index.html');
+  const originalStub = readFileSync(stub, 'utf8');
+  writeFileSync(stub, originalStub.replace('0; url=/platform/flowagent', '0; url=/flowagent'));
+  const badStub = gate(STATIC_FLOW_AI, { dist: ownershipDist });
+  arm('DENY a stale refresh target even with a canonical link to the new overview', badStub.status === 1 &&
+    badStub.failed.includes('/flow-ai stub redirects to /platform/flowagent'), `exit ${badStub.status}`);
+  writeFileSync(stub, originalStub);
+  const strayPortalPage = join(ownershipDist, 'flowagent.html');
+  writeFileSync(strayPortalPage, '<!doctype html><p>Unexpected public copy</p>');
+  const badOwner = gate(REDIRECT_ACTIVE, { dist: ownershipDist });
+  arm('DENY a marketing export that republishes the portal path', badOwner.status === 1 &&
+    badOwner.failed.includes('/flowagent is reserved for the V5 portal'), `exit ${badOwner.status}`);
+  rmSync(strayPortalPage);
+  rmSync(join(ownershipDist, 'platform', 'flowagent.html'), { force: true });
+  rmSync(join(ownershipDist, 'platform', 'flowagent'), { recursive: true, force: true });
+  const missingOverview = gate(REDIRECT_ACTIVE, { dist: ownershipDist });
+  arm('DENY a marketing export missing the overview before redirects activate', missingOverview.status === 1 &&
+    missingOverview.details.some((d) => /every expected route resolves/.test(d.name) && /\/platform\/flowagent/.test(d.detail)),
+    `exit ${missingOverview.status}`);
+
   denies('first-party projection points back to storefront', FIRST_PARTY.replaceAll(':3210;', ':3230;'), NEWS_CHECK);
   denies('first-party projection allows POST', FIRST_PARTY.replaceAll('limit_except GET HEAD', 'limit_except GET HEAD POST'), NEWS_CHECK);
   denies('first-party projection passes credentials', FIRST_PARTY.replaceAll('Authorization "";', 'Authorization $http_authorization;'), NEWS_CHECK);

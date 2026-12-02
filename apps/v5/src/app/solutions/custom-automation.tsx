@@ -1,5 +1,5 @@
 import { PUBLIC_BILLING_PLANS } from '@/content/public-billing-plans';
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View, type ImageStyle, type ViewStyle } from 'react-native';

@@ -32,7 +32,7 @@
 
 import { memo, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import FontAwesome6 from '@/components/public/font-awesome';
 
 import { useLayout } from '@/theme/use-responsive';
 import { useTokens } from '@/theme/v5-theme-provider';

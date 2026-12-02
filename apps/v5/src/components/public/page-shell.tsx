@@ -1,5 +1,5 @@
 import { useNavigation, usePathname } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import type { ThemeTokens } from '@/theme/tokens';
 import { BP } from '@/theme/use-responsive';
@@ -40,12 +40,13 @@ export function PageShell({
 }: PageShellProps) {
   const t = useTokens();
   const styles = useMemo(() => createStyles(t), [t]);
+  const mainRef = useRef<View>(null);
   useRoutePageView(title);
 
   return (
     <View style={styles.page}>
       <Seo title={title} description={description} {...seo} />
-      <SiteHeader />
+      <SiteHeader mainRef={mainRef} />
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.content}>
           {/*
@@ -63,7 +64,7 @@ export function PageShell({
             deliberately a SIBLING below: a `<footer role="contentinfo">`
             nested inside `<main>` is its own violation.
           */}
-          <View nativeID={MAIN_CONTENT_ID} role="main" tabIndex={-1}>
+          <View ref={mainRef} nativeID={MAIN_CONTENT_ID} role="main" tabIndex={-1}>
             {/* Hands each section its position on the page, so the separator
                 between two of them is drawn without every route asking. */}
             <SectionSequence>{children}</SectionSequence>
