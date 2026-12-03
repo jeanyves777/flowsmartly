@@ -1,0 +1,858 @@
+[
+  {
+    "route": "/",
+    "before": {
+      "h1": [
+        "Agentic AI built to operate, adapt, and scale with your business."
+      ],
+      "title": "The Agentic Business Operating System \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Your next big thing. Already in motion."
+      ],
+      "title": "The Agentic Business Operating System \u2014 FlowSmartly"
+    },
+    "preserved": false
+  },
+  {
+    "route": "/company/about",
+    "before": {
+      "h1": [
+        "Building the agentic business operating system"
+      ],
+      "title": "About \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Building the agentic business operating system"
+      ],
+      "title": "About \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/company/careers",
+    "before": {
+      "h1": [
+        "Build the operating system real businesses deserve."
+      ],
+      "title": "Careers \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Build the operating system real businesses deserve."
+      ],
+      "title": "Careers \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/company/contact",
+    "before": {
+      "h1": [
+        "Let's talk about your growth."
+      ],
+      "title": "Contact \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Let's talk about your growth."
+      ],
+      "title": "Contact \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/company/customers",
+    "before": {
+      "h1": [
+        "How businesses can use FlowSmartly"
+      ],
+      "title": "Business Use Cases \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "How businesses can use FlowSmartly"
+      ],
+      "title": "Business Use Cases \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/company/partners",
+    "before": {
+      "h1": [
+        "Build, sell, and grow with FlowSmartly."
+      ],
+      "title": "Partners \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Build, sell, and grow with FlowSmartly."
+      ],
+      "title": "Partners \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/company/press",
+    "before": {
+      "h1": [
+        "Press and brand resources."
+      ],
+      "title": "Press \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Press and brand resources."
+      ],
+      "title": "Press \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/company/security",
+    "before": {
+      "h1": [
+        "Security you can hand to your compliance team."
+      ],
+      "title": "Security \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Security you can hand to your compliance team."
+      ],
+      "title": "Security \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/company/status",
+    "before": {
+      "h1": [
+        "Platform status and support"
+      ],
+      "title": "Platform Status and Support \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Platform status and support"
+      ],
+      "title": "Platform Status and Support \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/education/ai-fluency",
+    "before": {
+      "h1": [
+        "AI fluency for the whole business."
+      ],
+      "title": "AI Fluency for Small Businesses \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "AI fluency for the whole business."
+      ],
+      "title": "AI Fluency for Small Businesses \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/legal/cookies",
+    "before": {
+      "h1": [
+        "Cookie Policy"
+      ],
+      "title": "Cookie Policy \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Cookie Policy"
+      ],
+      "title": "Cookie Policy \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/legal/gdpr",
+    "before": {
+      "h1": [
+        "GDPR & Data Protection"
+      ],
+      "title": "GDPR & Data Protection \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "GDPR & Data Protection"
+      ],
+      "title": "GDPR & Data Protection \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/legal/privacy",
+    "before": {
+      "h1": [
+        "Privacy Policy"
+      ],
+      "title": "Privacy Policy \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Privacy Policy"
+      ],
+      "title": "Privacy Policy \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/legal/sms-terms",
+    "before": {
+      "h1": [
+        "SMS Messaging Terms"
+      ],
+      "title": "SMS Messaging Terms \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "SMS Messaging Terms"
+      ],
+      "title": "SMS Messaging Terms \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/legal/terms",
+    "before": {
+      "h1": [
+        "Terms of Service"
+      ],
+      "title": "Terms of Service \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Terms of Service"
+      ],
+      "title": "Terms of Service \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/news",
+    "before": {
+      "missing": true
+    },
+    "after": {
+      "missing": true
+    },
+    "preserved": true
+  },
+  {
+    "route": "/news/ai-race",
+    "before": {
+      "h1": [
+        "The AI race"
+      ],
+      "title": "The AI race \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "The AI race"
+      ],
+      "title": "The AI race \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/news/banking",
+    "before": {
+      "h1": [
+        "Banking"
+      ],
+      "title": "Banking \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Banking"
+      ],
+      "title": "Banking \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/news/briefing",
+    "before": {
+      "h1": [
+        "The daily briefing \u00b7 UTC"
+      ],
+      "title": "The daily briefing \u00b7 UTC \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "The daily briefing \u00b7 UTC"
+      ],
+      "title": "The daily briefing \u00b7 UTC \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/news/business",
+    "before": {
+      "h1": [
+        "Business"
+      ],
+      "title": "Business \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Business"
+      ],
+      "title": "Business \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/news/science",
+    "before": {
+      "h1": [
+        "Science"
+      ],
+      "title": "Science \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Science"
+      ],
+      "title": "Science \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/news/technology",
+    "before": {
+      "h1": [
+        "Technology"
+      ],
+      "title": "Technology \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Technology"
+      ],
+      "title": "Technology \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/platform/ads",
+    "before": {
+      "h1": [
+        "Plan and manage ad campaigns"
+      ],
+      "title": "Ads \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Plan and manage ad campaigns"
+      ],
+      "title": "Ads \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/platform/ai-studio",
+    "before": {
+      "h1": [
+        "Turn any idea into campaign-ready content."
+      ],
+      "title": "AI Studio \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Turn any idea into campaign-ready content."
+      ],
+      "title": "AI Studio \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/platform/analytics",
+    "before": {
+      "h1": [
+        "Analytics and channel reporting"
+      ],
+      "title": "Analytics and Channel Reporting \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Analytics and channel reporting"
+      ],
+      "title": "Analytics and Channel Reporting \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/platform/email-sms",
+    "before": {
+      "h1": [
+        "Create smarter messages\u2014and deliver them with confidence."
+      ],
+      "title": "Email + SMS \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Create smarter messages\u2014and deliver them with confidence."
+      ],
+      "title": "Email + SMS \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/platform/flowagent",
+    "before": {
+      "h1": [
+        "The agentic layer that turns objectives into work."
+      ],
+      "title": "FlowAgent \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "The agentic layer that turns objectives into work."
+      ],
+      "title": "FlowAgent \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/platform/integrations",
+    "before": {
+      "h1": [
+        "Connect the tools you already use."
+      ],
+      "title": "Integrations \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Connect the tools you already use."
+      ],
+      "title": "Integrations \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/platform/social",
+    "before": {
+      "h1": [
+        "Plan once. Publish everywhere. Learn from every interaction."
+      ],
+      "title": "Social \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Plan once. Publish everywhere. Learn from every interaction."
+      ],
+      "title": "Social \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/pricing",
+    "before": {
+      "h1": [
+        "Start lean. Scale when growth demands it."
+      ],
+      "title": "Pricing \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Start lean. Scale when growth demands it."
+      ],
+      "title": "Pricing \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/product",
+    "before": {
+      "h1": [
+        "How FlowSmartly works"
+      ],
+      "title": "How FlowSmartly works \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "How FlowSmartly works"
+      ],
+      "title": "How FlowSmartly works \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/resources",
+    "before": {
+      "missing": true
+    },
+    "after": {
+      "missing": true
+    },
+    "preserved": true
+  },
+  {
+    "route": "/resources/api-docs",
+    "before": {
+      "h1": [
+        "FlowSmartly API documentation"
+      ],
+      "title": "FlowSmartly API documentation \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "FlowSmartly API documentation"
+      ],
+      "title": "FlowSmartly API documentation \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/resources/blog",
+    "before": {
+      "missing": true
+    },
+    "after": {
+      "missing": true
+    },
+    "preserved": true
+  },
+  {
+    "route": "/resources/blog/rebuilt-not-redesigned",
+    "before": {
+      "h1": [
+        "We rebuilt the site instead of redesigning it"
+      ],
+      "title": "We rebuilt the site instead of redesigning it \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "We rebuilt the site instead of redesigning it"
+      ],
+      "title": "We rebuilt the site instead of redesigning it \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/resources/blog/three-themes-and-unreadable-white",
+    "before": {
+      "h1": [
+        "Three themes, and the day white text stopped being readable"
+      ],
+      "title": "Three themes, and the day white text stopped being readable \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Three themes, and the day white text stopped being readable"
+      ],
+      "title": "Three themes, and the day white text stopped being readable \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/resources/blog/we-deleted-our-own-numbers",
+    "before": {
+      "h1": [
+        "We deleted the numbers that made us look successful"
+      ],
+      "title": "We deleted the numbers that made us look successful \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "We deleted the numbers that made us look successful"
+      ],
+      "title": "We deleted the numbers that made us look successful \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/resources/blog/we-let-the-ai-crawlers-in",
+    "before": {
+      "h1": [
+        "We let the AI crawlers in, and blocked the ones that don't cite"
+      ],
+      "title": "We let the AI crawlers in, and blocked the ones that don't cite \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "We let the AI crawlers in, and blocked the ones that don't cite"
+      ],
+      "title": "We let the AI crawlers in, and blocked the ones that don't cite \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/resources/changelog",
+    "before": {
+      "h1": [
+        "What's new in FlowSmartly."
+      ],
+      "title": "Changelog \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "What's new in FlowSmartly."
+      ],
+      "title": "Changelog \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/resources/guides",
+    "before": {
+      "h1": [
+        "Practical playbooks for every growth stage."
+      ],
+      "title": "Guides \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Practical playbooks for every growth stage."
+      ],
+      "title": "Guides \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/resources/help-center",
+    "before": {
+      "h1": [
+        "How can we help?"
+      ],
+      "title": "Help Center \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "How can we help?"
+      ],
+      "title": "Help Center \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/resources/templates",
+    "before": {
+      "h1": [
+        "Start from a template, not a blank page."
+      ],
+      "title": "Templates \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Start from a template, not a blank page."
+      ],
+      "title": "Templates \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions",
+    "before": {
+      "missing": true
+    },
+    "after": {
+      "missing": true
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/call-agent",
+    "before": {
+      "h1": [
+        "Never miss a call\u2014or the opportunity behind it."
+      ],
+      "title": "Call Agent \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Never miss a call\u2014or the opportunity behind it."
+      ],
+      "title": "Call Agent \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/custom-automation",
+    "before": {
+      "h1": [
+        "Your business doesn't work like everyone else's. Your AI automation shouldn't either."
+      ],
+      "title": "Custom AI Automation \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Your business doesn't work like everyone else's. Your AI automation shouldn't either."
+      ],
+      "title": "Custom AI Automation \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/domains",
+    "before": {
+      "h1": [
+        "Find the perfect domain for your business"
+      ],
+      "title": "Domains \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Find the perfect domain for your business"
+      ],
+      "title": "Domains \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/flowlearner",
+    "before": {
+      "h1": [
+        "Build live training that teaches, engages, and scales."
+      ],
+      "title": "FlowLearner \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Build live training that teaches, engages, and scales."
+      ],
+      "title": "FlowLearner \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/flowlearner/learning-center",
+    "before": {
+      "h1": [
+        "A student portal with courses, progress, quizzes, and certificates."
+      ],
+      "title": "Learning Center \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "A student portal with courses, progress, quizzes, and certificates."
+      ],
+      "title": "Learning Center \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/flowlearner/live-room",
+    "before": {
+      "h1": [
+        "Teach with video, whiteboard, co-hosts, and audience participation."
+      ],
+      "title": "Live Room \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Teach with video, whiteboard, co-hosts, and audience participation."
+      ],
+      "title": "Live Room \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/flowlearner/training-analytics",
+    "before": {
+      "h1": [
+        "Attendance, completion, engagement, and revenue."
+      ],
+      "title": "Training Analytics \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Attendance, completion, engagement, and revenue."
+      ],
+      "title": "Training Analytics \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/flowlearner/training-studio",
+    "before": {
+      "h1": [
+        "Build presentations, lessons, activities, and quizzes."
+      ],
+      "title": "Training Studio \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Build presentations, lessons, activities, and quizzes."
+      ],
+      "title": "Training Studio \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/flowshop",
+    "before": {
+      "h1": [
+        "Build a store that sells wherever customers discover you."
+      ],
+      "title": "FlowShop \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Build a store that sells wherever customers discover you."
+      ],
+      "title": "FlowShop \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/listsmartly",
+    "before": {
+      "h1": [
+        "Be accurate, trusted, and recommended everywhere."
+      ],
+      "title": "ListSmartly \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Be accurate, trusted, and recommended everywhere."
+      ],
+      "title": "ListSmartly \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/video-studio",
+    "before": {
+      "h1": [
+        "Make your next story feel unmistakably yours."
+      ],
+      "title": "Video Studio \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Make your next story feel unmistakably yours."
+      ],
+      "title": "Video Studio \u2014 FlowSmartly"
+    },
+    "preserved": true
+  },
+  {
+    "route": "/solutions/website-builder",
+    "before": {
+      "h1": [
+        "Describe your business. Get the website that sells it."
+      ],
+      "title": "Website Builder \u2014 FlowSmartly"
+    },
+    "after": {
+      "h1": [
+        "Describe your business. Get the website that sells it."
+      ],
+      "title": "Website Builder \u2014 FlowSmartly"
+    },
+    "preserved": true
+  }
+]

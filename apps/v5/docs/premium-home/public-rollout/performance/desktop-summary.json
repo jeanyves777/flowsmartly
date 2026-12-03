@@ -1,0 +1,33 @@
+{
+  "method": "Previous baseline plus one current desktop simulated run; same machine, Chromium and compressed delivery; illustrative lab comparison, not field CWV",
+  "results": [
+    {
+      "phase": "before",
+      "measuredAt": "2026-12-03T04:16:04.271Z",
+      "scores": {
+        "performance": 0.96,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 1285.8756999999998,
+      "tbtMs": 75,
+      "cls": 0.008348660052388874,
+      "transferBytes": 3105808
+    },
+    {
+      "phase": "after",
+      "measuredAt": "2026-12-03T10:45:08.194Z",
+      "scores": {
+        "performance": 0.9,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 1875.8988,
+      "tbtMs": 111.5,
+      "cls": 0.00003786694101508917,
+      "transferBytes": 1823142
+    }
+  ]
+}

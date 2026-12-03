@@ -1,0 +1,56 @@
+[
+  {
+    "route": "/product",
+    "width": 768,
+    "theme": "grey",
+    "violations": []
+  },
+  {
+    "route": "/platform/flowagent",
+    "width": 768,
+    "theme": "grey",
+    "violations": []
+  },
+  {
+    "route": "/platform/social",
+    "width": 768,
+    "theme": "grey",
+    "violations": []
+  },
+  {
+    "route": "/solutions/call-agent",
+    "width": 768,
+    "theme": "grey",
+    "violations": []
+  },
+  {
+    "route": "/solutions/flowshop",
+    "width": 768,
+    "theme": "grey",
+    "violations": []
+  },
+  {
+    "route": "/resources",
+    "width": 768,
+    "theme": "grey",
+    "violations": []
+  },
+  {
+    "route": "/company/contact",
+    "width": 768,
+    "theme": "grey",
+    "violations": []
+  },
+  {
+    "route": "/pricing",
+    "width": 768,
+    "theme": "grey",
+    "violations": []
+  },
+  {
+    "route": "/legal/privacy",
+    "width": 768,
+    "theme": "grey",
+    "violations": []
+  }
+]

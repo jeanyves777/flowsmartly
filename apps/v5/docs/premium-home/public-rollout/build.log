@@ -1,0 +1,198 @@
+
+> v5@1.0.0 build:web
+> node scripts/build-content.js && expo export -p web && node scripts/agent-assets.js && node scripts/icons.js && node scripts/agent-readiness.js --strict
+
+content: 4 posts, 6 changelog entries
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Starting Metro Bundler
+
+Static rendering is enabled. Learn more: https://docs.expo.dev/router/web/static-rendering/
+| (node:146634) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:146634) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+λ Bundled 3133ms node_modules/@expo/router-server/node/render.js (1486 modules)
+Web Bundled 6101ms node_modules/expo-router/entry.js (1443 modules)
+
+› web bundles (61):
+_expo/static/js/web/__common-87339f848abe1460f064b525a63350c3.js (1.5MB)
+_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js (3.8KB)
+_expo/static/js/web/_layout-c3583cca105f28eaf29b416fdf66c901.js (2.4KB)
+_expo/static/js/web/[slug]-daa654bf77dfe08f0619e8680f58e40a.js (19KB)
+_expo/static/js/web/+not-found-39df3b9a861d615b2a3820752c03776f.js (8KB)
+_expo/static/js/web/about-f10dee211e006a07bfc1a2949254a3d6.js (24KB)
+_expo/static/js/web/ads-9d8584119a080e845aa6bad4aebbbc03.js (87KB)
+_expo/static/js/web/agent-marketplace-007dfe9d7f8c4ca2b88fe793cd029a30.js (4.1KB)
+_expo/static/js/web/ai-fluency-edf842338d4530c75fbc2b33689095c6.js (42KB)
+_expo/static/js/web/ai-race-893cba78527a33b8e9892b30b303de88.js (365B)
+_expo/static/js/web/ai-studio-cc021e65a7a193218fbadfdb478c1c83.js (76KB)
+_expo/static/js/web/analytics-8742064e18f90befa94b59e973fb89d8.js (5.8KB)
+_expo/static/js/web/api-docs-b98b146ef49e4e7683f53a0ea2278e15.js (4.6KB)
+_expo/static/js/web/article-216305e8ef897111dd80215a3e786f49.js (360B)
+_expo/static/js/web/banking-cca8813460b4e24df8e139e5ff67d87d.js (365B)
+_expo/static/js/web/briefing-82141b40455397d0d0bf3f48991e091d.js (361B)
+_expo/static/js/web/business-186e41136ef3a6fe9974f8ae15a42ab5.js (366B)
+_expo/static/js/web/call-agent-7178cb91a768fe62d08bacd0fa4b31df.js (90KB)
+_expo/static/js/web/careers-3985bfabe5c5598004195930e42135c0.js (31KB)
+_expo/static/js/web/changelog-fc6ff6d3ef023184fd28912696cff9da.js (18KB)
+_expo/static/js/web/contact-4f1e5bf58f6c29ca9c94351cc017e188.js (29KB)
+_expo/static/js/web/cookies-bd43de1ddccbb12c5ba5996e6021ee53.js (20KB)
+_expo/static/js/web/custom-automation-c4bc93f66436b0c9d720c742c4d19827.js (33KB)
+_expo/static/js/web/customers-9013341cdad91d8ee486eb183d455397.js (17KB)
+_expo/static/js/web/domains-a183e4af4ed9710e27d4bf1016f8fe85.js (50KB)
+_expo/static/js/web/early-access-43991e38f0145aa6fefc183ae56898fe.js (543B)
+_expo/static/js/web/email-sms-1f7c12ef50e4a671094cefbb43744944.js (84KB)
+_expo/static/js/web/entry-4483442697f41da8c200a04e638ef95e.js (1.1MB)
+_expo/static/js/web/flowagent-07041580ae258a8929e7db6068374bd1.js (49KB)
+_expo/static/js/web/flowlearner-daaf5d9cc96c49cf3fb016f7b03dcb0e.js (72KB)
+_expo/static/js/web/flowshop-9b390a39829561968e7bec7c55d1951f.js (97KB)
+_expo/static/js/web/gdpr-16b37a06e0b0f10005fa67d8804c99a7.js (14KB)
+_expo/static/js/web/guides-fa511761b56145b5fc68eb2de3e607ae.js (24KB)
+_expo/static/js/web/help-center-dce87957234002f503a9867956bad2dc.js (23KB)
+_expo/static/js/web/index-a51988521fb9d51e3d0b116e533210b5.js (42KB)
+_expo/static/js/web/index-c7899b7ce4dfd86013265b8268f42953.js (44KB)
+_expo/static/js/web/index-d30a1de3668653e011b635ac0b69b1ac.js (186KB)
+_expo/static/js/web/index-e086d5573d7e6fe217478dc5418d998c.js (350B)
+_expo/static/js/web/index-f69e7894f129d12142ba3c8fcef97df0.js (18KB)
+_expo/static/js/web/integrations-a5eea8fb7177163b6441330c65758a6d.js (31KB)
+_expo/static/js/web/learning-center-9f1863ab9cc4bd7ff307b47080d5eda3.js (84KB)
+_expo/static/js/web/listsmartly-d7d6cce191a1392d0ad69c15e8d8f069.js (64KB)
+_expo/static/js/web/live-room-e6d301ecd3adad9cddaa1a0d8f538729.js (100KB)
+_expo/static/js/web/login-50127303633c32285d592702875f6ca4.js (510B)
+_expo/static/js/web/partners-7030270ede686448dfeb8a8e744c9f89.js (30KB)
+_expo/static/js/web/press-9042ee97934e69eacb2fdf0ffef0cc50.js (22KB)
+_expo/static/js/web/pricing-bd9518aad6023a146371a5f9b93308cf.js (40KB)
+_expo/static/js/web/privacy-eee3050dd7bfc051c6a195aee1250899.js (21KB)
+_expo/static/js/web/product-ec2812df1d9d0ce57a4ae1a6b92e904a.js (60KB)
+_expo/static/js/web/science-076bf0419a6949a4328f3a926df7106e.js (365B)
+_expo/static/js/web/security-b6efc250ddd4de8c8926cb7a348181e4.js (34KB)
+_expo/static/js/web/sms-terms-37fa05ef79f42b463c251b5a6ed51919.js (9.2KB)
+_expo/static/js/web/social-40cb6f5726631ba3807a910cfc6d9f69.js (68KB)
+_expo/static/js/web/status-03e8d10282dd2f122879a63d8eb385b2.js (6.1KB)
+_expo/static/js/web/technology-60de68e60aad0b603b586ffbacbace02.js (368B)
+_expo/static/js/web/templates-bc267dc1b3eb98663069130c29f4c3d8.js (23KB)
+_expo/static/js/web/terms-912ac40926abc7f8428980398bda4f07.js (9.1KB)
+_expo/static/js/web/training-analytics-02c33278eb7f9a312f6d289265203685.js (79KB)
+_expo/static/js/web/training-studio-2e9dbb51727798705bdc7b6d3e9f4ff7.js (101KB)
+_expo/static/js/web/video-studio-4a4debc0e5b6c644ebe45d6df5af4109.js (34KB)
+_expo/static/js/web/website-builder-05d70611cc08df7f34fef91081bc9cc8.js (39KB)
+
+› Static routes (62):
+/ (index) (462KB)
+/login (166KB)
+/pricing (252KB)
+/product (482KB)
+/_sitemap (45KB)
+/+not-found (182KB)
+/legal/gdpr (213KB)
+/news (179KB)
+/legal/terms (202KB)
+/early-access (166KB)
+/news/ai-race (183KB)
+/news/article (182KB)
+/news/banking (183KB)
+/news/science (184KB)
+/platform/ads (319KB)
+/company/about (217KB)
+/company/press (223KB)
+/legal/cookies (213KB)
+/legal/privacy (251KB)
+/news/briefing (184KB)
+/news/business (184KB)
+/company/status (187KB)
+/company/careers (258KB)
+/company/contact (218KB)
+/legal/sms-terms (216KB)
+/news/technology (185KB)
+/platform/social (350KB)
+/resources (271KB)
+/solutions (264KB)
+/company/partners (248KB)
+/company/security (255KB)
+/resources/guides (241KB)
+/company/customers (215KB)
+/solutions/domains (275KB)
+/platform/ai-studio (306KB)
+/platform/analytics (323KB)
+/platform/email-sms (334KB)
+/platform/flowagent (306KB)
+/resources/api-docs (200KB)
+/solutions/flowshop (361KB)
+/resources/changelog (219KB)
+/resources/templates (256KB)
+/education/ai-fluency (267KB)
+/resources/blog (215KB)
+/solutions/call-agent (367KB)
+/platform/integrations (283KB)
+/resources/help-center (234KB)
+/resources/blog/[slug] (189KB)
+/solutions/flowlearner (303KB)
+/solutions/listsmartly (359KB)
+/solutions/video-studio (258KB)
+/solutions/website-builder (295KB)
+/solutions/agent-marketplace (193KB)
+/solutions/custom-automation (257KB)
+/solutions/flowlearner/live-room (353KB)
+/resources/blog/rebuilt-not-redesigned (221KB)
+/solutions/flowlearner/learning-center (340KB)
+/solutions/flowlearner/training-studio (357KB)
+/resources/blog/we-let-the-ai-crawlers-in (225KB)
+/solutions/flowlearner/training-analytics (354KB)
+/resources/blog/we-deleted-our-own-numbers (224KB)
+/resources/blog/three-themes-and-unreadable-white (225KB)
+
+Exported: dist
+pruned: _sitemap.html, /resources/blog/[slug].html
+redirects: 1
+sitemap.xml: 55 urls
+llms.txt: 8 sections
+feed.xml: 4 posts
+json-ld: 14 pages
+icons: 7 images + site.webmanifest
+
+AGENT READINESS — 55 pages
+
+  export score  100/100
+
+    100%  ####################  Unique titles  (weight 10)
+    100%  ####################  Descriptions (50-165 chars)  (weight 10)
+    100%  ####################  Canonical URL  (weight 10)
+    100%  ####################  Open Graph  (weight 8)
+    100%  ####################  Twitter card  (weight 4)
+    100%  ####################  JSON-LD present  (weight 16)
+    100%  ####################  Exactly one H1  (weight 8)
+    100%  ####################  Server-rendered text (>1200 chars)  (weight 14)
+    100%  ####################  html lang  (weight 4)
+    100%  ####################  robots.txt  (weight 4)
+    100%  ####################  sitemap.xml  (weight 5)
+    100%  ####################  llms.txt  (weight 4)
+    100%  ####################  ai.txt policy  (weight 3)
+
+SAFETY GUARDS
+
+  PASS  Page indexing directives match their purpose
+  PASS  Redirect stubs point at indexable destinations
+  PASS  Public routes have one production self-canonical
+  PASS  Public HTML links resolve within the V5 export or a declared public route
+  PASS  Public pages declare their title, description and language
+  PASS  Exported JSON-LD parses as structured data
+  PASS  robots.txt declares search and retrieval policy
+  PASS  robots.txt references the public and published news sitemaps
+  PASS  security.txt present and not expired
+  PASS  No personal data in structured data
+  PASS  Illustrative figures are disclosed to agents
+  PASS  The homepage links to account registration before JavaScript
+  PASS  Sitemap lists every indexable export exactly once
+
+WEB QUALITY CHECKS
+
+  PASS  Initial first-party JavaScript fits the 768 KiB gzip budget
+        710,091 compressed bytes at /
+  PASS  Browser icon fonts load from the static stylesheet in WOFF2 format
+  PASS  Public pages provide a native keyboard skip link to the main landmark
+  PASS  The homepage hero content is available before JavaScript
+
+all guards pass
+all web quality checks pass
+

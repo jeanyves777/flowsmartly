@@ -1,0 +1,26 @@
+[
+  {
+    "width": 390,
+    "campaignChannels": true,
+    "creativeStudioTabs": true,
+    "websitePreview": true,
+    "phoneKeypad": true,
+    "keyboardCodeTabs": true,
+    "billingSelection": true,
+    "motionPause": true,
+    "errors": [],
+    "mutations": []
+  },
+  {
+    "width": 1536,
+    "campaignChannels": true,
+    "creativeStudioTabs": true,
+    "websitePreview": true,
+    "phoneKeypad": true,
+    "keyboardCodeTabs": true,
+    "billingSelection": true,
+    "motionPause": true,
+    "errors": [],
+    "mutations": []
+  }
+]

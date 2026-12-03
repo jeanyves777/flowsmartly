@@ -1,0 +1,37 @@
+[
+  {
+    "route": "/product",
+    "noJavaScriptContent": true,
+    "classicFallback": true
+  },
+  {
+    "route": "/pricing",
+    "noJavaScriptContent": true,
+    "classicFallback": true
+  },
+  {
+    "route": "/resources",
+    "noJavaScriptContent": true,
+    "classicFallback": true
+  },
+  {
+    "route": "/legal/privacy",
+    "noJavaScriptContent": true,
+    "classicFallback": true
+  },
+  {
+    "path": "/login",
+    "status": 302,
+    "destination": "https://flowsmartly.com/login"
+  },
+  {
+    "path": "/register",
+    "status": 302,
+    "destination": "https://flowsmartly.com/register"
+  },
+  {
+    "path": "/flowagent",
+    "status": 302,
+    "destination": "https://flowsmartly.com/flowagent"
+  }
+]

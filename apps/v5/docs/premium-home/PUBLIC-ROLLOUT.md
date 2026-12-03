@@ -85,3 +85,13 @@ The existing Runway workspace limit still blocks the planned menu character anim
 - [/solutions/listsmartly](https://3f3106f25abc819194795593fdcfb465--3000--preview.chatgpt.site/solutions/listsmartly)
 - [/solutions/video-studio](https://3f3106f25abc819194795593fdcfb465--3000--preview.chatgpt.site/solutions/video-studio)
 - [/solutions/website-builder](https://3f3106f25abc819194795593fdcfb465--3000--preview.chatgpt.site/solutions/website-builder)
+
+## Performance comparison
+
+Same Chromium, machine, compressed static delivery and simulated mobile throttling; the original baseline is retained from the earlier measurement. Mobile before: median performance 54, LCP 5.51s. Mobile after: median performance 51, LCP 10.16s. This remains a production release blocker. The previously approved Home measured approximately 10.07s LCP; the public rollout has not resolved that existing regression.
+
+Desktop before: performance 96, LCP 1.29s. Desktop after: performance 90, LCP 1.88s.
+
+Screenshots preserve full browser resolution: lossless WebP for most images; PNG retained for captures taller than the WebP format limit. Videos are silent H.264 recordings of staging.
+
+[Live screenshot gallery](https://3f3106f25abc819194795593fdcfb465--3000--preview.chatgpt.site/__review__/gallery.html) is served only by the development preview and is not included in application exports.
