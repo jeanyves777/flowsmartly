@@ -12,7 +12,7 @@ Extend the existing `src/components/public/ui.tsx` authority:
 - `satinControlData()` lets existing navigation links share the same material while preserving their existing routing/focus authority.
 - The optical layers and motion live in the existing `PremiumMotionStyles` authority. Semantic colors come from the existing theme adapter.
 
-The material is a layered construction: a translucent tinted body, an inner lens, an illuminated perimeter, restrained top highlight, a shaded lower lip and small physical elevation. It is not a single flat fill or a standalone gradient. Hover shifts the lighting and raises the control slightly; pressing reduces elevation with a small tactile displacement. Keyboard focus remains explicit. Reduced motion suppresses animation and transitions; disabled/loading behavior remains centralized.
+The material is a layered construction: a translucent tinted body, a single refined perimeter, restrained inner lighting, smooth color transitions and small physical elevation. Do not add a second inset outline, heavy inner shadow or bevel lip. Hover shifts the lighting and raises the control slightly; pressing reduces elevation with a small tactile displacement. Keyboard focus remains explicit. Reduced motion suppresses animation and transitions; disabled/loading behavior remains centralized.
 
 ## Variants and geometry
 

@@ -1,7 +1,7 @@
 import FontAwesome6 from '@/components/public/font-awesome';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Link, usePathname } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject, type ReactNode } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { accentText, elevation, hexToRgba, type ThemeTokens } from '@/theme/tokens';
@@ -34,6 +34,12 @@ import {
  * Below the compact breakpoint the same IA is served by a full-screen overlay
  * — see `MobileNavOverlay`.
  */
+
+/** Keep web accordion content mounted for reversible layout motion; inert closes keyboard access. */
+function MobileAccordion({open,children}:{open:boolean;children:ReactNode}) {
+  if (Platform.OS !== 'web') return open ? <View>{children}</View> : null;
+  return <div className="fs-mobile-accordion" data-open={open} inert={!open} aria-hidden={!open}><div>{children}</div></div>;
+}
 
 /** Is `href` the route being viewed (or a section of it)? */
 function isRouteActive(pathname: string, href: string): boolean {
@@ -873,7 +879,7 @@ function MobileNavOverlay({
                     {...(premium ? satinControlData(index===2?"lavender":"turquoise","navigation") : {})}
                     style={styles.overlayRow as never}
                   >
-                    {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={t.brand} aria-hidden />}
+                    {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={[t.brand,'#39BDAF','#AA8BF5','#C9AD78',t.brand][index]} aria-hidden />}
                     <Text
                       style={[
                         styles.overlayLabel,
@@ -913,7 +919,7 @@ function MobileNavOverlay({
                     pressed && styles.overlayRowPressed,
                   ]}
                 >
-                  {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={t.brand} aria-hidden />}
+                  {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={[t.brand,'#39BDAF','#AA8BF5','#C9AD78',t.brand][index]} aria-hidden />}
                     <Text
                     style={[
                       styles.overlayLabel,
@@ -925,7 +931,7 @@ function MobileNavOverlay({
                   </Text>
                   <NavAffordance open={open} />
                 </Pressable>
-                {open ? (
+                {premium ? <MobileAccordion open={open}><View style={styles.overlayChildren}>{item.columns.map((column)=>renderGroup(column.title,column.links))}{item.overview?.length ? renderGroup("Overview",item.overview) : null}</View></MobileAccordion> : open ? (
                   <View style={styles.overlayChildren}>
                     {item.columns.map((column) =>
                       renderGroup(column.title, column.links),

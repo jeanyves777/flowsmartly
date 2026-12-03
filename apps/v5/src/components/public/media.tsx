@@ -20,6 +20,11 @@ import { isArtboard, isCutout } from './media-cutouts';
  * referenced.
  */
 const REGISTRY: Record<string, number> = {
+  'premium/os-flowing-satin-640': require('../../../assets/images/v5w/premium/os-flowing-satin-640.webp'),
+  'premium/os-flowing-satin-640-avif': require('../../../assets/images/v5w/premium/os-flowing-satin-640.avif'),
+  'premium/os-flowing-satin-1280': require('../../../assets/images/v5w/premium/os-flowing-satin-1280.webp'),
+  'premium/os-flowing-satin-1280-avif': require('../../../assets/images/v5w/premium/os-flowing-satin-1280.avif'),
+
   'premium/os-atmospheric-silk-640': require('../../../assets/images/v5w/premium/os-atmospheric-silk-640.webp'),
   'premium/os-atmospheric-silk-640-avif': require('../../../assets/images/v5w/premium/os-atmospheric-silk-640.avif'),
   'premium/os-atmospheric-silk-1280': require('../../../assets/images/v5w/premium/os-atmospheric-silk-1280.webp'),

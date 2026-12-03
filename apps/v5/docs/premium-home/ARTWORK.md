@@ -36,3 +36,7 @@ Two further original OpenAI GPT Image assets implement the owner's approved dash
 Each has registered 640px and original-size/up-to-1280px AVIF/WebP variants. They retain transparency, use browser-native responsive selection and lazy loading, and are generated only during development. The approved UI concept itself is never shipped as a flattened interface image. Its generated wordmark is replaced by the official existing FlowSmartly logo in the implementation.
 
 - [Atmospheric silk artwork](../../assets/images/v5w/premium/os-atmospheric-silk-1280.webp): original transparent turquoise/lavender/champagne wave artwork generated with OpenAI GPT Image. Used behind the dashboard and in the FlowAgent banner as separate, lazy-loaded AVIF/WebP layers. It replaces the geometric vector background, while all chart geometry and controls remain real frontend elements.
+
+### Contemporary flowing satin layer
+
+OpenAI GPT Image generated `os-flowing-satin` during development: a transparent turquoise/electric-blue/lavender silk composition with fine champagne filaments and crisp flowing edges, replacing the cloudier atmospheric layer in the dashboard and FlowAgent banner. Optimized transparent AVIF/WebP variants at 640/1280px are registered in the existing media authority, loaded lazily and animated through the existing reduced-motion-aware system. No runtime generation or API was added.

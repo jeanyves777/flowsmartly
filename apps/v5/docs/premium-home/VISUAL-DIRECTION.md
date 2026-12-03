@@ -42,3 +42,9 @@ The owner has selected the generated FlowSmartly orbital dashboard concept as th
 Reduce specular reflections by approximately 25–30% from the concept, particularly on KPI surfaces and buttons; reduce border brightness modestly. Do not interpret matte as flat, desaturated or dimensionless. Keep expressive typography and a compact balanced composition. Use the official existing FlowSmartly logo, not an image-generated replacement. Charts, controls, text and navigation must remain real frontend components, with generated art confined to decorative assets. Use the existing motion authority for restrained entrances, flowing highlights and orbital movement; reduced motion and pause controls still take precedence.
 
 This reference decision does not approve production activation or authorize redesigning any other page.
+
+## Contemporary refinement and preserved checkpoint
+
+The owner preserved the direction at `e492504e` with remote annotated tag `design/v5-premium-checkpoint-2026-12-02`. Keep developing the existing composition. A safe reference checkout is `git switch -c review/premium-checkpoint design/v5-premium-checkpoint-2026-12-02`; this does not rewrite the redesign branch.
+
+The latest control refinement supersedes earlier bevel/lower-lip wording: use one fine border, subtle inner light, soft gradients and controlled elevation. No double outlines or dark inset channels. Quiet navigation remains flat in elevation; selected states and important actions carry dimensional emphasis. Mobile FlowAgent remains 82px high with a 14px radius. Group authentication actions close to navigation. Preserve rich color, dimensional charts and original artwork without retro metallic UI framing.

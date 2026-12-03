@@ -357,13 +357,12 @@ export function BusinessOSDemo() {
               <Text style={muted}>{name}</Text>
             </View>
           ))}
-          <View style={{ flexGrow: 1 }} />
           <View testID="os-sidebar-agent">
             <ResponsiveArt
               name="premium/os-sidebar-sculpture"
               alt="Original satin chrome orbital sculpture with turquoise and amber glass spheres"
               sizes="220px"
-              style={{ width: 250, height: 300, marginLeft: -34 }}
+              style={{ width: 222, height: 240, marginLeft: -18 }}
             />
             <Text style={{ ...text, fontWeight: "700" }}>
               A little intelligence. Everywhere.
@@ -394,6 +393,7 @@ export function BusinessOSDemo() {
                 A coordinated view of signals, creativity and outcomes.
               </Text>
             </View>
+            <View testID="os-heading-controls" style={{flexDirection:"row",alignItems:"center",justifyContent:"flex-end",gap:10,flexWrap:"wrap"}}>
             <SatinControl
               tone="champagne"
               accessibilityRole="button"
@@ -440,6 +440,7 @@ export function BusinessOSDemo() {
                   </Text>
                 </SatinControl>
               ))}
+            </View>
             </View>
           </View>
 
@@ -1053,7 +1054,7 @@ export function BusinessOSDemo() {
               name="premium/os-agent-orb"
               alt="Original FlowAgent intelligence orb, blue-violet glass with an amber core and satin chrome orbital rings"
               sizes="220px"
-              style={{ width: 190, height: 175 }}
+              style={{ width: 180, height: 170 }}
             />
             <View
               testID="os-banner-copy"
@@ -1101,11 +1102,11 @@ export function BusinessOSDemo() {
 // Single geometry model for DOM nodes, measured SVG ports, masking and ribbons.
 const FLOW_LAYOUT = {width:640,height:220,nodeWidth:120,nodeHeight:44,columns:[0,260,520],rows:[40,110,180],portStep:12,band:10};
 function flowCurve(x0:number,x1:number,y0:number,y1:number,offset=0) {
-  const bend=(x1-x0)*.46;
+  const bend=(x1-x0)*.52;
   return `M${x0} ${y0+offset} C${x0+bend} ${y0+offset} ${x1-bend} ${y1+offset} ${x1} ${y1+offset}`;
 }
 function flowBand(x0:number,x1:number,y0:number,y1:number,width:number) {
-  const bend=(x1-x0)*.46;const half=width/2;
+  const bend=(x1-x0)*.52;const half=width/2;
   return `${flowCurve(x0,x1,y0,y1,-half)} L${x1} ${y1+half} C${x1-bend} ${y1+half} ${x0+bend} ${y0+half} ${x0} ${y0+half} Z`;
 }
 function FlowVisualization({flow,onFlow,text,muted}:{flow:number;onFlow:(value:number)=>void;text:TextStyle;muted:TextStyle}) {
@@ -1126,9 +1127,11 @@ function FlowVisualization({flow,onFlow,text,muted}:{flow:number;onFlow:(value:n
             <Rect x="0" y="0" width={measuredWidth} height={g.height} fill="#FFFFFF"/>
             {columns.flatMap((x,j)=>g.rows.map((y,i)=><Rect testID="os-flow-node-mask" key={`${j}-${i}`} x={x} y={y-cap} width={nodeWidth} height={g.nodeHeight} rx={cap} fill="#000000"/>))}
           </Mask>
-          {segments.map(s=><Gradient key={s.id} id={`ribbon-${s.id}`} x1="0" y1="0" x2="1" y2="0"><Stop offset="0" stopColor={s.from} stopOpacity=".92"/><Stop offset=".5" stopColor={s.to} stopOpacity=".74"/><Stop offset="1" stopColor={s.to} stopOpacity=".95"/></Gradient>)}
+          {segments.map(s=><Gradient key={s.id} id={`ribbon-${s.id}`} x1="0" y1="0" x2="1" y2="0"><Stop offset="0" stopColor={s.from} stopOpacity=".92"/><Stop offset=".32" stopColor={s.from} stopOpacity=".76"/><Stop offset=".68" stopColor={s.to} stopOpacity=".9"/><Stop offset="1" stopColor={s.to} stopOpacity=".95"/></Gradient>)}
+          <Gradient id="ribbon-satin-shade" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor="#FFFFFF" stopOpacity=".18"/><Stop offset=".35" stopColor="#FFFFFF" stopOpacity=".025"/><Stop offset="1" stopColor="#071449" stopOpacity=".24"/></Gradient>
         </Defs>
         {segments.map(s=><Path key={s.id} testID="os-sankey-stream" mask="url(#os-flow-open-space)" d={flowBand(s.x0,s.x1,s.y0,s.y1,g.band)} fill={`url(#ribbon-${s.id})`} opacity={flow===s.channel?.85:.52}/>) }
+        {segments.map(s=><Path key={`shade-${s.id}`} mask="url(#os-flow-open-space)" d={flowBand(s.x0,s.x1,s.y0,s.y1,g.band)} fill="url(#ribbon-satin-shade)"/>)}
         {segments.map(s=><Path key={`light-${s.id}`} testID="os-ribbon-highlight" mask="url(#os-flow-open-space)" d={flowCurve(s.x0,s.x1,s.y0,s.y1,-g.band*.35)} stroke="#FFFFFF" strokeOpacity=".13" strokeWidth="1" strokeLinecap="butt" fill="none"/>)}
       </Svg>
       {[["Social","Creative","Review"],["Email","Campaigns","Approval"],["Store","Journeys","Outcomes"]].flatMap((row,i)=>row.map((name,j)=><SatinControl key={name} testID={j===0?`os-flow-source-${i}`:`os-flow-node-${j}-${i}`} tone={CHANNELS[i].tone} variant="node" selected={flow===i} onPress={()=>onFlow(i)} onHoverIn={()=>onFlow(i)} onFocus={()=>onFlow(i)} accessibilityRole="button" accessibilityHint={`Inspect the ${CHANNELS[i].name} sample path`} style={{position:'absolute',left:`${g.columns[j]/g.width*100}%`,top:g.rows[i]-cap,width:`${g.nodeWidth/g.width*100}%`,height:g.nodeHeight,alignItems:'center',justifyContent:'center'}}>
@@ -1157,14 +1160,15 @@ function LinearGradientBar({
       <Defs>
         <Gradient id={`cylinder-${id}`} x1="0" y1="0" x2="1" y2="0">
           <Stop offset="0" stopColor={color} stopOpacity=".5" />
-          <Stop offset=".22" stopColor={color} stopOpacity=".95" />
+          <Stop offset=".16" stopColor={color} stopOpacity=".8" /><Stop offset=".34" stopColor={color} />
           <Stop offset=".52" stopColor={color} />
-          <Stop offset="1" stopColor={color} stopOpacity=".52" />
+          <Stop offset=".78" stopColor={color} stopOpacity=".88" /><Stop offset="1" stopColor={color} stopOpacity=".45" />
         </Gradient>
         <RadialGradient id={`cap-${id}`} cx=".35" cy=".25" r=".8">
           <Stop offset="0" stopColor={color} />
           <Stop offset="1" stopColor={color} stopOpacity=".7" />
         </RadialGradient>
+        <Gradient id={`satin-${id}`} x1="0" y1="0" x2="1" y2="0"><Stop offset="0" stopColor="#071449" stopOpacity=".15"/><Stop offset=".3" stopColor="#FFFFFF" stopOpacity=".16"/><Stop offset=".65" stopColor="#FFFFFF" stopOpacity="0"/><Stop offset="1" stopColor="#071449" stopOpacity=".24"/></Gradient>
       </Defs>
       <Ellipse cx="15" cy="94" rx="14" ry="5" fill={color} opacity=".5" />
       <Rect
@@ -1175,6 +1179,7 @@ function LinearGradientBar({
         fill={`url(#cylinder-${id})`}
         opacity={selected ? 1 : 0.94}
       />
+      <Rect x="1" y="7" width="28" height="87" fill={`url(#satin-${id})`} />
       <Ellipse
         cx="15"
         cy="7"
@@ -1204,11 +1209,11 @@ function AtmosphericWaves({ banner = false }: { banner?: boolean }) {
         position: "absolute",
         inset: 0,
         overflow: "hidden",
-        opacity: banner ? 0.28 : t.ground === "dark" ? 0.18 : 0.1,
+        opacity: banner ? 0.32 : t.ground === "dark" ? 0.2 : 0.12,
       }}
     >
       <ResponsiveArt
-        name="premium/os-atmospheric-silk"
+        name="premium/os-flowing-satin"
         alt=""
         fit="cover"
         sizes="(max-width:767px) 640px, 1280px"
