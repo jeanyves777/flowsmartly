@@ -21,8 +21,8 @@
     },
     {
       "file": "captures/1024-dark-footer.png",
-      "bytes": 677281,
-      "sha256": "133361ca49e5495eb475941077324dd7aee0c207aa748f8bc024799bca4f17fe"
+      "bytes": 762410,
+      "sha256": "bc9c680387cfee05435b59013715315837a6b83dee7672342af8c08b768992c9"
     },
     {
       "file": "captures/1024-dark-header.png",
@@ -31,8 +31,8 @@
     },
     {
       "file": "captures/1024-grey-footer.png",
-      "bytes": 677281,
-      "sha256": "133361ca49e5495eb475941077324dd7aee0c207aa748f8bc024799bca4f17fe"
+      "bytes": 762410,
+      "sha256": "bc9c680387cfee05435b59013715315837a6b83dee7672342af8c08b768992c9"
     },
     {
       "file": "captures/1024-grey-header.png",
@@ -41,8 +41,8 @@
     },
     {
       "file": "captures/1024-light-footer.png",
-      "bytes": 677281,
-      "sha256": "133361ca49e5495eb475941077324dd7aee0c207aa748f8bc024799bca4f17fe"
+      "bytes": 762410,
+      "sha256": "bc9c680387cfee05435b59013715315837a6b83dee7672342af8c08b768992c9"
     },
     {
       "file": "captures/1024-light-header.png",
@@ -51,8 +51,8 @@
     },
     {
       "file": "captures/1280-dark-footer.png",
-      "bytes": 581850,
-      "sha256": "7abd26b2e1edf1c1eef5b5795a18ab61d274f77caaa092adc52dfd6563c8fbab"
+      "bytes": 682192,
+      "sha256": "9298c5b6784e05adcccb8248f395bbf7b87f157702144b59bbdffccd883abf1e"
     },
     {
       "file": "captures/1280-dark-header.png",
@@ -61,8 +61,8 @@
     },
     {
       "file": "captures/1280-grey-footer.png",
-      "bytes": 581850,
-      "sha256": "7abd26b2e1edf1c1eef5b5795a18ab61d274f77caaa092adc52dfd6563c8fbab"
+      "bytes": 682192,
+      "sha256": "9298c5b6784e05adcccb8248f395bbf7b87f157702144b59bbdffccd883abf1e"
     },
     {
       "file": "captures/1280-grey-header.png",
@@ -71,8 +71,8 @@
     },
     {
       "file": "captures/1280-light-footer.png",
-      "bytes": 581850,
-      "sha256": "7abd26b2e1edf1c1eef5b5795a18ab61d274f77caaa092adc52dfd6563c8fbab"
+      "bytes": 682192,
+      "sha256": "9298c5b6784e05adcccb8248f395bbf7b87f157702144b59bbdffccd883abf1e"
     },
     {
       "file": "captures/1280-light-header.png",
@@ -156,8 +156,8 @@
     },
     {
       "file": "captures/1920-dark-footer.png",
-      "bytes": 896648,
-      "sha256": "34820bdb6170309a12ebb0e3b1d34c44c021acc16137883b6d4a14882c162dfe"
+      "bytes": 906197,
+      "sha256": "5ef80a71cd3a7ed5363a1d5ca1392e457b90adc5bdd31f7ed86b0c8a81be54cd"
     },
     {
       "file": "captures/1920-dark-header.png",
@@ -166,8 +166,8 @@
     },
     {
       "file": "captures/1920-grey-footer.png",
-      "bytes": 896648,
-      "sha256": "34820bdb6170309a12ebb0e3b1d34c44c021acc16137883b6d4a14882c162dfe"
+      "bytes": 906197,
+      "sha256": "5ef80a71cd3a7ed5363a1d5ca1392e457b90adc5bdd31f7ed86b0c8a81be54cd"
     },
     {
       "file": "captures/1920-grey-header.png",
@@ -176,8 +176,8 @@
     },
     {
       "file": "captures/1920-light-footer.png",
-      "bytes": 896648,
-      "sha256": "34820bdb6170309a12ebb0e3b1d34c44c021acc16137883b6d4a14882c162dfe"
+      "bytes": 906197,
+      "sha256": "5ef80a71cd3a7ed5363a1d5ca1392e457b90adc5bdd31f7ed86b0c8a81be54cd"
     },
     {
       "file": "captures/1920-light-header.png",
@@ -306,8 +306,8 @@
     },
     {
       "file": "captures/768-dark-footer.png",
-      "bytes": 556516,
-      "sha256": "a381efb6bc30bb8a497523fe7cf570715309b9b82b2b74f4ddcb4fb545e72894"
+      "bytes": 614014,
+      "sha256": "a84436e102773a2694af8d96dfa842ecebc4eb28dee236421cb1053e7b26275b"
     },
     {
       "file": "captures/768-dark-header.png",
@@ -316,8 +316,8 @@
     },
     {
       "file": "captures/768-grey-footer.png",
-      "bytes": 556516,
-      "sha256": "a381efb6bc30bb8a497523fe7cf570715309b9b82b2b74f4ddcb4fb545e72894"
+      "bytes": 614014,
+      "sha256": "a84436e102773a2694af8d96dfa842ecebc4eb28dee236421cb1053e7b26275b"
     },
     {
       "file": "captures/768-grey-header.png",
@@ -356,8 +356,8 @@
     },
     {
       "file": "footer-contact-sheet.jpg",
-      "bytes": 176803,
-      "sha256": "27378523f1e06aebf5ca4fe155f19da2e2aa968b6e1b80da3ca2bce7c4445c32"
+      "bytes": 197822,
+      "sha256": "bd9b883c657ebc534bc9f565531488323cbe945243a56cdcd6fb2660ec0bcc54"
     },
     {
       "file": "headers/1024-dark.png",

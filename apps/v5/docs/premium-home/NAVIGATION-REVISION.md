@@ -35,7 +35,7 @@ The approved mockup supplies the composition. The implementation retains the lar
 
 [Corrected mobile dashboard](navigation-revision/captures/390-light-dashboard.png) · [Refined mobile commerce selectors](navigation-revision/captures/390-light-commerce.png).
 
-Full-resolution header/footer captures also cover 768, 1024, 1280 and 1920px in all three themes. Complete-footer captures expand the page's native scroll container and hide the surrounding header/composer solely to capture the entire footer unobstructed. Normal header/menu captures and recordings preserve actual page composition. Header close-ups crop only the screenshot bounds; they do not alter the rendered design.
+Full-resolution header/footer captures also cover 768, 1024, 1280 and 1920px in all three themes. Complete-footer captures wait for artwork decoding and expand the page's native scroll container and hide the surrounding header/composer solely to capture the entire footer unobstructed. Normal header/menu captures and recordings preserve actual page composition. Header close-ups crop only the screenshot bounds; they do not alter the rendered design.
 
 ## Motion and comparison
 
