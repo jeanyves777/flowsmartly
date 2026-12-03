@@ -1,0 +1,34 @@
+[
+  {
+    "width": 390,
+    "campaignChannels": true,
+    "sampleSchedule": true,
+    "editablePromptAndPreview": true,
+    "creativeOutput": true,
+    "phoneStages": true,
+    "workflowSelection": true,
+    "websiteVariant": true,
+    "listingAndCustomerViews": true,
+    "reducedMotion": true,
+    "mutatingRequests": [],
+    "runtimeErrors": []
+  },
+  {
+    "width": 1536,
+    "campaignChannels": true,
+    "sampleSchedule": true,
+    "editablePromptAndPreview": true,
+    "creativeOutput": true,
+    "phoneStages": true,
+    "workflowSelection": true,
+    "websiteVariant": true,
+    "listingAndCustomerViews": true,
+    "reducedMotion": true,
+    "mutatingRequests": [],
+    "runtimeErrors": []
+  },
+  {
+    "ambientMotionInView": true,
+    "globalPause": true
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "lighthouse": "13.6.0",
+  "method": "Mobile simulated throttling; same Chromium, machine and production-equivalent gzip static serving; sequential idle-browser runs",
+  "results": [
+    {
+      "phase": "before",
+      "run": 1,
+      "url": "http://127.0.0.1:3001/",
+      "measuredAt": "2026-12-02T20:18:35.340Z",
+      "scores": {
+        "performance": 0.48,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 7198.33485,
+      "fcpMs": 951.44495,
+      "tbtMs": 1701.9999999999995,
+      "cls": 0,
+      "transferBytes": 1140758,
+      "benchmarkIndex": 1948.5
+    },
+    {
+      "phase": "before",
+      "run": 2,
+      "url": "http://127.0.0.1:3001/",
+      "measuredAt": "2026-12-02T20:18:50.485Z",
+      "scores": {
+        "performance": 0.55,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 5508.67925,
+      "fcpMs": 1399.55975,
+      "tbtMs": 1175.000000000001,
+      "cls": 0.0005137613137680564,
+      "transferBytes": 1140758,
+      "benchmarkIndex": 2384
+    },
+    {
+      "phase": "before",
+      "run": 3,
+      "url": "http://127.0.0.1:3001/",
+      "measuredAt": "2026-12-02T20:19:04.995Z",
+      "scores": {
+        "performance": 0.54,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 5476.648649999999,
+      "fcpMs": 946.54955,
+      "tbtMs": 1243,
+      "cls": 0.0005137613137680564,
+      "transferBytes": 1140758,
+      "benchmarkIndex": 2102
+    },
+    {
+      "phase": "after",
+      "run": 1,
+      "url": "http://127.0.0.1:3000/",
+      "measuredAt": "2026-12-03T02:06:41.713Z",
+      "scores": {
+        "performance": 0.48,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 10083.2937,
+      "fcpMs": 961.5979,
+      "tbtMs": 1338,
+      "cls": 0.007559103478516348,
+      "transferBytes": 1728242,
+      "benchmarkIndex": 2053.5
+    },
+    {
+      "phase": "after",
+      "run": 2,
+      "url": "http://127.0.0.1:3000/",
+      "measuredAt": "2026-12-03T02:06:56.625Z",
+      "scores": {
+        "performance": 0.57,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 9871.6456,
+      "fcpMs": 1275.7152,
+      "tbtMs": 638.5,
+      "cls": 0.00008513035182010687,
+      "transferBytes": 1728242,
+      "benchmarkIndex": 2278.5
+    },
+    {
+      "phase": "after",
+      "run": 3,
+      "url": "http://127.0.0.1:3000/",
+      "measuredAt": "2026-12-03T02:07:11.504Z",
+      "scores": {
+        "performance": 0.52,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 9977.896499999999,
+      "fcpMs": 1334.9655,
+      "tbtMs": 942.5,
+      "cls": 0.00009475598555760579,
+      "transferBytes": 1728242,
+      "benchmarkIndex": 2278.5
+    }
+  ]
+}

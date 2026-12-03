@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "0f513030b90d24296ed69cdcb3866653de84abf2",
+  "previousRevision": "17b9234910459f78967cbeddd07fbf5b05e86ac0",
+  "preservedCheckpoint": "design/v5-premium-checkpoint-2026-12-02",
+  "homeOnly": true,
+  "newBackendApiDatabaseChanges": false,
+  "productionActivated": false,
+  "performanceMedians": {
+    "before": {
+      "lcpMs": 5508.67925,
+      "tbtMs": 1243,
+      "cls": 0.0005137613137680564,
+      "score": 54
+    },
+    "after": {
+      "lcpMs": 9977.896499999999,
+      "tbtMs": 942.5,
+      "cls": 9.475598555760579e-05,
+      "score": 52
+    }
+  },
+  "videos": {
+    "desktop": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1536,
+          "height": 1000
+        }
+      ],
+      "format": {
+        "duration": "34.560000"
+      }
+    },
+    "mobile": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "format": {
+        "duration": "34.320000"
+      }
+    }
+  }
+}
