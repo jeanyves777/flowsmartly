@@ -1080,7 +1080,7 @@ const SIZES: Record<ButtonSize, { height: number; padding: number; font: number;
 
 /** Shared satin-glass control authority for the approved public presentation.
  * The reversible classic presentation retains its original controls. */
-export type SatinTone = 'electric' | 'lavender' | 'turquoise' | 'emerald' | 'amber' | 'coral' | 'champagne';
+export type SatinTone = 'electric' | 'lavender' | 'turquoise' | 'emerald' | 'amber' | 'coral' | 'champagne' | 'blue' | 'violet' | 'silver' | 'smoked' | 'clear';
 export type SatinShape = 'rounded' | 'pill' | 'circle' | 'panel';
 export type SatinVariant = 'primary' | 'secondary' | 'navigation' | 'tab' | 'chip' | 'node' | 'agent' | 'icon';
 const PublicMaterialContext = createContext(false);
@@ -1234,7 +1234,7 @@ export function SecondaryButton({
   return (
     <Pressable
       testID="public-secondary-button"
-      {...(satin ? satinControlData("electric","secondary") : {})}
+      {...(satin ? satinControlData("silver","secondary") : {})}
       disabled={disabled || loading}
       accessibilityState={{ disabled: disabled || loading, busy: loading }}
       onPress={handlePress}

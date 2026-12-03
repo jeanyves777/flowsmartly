@@ -13,3 +13,9 @@ Use contemporary satin glass, matte surfaces, restrained transparency, fine sing
 Light, grey and dark are first-class presentations. Honor reduced motion, shared pause preference and offscreen video pause. Generated media is stored locally; visitors never trigger generation or spend credits.
 
 `?experience=classic` restores the previous presentation after hydration; `EXPO_PUBLIC_HOME_PRESENTATION=classic` selects it for export. No production activation or merge is authorized. Authenticated workspaces remain outside this directive. Full public-site owner review is required before production.
+
+## Colored glass refinement — latest owner directive
+
+Colors are embedded pigment in a shared optical material, not painted blue/violet fills. The central SatinControl/PrimaryButton/SecondaryButton authority and PremiumMotionStyles now combine a transmitted theme ground, off-center studio reflection, tinted scattering, soft edge refraction, one rim and a natural shadow. Blue, violet crystal, silver, champagne, smoked and clear glass are supported alongside existing capability hues. Selected controls and important actions increase pigment depth; ordinary navigation remains restrained. No heavy bevel, double border, blanket shine or independently styled CTA is permitted.
+
+Keep the material recipe theme-derived, including the existing grey palette. This directive changes presentation, not theme preference/authentication/billing/workflow authorities. Marketing and portal are separate V5 frontends; their existing design authorities implement the same optical vocabulary without cross-repository imports or a replacement application.

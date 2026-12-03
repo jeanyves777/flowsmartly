@@ -776,5 +776,6 @@ export function premiumTokens(t: ThemeTokens) {
     canvas: dark ? t.background : '#F7F9FD',
     lavender: '#F0ECFF',
     buttonInk: '#FFFFFF',
+    controlGlass: { blue: '10,99,214', violet: '108,44,255', silver: '178,195,216', champagne: '221,196,140', smoked: '82,95,126', clear: '235,242,255', turquoise: '57,212,192', emerald: '84,201,150', lavender: '170,139,245', amber: '252,166,32', coral: '245,128,132' },
   };
 }
