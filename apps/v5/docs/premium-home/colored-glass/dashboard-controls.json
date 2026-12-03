@@ -1,0 +1,24 @@
+[
+  {
+    "width": 390,
+    "activity": true,
+    "flowPointerAndFocus": true,
+    "period": true,
+    "barTooltip": true,
+    "approval": true,
+    "search": true,
+    "keyboardHorizontalScroll": 40,
+    "mutatingRequests": []
+  },
+  {
+    "width": 1536,
+    "activity": true,
+    "flowPointerAndFocus": true,
+    "period": true,
+    "barTooltip": true,
+    "approval": true,
+    "search": true,
+    "keyboardHorizontalScroll": null,
+    "mutatingRequests": []
+  }
+]

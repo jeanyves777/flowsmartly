@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1536,
+    "theme": "light",
+    "errors": [],
+    "violations": []
+  },
+  {
+    "width": 1536,
+    "theme": "dark",
+    "errors": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "errors": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "errors": [],
+    "violations": []
+  }
+]
