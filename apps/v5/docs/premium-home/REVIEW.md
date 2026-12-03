@@ -1,6 +1,6 @@
 # FlowSmartly V5 premium Home — owner review
 
-> Latest owner revision: [Balanced materials and richer color](BALANCED-REVISION.md). Earlier evidence below is retained for comparison.
+> Latest owner revision: [Dashboard, satin controls and corrected proportions](DASHBOARD-REVISION.md). Earlier evidence below is retained for comparison.
 
 [Open the isolated Home preview](https://3f3106f25abc819194795593fdcfb465--3000--preview.chatgpt.site/)
 

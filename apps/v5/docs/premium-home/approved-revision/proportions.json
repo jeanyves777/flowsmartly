@@ -1,0 +1,420 @@
+[
+  {
+    "width": 390,
+    "geometry": {
+      "width": 640,
+      "nodes": [
+        {
+          "x": 0,
+          "y": 18,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 260,
+          "y": 18,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 520,
+          "y": 18,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 0,
+          "y": 88,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 260,
+          "y": 88,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 520,
+          "y": 88,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 0,
+          "y": 158,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 260,
+          "y": 158,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 520,
+          "y": 158,
+          "width": 120,
+          "height": 44
+        }
+      ],
+      "masks": 9,
+      "streams": [
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        }
+      ]
+    },
+    "mobile": {
+      "height": 82,
+      "radius": 14,
+      "text": "Start with FlowAgent"
+    }
+  },
+  {
+    "width": 768,
+    "geometry": {
+      "width": 640,
+      "nodes": [
+        {
+          "x": 0,
+          "y": 18,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 260,
+          "y": 18,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 520,
+          "y": 18,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 0,
+          "y": 88,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 260,
+          "y": 88,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 520,
+          "y": 88,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 0,
+          "y": 158,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 260,
+          "y": 158,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "x": 520,
+          "y": 158,
+          "width": 120,
+          "height": 44
+        }
+      ],
+      "masks": 9,
+      "streams": [
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        }
+      ]
+    },
+    "mobile": null
+  },
+  {
+    "width": 1536,
+    "geometry": {
+      "width": 677.3125,
+      "nodes": [
+        {
+          "x": 0,
+          "y": 18,
+          "width": 126.984375,
+          "height": 44
+        },
+        {
+          "x": 275.15625,
+          "y": 18,
+          "width": 126.984375,
+          "height": 44
+        },
+        {
+          "x": 550.3125,
+          "y": 18,
+          "width": 126.984375,
+          "height": 44
+        },
+        {
+          "x": 0,
+          "y": 88,
+          "width": 126.984375,
+          "height": 44
+        },
+        {
+          "x": 275.15625,
+          "y": 88,
+          "width": 126.984375,
+          "height": 44
+        },
+        {
+          "x": 550.3125,
+          "y": 88,
+          "width": 126.984375,
+          "height": 44
+        },
+        {
+          "x": 0,
+          "y": 158,
+          "width": 126.984375,
+          "height": 44
+        },
+        {
+          "x": 275.15625,
+          "y": 158,
+          "width": 126.984375,
+          "height": 44
+        },
+        {
+          "x": 550.3125,
+          "y": 158,
+          "width": 126.984375,
+          "height": 44
+        }
+      ],
+      "masks": 9,
+      "streams": [
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        },
+        {
+          "mask": "url(#os-flow-open-space)",
+          "closed": true
+        }
+      ]
+    },
+    "mobile": null
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "02550ba14b1908e912042f016beab2faf1a1e40b",
+  "homeOnly": true,
+  "newBackendApiDatabaseChanges": false,
+  "productionActivated": false,
+  "performanceMedians": {
+    "before": {
+      "lcpMs": 5508.67925,
+      "tbtMs": 1243,
+      "cls": 0.0005137613137680564,
+      "score": 54
+    },
+    "after": {
+      "lcpMs": 9102.4411,
+      "tbtMs": 735.5,
+      "cls": 9.475598555760579e-05,
+      "score": 55
+    }
+  }
+}

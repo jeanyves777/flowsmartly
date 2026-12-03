@@ -1,0 +1,20 @@
+{
+  "method": "read-only HTTP GET followed existing redirects; no credentials submitted",
+  "destinations": [
+    {
+      "route": "/login",
+      "status": 200,
+      "finalUrl": "https://flowsmartly.com/login"
+    },
+    {
+      "route": "/register",
+      "status": 200,
+      "finalUrl": "https://flowsmartly.com/register"
+    },
+    {
+      "route": "/flowagent",
+      "status": 200,
+      "finalUrl": "https://flowsmartly.com/flowagent"
+    }
+  ]
+}

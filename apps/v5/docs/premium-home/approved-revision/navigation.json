@@ -1,0 +1,97 @@
+[
+  {
+    "menu": "Product",
+    "classicDestinations": [
+      "/company/security",
+      "/company/status",
+      "/platform/ads",
+      "/platform/ai-studio",
+      "/platform/analytics",
+      "/platform/email-sms",
+      "/platform/flowagent",
+      "/platform/integrations",
+      "/platform/social",
+      "/pricing",
+      "/product",
+      "/solutions",
+      "/solutions/custom-automation"
+    ],
+    "premiumDestinations": [
+      "/company/security",
+      "/company/status",
+      "/platform/ads",
+      "/platform/ai-studio",
+      "/platform/analytics",
+      "/platform/email-sms",
+      "/platform/flowagent",
+      "/platform/integrations",
+      "/platform/social",
+      "/pricing",
+      "/product",
+      "/solutions",
+      "/solutions/custom-automation"
+    ],
+    "allPreserved": true
+  },
+  {
+    "menu": "Solutions",
+    "classicDestinations": [
+      "/platform/flowagent",
+      "/solutions",
+      "/solutions/call-agent",
+      "/solutions/domains",
+      "/solutions/flowlearner",
+      "/solutions/flowlearner/live-room",
+      "/solutions/flowlearner/training-studio",
+      "/solutions/flowshop",
+      "/solutions/listsmartly",
+      "/solutions/video-studio",
+      "/solutions/website-builder"
+    ],
+    "premiumDestinations": [
+      "/platform/flowagent",
+      "/solutions",
+      "/solutions/call-agent",
+      "/solutions/domains",
+      "/solutions/flowlearner",
+      "/solutions/flowlearner/live-room",
+      "/solutions/flowlearner/training-studio",
+      "/solutions/flowshop",
+      "/solutions/listsmartly",
+      "/solutions/video-studio",
+      "/solutions/website-builder"
+    ],
+    "allPreserved": true
+  },
+  {
+    "menu": "Resources",
+    "classicDestinations": [
+      "/company/about",
+      "/company/careers",
+      "/company/customers",
+      "/education/ai-fluency",
+      "/news",
+      "/resources",
+      "/resources/api-docs",
+      "/resources/blog",
+      "/resources/changelog",
+      "/resources/help-center",
+      "/resources/templates"
+    ],
+    "premiumDestinations": [
+      "/company/about",
+      "/company/careers",
+      "/company/customers",
+      "/education/ai-fluency",
+      "/news",
+      "/platform/flowagent",
+      "/resources",
+      "/resources/api-docs",
+      "/resources/blog",
+      "/resources/changelog",
+      "/resources/help-center",
+      "/resources/templates"
+    ],
+    "allPreserved": true
+  }
+]
