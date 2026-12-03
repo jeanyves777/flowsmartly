@@ -40,3 +40,12 @@ Each has registered 640px and original-size/up-to-1280px AVIF/WebP variants. The
 ### Contemporary flowing satin layer
 
 OpenAI GPT Image generated `os-flowing-satin` during development: a transparent turquoise/electric-blue/lavender silk composition with fine champagne filaments and crisp flowing edges, replacing the cloudier atmospheric layer in the dashboard and FlowAgent banner. Optimized transparent AVIF/WebP variants at 640/1280px are registered in the existing media authority, loaded lazily and animated through the existing reduced-motion-aware system. No runtime generation or API was added.
+
+### Layered product storytelling media
+
+Two original OpenAI GPT Image assets support the Home-only product scenes:
+
+- `story-product`: photorealistic cobalt-blue reusable bottle and champagne ceramic cup, with natural stone, botanical leaves and warm campaign lighting.
+- `story-founder`: a fictional creative-business founder in a sunlit studio, used in illustrative website/media previews. This is generated sample imagery, not a customer testimonial or real customer data.
+
+Both have responsive 640/1280px AVIF/WebP variants in the existing registry. Hero thumbnails and output-strip images have explicit small display sizes; all new media uses lazy loading. Original cinematic artwork remains in the Creative Studio demonstrations. No generated asset contains flattened navigation, controls, prompts, charts or section text.

@@ -20,6 +20,15 @@ import { isArtboard, isCutout } from './media-cutouts';
  * referenced.
  */
 const REGISTRY: Record<string, number> = {
+  'premium/story-product-640': require('../../../assets/images/v5w/premium/story-product-640.webp'),
+  'premium/story-product-640-avif': require('../../../assets/images/v5w/premium/story-product-640.avif'),
+  'premium/story-product-1280': require('../../../assets/images/v5w/premium/story-product-1280.webp'),
+  'premium/story-product-1280-avif': require('../../../assets/images/v5w/premium/story-product-1280.avif'),
+  'premium/story-founder-640': require('../../../assets/images/v5w/premium/story-founder-640.webp'),
+  'premium/story-founder-640-avif': require('../../../assets/images/v5w/premium/story-founder-640.avif'),
+  'premium/story-founder-1280': require('../../../assets/images/v5w/premium/story-founder-1280.webp'),
+  'premium/story-founder-1280-avif': require('../../../assets/images/v5w/premium/story-founder-1280.avif'),
+
   'premium/os-flowing-satin-640': require('../../../assets/images/v5w/premium/os-flowing-satin-640.webp'),
   'premium/os-flowing-satin-640-avif': require('../../../assets/images/v5w/premium/os-flowing-satin-640.avif'),
   'premium/os-flowing-satin-1280': require('../../../assets/images/v5w/premium/os-flowing-satin-1280.webp'),

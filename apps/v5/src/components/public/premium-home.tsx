@@ -1,46 +1,55 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 import {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
-} from 'react-native-reanimated';
+} from "react-native-reanimated";
+import { Platform, ScrollView, Text, View, type ViewStyle } from "react-native";
+import { Link } from "expo-router";
+import { PageShell } from "./page-shell";
 import {
-  Platform,
-  ScrollView,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native';
-import { Link } from 'expo-router';
-import { PageShell } from './page-shell';
-import { Heading, PrimaryButton, SecondaryButton, ButtonRow, Band, PublicMaterialProvider, SatinControl as Pressable } from './ui';
+  Heading,
+  PrimaryButton,
+  SecondaryButton,
+  ButtonRow,
+  Band,
+  PublicMaterialProvider,
+  SatinControl as Pressable,
+} from "./ui";
 import {
   Animated,
   Reveal,
   PremiumMotionStyles,
   useReducedMotion,
-} from './motion';
-import { ResponsiveArt } from './media';
-import { BrandLogo } from './brand-logo';
+} from "./motion";
+import { ResponsiveArt } from "./media";
+import { BrandLogo } from "./brand-logo";
 import {
   PremiumIcon as Icon,
   AgentOrb,
   GradientFrame,
   usePremiumDesign,
-} from './premium-primitives';
-import { FlowAgentComposer } from './flowagent-composer';
-import { Dashboard, WorkflowDemo } from './premium-demos';
-import { ROUTES } from './nav';
-import { organizationJsonLd, webSiteJsonLd } from './seo';
-import { PUBLIC_BILLING_PLANS } from '@/content/public-billing-plans';
-import { AUTH, goToRegister } from '@/lib/destinations';
-import { hexToRgba } from '@/theme/tokens';
+} from "./premium-primitives";
+import { FlowAgentComposer } from "./flowagent-composer";
+import { Dashboard, WorkflowDemo } from "./premium-demos";
+import {
+  CampaignProductScene,
+  PhoneProductScene,
+  OrchestrationProductScene,
+  CommerceProductScene,
+  CreativeProductPreview,
+} from "./home-product-scenes";
+import { ROUTES } from "./nav";
+import { organizationJsonLd, webSiteJsonLd } from "./seo";
+import { PUBLIC_BILLING_PLANS } from "@/content/public-billing-plans";
+import { AUTH, goToRegister } from "@/lib/destinations";
+import { hexToRgba } from "@/theme/tokens";
 
 function goToScene(id: string, reduced: boolean) {
-  if (Platform.OS === 'web')
+  if (Platform.OS === "web")
     document.getElementById(id)?.scrollIntoView({
-      behavior: reduced ? 'instant' : 'smooth',
-      block: 'start',
+      behavior: reduced ? "instant" : "smooth",
+      block: "start",
     });
 }
 function SceneLink({
@@ -88,30 +97,30 @@ function HeroArtwork() {
         y.value = withTiming(0);
       }}
       style={{
-        width: l.isStacked ? '100%' : undefined,
+        width: l.isStacked ? "100%" : undefined,
         flexGrow: 1,
         flexShrink: 1,
-        flexBasis: l.isStacked ? 'auto' : 0,
+        flexBasis: l.isStacked ? "auto" : 0,
         height: l.isPhone ? 410 : l.isTablet ? 560 : 650,
-        position: 'relative',
+        position: "relative",
         minWidth: 0,
       }}
     >
       <View
         testID="premium-aurora"
         pointerEvents="none"
-        style={{ position: 'absolute', inset: 0 } as ViewStyle}
+        style={{ position: "absolute", inset: 0 } as ViewStyle}
       />
       <View
         testID="premium-floating-art"
-        style={{ position: 'absolute', inset: 0 } as ViewStyle}
+        style={{ position: "absolute", inset: 0 } as ViewStyle}
       >
-        <View style={{ width: '100%', height: '100%' }}>
+        <View style={{ width: "100%", height: "100%" }}>
           <ResponsiveArt
             name="premium/flowagent-orbit"
             priority
             alt="Original FlowAgent intelligence sculpture: a luminous blue glass sphere, polished chrome orbit and amber core"
-            style={{ width: '100%', height: '100%' }}
+            style={{ width: "100%", height: "100%" }}
           />
         </View>
       </View>
@@ -120,14 +129,14 @@ function HeroArtwork() {
         style={[
           s.glass,
           {
-            display: l.isPhone ? 'flex' : 'none',
-            position: 'absolute',
+            display: l.isPhone ? "flex" : "none",
+            position: "absolute",
             top: 8,
             left: 0,
             width: 240,
             padding: 12,
-            flexDirection: 'row',
-            alignItems: 'center',
+            flexDirection: "row",
+            alignItems: "center",
             gap: 10,
             borderRadius: 22,
           },
@@ -144,8 +153,8 @@ function HeroArtwork() {
         style={[
           s.glass,
           {
-            display: l.isPhone ? 'flex' : 'none',
-            position: 'absolute',
+            display: l.isPhone ? "flex" : "none",
+            position: "absolute",
             bottom: 6,
             right: 0,
             width: 210,
@@ -156,8 +165,21 @@ function HeroArtwork() {
         ]}
       >
         <Text style={[s.text, { fontSize: 15 }]}>Campaign prepared</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
-          {['instagram', 'google', 'shopify'].map((name) => (
+        <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
+          <ResponsiveArt
+            name="premium/story-product"
+            alt="Original sample campaign media"
+            sizes="80px"
+            fit="cover"
+            style={{ width: 48, height: 48, borderRadius: 9 }}
+          />
+          <View style={{ flex: 1 }}>
+            <Text style={s.caption}>Spring edit</Text>
+            <Text style={s.note}>3 drafts to review</Text>
+          </View>
+        </View>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 16 }}>
+          {["instagram", "google", "shopify"].map((name) => (
             <BrandLogo key={name} name={name} size={20} />
           ))}
         </View>
@@ -169,13 +191,13 @@ function HeroArtwork() {
           s.glass,
           tilt,
           {
-            position: 'absolute',
+            position: "absolute",
             top: l.isPhone ? 32 : 90,
             left: l.isPhone ? 0 : -12,
             padding: 16,
             borderRadius: 20,
-            flexDirection: 'row',
-            alignItems: 'center',
+            flexDirection: "row",
+            alignItems: "center",
             gap: 12,
             maxWidth: l.isPhone ? 250 : 300,
           },
@@ -192,7 +214,7 @@ function HeroArtwork() {
         style={[
           s.glass,
           {
-            position: 'absolute',
+            position: "absolute",
             bottom: l.isPhone ? 38 : 80,
             right: 0,
             padding: 20,
@@ -206,8 +228,22 @@ function HeroArtwork() {
           <Text style={s.text}>A launch, in harmony.</Text>
           <Icon name="circle-check" />
         </View>
+        <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+          <ResponsiveArt
+            name="premium/story-product"
+            alt="Original campaign media in an illustrative product preview"
+            sizes="120px"
+            fit="cover"
+            style={{ width: 88, height: 80, borderRadius: 12 }}
+          />
+          <View style={{ flex: 1, gap: 5 }}>
+            <Text style={s.caption}>Spring collection</Text>
+            <Text style={s.note}>Creative prepared</Text>
+            <Text style={s.note}>Review → Approve → Publish</Text>
+          </View>
+        </View>
         <View style={s.row}>
-          {['instagram', 'google', 'shopify'].map((name) => (
+          {["instagram", "google", "shopify"].map((name) => (
             <View
               key={name}
               style={{
@@ -242,7 +278,7 @@ function Hero() {
       <View testID="premium-hero-rebuilt" style={{ gap: 30 }}>
         <View
           testID="premium-hero-composition"
-          style={[s.split, { gap: l.isPhone ? 0 : 22, alignItems: 'center' }]}
+          style={[s.split, { gap: l.isPhone ? 0 : 22, alignItems: "center" }]}
         >
           <View testID="premium-hero-eyebrow" style={s.pill}>
             <Icon name="wand-magic-sparkles" size={14} />
@@ -250,7 +286,7 @@ function Hero() {
           </View>
           <View testID="premium-hero-title">
             <Heading level={1} style={s.display}>
-              Your next{'\n'}big thing.{'\n'}
+              Your next{"\n"}big thing.{"\n"}
               <Text style={{ color: p.accent }}>Already in motion.</Text>
             </Heading>
           </View>
@@ -272,7 +308,7 @@ function Hero() {
                 label="See it in motion"
                 icon="play"
                 size="lg"
-                onPress={() => goToScene('home-workflow', reduced)}
+                onPress={() => goToScene("home-workflow", reduced)}
               />
             </ButtonRow>
           </View>
@@ -292,16 +328,16 @@ function Hero() {
           <View
             style={[
               s.between,
-              { justifyContent: 'center', gap: l.isPhone ? 22 : 45 },
+              { justifyContent: "center", gap: l.isPhone ? 22 : 45 },
             ]}
           >
             {[
-              'instagram',
-              'facebook',
-              'google',
-              'linkedin',
-              'shopify',
-              'stripe',
+              "instagram",
+              "facebook",
+              "google",
+              "linkedin",
+              "shopify",
+              "stripe",
             ].map((name) => (
               <View key={name} style={s.row}>
                 <BrandLogo name={name} size={24} />
@@ -313,7 +349,7 @@ function Hero() {
               </View>
             ))}
           </View>
-          <Text style={[s.note, { textAlign: 'center' }]}>
+          <Text style={[s.note, { textAlign: "center" }]}>
             Work through supported connected platforms. Available actions depend
             on provider permissions.
           </Text>
@@ -324,40 +360,40 @@ function Hero() {
 }
 const CREATIVE = [
   {
-    name: 'Image Studio',
-    title: 'Make the impossible, visible.',
-    body: 'From your brief to a visual world that feels unmistakably yours.',
-    art: 'creative-bloom',
+    name: "Image Studio",
+    title: "Make the impossible, visible.",
+    body: "From your brief to a visual world that feels unmistakably yours.",
+    art: "creative-bloom",
     href: ROUTES.aiStudio,
-    tag: 'IMAGINE WITHOUT LIMITS',
-    kind: 'image',
+    tag: "IMAGINE WITHOUT LIMITS",
+    kind: "image",
   },
   {
-    name: 'Video Studio',
-    title: 'Stop the scroll. Start a story.',
-    body: 'Bring product stories and campaigns into a new dimension.',
-    art: 'video-velocity',
+    name: "Video Studio",
+    title: "Stop the scroll. Start a story.",
+    body: "Bring product stories and campaigns into a new dimension.",
+    art: "video-velocity",
     href: ROUTES.videoStudio,
-    tag: 'MAKE EVERY FRAME COUNT',
-    kind: 'video',
+    tag: "MAKE EVERY FRAME COUNT",
+    kind: "video",
   },
   {
-    name: 'Film Studio',
-    title: 'Your world. Your characters. Your film.',
-    body: 'Shape cinematic stories with scenes, characters and a creative brief.',
-    art: 'film-gateway',
+    name: "Film Studio",
+    title: "Your world. Your characters. Your film.",
+    body: "Shape cinematic stories with scenes, characters and a creative brief.",
+    art: "film-gateway",
     href: ROUTES.videoStudio,
-    tag: 'THINK CINEMATIC',
-    kind: 'film',
+    tag: "THINK CINEMATIC",
+    kind: "film",
   },
   {
-    name: 'Voice Studio',
-    title: 'Give your ideas a voice.',
-    body: 'Voiceover and narration, with permission for the voices you use.',
-    art: '',
+    name: "Voice Studio",
+    title: "Give your ideas a voice.",
+    body: "Voiceover and narration, with permission for the voices you use.",
+    art: "",
     href: ROUTES.videoStudio,
-    tag: 'SOUND LIKE YOURSELF',
-    kind: 'voice',
+    tag: "SOUND LIKE YOURSELF",
+    kind: "voice",
   },
 ];
 /** Editorial snap carousel adapted from Velora CardsCarousel (MIT). Native
@@ -367,7 +403,7 @@ function CreativeCarousel() {
   const reduced = useReducedMotion();
   const scroll = useRef<ScrollView>(null);
   const [index, setIndex] = useState(0);
-  const [motion, setMotion] = useState(false);
+  const [motion, setMotion] = useState(true);
   const width = l.isPhone ? l.width - 48 : l.isTablet ? 450 : 500;
   const move = (direction: number) => {
     const next = Math.max(0, Math.min(CREATIVE.length - 1, index + direction));
@@ -444,102 +480,11 @@ function CreativeCarousel() {
                 {item.title}
               </Heading>
             </View>
-            <View
-              testID={
-                motion && i === index ? 'premium-cinematic-playing' : undefined
-              }
-              style={{
-                height: l.isPhone ? 285 : 340,
-                overflow: 'hidden',
-                position: 'relative',
-              }}
-            >
-              {item.art ? (
-                <ResponsiveArt
-                  name={`premium/${item.art}`}
-                  fit="cover"
-                  alt={`Original AI-generated ${item.name} artwork: ${item.kind === 'image' ? 'a sculptural chrome and blue glass flower' : item.kind === 'video' ? 'a blue sports car in a cinematic violet cityscape' : 'a fictional space explorer at a luminous desert gateway'}`}
-                  style={{ width: '100%', height: '100%' }}
-                />
-              ) : (
-                <View
-                  style={{
-                    height: '100%',
-                    justifyContent: 'center',
-                    padding: 25,
-                    gap: 30,
-                  }}
-                >
-                  <View
-                    style={{
-                      flexDirection: 'row',
-                      gap: 4,
-                      height: 140,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    {Array.from({ length: l.isPhone ? 32 : 44 }, (_, j) => (
-                      <View
-                        key={j}
-                        testID={motion ? 'premium-wave-active' : 'premium-wave'}
-                        style={{
-                          width: 5,
-                          borderRadius: 4,
-                          height:
-                            18 +
-                            Math.abs(Math.sin(j * 0.66) * Math.cos(j * 0.17)) *
-                              110,
-                          backgroundColor: p.buttonInk,
-                          opacity: 0.35 + (j % 3) * 0.25,
-                        }}
-                      />
-                    ))}
-                  </View>
-                  <Text
-                    style={[
-                      s.caption,
-                      { textAlign: 'center', color: p.buttonInk },
-                    ]}
-                  >
-                    Your words. A new dimension.
-                  </Text>
-                </View>
-              )}
-              {item.kind === 'film' && (
-                <View
-                  style={{
-                    position: 'absolute',
-                    bottom: 18,
-                    left: 18,
-                    right: 18,
-                    flexDirection: 'row',
-                    gap: 8,
-                  }}
-                >
-                  {[0, 1, 2].map((n) => (
-                    <View
-                      key={n}
-                      style={{
-                        height: 52,
-                        width: 74,
-                        borderRadius: 10,
-                        overflow: 'hidden',
-                        borderWidth: 1,
-                        borderColor: hexToRgba(p.buttonInk, 0.5),
-                      }}
-                    >
-                      <ResponsiveArt
-                        name="premium/film-gateway"
-                        fit="cover"
-                        alt="Illustrative film storyboard frame"
-                        style={{ width: '100%', height: '100%' }}
-                      />
-                    </View>
-                  ))}
-                </View>
-              )}
-            </View>
+            <CreativeProductPreview
+              kind={item.kind}
+              art={item.art}
+              paused={!motion}
+            />
             <View
               style={{ padding: l.isPhone ? 26 : 34, gap: 18, flexGrow: 1 }}
             >
@@ -547,10 +492,10 @@ function CreativeCarousel() {
                 {item.body}
               </Text>
               <Text style={[s.note, { color: p.buttonInk, opacity: 0.7 }]}>
-                Original AI-generated artwork · Illustrative{' '}
-                {item.kind === 'voice' ? 'waveform' : 'creative preview'}
+                Original AI-generated artwork · Illustrative{" "}
+                {item.kind === "voice" ? "waveform" : "creative preview"}
               </Text>
-              <View style={[s.between, { marginTop: 'auto' }]}>
+              <View style={[s.between, { marginTop: "auto" }]}>
                 <Link
                   href={item.href as never}
                   style={[s.link, { color: p.buttonInk }]}
@@ -563,10 +508,10 @@ function CreativeCarousel() {
                     accessibilityRole="button"
                     accessibilityLabel={
                       motion && index === i
-                        ? 'Pause visual preview'
-                        : item.kind === 'voice'
-                          ? 'Animate waveform'
-                          : 'Animate cinematic still'
+                        ? "Pause visual preview"
+                        : item.kind === "voice"
+                          ? "Animate waveform"
+                          : "Animate cinematic still"
                     }
                     onPress={() => {
                       setIndex(i);
@@ -581,7 +526,7 @@ function CreativeCarousel() {
                     ]}
                   >
                     <Icon
-                      name={motion && index === i ? 'pause' : 'play'}
+                      name={motion && index === i ? "pause" : "play"}
                       color={p.buttonInk}
                     />
                   </Pressable>
@@ -607,8 +552,8 @@ function CreativeCarousel() {
               accessibilityRole="button"
               accessibilityLabel={
                 dir < 0
-                  ? 'Previous creative showcase'
-                  : 'Next creative showcase'
+                  ? "Previous creative showcase"
+                  : "Next creative showcase"
               }
               disabled={dir < 0 ? index === 0 : index >= 3}
               onPress={() => move(dir)}
@@ -617,7 +562,7 @@ function CreativeCarousel() {
                 { opacity: (dir < 0 ? index === 0 : index >= 3) ? 0.4 : 1 },
               ]}
             >
-              <Icon name={dir < 0 ? 'arrow-left' : 'arrow-right'} />
+              <Icon name={dir < 0 ? "arrow-left" : "arrow-right"} />
             </Pressable>
           ))}
         </View>
@@ -625,10 +570,9 @@ function CreativeCarousel() {
     </View>
   );
 }
-const CHANNELS = ['Social', 'Email', 'SMS', 'WhatsApp', 'Ads'];
 function MarketingScene() {
-  const { s, l, t, p } = usePremiumDesign();
-  const [channel, setChannel] = useState('Social');
+  const { s, l, p } = usePremiumDesign();
+  const [channel, setChannel] = useState("Social");
   return (
     <Band
       art="none"
@@ -660,162 +604,19 @@ function MarketingScene() {
         </View>
         <View
           style={{
-            width: l.isStacked ? '100%' : undefined,
-            flexGrow: 1,
-            flexShrink: 1,
-            flexBasis: l.isStacked ? 'auto' : 0,
+            flex: 1,
             minWidth: 0,
-            gap: 20,
+            width: l.isStacked ? "100%" : undefined,
           }}
         >
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-            {CHANNELS.map((name) => (
-              <Pressable
-                tone={name === "Social" ? "turquoise" : name === "Email" ? "lavender" : name === "SMS" ? "champagne" : name === "WhatsApp" ? "emerald" : "coral"}
-                variant="chip"
-                key={name}
-                accessibilityRole="button"
-                aria-pressed={name === channel}
-                onPress={() => setChannel(name)}
-                style={{
-                  paddingHorizontal: 14,
-                  paddingVertical: 12,
-                  minHeight: 44,
-                  borderRadius: 24,
-                  backgroundColor:
-                    name === channel
-                      ? p.buttonInk
-                      : hexToRgba(p.buttonInk, 0.1),
-                }}
-              >
-                <Text
-                  style={[
-                    s.caption,
-                    {
-                      color: name === channel ? p.blue : p.buttonInk,
-                      fontWeight: '700',
-                    },
-                  ]}
-                >
-                  {name}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-          <View
-            key={channel}
-            testID="premium-channel-preview"
-            style={{
-              borderRadius: 32,
-              backgroundColor: t.surfaceRaised,
-              padding: l.isPhone ? 20 : 28,
-              gap: 18,
-              boxShadow: `0 25px 70px ${hexToRgba(p.navy, 0.3)}`,
-              transform: [{ rotate: l.isPhone ? '0deg' : '-2deg' }],
-            }}
-          >
-            <View style={s.between}>
-              <View style={s.row}>
-                <AgentOrb />
-                <View>
-                  <Text style={s.text}>NOVA / STUDIO</Text>
-                  <Text style={s.note}>
-                    {channel} campaign · Sample business
-                  </Text>
-                </View>
-              </View>
-              <Icon name="ellipsis" />
-            </View>
-            {channel === 'Social' || channel === 'Ads' ? (
-              <>
-                <View
-                  style={{
-                    height: l.isPhone ? 260 : 340,
-                    borderRadius: 20,
-                    overflow: 'hidden',
-                  }}
-                >
-                  <ResponsiveArt
-                    name="premium/creative-bloom"
-                    fit="cover"
-                    alt="Sample marketing campaign featuring an original glass and chrome flower"
-                    style={{ width: '100%', height: '100%' }}
-                  />
-                </View>
-                <View style={s.row}>
-                  <Icon name="heart" />
-                  <Icon name="comment" />
-                  <Icon name="paper-plane" />
-                </View>
-                <Text style={s.text}>Something extraordinary is blooming.</Text>
-                <Text style={s.small}>
-                  A fresh perspective. A new collection. A little more
-                  possibility.
-                </Text>
-              </>
-            ) : channel === 'Email' ? (
-              <>
-                <Text style={s.note}>TO · SAMPLE CONSENTED AUDIENCE</Text>
-                <Text style={[s.h3, { fontSize: 32 }]}>
-                  A new season.{`\n`}A fresh perspective.
-                </Text>
-                <ResponsiveArt
-                  name="premium/creative-bloom"
-                  fit="cover"
-                  alt="Original campaign creative in a sample email"
-                  style={{ height: 220, width: '100%', borderRadius: 16 }}
-                />
-                <View
-                  style={{
-                    padding: 16,
-                    borderRadius: 40,
-                    backgroundColor: p.blue,
-                    alignItems: 'center',
-                  }}
-                >
-                  <Text style={[s.text, s.light]}>Discover the collection</Text>
-                </View>
-              </>
-            ) : (
-              <View style={{ gap: 20, paddingVertical: 35 }}>
-                <View
-                  style={{
-                    alignSelf: 'flex-start',
-                    padding: 20,
-                    borderRadius: 24,
-                    borderBottomLeftRadius: 4,
-                    backgroundColor: p.soft,
-                    maxWidth: '95%',
-                  }}
-                >
-                  <Text style={s.small}>
-                    NOVA / STUDIO: A fresh perspective is here. Explore our
-                    spring collection. Reply STOP to opt out.
-                  </Text>
-                </View>
-                <Text style={s.note}>
-                  {channel} illustrative draft · Consent and opt-out checks
-                  required.
-                </Text>
-              </View>
-            )}
-            <View
-              style={[
-                s.between,
-                { borderTopWidth: 1, borderColor: p.line, paddingTop: 14 },
-              ]}
-            >
-              <Text style={s.note}>Prepared for review · Demonstration</Text>
-              <Icon name="circle-check" />
-            </View>
-          </View>
+          <CampaignProductScene channel={channel} onChannel={setChannel} />
         </View>
       </View>
     </Band>
   );
 }
 function PhoneScene() {
-  const { s, l, t, p } = usePremiumDesign();
+  const { s, l } = usePremiumDesign();
   const reduced = useReducedMotion();
   const [stage, setStage] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -827,12 +628,6 @@ function PhoneScene() {
     );
     return () => clearTimeout(id);
   }, [playing, reduced, stage]);
-  const states = [
-    'Ready for a new conversation',
-    'Incoming sample call',
-    'A warmer first hello',
-    'The next step, captured',
-  ];
   return (
     <View testID="premium-editorial-section" style={s.section}>
       <View
@@ -853,14 +648,14 @@ function PhoneScene() {
             <PrimaryButton
               label={
                 stage === 0
-                  ? 'Start call demo'
+                  ? "Start call demo"
                   : stage === 3
-                    ? 'Replay call demo'
+                    ? "Replay call demo"
                     : reduced
-                      ? 'Next call stage'
+                      ? "Next call stage"
                       : playing
-                        ? 'Pause call demo'
-                        : 'Resume call demo'
+                        ? "Pause call demo"
+                        : "Resume call demo"
               }
               icon="phone"
               onPress={() => {
@@ -879,148 +674,12 @@ function PhoneScene() {
         </View>
         <View
           style={{
-            width: l.isStacked ? '100%' : undefined,
-            flexGrow: 1,
-            flexShrink: 1,
-            flexBasis: l.isStacked ? 'auto' : 0,
-            height: l.isPhone ? 580 : 650,
-            alignItems: 'center',
-            justifyContent: 'center',
-            position: 'relative',
+            flex: 1,
+            minWidth: 0,
+            width: l.isStacked ? "100%" : undefined,
           }}
         >
-          <View
-            testID="premium-phone-halo"
-            style={{
-              position: 'absolute',
-              width: l.isPhone ? 310 : 460,
-              height: l.isPhone ? 310 : 460,
-              borderRadius: 230,
-              backgroundColor: p.soft,
-              borderWidth: 1,
-              borderColor: p.line,
-            }}
-          />
-          <View
-            testID="premium-phone-device"
-            style={{
-              width: l.isPhone ? 270 : 310,
-              borderRadius: 48,
-              borderWidth: 6,
-              borderColor: hexToRgba(t.text, 0.13),
-              backgroundColor: p.navy,
-              padding: 24,
-              gap: 26,
-              alignItems: 'center',
-              boxShadow: `22px 30px 70px ${p.shadow}`,
-              transform: [{ rotate: l.isPhone ? '-4deg' : '-8deg' }],
-            }}
-          >
-            <View
-              style={{
-                width: 90,
-                height: 7,
-                borderRadius: 5,
-                backgroundColor: hexToRgba(p.buttonInk, 0.25),
-                marginBottom: 14,
-              }}
-            />
-            <Text style={[s.note, s.light]}>FLOWAGENT · DEMONSTRATION</Text>
-            <AgentOrb large />
-            <Text
-              role="status"
-              style={[
-                s.h3,
-                {
-                  color: p.buttonInk,
-                  fontSize: 27,
-                  lineHeight: 34,
-                  textAlign: 'center',
-                },
-              ]}
-            >
-              {states[stage]}
-            </Text>
-            <Text
-              style={[
-                s.note,
-                { color: p.buttonInk, opacity: 0.65, textAlign: 'center' },
-              ]}
-            >
-              NOVA / STUDIO{`\n`}
-              {stage === 2
-                ? '“Hi, how can I help you today?”'
-                : stage === 3
-                  ? 'Sample summary ready for review'
-                  : 'Your business. Your voice.'}
-            </Text>
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 5,
-                height: 70,
-              }}
-            >
-              {Array.from({ length: 22 }, (_, i) => (
-                <View
-                  key={i}
-                  testID={
-                    playing && stage === 2
-                      ? 'premium-wave-active'
-                      : 'premium-wave'
-                  }
-                  style={{
-                    width: 4,
-                    height: 10 + Math.abs(Math.sin(i * 1.3)) * 42,
-                    borderRadius: 4,
-                    backgroundColor: i % 3 ? p.buttonInk : p.amber,
-                    opacity: 0.65,
-                  }}
-                />
-              ))}
-            </View>
-            <View
-              style={{
-                width: 64,
-                height: 64,
-                borderRadius: 32,
-                backgroundColor: p.blue,
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginBottom: 12,
-              }}
-            >
-              <Icon
-                name={stage === 3 ? 'check' : 'phone'}
-                color={p.buttonInk}
-                size={26}
-              />
-            </View>
-          </View>
-          <View
-            style={[
-              s.glass,
-              {
-                position: 'absolute',
-                bottom: 10,
-                right: l.isPhone ? 0 : 10,
-                width: l.isPhone ? 230 : 290,
-                padding: 20,
-                gap: 8,
-              },
-            ]}
-          >
-            <View style={s.row}>
-              <Icon name="file-lines" />
-              <Text style={s.text}>A conversation, connected.</Text>
-            </View>
-            <Text style={s.caption}>
-              {stage === 3
-                ? 'Sample summary: a customer asked about the spring collection. Follow-up is ready to review.'
-                : 'Calls, summaries and follow-ups in one workspace.'}
-            </Text>
-          </View>
+          <PhoneProductScene stage={stage} playing={playing} />
         </View>
       </View>
     </View>
@@ -1032,7 +691,7 @@ function AutomationScene() {
     <Band
       art="none"
       style={{
-        backgroundColor: t.ground === 'dark' ? t.surface : p.lavender,
+        backgroundColor: t.ground === "dark" ? t.surface : p.lavender,
         paddingVertical: 0,
       }}
     >
@@ -1057,20 +716,13 @@ function AutomationScene() {
             </SceneLink>
           </View>
           <View
-            testID="premium-floating-art"
             style={{
-              width: l.isStacked ? '100%' : undefined,
-              flexGrow: 1,
-              flexShrink: 1,
-              flexBasis: l.isStacked ? 'auto' : 0,
-              height: l.isPhone ? 340 : 540,
+              flex: 1,
+              minWidth: 0,
+              width: l.isStacked ? "100%" : undefined,
             }}
           >
-            <ResponsiveArt
-              name="premium/automation-orbit"
-              alt="Original 3D automation sculpture with floating glass objects connected to a central intelligence sphere"
-              style={{ width: '100%', height: '100%' }}
-            />
+            <OrchestrationProductScene />
           </View>
         </View>
       </View>
@@ -1080,15 +732,15 @@ function AutomationScene() {
 }
 function CommerceScene() {
   const { s, l, p } = usePremiumDesign();
-  const [active, setActive] = useState('FlowShop');
+  const [active, setActive] = useState("FlowShop");
   const copy =
-    active === 'FlowShop'
-      ? 'Your products. Your storefront. A business that’s open to possibility.'
-      : active === 'Websites & SEO'
-        ? 'Build a home for your business and manage your presence on the web.'
-        : active === 'ListSmartly'
-          ? 'Review local listings and visibility using recorded sources.'
-          : 'Bring leads, customer context and your next business decisions into view.';
+    active === "FlowShop"
+      ? "Your products. Your storefront. A business that’s open to possibility."
+      : active === "Websites & SEO"
+        ? "Build a home for your business and manage your presence on the web."
+        : active === "ListSmartly"
+          ? "Review local listings and visibility using recorded sources."
+          : "Bring leads, customer context and your next business decisions into view.";
   return (
     <View testID="premium-editorial-section" style={s.section}>
       <View testID="premium-scene-split" style={s.split}>
@@ -1103,10 +755,10 @@ function CommerceScene() {
           </Text>
           <View style={{ gap: 0 }}>
             {[
-              ['FlowShop', ROUTES.flowshop],
-              ['Websites & SEO', ROUTES.websiteBuilder],
-              ['ListSmartly', ROUTES.listsmartly],
-              ['Leads & customers', ROUTES.product],
+              ["FlowShop", ROUTES.flowshop],
+              ["Websites & SEO", ROUTES.websiteBuilder],
+              ["ListSmartly", ROUTES.listsmartly],
+              ["Leads & customers", ROUTES.product],
             ].map(([name, href]) => (
               <View
                 key={name}
@@ -1126,7 +778,7 @@ function CommerceScene() {
                   <Text style={[s.h3, { fontSize: l.isPhone ? 26 : 30 }]}>
                     {name}
                   </Text>
-                  <Icon name={active === name ? 'minus' : 'plus'} />
+                  <Icon name={active === name ? "minus" : "plus"} />
                 </Pressable>
                 {active === name && (
                   <View>
@@ -1139,43 +791,13 @@ function CommerceScene() {
           </View>
         </View>
         <View
-          testID="premium-commerce-scene"
           style={{
-            flexGrow: 1,
-            flexShrink: 1,
-            flexBasis: l.isStacked ? 'auto' : 0,
-            width: l.isStacked ? '100%' : undefined,
-            height: l.isPhone ? 430 : 650,
-            position: 'relative',
+            flex: 1,
+            minWidth: 0,
+            width: l.isStacked ? "100%" : undefined,
           }}
         >
-          <View
-            testID="premium-floating-art"
-            style={{ position: 'absolute', inset: 0 } as ViewStyle}
-          >
-            <ResponsiveArt
-              name="premium/commerce-glass"
-              alt="Original premium glass shopping bag sculpture with chrome handles, a blue cube and amber sphere"
-              style={{ width: '100%', height: '100%' }}
-            />
-          </View>
-          <View
-            style={[
-              s.glass,
-              {
-                position: 'absolute',
-                bottom: 18,
-                left: 0,
-                right: l.isPhone ? 30 : 75,
-                padding: 22,
-                gap: 10,
-              },
-            ]}
-          >
-            <Text style={s.label}>YOUR NEXT CHAPTER</Text>
-            <Text style={s.h3}>{active}</Text>
-            <Text style={s.caption}>One connected business experience.</Text>
-          </View>
+          <CommerceProductScene active={active} />
         </View>
       </View>
     </View>
@@ -1192,12 +814,12 @@ function BusinessScene() {
       }}
     >
       <View style={{ gap: 35, paddingHorizontal: l.isPhone ? 8 : 34 }}>
-        <Reveal style={{ gap: 22, alignItems: 'center' }}>
+        <Reveal style={{ gap: 22, alignItems: "center" }}>
           <Text style={s.label}>A CLEARER PICTURE. A SMARTER NEXT MOVE.</Text>
-          <Heading level={2} style={[s.h2, { textAlign: 'center' }]}>
+          <Heading level={2} style={[s.h2, { textAlign: "center" }]}>
             See the big picture.{`\n`}Move with confidence.
           </Heading>
-          <Text style={[s.body, { textAlign: 'center' }]}>
+          <Text style={[s.body, { textAlign: "center" }]}>
             Business analytics, connected activity and FlowAgent insights — so
             your next decision starts with context.
           </Text>
@@ -1205,17 +827,17 @@ function BusinessScene() {
         <Dashboard />
         <View
           style={{
-            flexDirection: 'row',
-            justifyContent: 'center',
+            flexDirection: "row",
+            justifyContent: "center",
             gap: 24,
-            flexWrap: 'wrap',
+            flexWrap: "wrap",
           }}
         >
           <SceneLink href={ROUTES.analytics}>Business Analytics</SceneLink>
           <SceneLink href={ROUTES.aiStudio}>Media Library</SceneLink>
           <SceneLink href={ROUTES.flowLearner}>FlowLearner</SceneLink>
         </View>
-        <Text style={[s.note, { textAlign: 'center' }]}>
+        <Text style={[s.note, { textAlign: "center" }]}>
           Interactive demonstration · All figures are sample data.
         </Text>
       </View>
@@ -1227,14 +849,14 @@ function PremiumPricing() {
   const [annual, setAnnual] = useState(false);
   return (
     <View testID="premium-editorial-section" style={s.section}>
-      <Reveal style={{ gap: 22, alignItems: 'center' }}>
+      <Reveal style={{ gap: 22, alignItems: "center" }}>
         <Text style={s.label}>A PLAN FOR YOUR NEXT CHAPTER</Text>
-        <Heading level={2} style={[s.h2, { textAlign: 'center' }]}>
+        <Heading level={2} style={[s.h2, { textAlign: "center" }]}>
           Start with possibility.{`\n`}Grow at your pace.
         </Heading>
         <View
           style={{
-            flexDirection: 'row',
+            flexDirection: "row",
             borderWidth: 1,
             borderColor: p.line,
             borderRadius: 40,
@@ -1252,7 +874,7 @@ function PremiumPricing() {
                 minHeight: 48,
                 paddingHorizontal: 24,
                 borderRadius: 30,
-                justifyContent: 'center',
+                justifyContent: "center",
                 backgroundColor: annual === value ? p.blue : undefined,
               }}
             >
@@ -1262,7 +884,7 @@ function PremiumPricing() {
                   { color: annual === value ? p.buttonInk : t.text },
                 ]}
               >
-                {value ? 'Yearly' : 'Monthly'}
+                {value ? "Yearly" : "Monthly"}
               </Text>
             </Pressable>
           ))}
@@ -1270,7 +892,7 @@ function PremiumPricing() {
       </Reveal>
       <View
         testID="premium-pricing-row"
-        style={{ flexDirection: l.isCompact ? 'column' : 'row', gap: 24 }}
+        style={{ flexDirection: l.isCompact ? "column" : "row", gap: 24 }}
       >
         {PUBLIC_BILLING_PLANS.map((plan) => (
           <View
@@ -1283,7 +905,7 @@ function PremiumPricing() {
                 borderRadius: 32,
                 flexGrow: 1,
                 flexShrink: 1,
-                flexBasis: l.isCompact ? 'auto' : 0,
+                flexBasis: l.isCompact ? "auto" : 0,
                 minWidth: 0,
                 gap: 22,
                 borderColor: plan.featured ? p.accent : p.line,
@@ -1302,7 +924,7 @@ function PremiumPricing() {
             </Heading>
             <Text style={s.small}>{plan.blurb}</Text>
             <View
-              style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}
+              style={{ flexDirection: "row", alignItems: "baseline", gap: 6 }}
             >
               <Text
                 testID={`premium-price-${plan.id}`}
@@ -1312,16 +934,16 @@ function PremiumPricing() {
                 ]}
               >
                 {plan.price === 0
-                  ? '$0'
+                  ? "$0"
                   : `$${annual ? plan.yearlyPrice : plan.price}`}
               </Text>
-              <Text style={s.caption}>/{annual ? 'year' : 'month'}</Text>
+              <Text style={s.caption}>/{annual ? "year" : "month"}</Text>
             </View>
             <Text style={[s.text, { color: p.accent }]}>{plan.credits}</Text>
             <View style={{ gap: 14, flexGrow: 1 }}>
               {plan.features.map((feature) => (
                 <View
-                  style={[s.row, { alignItems: 'flex-start' }]}
+                  style={[s.row, { alignItems: "flex-start" }]}
                   key={feature}
                 >
                   <Icon name="check" size={15} />
@@ -1359,13 +981,13 @@ function Closing({ onAsk }: { onAsk: () => void }) {
             borderRadius: 38,
             padding: l.isPhone ? 32 : 70,
             gap: 30,
-            overflow: 'hidden',
+            overflow: "hidden",
           }}
         >
           <View
             testID="premium-closing-glow"
             pointerEvents="none"
-            style={{ position: 'absolute', inset: 0 } as ViewStyle}
+            style={{ position: "absolute", inset: 0 } as ViewStyle}
           />
           <Text style={[s.label, s.light]}>YOUR AMBITION HAS COMPANY.</Text>
           <Heading level={2} style={[s.h2, s.light]}>

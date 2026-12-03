@@ -663,6 +663,30 @@ export function PremiumMotionStyles({
     ${scope} [data-testid="os-banner-copy"] { gap:6px !important; }
     @media (max-width:767px) { ${scope} [data-testid="os-toolbar-controls"] { width:100%; justify-content:space-between; } ${scope} [data-testid="os-demo-status"] { flex:1; justify-content:flex-end; } ${scope} [data-testid="premium-agent-insight"] { gap:6px; padding:18px 16px 22px; } }
 
+    /* Layered Home product stories. All ambient motion starts in view and shares pause/reduced-motion authority. */
+    ${scope} [data-story-active] { isolation:isolate; }
+    ${scope} [data-story-active]::before { content:''; position:absolute; inset:8% -2% 12%; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 25% 45%,${hexToRgba(p.signals.turquoise,.12)},transparent 62%),radial-gradient(ellipse at 80% 70%,${hexToRgba(p.signals.lavender,.13)},transparent 65%); }
+    ${scope} [data-story-active="true"] :is([data-testid="story-campaign-plan"],[data-testid="story-template-back"],[data-testid="story-call-workspace"]) { animation:story-layer-drift 12s ease-in-out infinite alternate; }
+    ${scope} [data-story-active="true"] :is([data-testid="story-campaign-schedule"],[data-testid="story-call-followup"],[data-testid="story-call-transcript"],[data-testid="story-studio-review"]) { animation:story-support-drift 10s ease-in-out infinite alternate; }
+    ${scope} [data-story-active="true"] [data-testid="story-prompt-typing"] { animation:story-type 10s steps(36,end) infinite; }
+    ${scope} [data-story-active="true"] [data-testid="story-audio-bar"] { animation:story-audio 1.4s ease-in-out infinite alternate; transform-origin:center; }
+    ${scope} [data-testid="story-audio-bar"]:nth-child(3n) { animation-delay:-.6s; animation-duration:1.1s; }
+    ${scope} [data-testid="story-audio-bar"]:nth-child(4n) { animation-delay:-.9s; animation-duration:1.7s; }
+    ${scope} [data-story-active="true"] [data-testid="story-orchestration-orb"] { animation:story-orbit 12s ease-in-out infinite; }
+    ${scope} [data-story-active="true"] [data-testid="story-connection-path"] { stroke-dasharray:8 12; animation:story-path 3s linear infinite; }
+    ${scope} [data-story-active="true"] [data-testid="story-studio-scan"] { animation:story-scan 8s ease-in-out infinite; }
+    ${scope} [data-story-active="true"] [data-testid="story-call-indicator"] { animation:story-indicator 2.6s ease-in-out infinite; }
+    ${scope} [data-story-paused="true"] *, ${scope} [data-story-paused="true"] *::before { animation-play-state:paused !important; }
+    @keyframes story-layer-drift { from { translate:0 0; } to { translate:0 -6px; } }
+    @keyframes story-support-drift { from { translate:0 0; } to { translate:3px -4px; } }
+    @keyframes story-type { 0%,8% { clip-path:inset(0 100% 0 0); } 44%,88% { clip-path:inset(0 0 0 0); } 100% { clip-path:inset(0 100% 0 0); } }
+    @keyframes story-audio { from { transform:scaleY(.45); } to { transform:scaleY(1); } }
+    @keyframes story-orbit { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-7px) rotate(2deg); } }
+    @keyframes story-path { to { stroke-dashoffset:-20; } }
+    @keyframes story-scan { 0%,100% { left:4%; opacity:0; } 15%,85% { opacity:.6; } 50% { left:96%; } }
+    @keyframes story-indicator { 0%,100% { opacity:.45; } 50% { opacity:1; } }
+    @media (hover:hover) { ${scope} :is([data-testid="story-site-browser"],[data-testid="premium-channel-preview"]) { transition:translate .35s ease,box-shadow .35s ease; } ${scope} :is([data-testid="story-site-browser"],[data-testid="premium-channel-preview"]):hover { translate:0 -3px; } }
+
     /* Paint the critical text/image before decorative motion begins. */
     ${scope} [data-testid="premium-hero-stage"] [data-testid="premium-floating-art"] { animation-delay:3s; }
     @keyframes fs-menu-in { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
