@@ -1,3 +1,5 @@
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
+import { SolutionPageExperience } from "@/components/public/solution-page-scenes";
 import { PublicControl as Pressable } from '@/components/public/ui';
 import { Link } from 'expo-router';
 import { StyleSheet, Text, View, type ImageStyle } from 'react-native';
@@ -11,7 +13,7 @@ import { accentText } from '@/theme/tokens';
 import { useLayout } from '@/theme/use-responsive';
 import { useTokens } from '@/theme/v5-theme-provider';
 
-export default function AgentMarketplacePage() {
+function ClassicAgentMarketplacePage() {
   const t = useTokens();
   const layout = useLayout();
   const type = useTypeScale();
@@ -77,3 +79,8 @@ const styles = StyleSheet.create({
   },
   linkText: { fontWeight: '700' },
 });
+
+export default function PremiumAgentMarketplacePage() {
+  const premium = usePremiumPublicPresentation();
+  return premium ? <SolutionPageExperience page="marketplace" content={{  }} /> : <ClassicAgentMarketplacePage />;
+}

@@ -1,3 +1,4 @@
+import { SolutionPageExperience } from "@/components/public/solution-page-scenes";
 import { PublicControl as Pressable } from '@/components/public/ui';
 import { PublicPhonePreview } from "@/components/public/public-page-scenes";
 import { usePremiumPublicPresentation } from "@/lib/public-presentation";
@@ -479,7 +480,7 @@ function FlowColumn({
 /* page                                                                */
 /* ------------------------------------------------------------------ */
 
-export default function CallAgentPage() {
+function ClassicCallAgentPage() {
 const premium = usePremiumPublicPresentation();
 
   const t = useTokens();
@@ -2128,4 +2129,9 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     priceFactValue: { ...type.caption, color: t.text, fontWeight: '800', flexGrow: 0, flexShrink: 0 },
     priceButton: { marginTop: 10 },
   });
+}
+
+export default function PremiumCallAgentPage() {
+  const premium = usePremiumPublicPresentation();
+  return premium ? <SolutionPageExperience page="phone" content={{ features: ROLES }} /> : <ClassicCallAgentPage />;
 }

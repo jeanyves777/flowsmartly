@@ -1,3 +1,5 @@
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
+import { SolutionPageExperience } from "@/components/public/solution-page-scenes";
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -550,7 +552,7 @@ function HealthCount({
 /* page                                                                */
 /* ------------------------------------------------------------------ */
 
-export default function ListSmartlyPage() {
+function ClassicListSmartlyPage() {
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -2391,4 +2393,9 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     doButtonFull: { width: '100%' },
     doButtonText: { ...type.caption, color: accentText(t.brand, t), fontWeight: '800' },
   });
+}
+
+export default function PremiumListSmartlyPage() {
+  const premium = usePremiumPublicPresentation();
+  return premium ? <SolutionPageExperience page="local" content={{ features: CHECK_FINDS.map(item => ({ title: item.label, body: item.note, icon: item.icon })) }} /> : <ClassicListSmartlyPage />;
 }

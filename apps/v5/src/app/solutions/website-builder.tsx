@@ -1,3 +1,4 @@
+import { SolutionPageExperience } from "@/components/public/solution-page-scenes";
 import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
 import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
@@ -231,7 +232,7 @@ const FAQ: { q: string; a: string }[] = [
 /* page                                                                */
 /* ------------------------------------------------------------------ */
 
-export default function WebsiteBuilderPage() {
+function ClassicWebsiteBuilderPage() {
 const premium = usePremiumPublicPresentation();
 
   const t = useTokens();
@@ -989,4 +990,9 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     faqA: { ...type.caption, color: t.textMuted },
 
   });
+}
+
+export default function PremiumWebsiteBuilderPage() {
+  const premium = usePremiumPublicPresentation();
+  return premium ? <SolutionPageExperience page="website" content={{ steps: STEPS, faq: FAQ.map(item => ({ question: item.q, answer: item.a })) }} /> : <ClassicWebsiteBuilderPage />;
 }

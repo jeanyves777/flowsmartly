@@ -1,3 +1,4 @@
+import { SolutionPageExperience } from "@/components/public/solution-page-scenes";
 import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
 import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import { PublicControl as Pressable } from '@/components/public/ui';
@@ -459,4 +460,9 @@ function createStyles(t: ThemeTokens, l: Layout) {
   });
 }
 
-export default VideoStudioPage;
+
+
+export default function PremiumVideoStudioPage() {
+  const premium = usePremiumPublicPresentation();
+  return premium ? <SolutionPageExperience page="video" content={{ steps: WORKFLOW, previews: PREVIEWS }} /> : <VideoStudioPage />;
+}
