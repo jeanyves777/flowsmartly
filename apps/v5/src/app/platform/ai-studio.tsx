@@ -1,3 +1,4 @@
+import { PlatformNarrative, StudioTemplateShelf } from '@/components/public/platform-page-scenes';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
 import { usePremiumPublicPresentation } from "@/lib/public-presentation";
@@ -574,6 +575,8 @@ return (
           { name: 'AI Studio', path: ROUTES.aiStudio },
         ]),
       ]}>
+      {premium ? (<PlatformNarrative kind="creative" facts={[...FORMATS, ...COLLAB]}><StudioTemplateShelf templates={TEMPLATES} /></PlatformNarrative>) : (<>
+
       {/* ------------------------------------------------ hero */}
       <Reveal style={[open, asideBand]} distance={22}>
         {/* These product heroes all run copy-left, mockup-right, and the copy
@@ -1150,6 +1153,8 @@ return (
           </View>
         </View>
       </OpenSection>
+
+      </>)}
     </PageShell>
   );
 }

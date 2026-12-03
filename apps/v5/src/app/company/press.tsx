@@ -1,3 +1,4 @@
+import { CompanyPageScene } from '@/components/public/company-page-scenes';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
@@ -84,7 +85,7 @@ const ASSETS: Asset[] = [
     name: 'Logo pack',
     body: 'SVG, PNG and EPS in colour, mono and reversed.',
     kind: 'ZIP',
-    size: '18 MB',
+    size: 'On request',
     icon: 'shapes',
     tone: 'brand',
   },
@@ -92,7 +93,7 @@ const ASSETS: Asset[] = [
     name: 'Product screenshots',
     body: 'High-resolution captures of every core surface.',
     kind: 'ZIP',
-    size: '64 MB',
+    size: 'On request',
     icon: 'image',
     tone: 'violet',
   },
@@ -100,7 +101,7 @@ const ASSETS: Asset[] = [
     name: 'Executive headshots',
     body: 'Print-ready portraits of the leadership team.',
     kind: 'ZIP',
-    size: '42 MB',
+    size: 'On request',
     icon: 'user-tie',
     tone: 'orange',
   },
@@ -108,7 +109,7 @@ const ASSETS: Asset[] = [
     name: 'Brand guidelines',
     body: 'Colour, type, spacing and voice in one document.',
     kind: 'PDF',
-    size: '6 MB',
+    size: 'On request',
     icon: 'book-open',
     tone: 'green',
   },
@@ -219,7 +220,7 @@ function Hero() {
         </Text>
         <ButtonRow>
           <PrimaryButton
-            label="Download brand kit"
+            label="Request brand assets"
             size="lg"
             icon="download"
             full={l.isPhone}
@@ -236,6 +237,7 @@ function Hero() {
           />
         </ButtonRow>
       </Reveal>
+      <View style={{flexGrow: 1, flexShrink: 1, flexBasis: l.isStacked ? 'auto' : 0, minWidth: 0, width: l.isStacked ? '100%' : undefined}}><CompanyPageScene kind="press" /></View>
     </OpenSection>
   );
 }
@@ -300,11 +302,10 @@ function BrandAssets() {
             <View style={styles.assetCardBody}>
               <Text style={styles.assetCardTitle}>The complete brand kit</Text>
               <Text style={styles.cardBody}>
-                Logos, product screenshots, headshots and the guidelines in a single archive, updated
-                whenever the brand changes.
+                Request original logos, product screenshots, available headshots and current brand guidance from the press team.
               </Text>
               <PrimaryButton
-                label="Download brand kit"
+                label="Request brand assets"
                 icon="download"
                 full
                 trackId="press.assets.download-brand-kit"
@@ -550,8 +551,8 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
 
   const sheet = StyleSheet.create({
     /* hero --------------------------------------------------------- */
-    heroSection: { paddingTop: l.isPhone ? 26 : 40 },
-    heroCopy: { gap: 16, maxWidth: 780 },
+    heroSection: { paddingTop: l.isPhone ? 26 : 40, flexDirection: stacked ? 'column' : 'row', alignItems: 'center', gap: 36 },
+    heroCopy: { flexGrow: 1, flexShrink: 1, flexBasis: stacked ? 'auto' : 0, minWidth: 0, gap: 16, maxWidth: 780 },
     heroTitle: type.display,
     heroBody: { ...type.body, maxWidth: 620 },
 

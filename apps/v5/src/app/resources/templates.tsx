@@ -1,3 +1,4 @@
+import { EditorialHeroLayout, EditorialProductScene } from '@/components/public/editorial-page-scenes';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
@@ -15,7 +16,6 @@ import {
   SecondaryButton,
   Band,
   OpenSection,
-  SectionAside,
   SectionLabel,
   useTypeScale,
   type TypeScale,
@@ -318,7 +318,8 @@ function Hero() {
   const openApp = useOpenApp();
 
   return (
-    <OpenSection style={styles.heroSection}>
+    <OpenSection>
+      <EditorialHeroLayout visual={<EditorialProductScene kind="templates" />}>
       <Reveal style={styles.heroCopy} distance={16}>
         <SectionLabel>TEMPLATES</SectionLabel>
         <Heading level={1} style={styles.heroTitle}>
@@ -327,7 +328,7 @@ function Hero() {
         {/* Two lines in the 600px desktop column, three at 362px. The clamp is
             a bound on future copy, not a cut to this sentence: a lede that grew
             past four phone lines would push the CTA off the first screen. */}
-        <Text style={styles.heroBody} numberOfLines={l.isPhone ? 4 : undefined}>
+        <Text style={styles.heroBody}>
           Ready-made campaigns, journeys, lessons, and store layouts you can use as-is or make your own.
         </Text>
         <View style={styles.heroButtons}>
@@ -350,14 +351,7 @@ function Hero() {
         </View>
       </Reveal>
 
-      <Reveal style={styles.heroPanel} distance={18} delay={90}>
-        <Media
-          name="editorial/template-library"
-          alt="A library of FlowSmartly campaign and lesson templates"
-          style={styles.heroImage}
-          radius={18}
-        />
-      </Reveal>
+      </EditorialHeroLayout>
     </OpenSection>
   );
 }
@@ -374,25 +368,24 @@ function Library() {
     [filter],
   );
 
-  const base = l.isPhone ? 1 : l.isTablet ? 2 : l.isDesktop ? 4 : 3;
+  const base = l.isPhone ? 1 : 2;
   const columns = fitColumns(visible.length, base);
 
   return (
-    <Band tone="surface" art={{ variant: 'docs', color: t.brand, side: 'right' }} aside={{ variant: 'docs', color: t.violet, side: 'right', at: 'top', height: 200 }}>
+    <Band tone="surface" art="none">
       <SectionHead
         title="The template library"
         body="Pick the channel you are working on today. Every template arrives complete — copy, timing, audience and all."
       />
 
-      <View style={styles.chipRow} accessibilityRole="tablist">
+      <View style={styles.chipRow}>
         {FILTERS.map((item) => {
           const active = item === filter;
           return (
             <Pressable
               key={item}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: active }}
-              aria-selected={active}
+              accessibilityRole="button"
+              aria-pressed={active}
               accessibilityLabel={`Show ${item} templates`}
               onPress={() => setFilter(item)}
               style={[styles.filterChip, active ? styles.filterChipActive : null]}>
@@ -460,7 +453,7 @@ function Bundles() {
   const columns = l.isCompact ? 1 : 3;
 
   return (
-    <Band tone="violet" art={{ variant: 'palette', color: t.violet, side: 'left' }}>
+    <Band tone="violet" art="none">
       <SectionHead
         label="POPULAR BUNDLES"
         title="Whole plays, not single assets."
@@ -757,8 +750,8 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       ...(elevation(t, 1) as ViewStyle),
     },
     templateBody: {
-      padding: l.isPhone ? 15 : 17,
-      gap: 9,
+      padding: l.isPhone ? 20 : 26,
+      gap: 14,
       flexGrow: 1,
       flexShrink: 1,
       flexBasis: 'auto',

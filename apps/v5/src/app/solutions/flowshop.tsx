@@ -1,3 +1,4 @@
+import { SolutionPageExperience } from "@/components/public/solution-page-scenes";
 import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
 import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
@@ -467,7 +468,7 @@ function DashStat({
 /* page                                                                */
 /* ------------------------------------------------------------------ */
 
-export default function FlowShopPage() {
+function ClassicFlowShopPage() {
 const premium = usePremiumPublicPresentation();
 
   const t = useTokens();
@@ -2499,4 +2500,9 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     },
     closingText: { ...type.bodySm, color: t.text, fontWeight: '600', flexShrink: 1, minWidth: 0 },
   });
+}
+
+export default function PremiumFlowShopPage() {
+  const premium = usePremiumPublicPresentation();
+  return premium ? <SolutionPageExperience page="shop" content={{ features: DATA_TICKS.map(item => ({ title: item.label, body: item.note, icon: item.icon })) }} /> : <ClassicFlowShopPage />;
 }

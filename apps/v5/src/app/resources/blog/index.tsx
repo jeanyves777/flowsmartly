@@ -1,3 +1,4 @@
+import { EditorialHeroLayout, EditorialProductScene } from '@/components/public/editorial-page-scenes';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
@@ -116,7 +117,8 @@ function Hero({ topic, onTopic }: { topic: string; onTopic: (next: string) => vo
   const styles = useStyles();
 
   return (
-    <OpenSection style={styles.hero}>
+    <OpenSection>
+      <EditorialHeroLayout visual={<EditorialProductScene kind="blog" />}>
       <Reveal style={styles.heroCopy} distance={16}>
         <SectionLabel>BLOG</SectionLabel>
         <Heading level={1} style={styles.heroTitle}>
@@ -127,17 +129,17 @@ function Hero({ topic, onTopic }: { topic: string; onTopic: (next: string) => vo
           that came out of fixing them. Written by the people doing the work.
         </Text>
       </Reveal>
+      </EditorialHeroLayout>
 
       {TOPICS.length > 2 ? (
-        <View style={styles.chipRow} accessibilityRole="tablist">
+        <View style={styles.chipRow}>
           {TOPICS.map((item) => {
             const active = item === topic;
             return (
               <Pressable
                 key={item}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: active }}
-                aria-selected={active}
+                accessibilityRole="button"
+                aria-pressed={active}
                 accessibilityLabel={`Show ${item}`}
                 onPress={() => onTopic(item)}
                 style={[styles.filterChip, active ? styles.filterChipActive : null]}>
@@ -160,7 +162,7 @@ function Featured({ post }: { post: PostMeta }) {
   const router = useRouter();
 
   return (
-    <Band tone="surface" art={{ variant: 'docs', color: t.brand, side: 'right' }}>
+    <Band tone="surface" art="none">
       <Reveal style={styles.featuredRow} distance={16}>
         {post.art ? (
           <View style={styles.featuredArt}>
@@ -232,11 +234,11 @@ function Archive({ topic }: { topic: string }) {
   // Cells carry an explicit basis and never grow, so a short last row keeps its
   // natural width. Narrowing the count to the number of results is what stops a
   // single filtered article sitting alone in a three-wide row.
-  const base = l.isPhone ? 1 : l.isTablet ? 2 : 3;
+  const base = l.isPhone ? 1 : 2;
   const columns = Math.max(1, Math.min(base, visible.length));
 
   return (
-    <Band tone="violet" art={{ variant: 'docs', color: t.violet, side: 'left' }}>
+    <Band tone="violet" art="none">
       <Reveal style={styles.head} distance={14}>
         <Heading level={2} style={styles.headTitle}>
           {topic === ALL ? 'More from the blog' : topic}
@@ -492,6 +494,12 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     /** an anchor, so the flex context is spelled out — RNW anchors are inline */
     postCard: {
       ...cardBase,
+      borderWidth: 0,
+      borderBottomWidth: 1,
+      borderRadius: 0,
+      backgroundColor: 'transparent',
+      shadowOpacity: 0,
+      padding: l.isPhone ? 8 : 18,
       display: 'flex',
       flexDirection: 'column',
       textDecorationLine: 'none',

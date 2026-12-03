@@ -1,3 +1,5 @@
+import { PlatformNarrative, IntegrationExplorer } from '@/components/public/platform-page-scenes';
+import { usePremiumPublicPresentation } from '@/lib/public-presentation';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
@@ -637,6 +639,7 @@ function RequestPanel() {
 /* ------------------------------------------------------------------ */
 
 export default function IntegrationsPage() {
+  const premium = usePremiumPublicPresentation();
   const { ref, scrollToDirectory } = useDirectoryAnchor();
 
   return (
@@ -650,6 +653,8 @@ export default function IntegrationsPage() {
           { name: 'Integrations', path: ROUTES.integrations },
         ]),
       ]}>
+      {premium ? (<PlatformNarrative kind="integrations" facts={[]}><IntegrationExplorer items={INTEGRATIONS} /></PlatformNarrative>) : (<>
+
       <Hero onBrowse={scrollToDirectory} />
       <View ref={ref}>
         <Directory />
@@ -657,6 +662,8 @@ export default function IntegrationsPage() {
       <FeaturedIntegrations />
       <TwoWays onBrowse={scrollToDirectory} />
       <RequestPanel />
+
+      </>)}
     </PageShell>
   );
 }

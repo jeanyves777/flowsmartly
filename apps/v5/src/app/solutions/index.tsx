@@ -1,3 +1,5 @@
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
+import { SolutionPageExperience } from "@/components/public/solution-page-scenes";
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
@@ -483,7 +485,7 @@ function AudienceBoard({ styles, t, l }: { styles: Styles; t: ThemeTokens; l: La
 /* page                                                                */
 /* ------------------------------------------------------------------ */
 
-export default function SolutionsPage() {
+function ClassicSolutionsPage() {
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -1351,4 +1353,9 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     deeperLabel: { ...type.caption, color: t.text, fontWeight: '800' },
     deeperNote: { ...type.micro, color: t.textMuted },
   });
+}
+
+export default function PremiumSolutionsPage() {
+  const premium = usePremiumPublicPresentation();
+  return premium ? <SolutionPageExperience page="solutions" content={{ businesses: BUSINESS_TYPES, scenarios: SCENARIOS, links: [...OUTCOMES.map(item => ({ label: item.title, note: item.line, href: item.href })), ...DEEPER] }} /> : <ClassicSolutionsPage />;
 }

@@ -1,3 +1,4 @@
+import { PlatformNarrative, PlatformContentChapters } from '@/components/public/platform-page-scenes';
 import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
 import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
@@ -574,6 +575,14 @@ return (
           { name: 'Email + SMS', path: ROUTES.emailSms },
         ]),
       ]}>
+      {premium ? (<PlatformNarrative kind="email" facts={CONSENT_FEATURES}><PlatformContentChapters chapters={[
+ {label:'THE EMAIL STUDIO',title:'Build the message, not a workaround.',body:'Create reusable branded layouts and review desktop, mobile and dark-mode previews before a send.',kind:'canvas',items:BUILDER_INCLUDED.map(item=>({title:item.title,body:item.note})),notes:[...BUILDER_TICKS,`Layout blocks: ${BLOCKS.join(' · ')}`]},
+ {label:'SMS + MMS',title:'A more immediate conversation.',body:'Prepare a text message with the delivery details, tracked links and opt-out handling in view.',kind:'conversation',items:SMS_TICKS.map((body,index)=>({title:['Product media','Message length','Tracked links'][index],body})),notes:SMS_STATS.map(item=>`${item.label}: ${item.value} (sample)`)},
+ {label:'CONNECTED JOURNEYS',title:'Let the next step follow the moment.',body:'Explore illustrative welcome, recovery, reminder and win-back sequences across email and SMS.',kind:'timeline',items:JOURNEYS.map(item=>({title:item.title,body:`${item.trigger} → ${item.steps.join(' → ')}`}))},
+ {label:'AUDIENCE CONTEXT',title:'Keep the audience relevant.',body:'Build segments around business signals and keep suppression rules with the audience.',kind:'canvas',items:SIGNALS.map(title=>({title,body:'Audience context used when reviewing a segment.'})),notes:[...SEGMENT_RULES,...SEGMENT_TICKS]},
+ {label:'DELIVERABILITY + REVIEW',title:'Sending starts with a sound foundation.',body:'Review sending-domain authentication, campaign variants and delivery outcomes. All preview statuses and measurements are samples.',kind:'signals',items:AUTH_ROWS.map(item=>({title:item.label,value:item.value,body:'Illustrative authenticated sending status'})),notes:[...DELIVERY_TILES.map(item=>`${item.label}: ${item.value} · ${item.note} (sample)`),...COMPLIANCE.map(item=>`${item} · Review applicable requirements for your campaign`),...VARIANTS.map(item=>`${item.name}: ${item.subject}`),...SEND_TIMES.map(item=>`${item.label}: ${item.weight} sample weighting`)]}
+]} /></PlatformNarrative>) : (<>
+
       {/* ------------------------------------------------ hero */}
       <Reveal style={[open, asideBand]} distance={22}>
         {/* The hero's copy column is shorter than its mockup, so the empty
@@ -1281,6 +1290,8 @@ return (
           </View>
         </View>
       </Band>
+
+      </>)}
     </PageShell>
   );
 }

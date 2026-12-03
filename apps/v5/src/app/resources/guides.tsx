@@ -1,3 +1,4 @@
+import { EditorialHeroLayout, EditorialProductScene } from '@/components/public/editorial-page-scenes';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
@@ -15,7 +16,6 @@ import {
   SecondaryButton,
   Band,
   OpenSection,
-  SectionAside,
   SectionLabel,
   useTypeScale,
   type TypeScale,
@@ -270,7 +270,8 @@ function Hero() {
   const router = useRouter();
 
   return (
-    <OpenSection style={styles.heroSection}>
+    <OpenSection>
+      <EditorialHeroLayout visual={<EditorialProductScene kind="guides" />}>
       <Reveal style={styles.heroCopy} distance={16}>
         <View style={styles.eyebrowRow}>
           <SectionLabel>GUIDES</SectionLabel>
@@ -304,14 +305,7 @@ function Hero() {
         </ButtonRow>
       </Reveal>
 
-      <Reveal style={styles.heroArt} distance={18} delay={90}>
-        <Artwork
-          name="editorial/guide-playbook-cover"
-          alt="The cover of the FlowSmartly Growth Playbook"
-          style={styles.heroImage}
-          radius={18}
-        />
-      </Reveal>
+      </EditorialHeroLayout>
     </OpenSection>
   );
 }
@@ -323,7 +317,7 @@ function FeaturedGuide() {
   const router = useRouter();
 
   return (
-    <Band tone="surface" art={{ variant: 'analytics', color: t.brand, side: 'right' }}>
+    <Band tone="surface" art="none">
       <Reveal style={styles.featuredRow} distance={16}>
         <View style={styles.featuredCopy}>
           <TopicChip label="Featured guide" tone="orange" />
@@ -401,11 +395,11 @@ function Library() {
   // Five guides is a prime count: only 1 and 5 divide it, so the grid is either
   // a single column of row-cards or one full row of five. Below 1120 there is
   // not enough width for five, so that is where it flips.
-  const columns = l.isStacked ? 1 : 5;
+  const columns = l.isPhone ? 1 : 2;
   const rowMode = columns === 1;
 
   return (
-    <Band tone="violet" art={{ variant: 'learn', color: t.violet, side: 'left' }}>
+    <Band tone="violet" art="none">
       <Reveal style={styles.head} distance={14}>
         <Heading level={2} style={styles.headTitle}>
           Browse the library
@@ -416,15 +410,14 @@ function Library() {
       </Reveal>
 
       <View style={styles.controlRow}>
-        <View role="tablist" aria-label="Guide topics" style={styles.chipRow}>
+        <View aria-label="Guide topics" style={styles.chipRow}>
           {TOPICS.map((item) => {
             const active = item === topic;
             return (
               <Pressable
                 key={item}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: active }}
-                aria-selected={active}
+                accessibilityRole="button"
+                aria-pressed={active}
                 accessibilityLabel={`Show ${item}`}
                 onPress={() => setTopic(item)}
                 style={[styles.filterChip, active ? styles.filterChipActive : null]}>
@@ -724,7 +717,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     cell: { flexGrow: 0, flexShrink: 0, minWidth: 0, padding: cellPad },
 
     /* guide cards -------------------------------------------------- */
-    guideCard: { ...cardBase, gap: 12, flexGrow: 1, flexShrink: 1, flexBasis: 'auto' },
+    guideCard: { ...cardBase, borderWidth: 0, borderBottomWidth: 1, borderRadius: 0, backgroundColor: 'transparent', paddingVertical: 28, paddingHorizontal: 8, gap: 18, flexGrow: 1, flexShrink: 1, flexBasis: 'auto', shadowOpacity: 0 },
     guideCardRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
     guideBody: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, gap: 8 },
     guideTitle: { ...type.h4, color: t.text },

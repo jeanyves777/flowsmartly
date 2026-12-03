@@ -1,3 +1,4 @@
+import { CompanyPageScene } from '@/components/public/company-page-scenes';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
@@ -244,40 +245,8 @@ export default function AboutPage() {
             </View>
           </Reveal>
 
-          {/*
-            One translate-only reveal wraps the whole diagram. The connector
-            overlay measures every node against the field, so a per-tile stagger
-            or a scale here would leave the wires pointing at empty space.
-          */}
           <Reveal style={styles.heroPanel} distance={16} delay={90}>
-            <ConnectorSurface field={field} style={styles.flowField}>
-              <Connectors
-                field={field}
-                links={links}
-                color={t.brand}
-                circular={['hub']}
-                strokeWidth={2}
-                dash="0.5 6"
-                flow
-              />
-              <View style={styles.flowRow}>
-                <FlowTile node={attract} field={field} accent={accentOf(attract.accent)} styles={styles} t={t} />
-                <FlowTile node={engage} field={field} accent={accentOf(engage.accent)} styles={styles} t={t} />
-              </View>
-              <View {...field.node('hub')} style={styles.hub}>
-                <Media
-                  name="flowsmartly-mark"
-                  alt="FlowSmartly"
-                  contentFit="contain"
-                  radius={0}
-                  style={styles.hubMark}
-                />
-              </View>
-              <View style={styles.flowRow}>
-                <FlowTile node={convert} field={field} accent={accentOf(convert.accent)} styles={styles} t={t} />
-                <FlowTile node={scale} field={field} accent={accentOf(scale.accent)} styles={styles} t={t} />
-              </View>
-            </ConnectorSurface>
+            <CompanyPageScene kind="about" />
           </Reveal>
         </View>
       </OpenSection>
@@ -341,12 +310,13 @@ export default function AboutPage() {
                   style={styles.portrait}
                 />
                 <View style={styles.leaderCopy}>
-                  <Text numberOfLines={1} style={styles.leaderName}>
+                  <Text style={styles.leaderName}>
                     {leader.name}
                   </Text>
-                  <Text numberOfLines={2} style={styles.leaderRole}>
+                  <Text style={styles.leaderRole}>
                     {leader.role}
                   </Text>
+                  <Text style={[type.body, {marginTop: 16, maxWidth: 600}]}>Building FlowSmartly around the work of running a business: creating, connecting and coordinating the next move.</Text>
                 </View>
               </View>
             </Reveal>
@@ -468,8 +438,8 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
   };
 
   const portrait: ImageStyle = l.isCompact
-    ? { width: l.isPhone ? 76 : 88, height: l.isPhone ? 76 : 88, flexGrow: 0, flexShrink: 0 }
-    : { width: '100%', aspectRatio: 1 };
+    ? { width: 104, height: 132, flexGrow: 0, flexShrink: 0 }
+    : { width: 220, height: 260, flexGrow: 0, flexShrink: 0 };
   const hubMark: ImageStyle = { width: hub * 0.5, height: hub * 0.5 };
 
   const sheet = StyleSheet.create({
@@ -552,11 +522,12 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       flexDirection: 'row',
       alignItems: 'flex-start',
       gap: 13,
-      borderWidth: 1,
+      borderWidth: 0,
       borderColor: t.border,
-      borderRadius: 14,
-      backgroundColor: t.surfaceMuted,
-      padding: l.isPhone ? 14 : 16,
+      borderRadius: 0,
+      borderBottomWidth: 1,
+      backgroundColor: 'transparent',
+      paddingVertical: 22,
     },
     principleIcon: {
       width: 40,
@@ -568,8 +539,8 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       justifyContent: 'center',
     },
     principleCopy: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0, gap: 3 },
-    principleTitle: { ...type.bodySm, color: t.text, fontWeight: '800' },
-    principleLine: { ...type.caption, color: t.textMuted },
+    principleTitle: { ...type.h4, color: t.text, fontWeight: '800' },
+    principleLine: { ...type.bodySm, color: t.textMuted },
 
     /* -------------------------------------------------- shared heads */
     head: { gap: 10, alignItems: l.isPhone ? 'flex-start' : 'center' },
@@ -589,7 +560,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       // The grid was built for five. With fewer, a cell keeps a sensible width
       // instead of a lone card taking a fifth of the row (or, at one, all of
       // it) — the count is the content's, not the layout's, to decide.
-      flexBasis: cellBasis(Math.min(Math.max(LEADERS.length, 3), fiveColumns)),
+      flexBasis: '100%',
       minWidth: 0,
       padding: cellPad,
     },
@@ -597,8 +568,8 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       flexGrow: 1,
       flexShrink: 1,
       flexBasis: 'auto',
-      flexDirection: l.isCompact ? 'row' : 'column',
-      alignItems: l.isCompact ? 'center' : 'stretch',
+      flexDirection: 'row',
+      alignItems: 'center',
       borderWidth: 1,
       borderColor: t.border,
       borderRadius: 16,
@@ -607,11 +578,9 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       gap: l.isCompact ? 14 : 12,
       ...(elevation(t, 1) as object),
     },
-    leaderCopy: l.isCompact
-      ? { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, gap: 3 }
-      : { width: '100%', minWidth: 0, gap: 3 },
-    leaderName: { ...type.bodySm, color: t.text, fontWeight: '800' },
-    leaderRole: { ...type.caption, color: t.textMuted },
+    leaderCopy: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0, gap: 8 },
+    leaderName: { ...type.h2, color: t.text, fontWeight: '800' },
+    leaderRole: { ...type.body, color: t.textMuted },
     /* -------------------------------------------------- values */
     valueGrid: {
       flexDirection: 'row',
@@ -623,23 +592,22 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     valueCell: {
       flexGrow: 0,
       flexShrink: 0,
-      flexBasis: cellBasis(fiveColumns),
+      flexBasis: cellBasis(l.isPhone ? 1 : 2),
       minWidth: 0,
       padding: cellPad,
     },
     valueCard: {
       ...cardBase,
-      minHeight: l.isCompact ? 0 : 196,
+      minHeight: 0,
+      borderWidth: 0, borderBottomWidth: 1, borderRadius: 0, backgroundColor: 'transparent', paddingVertical: 28,
       flexGrow: 1,
       flexShrink: 1,
       flexBasis: 'auto',
-      flexDirection: l.isCompact ? 'row' : 'column',
-      alignItems: l.isCompact ? 'flex-start' : 'stretch',
+      flexDirection: 'row',
+      alignItems: 'flex-start',
       gap: l.isCompact ? 14 : 10,
     },
-    valueCopy: l.isCompact
-      ? { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, gap: 6 }
-      : { width: '100%', minWidth: 0, gap: 10 },
+    valueCopy: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0, gap: 10 },
     valueIcon: {
       width: 42,
       height: 42,

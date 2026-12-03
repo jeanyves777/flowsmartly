@@ -1,3 +1,5 @@
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
+import { SolutionPageExperience } from "@/components/public/solution-page-scenes";
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
@@ -350,7 +352,7 @@ const FAQ: { q: string; a: string }[] = [
 /* page                                                                */
 /* ------------------------------------------------------------------ */
 
-export default function DomainsPage() {
+function ClassicDomainsPage() {
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -1658,4 +1660,13 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     faqQ: { ...type.caption, color: t.text, fontWeight: '800' },
     faqA: { ...type.caption, color: t.textMuted },
   });
+}
+
+export default function PremiumDomainsPage() {
+  const premium = usePremiumPublicPresentation();
+  const t = useTokens();
+  const l = useLayout();
+  const type = useTypeScale();
+  const styles = useMemo(() => createStyles(t, l, type), [t, l, type]);
+  return premium ? <SolutionPageExperience page="domains" content={{ steps: STEPS, prices: TLD_ROWS, faq: FAQ.map(item => ({ question: item.q, answer: item.a })), domainSearch: <DomainSearch styles={styles} t={t} l={l} /> }} /> : <ClassicDomainsPage />;
 }

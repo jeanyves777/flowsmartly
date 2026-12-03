@@ -21,6 +21,15 @@ import { isArtboard, isCutout } from './media-cutouts';
  * referenced.
  */
 const REGISTRY: Record<string, number> = {
+  'premium/legal-trust-640': require('../../../assets/images/v5w/premium/legal-trust-640.webp'),
+  'premium/legal-trust-640-avif': require('../../../assets/images/v5w/premium/legal-trust-640.avif'),
+  'premium/legal-trust-1280': require('../../../assets/images/v5w/premium/legal-trust-1280.webp'),
+  'premium/legal-trust-1280-avif': require('../../../assets/images/v5w/premium/legal-trust-1280.avif'),
+  'premium/learning-atlas-640': require('../../../assets/images/v5w/premium/learning-atlas-640.webp'),
+  'premium/learning-atlas-640-avif': require('../../../assets/images/v5w/premium/learning-atlas-640.avif'),
+  'premium/learning-atlas-1280': require('../../../assets/images/v5w/premium/learning-atlas-1280.webp'),
+  'premium/learning-atlas-1280-avif': require('../../../assets/images/v5w/premium/learning-atlas-1280.avif'),
+
   'premium/menu-character-640': require('../../../assets/images/v5w/premium/menu-character-640.webp'),
   'premium/menu-character-640-avif': require('../../../assets/images/v5w/premium/menu-character-640.avif'),
   'premium/menu-character-1280': require('../../../assets/images/v5w/premium/menu-character-1280.webp'),

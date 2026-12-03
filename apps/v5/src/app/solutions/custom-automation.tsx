@@ -1,3 +1,5 @@
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
+import { SolutionPageExperience } from "@/components/public/solution-page-scenes";
 import { PUBLIC_BILLING_PLANS } from '@/content/public-billing-plans';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
@@ -489,7 +491,7 @@ function Close() {
 /* page                                                                */
 /* ------------------------------------------------------------------ */
 
-export default function CustomAutomationPage() {
+function ClassicCustomAutomationPage() {
   return (
     <PageShell
       title="Custom AI Automation"
@@ -740,4 +742,9 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
   });
 
   return { ...sheet, backedImage };
+}
+
+export default function PremiumCustomAutomationPage() {
+  const premium = usePremiumPublicPresentation();
+  return premium ? <SolutionPageExperience page="automation" content={{ features: CAPABILITIES, steps: STEPS, faq: FAQ }} /> : <ClassicCustomAutomationPage />;
 }

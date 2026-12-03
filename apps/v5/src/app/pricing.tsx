@@ -1,3 +1,5 @@
+import { PremiumPricing } from '@/components/public/platform-page-scenes';
+import { usePremiumPublicPresentation } from '@/lib/public-presentation';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import { PUBLIC_BILLING_PLANS } from '@/content/public-billing-plans';
 import { BILLING_OFFERS } from '@/content/billing-offers';
@@ -204,6 +206,7 @@ function FaqRow({
 /* ------------------------------------------------------------------ */
 
 export default function PricingPage() {
+  const premium = usePremiumPublicPresentation();
   const router = useRouter();
   const t = useTokens();
   const l = useLayout();
@@ -238,6 +241,8 @@ export default function PricingPage() {
         ]),
         faqJsonLd(FAQ.map((item) => ({ question: item.q, answer: item.a }))),
       ]}>
+      {premium ? (<PremiumPricing faq={FAQ} compare={COMPARE} usage={USAGE} />) : (<>
+
       {/* ------------------------------------------------ hero + toggle */}
       <OpenSection nativeID="fs-pricing-intro">
         <Reveal style={styles.hero} distance={16}>
@@ -652,6 +657,8 @@ export default function PricingPage() {
           ))}
         </View>
       </OpenSection>
+
+      </>)}
     </PageShell>
   );
 }

@@ -1,3 +1,4 @@
+import { CompanyPageScene } from '@/components/public/company-page-scenes';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
@@ -88,17 +89,17 @@ const CULTURE: Culture[] = [
   {
     media: 'scenes/careers-culture-1',
     alt: 'Two engineers pairing on a feature at a shared desk',
-    caption: 'Pairing week — every new hire ships something to production in their first five days.',
+    caption: 'Pair on the difficult parts. Make room for a second perspective.',
   },
   {
     media: 'scenes/careers-culture-2',
     alt: 'A small team on a video call reviewing customer feedback together',
-    caption: 'Customer Friday — the whole team listens to real calls and picks what to fix next.',
+    caption: 'Listen to the people doing the work. Let their context shape the next version.',
   },
   {
     media: 'scenes/careers-culture-3',
     alt: 'The team together at an offsite, working around one long table',
-    caption: 'Team week — once a year we are in one room, planning the next twelve months.',
+    caption: 'Create shared context. Give the next decision a clear starting point.',
   },
 ];
 
@@ -107,55 +108,55 @@ type Benefit = { title: string; body: string; icon: string; tone: Tone };
 const BENEFITS: Benefit[] = [
   {
     title: 'Competitive salary & equity',
-    body: 'One transparent band per level, reviewed twice a year, with meaningful ownership.',
+    body: 'Discuss compensation, ownership and the scope of a potential role.',
     icon: 'sack-dollar',
     tone: 'brand',
   },
   {
     title: 'Remote-first',
-    body: 'Work from wherever you do your best thinking. No return-to-office asterisk.',
+    body: 'Confirm location, time zone and remote working arrangements for a potential role.',
     icon: 'earth-americas',
     tone: 'violet',
   },
   {
-    title: 'Four-day focus Fridays',
-    body: 'No meetings, no standups. A full day a week for deep work that needs a run-up.',
+    title: 'Time for focused work',
+    body: 'Ask how focused work and collaboration are balanced.',
     icon: 'calendar-check',
     tone: 'orange',
   },
   {
     title: 'Health cover',
-    body: 'Medical, dental and vision for you and your family, wherever you are based.',
+    body: 'Confirm which health benefits apply to your location and contract.',
     icon: 'heart-pulse',
     tone: 'pink',
   },
   {
     title: 'Learning budget',
-    body: '$2,000 a year for courses, conferences and books — no approval theatre.',
+    body: 'Discuss support for learning and professional development.',
     icon: 'graduation-cap',
     tone: 'green',
   },
   {
     title: 'Home-office budget',
-    body: 'A proper desk, chair and screen on day one, refreshed every three years.',
+    body: 'Ask about equipment and support for your working setup.',
     icon: 'chair',
     tone: 'brand',
   },
   {
-    title: 'Paid sabbatical',
-    body: 'Four paid weeks on top of your holiday after four years with the team.',
+    title: 'Time away from work',
+    body: 'Confirm leave provisions with the team before accepting an offer.',
     icon: 'umbrella-beach',
     tone: 'violet',
   },
   {
     title: 'Parental leave',
-    body: 'Sixteen weeks fully paid for every parent, plus a gentle four-week return.',
+    body: 'Discuss parental leave arrangements applicable to your role and location.',
     icon: 'baby-carriage',
     tone: 'orange',
   },
   {
-    title: 'Annual team week',
-    body: 'Flights, rooms and food covered so the whole company gets a week face to face.',
+    title: 'Working together',
+    body: 'Ask how the team plans shared working time and gatherings.',
     icon: 'plane-departure',
     tone: 'green',
   },
@@ -171,18 +172,13 @@ type Role = {
   type: string;
 };
 
+// No vacancy feed is connected here. These interests retain the contact/filter flow.
 const ROLES: Role[] = [
-  { title: 'Senior Product Engineer', department: 'Engineering', location: 'Remote — US / EU', type: 'Full-time' },
-  { title: 'Staff Frontend Engineer', department: 'Engineering', location: 'Remote — EU', type: 'Full-time' },
-  { title: 'Infrastructure Engineer', department: 'Engineering', location: 'Remote — Global', type: 'Full-time' },
-  { title: 'Product Designer', department: 'Design', location: 'Remote — US / EU', type: 'Full-time' },
-  { title: 'Brand Designer', department: 'Design', location: 'Remote — Global', type: 'Contract' },
-  { title: 'Product Manager, FlowAgent', department: 'Product', location: 'Remote — US', type: 'Full-time' },
-  { title: 'Product Manager, Commerce', department: 'Product', location: 'Remote — EU', type: 'Full-time' },
-  { title: 'Lifecycle Marketing Lead', department: 'Growth', location: 'Remote — US / EU', type: 'Full-time' },
-  { title: 'Growth Analyst', department: 'Growth', location: 'Remote — Global', type: 'Full-time' },
-  { title: 'Customer Success Manager', department: 'Customer', location: 'Remote — US', type: 'Full-time' },
-  { title: 'Support Engineer', department: 'Customer', location: 'Remote — EU', type: 'Part-time' },
+  { title: 'Engineering', department: 'Engineering', location: 'Confirm with the team', type: 'Register interest' },
+  { title: 'Design', department: 'Design', location: 'Confirm with the team', type: 'Register interest' },
+  { title: 'Product', department: 'Product', location: 'Confirm with the team', type: 'Register interest' },
+  { title: 'Growth', department: 'Growth', location: 'Confirm with the team', type: 'Register interest' },
+  { title: 'Customer experience', department: 'Customer', location: 'Confirm with the team', type: 'Register interest' },
 ];
 
 type Step = { title: string; body: string; icon: string; tone: Tone };
@@ -190,7 +186,7 @@ type Step = { title: string; body: string; icon: string; tone: Tone };
 const HIRING: Step[] = [
   {
     title: 'Intro call',
-    body: '30 minutes with the hiring manager. What you want next, and what the role really is.',
+    body: 'Start with what you want next and the work you would like to do.',
     icon: 'phone',
     tone: 'brand',
   },
@@ -202,7 +198,7 @@ const HIRING: Step[] = [
   },
   {
     title: 'Practical exercise',
-    body: 'A real, small problem from our backlog — paid, and time-boxed to four hours.',
+    body: 'If an exercise is appropriate, agree its scope, time commitment and terms beforehand.',
     icon: 'pen-ruler',
     tone: 'orange',
   },
@@ -214,7 +210,7 @@ const HIRING: Step[] = [
   },
   {
     title: 'Offer',
-    body: 'Decision and written offer within two working days of the last conversation.',
+    body: 'Confirm responsibilities, compensation and employment terms in writing before making a decision.',
     icon: 'envelope-open-text',
     tone: 'pink',
   },
@@ -297,12 +293,11 @@ function Hero() {
           Build the operating system real businesses deserve.
         </Heading>
         <Text style={styles.heroBody}>
-          We&apos;re a small, senior team building software that thousands of businesses run on every
-          day. If you like ownership, craft, and customers who talk back — you&apos;ll like it here.
+          Help shape software for the real work of running a business. Explore the disciplines behind FlowSmartly and tell us what you would bring to the team.
         </Text>
         <ButtonRow>
           <PrimaryButton
-            label="See open roles"
+            label="Explore opportunities"
             size="lg"
             icon="arrow-down"
             full={l.isPhone}
@@ -321,12 +316,7 @@ function Hero() {
       </Reveal>
 
       <Reveal style={styles.heroPanel} distance={18} delay={90}>
-        <Media
-          name="scenes/careers-team"
-          alt="The FlowSmartly team working together"
-          style={styles.heroImage}
-          radius={18}
-        />
+        <CompanyPageScene kind="careers" />
       </Reveal>
     </OpenSection>
   );
@@ -338,14 +328,14 @@ function Values() {
   const l = useLayout();
   // Five is prime: only one or five columns divide it, so the row form is used
   // wide and a designed icon-left list takes over below 1024.
-  const columns = l.isCompact ? 1 : 5;
+  const columns = l.isPhone ? 1 : 2;
 
   return (
     <Band tone="surface" art={{ variant: 'analytics', color: t.brand, side: 'right' }}>
       <SectionHead
         label="WHAT WE VALUE"
-        title="Five things we actually hire for."
-        body="Not posters on a wall — these are the questions we ask in interviews and the reasons we promote people."
+        title="The craft behind the work."
+        body="The principles that guide the kind of work we want to create together."
       />
 
       <View style={styles.grid}>
@@ -378,9 +368,9 @@ function Life() {
   return (
     <Band tone="brand" art={{ variant: 'api', color: t.brand, side: 'left' }}>
       <SectionHead
-        label="LIFE AT FLOWSMARTLY"
-        title="Remote, but not distant."
-        body="Three moments that say more about the week here than a benefits list does."
+        label="HOW WE WANT TO WORK"
+        title="Good work is a shared practice."
+        body="Illustrative working scenes: pairing on a problem, listening to customers and creating clarity together."
       />
 
       <View style={styles.grid}>
@@ -411,9 +401,9 @@ function Benefits() {
   return (
     <OpenSection>
       <SectionHead
-        label="BENEFITS"
-        title="Benefits that actually help."
-        body="The list is short because everything on it is real, funded and used."
+        label="THE CONVERSATION"
+        title="Find out what working together could look like."
+        body="Discuss location, working arrangements and compensation with the team. Benefits and terms depend on the confirmed role and offer; the topics below are questions to explore, not an offer."
       />
 
       <View style={styles.grid}>
@@ -470,7 +460,7 @@ function RoleItem({ role }: { role: Role }) {
           </View>
         </View>
         <View style={styles.roleLink}>
-          <Text style={styles.roleLinkText}>Apply for this role</Text>
+          <Text style={styles.roleLinkText}>Discuss opportunities</Text>
           <FontAwesome6 name="chevron-right" size={12} color={t.brand}  aria-hidden={true}/>
         </View>
       </Pressable>
@@ -525,21 +515,20 @@ function OpenRoles() {
   return (
     <Band tone="surface" art={{ variant: 'network', color: t.brand, side: 'right' }}>
       <SectionHead
-        label="OPEN ROLES"
-        title="Where we need people right now."
-        body="Every role is remote-first and open to the countries listed. If the timezone is the only problem, say so anyway."
+        label="EXPLORE THE DISCIPLINES"
+        title="Where could you make a difference?"
+        body="These are areas of interest, not a live vacancy feed. Contact the team to confirm current openings, location and employment terms."
       />
 
-      <View style={styles.chipRow} accessibilityRole="tablist">
+      <View style={styles.chipRow}>
         {DEPARTMENTS.map((item) => {
           const active = item === department;
           const count = item === 'All' ? ROLES.length : ROLES.filter((r) => r.department === item).length;
           return (
             <Pressable
               key={item}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: active }}
-              aria-selected={active}
+              accessibilityRole="button"
+              aria-pressed={active}
               accessibilityLabel={`Show ${item} roles`}
               onPress={() => setDepartment(item)}
               style={[styles.filterChip, active ? styles.filterChipActive : null]}>
@@ -552,7 +541,7 @@ function OpenRoles() {
       </View>
 
       <Text style={styles.roleCount}>
-        {`${visible.length} ${visible.length === 1 ? 'open role' : 'open roles'}${
+        {`${visible.length} ${visible.length === 1 ? 'area of interest' : 'areas of interest'}${
           department === 'All' ? ' across the company' : ` in ${department}`
         }.`}
       </Text>
@@ -585,8 +574,8 @@ function HowWeHire() {
     <Band tone="brand" art={{ variant: 'shield', color: t.brand, side: 'left' }}>
       <SectionHead
         label="HOW WE HIRE"
-        title="Five steps, about two weeks."
-        body="No surprise panels, no take-home that eats your weekend, and a written answer at every stage."
+        title="A clear conversation, from the start."
+        body="A potential hiring conversation can cover the following stages. Confirm the actual process and timing with the team."
       />
 
       <View style={styles.flow}>
@@ -615,8 +604,7 @@ function HowWeHire() {
           <FontAwesome6 name="circle-check" size={15} color={t.green}  aria-hidden={true}/>
         </View>
         <Text style={styles.noteText}>
-          The practical exercise is paid at your day rate and time-boxed to four hours. If it takes
-          longer than that, the exercise was wrong — not you.
+          Agree expectations before starting any exercise: purpose, time commitment, compensation and what happens next.
         </Text>
       </View>
     </Band>
@@ -661,7 +649,7 @@ export default function CareersPage() {
   return (
     <PageShell
       title="Careers"
-      description="Join a small, senior team building the system thousands of businesses run on every day. Remote-first roles across engineering, design, product and growth."
+      description="Explore the work behind FlowSmartly and contact the team about opportunities in engineering, design, product and growth."
       jsonLd={[
         breadcrumbJsonLd([
           { name: 'Home', path: ROUTES.home },
@@ -753,17 +741,15 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
 
     /* values ------------------------------------------------------- */
     valueCard: {
-      ...cardBase,
+      ...cardBase, borderWidth: 0, borderBottomWidth: 1, borderRadius: 0, backgroundColor: 'transparent', paddingVertical: 24,
       gap: l.isCompact ? 14 : 12,
       flexGrow: 1,
       flexShrink: 1,
       flexBasis: 'auto',
-      flexDirection: l.isCompact ? 'row' : 'column',
-      alignItems: l.isCompact ? 'flex-start' : 'stretch',
+      flexDirection: 'row',
+      alignItems: 'flex-start',
     },
-    valueCopy: l.isCompact
-      ? { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, gap: 6 }
-      : { width: '100%', minWidth: 0, gap: 6 },
+    valueCopy: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0, gap: 10 },
 
     /* life --------------------------------------------------------- */
     cultureCard: {

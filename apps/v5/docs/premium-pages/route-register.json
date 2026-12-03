@@ -1,0 +1,1137 @@
+{
+  "baseline": "25c1e4a4",
+  "phase": "Phase 2 actual page content redesign",
+  "completionRule": "Every route requires content/layout/artwork/motion/mobile and independent review; no inherited-shell completion.",
+  "routes": [
+    {
+      "route": "/",
+      "owner": "root (approved Home retained; global QA)",
+      "scope": "public page",
+      "status": "approved Home retained; shared chat regression underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/index.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/company/about",
+      "owner": "company_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/company/about.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/company/careers",
+      "owner": "company_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/company/careers.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/company/contact",
+      "owner": "company_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/company/contact.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/company/customers",
+      "owner": "company_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/company/customers.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/company/partners",
+      "owner": "company_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/company/partners.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/company/press",
+      "owner": "company_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/company/press.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/company/security",
+      "owner": "company_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/company/security.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/company/status",
+      "owner": "company_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/company/status.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/education/ai-fluency",
+      "owner": "learning_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/education/ai-fluency.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/legal/cookies",
+      "owner": "company_pages (page review) + root (shared legal composition)",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/legal/cookies.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/legal/gdpr",
+      "owner": "company_pages (page review) + root (shared legal composition)",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/legal/gdpr.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/legal/privacy",
+      "owner": "company_pages (page review) + root (shared legal composition)",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/legal/privacy.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/legal/sms-terms",
+      "owner": "company_pages (page review) + root (shared legal composition)",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/legal/sms-terms.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/legal/terms",
+      "owner": "company_pages (page review) + root (shared legal composition)",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/legal/terms.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/news",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/news/index.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/news/ai-race",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/news/ai-race.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/news/banking",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/news/banking.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/news/briefing",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/news/briefing.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/news/business",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/news/business.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/news/science",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/news/science.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/news/technology",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/news/technology.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/platform/ads",
+      "owner": "platform_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/platform/ads.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/platform/ai-studio",
+      "owner": "platform_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/platform/ai-studio.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/platform/analytics",
+      "owner": "platform_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/platform/analytics.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/platform/email-sms",
+      "owner": "platform_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/platform/email-sms.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/platform/flowagent",
+      "owner": "platform_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/platform/flowagent.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/platform/integrations",
+      "owner": "platform_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/platform/integrations.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/platform/social",
+      "owner": "platform_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/platform/social.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/pricing",
+      "owner": "platform_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/pricing.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/product",
+      "owner": "platform_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/product.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/resources",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/resources/index.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/resources/api-docs",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/resources/api-docs.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/resources/blog",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/resources/blog/index.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/resources/blog/rebuilt-not-redesigned",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/resources/blog/three-themes-and-unreadable-white",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/resources/blog/we-deleted-our-own-numbers",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/resources/blog/we-let-the-ai-crawlers-in",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/resources/changelog",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/resources/changelog.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/resources/guides",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/resources/guides.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/resources/help-center",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/resources/help-center.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/resources/templates",
+      "owner": "editorial_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/resources/templates.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions",
+      "owner": "business_solutions",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/index.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/call-agent",
+      "owner": "business_solutions",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/call-agent.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/custom-automation",
+      "owner": "business_solutions",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/custom-automation.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/domains",
+      "owner": "business_solutions",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/domains.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/flowlearner",
+      "owner": "learning_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/flowlearner.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/flowlearner/learning-center",
+      "owner": "learning_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/flowlearner/learning-center.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/flowlearner/live-room",
+      "owner": "learning_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/flowlearner/live-room.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/flowlearner/training-analytics",
+      "owner": "learning_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/flowlearner/training-analytics.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/flowlearner/training-studio",
+      "owner": "learning_pages",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/flowlearner/training-studio.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/flowshop",
+      "owner": "business_solutions",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/flowshop.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/listsmartly",
+      "owner": "business_solutions",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/listsmartly.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/video-studio",
+      "owner": "business_solutions",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/video-studio.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/website-builder",
+      "owner": "business_solutions",
+      "scope": "public page",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/website-builder.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/early-access",
+      "owner": "learning_pages",
+      "scope": "redirect",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/early-access.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/login",
+      "owner": "portal auth authority (prior phase; regression only)",
+      "scope": "redirect",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/login.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/register",
+      "owner": "portal auth authority (prior phase; regression only)",
+      "scope": "redirect",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/+not-found",
+      "owner": "learning_pages",
+      "scope": "unmatched URL renderer; not a new destination",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/+not-found.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/solutions/agent-marketplace",
+      "owner": "business_solutions",
+      "scope": "non-indexed public route",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/solutions/agent-marketplace.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/news/article",
+      "owner": "editorial_pages",
+      "scope": "non-indexed public route",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ],
+      "source": "apps/v5/src/app/news/article.tsx",
+      "reviewer": "independent_qa + root route matrix"
+    },
+    {
+      "route": "/forgot",
+      "owner": "portal auth authority (prior phase; regression only)",
+      "reviewer": "independent_qa + root route matrix",
+      "scope": "existing portal public auth route",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ]
+    },
+    {
+      "route": "/reset",
+      "owner": "portal auth authority (prior phase; regression only)",
+      "reviewer": "independent_qa + root route matrix",
+      "scope": "existing portal public auth route",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ]
+    },
+    {
+      "route": "/verify",
+      "owner": "portal auth authority (prior phase; regression only)",
+      "reviewer": "independent_qa + root route matrix",
+      "scope": "existing portal public auth route",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ]
+    },
+    {
+      "route": "/accept-invitation",
+      "owner": "portal auth authority (prior phase; regression only)",
+      "reviewer": "independent_qa + root route matrix",
+      "scope": "existing portal public auth route",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ]
+    },
+    {
+      "route": "/auth/callback",
+      "owner": "portal auth authority (prior phase; regression only)",
+      "reviewer": "independent_qa + root route matrix",
+      "scope": "existing portal public auth route",
+      "status": "implemented; final rendered verification underway",
+      "desktop": false,
+      "mobile": false,
+      "animation": false,
+      "accessibility": false,
+      "functional": false,
+      "remainingIssues": [
+        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+      ]
+    }
+  ],
+  "reviewer": "independent_qa",
+  "verifiedWidths": [
+    320,
+    390,
+    768,
+    1536
+  ],
+  "themes": [
+    "light",
+    "grey",
+    "dark"
+  ],
+  "governance": "Exclusive file ownership; file-scoped subordinate development branches integrated by parent. Shared authority changes owned only by root.",
+  "developmentBranches": {
+    "global-quality": {
+      "branch": "design/v5-phase2/global-quality",
+      "commit": "90d0fc86c2ee4dc8bce594ccc73d102dd92124b8",
+      "paths": [
+        "apps/v5/src/components/public/flowagent-composer.tsx"
+      ]
+    },
+    "platform": {
+      "branch": "design/v5-phase2/platform",
+      "commit": "5df0de4df389ccbe06a40cb0d7812fae6bc46f3f",
+      "paths": [
+        "apps/v5/src/app/platform",
+        "apps/v5/src/app/product.tsx",
+        "apps/v5/src/app/pricing.tsx",
+        "apps/v5/src/components/public/platform-page-scenes.tsx"
+      ]
+    },
+    "solutions": {
+      "branch": "design/v5-phase2/solutions",
+      "commit": "2a83576fbaf3dd604d4e280609cea099e16ba254",
+      "paths": [
+        "apps/v5/src/app/solutions/agent-marketplace.tsx",
+        "apps/v5/src/app/solutions/call-agent.tsx",
+        "apps/v5/src/app/solutions/custom-automation.tsx",
+        "apps/v5/src/app/solutions/domains.tsx",
+        "apps/v5/src/app/solutions/flowshop.tsx",
+        "apps/v5/src/app/solutions/index.tsx",
+        "apps/v5/src/app/solutions/listsmartly.tsx",
+        "apps/v5/src/app/solutions/video-studio.tsx",
+        "apps/v5/src/app/solutions/website-builder.tsx",
+        "apps/v5/src/components/public/solution-page-scenes.tsx"
+      ]
+    },
+    "company": {
+      "branch": "design/v5-phase2/company",
+      "commit": "5aea2f90145240d47b151830b80c301e3416b5e2",
+      "paths": [
+        "apps/v5/src/app/company/about.tsx",
+        "apps/v5/src/app/company/careers.tsx",
+        "apps/v5/src/app/company/contact.tsx",
+        "apps/v5/src/app/company/customers.tsx",
+        "apps/v5/src/app/company/partners.tsx",
+        "apps/v5/src/app/company/press.tsx",
+        "apps/v5/src/app/company/security.tsx",
+        "apps/v5/src/app/company/status.tsx",
+        "apps/v5/src/components/public/company-page-scenes.tsx",
+        "apps/v5/src/components/public/legal-page.tsx"
+      ]
+    },
+    "editorial": {
+      "branch": "design/v5-phase2/editorial",
+      "commit": "411cec97fc10039f7cd90505dc3a779dff1327eb",
+      "paths": [
+        "apps/v5/src/app/resources",
+        "apps/v5/src/components/public/news",
+        "apps/v5/src/components/public/editorial-page-scenes.tsx"
+      ]
+    },
+    "learning": {
+      "branch": "design/v5-phase2/learning",
+      "commit": "692f4401580f7beb67426f69aa4bd149ab833a40",
+      "paths": [
+        "apps/v5/src/app/solutions/flowlearner.tsx",
+        "apps/v5/src/app/solutions/flowlearner",
+        "apps/v5/src/app/education/ai-fluency.tsx",
+        "apps/v5/src/app/+not-found.tsx",
+        "apps/v5/src/components/public/learning-page-scenes.tsx"
+      ]
+    }
+  }
+}

@@ -7,7 +7,6 @@ import {
   usePublicMotionPreference,
 } from "./motion";
 import { FlowAgentComposer } from "./flowagent-composer";
-import { PublicPageScene } from "./public-page-scenes";
 import { PublicPageStyles } from "./public-page-styles";
 
 /** Approved public design system; no authentication, billing or execution authority. */
@@ -38,9 +37,7 @@ export function PublicPageExperience({
         >
           {child}
         </View>
-        {index === 0 && !editorial ? (
-          <PublicPageScene pathname={pathname} />
-        ) : null}
+
       </Fragment>
     ));
   return (
