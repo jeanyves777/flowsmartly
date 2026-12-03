@@ -1,0 +1,17 @@
+{
+  "quietNavigation": {
+    "shadow": "none",
+    "innerBorder": "0px",
+    "height": 56
+  },
+  "featureCard": {
+    "border": "1px",
+    "innerBorder": "0px",
+    "height": 82,
+    "radius": "14px"
+  },
+  "authenticationGap": 0,
+  "authenticationLabelHeight": 20,
+  "accordionClosedIsInert": true,
+  "accordionExpandedAndCollapsed": true
+}
