@@ -1,0 +1,237 @@
+{
+  "generatedDuringDevelopment": true,
+  "runtimeProviderRequests": false,
+  "audio": false,
+  "codec": "H.264, fast-start MP4, 24 fps",
+  "clips": [
+    {
+      "name": "hero",
+      "loopMode": "forward-reverse cycle",
+      "bytes": 461546,
+      "sha256": "4a5a466d2ca998e4fae4b5d2e35723db521b5a13807b645f00ca19ed2ce1a871",
+      "streams": [
+        {
+          "width": 640,
+          "height": 360,
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "20.166667"
+      },
+      "provider": "Runway",
+      "taskId": "e3303d2b-dd54-4b1a-ab09-cc59341e260a",
+      "sourceArtwork": {
+        "provider": "OpenAI GPT Image",
+        "reference": "premium/flowagent-orbit"
+      },
+      "file": "assets/videos/v5w/hero-motion.mp4"
+    },
+    {
+      "name": "bloom",
+      "loopMode": "forward-reverse cycle",
+      "bytes": 1110152,
+      "sha256": "0494ed88296df9863d1c2da9a11091a215be2fa736b9b093bafa28b003cb5785",
+      "streams": [
+        {
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "20.166667"
+      },
+      "provider": "Runway",
+      "taskId": "8580b865-aefe-4802-94cb-762c795edb78",
+      "sourceArtwork": {
+        "provider": "OpenAI GPT Image",
+        "reference": "premium/creative-bloom"
+      },
+      "file": "assets/videos/v5w/bloom-motion.mp4"
+    },
+    {
+      "name": "velocity",
+      "loopMode": "single cinematic sequence with replay",
+      "bytes": 826375,
+      "sha256": "fae8e1e7c5e1474d32a6031de2fdc89b2565221e88c248d6678da927f7bafb43",
+      "streams": [
+        {
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "10.083333"
+      },
+      "provider": "Runway",
+      "taskId": "ede95a5a-4404-45b6-8630-7c8d60f7d940",
+      "sourceArtwork": {
+        "provider": "OpenAI GPT Image",
+        "reference": "premium/video-velocity"
+      },
+      "file": "assets/videos/v5w/velocity-motion.mp4"
+    },
+    {
+      "name": "gateway",
+      "loopMode": "single cinematic sequence with replay",
+      "bytes": 402936,
+      "sha256": "0428d0ebce8b2bcbccdd4f948fe58e5673e2a32ccb252f729ced738e805d2061",
+      "streams": [
+        {
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "10.083333"
+      },
+      "provider": "Runway",
+      "taskId": "64eaccb9-2b61-41be-ab37-1987cf81ad0a",
+      "sourceArtwork": {
+        "provider": "OpenAI GPT Image",
+        "reference": "premium/film-gateway"
+      },
+      "file": "assets/videos/v5w/gateway-motion.mp4"
+    },
+    {
+      "name": "voice",
+      "loopMode": "forward-reverse cycle",
+      "bytes": 402322,
+      "sha256": "bb3bd8e3a89f853d3bb2752d0e64ce0ffb2dcee9325aa55eb88632a1c415bd47",
+      "streams": [
+        {
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "20.166667"
+      },
+      "provider": "Runway",
+      "taskId": "fd5b52a8-4d8d-4d9c-838a-35478d50db4b",
+      "sourceArtwork": {
+        "provider": "OpenAI GPT Image",
+        "reference": "premium/voice-studio-sculpture"
+      },
+      "file": "assets/videos/v5w/voice-motion.mp4"
+    },
+    {
+      "name": "campaign",
+      "loopMode": "forward-reverse cycle",
+      "bytes": 591851,
+      "sha256": "c1875d022c063e61b41eccc0f092aaa95e4ed80c71b978987b845a2720eab921",
+      "streams": [
+        {
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "20.166667"
+      },
+      "provider": "Runway",
+      "taskId": "9764d57f-76f1-4024-91b6-8d72d58b101e",
+      "sourceArtwork": {
+        "provider": "OpenAI GPT Image",
+        "reference": "premium/story-product"
+      },
+      "file": "assets/videos/v5w/campaign-motion.mp4"
+    },
+    {
+      "name": "website",
+      "loopMode": "single cinematic sequence with replay",
+      "bytes": 414524,
+      "sha256": "d21207b6ada0dc1be088c9c10ba09ce4584f60390730c73f06137948b1fed8ef",
+      "streams": [
+        {
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "10.083333"
+      },
+      "provider": "Runway",
+      "taskId": "90dace05-6a46-449b-9cb8-e5cccc937fdb",
+      "sourceArtwork": {
+        "provider": "OpenAI GPT Image",
+        "reference": "premium/story-founder"
+      },
+      "file": "assets/videos/v5w/website-motion.mp4"
+    },
+    {
+      "name": "coordination",
+      "loopMode": "forward-reverse cycle",
+      "bytes": 748221,
+      "sha256": "87489467d443b11aa465c49453a30e506572e4aa924cbff48a907dff535371e4",
+      "streams": [
+        {
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "20.166667"
+      },
+      "provider": "Runway",
+      "taskId": "f9ae8008-157f-4db7-905a-668525c61b24",
+      "sourceArtwork": {
+        "provider": "OpenAI GPT Image",
+        "reference": "premium/automation-orbit"
+      },
+      "file": "assets/videos/v5w/coordination-motion.mp4"
+    },
+    {
+      "name": "sidebar",
+      "loopMode": "forward-reverse cycle",
+      "bytes": 422977,
+      "sha256": "56973cf7dfb33ddfac52baa36a6f0dea07815c0a183536131f6a948e0f765107",
+      "streams": [
+        {
+          "width": 360,
+          "height": 478,
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "20.166667"
+      },
+      "provider": "Runway",
+      "taskId": "93f975ec-bcb3-4fb4-99b5-cd4e8ae102c6",
+      "sourceArtwork": {
+        "provider": "OpenAI GPT Image",
+        "reference": "premium/os-sidebar-sculpture"
+      },
+      "file": "assets/videos/v5w/sidebar-motion.mp4"
+    },
+    {
+      "name": "phone-caller",
+      "provider": "Runway",
+      "taskId": "e3c000fb-9907-4c03-8910-f49e504bb077",
+      "sourceArtwork": "Original generated fictional caller scene; native video generation",
+      "file": "assets/videos/v5w/phone-caller.mp4",
+      "loopMode": "ambient loop before simulation; one simulated call then pause",
+      "bytes": 681162,
+      "sha256": "a16e9331dcc458894f49f2edec197caf0231113eed4dc7f8d0d2f89576802ec6",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 540,
+          "height": 960,
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "8.000000"
+      }
+    }
+  ]
+}

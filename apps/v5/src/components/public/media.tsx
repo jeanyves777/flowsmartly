@@ -1,6 +1,7 @@
 import { Asset } from 'expo-asset';
 import { Image, type ImageContentFit, type ImageContentPosition, type ImageProps } from 'expo-image';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useReducedMotion, usePublicMotionPaused } from './motion';
 import { Platform, StyleSheet, View, type ImageStyle, type ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { hexToRgba, type ThemeTokens } from '@/theme/tokens';
@@ -20,6 +21,22 @@ import { isArtboard, isCutout } from './media-cutouts';
  * referenced.
  */
 const REGISTRY: Record<string, number> = {
+  'premium/motion-hero': require('../../../assets/videos/v5w/hero-motion.mp4'),
+  'premium/motion-bloom': require('../../../assets/videos/v5w/bloom-motion.mp4'),
+  'premium/motion-velocity': require('../../../assets/videos/v5w/velocity-motion.mp4'),
+  'premium/motion-gateway': require('../../../assets/videos/v5w/gateway-motion.mp4'),
+  'premium/motion-voice': require('../../../assets/videos/v5w/voice-motion.mp4'),
+  'premium/motion-campaign': require('../../../assets/videos/v5w/campaign-motion.mp4'),
+  'premium/motion-website': require('../../../assets/videos/v5w/website-motion.mp4'),
+  'premium/motion-coordination': require('../../../assets/videos/v5w/coordination-motion.mp4'),
+  'premium/motion-sidebar': require('../../../assets/videos/v5w/sidebar-motion.mp4'),
+  'premium/voice-studio-sculpture-640': require('../../../assets/images/v5w/premium/voice-studio-sculpture-640.webp'),
+  'premium/voice-studio-sculpture-640-avif': require('../../../assets/images/v5w/premium/voice-studio-sculpture-640.avif'),
+  'premium/voice-studio-sculpture-1280': require('../../../assets/images/v5w/premium/voice-studio-sculpture-1280.webp'),
+  'premium/voice-studio-sculpture-1280-avif': require('../../../assets/images/v5w/premium/voice-studio-sculpture-1280.avif'),
+
+  'premium/phone-call-film': require('../../../assets/videos/v5w/phone-caller.mp4'),
+  'premium/phone-call-poster': require('../../../assets/images/v5w/premium/phone-caller-poster.webp'),
   'premium/story-product-640': require('../../../assets/images/v5w/premium/story-product-640.webp'),
   'premium/story-product-640-avif': require('../../../assets/images/v5w/premium/story-product-640.avif'),
   'premium/story-product-1280': require('../../../assets/images/v5w/premium/story-product-1280.webp'),
@@ -405,4 +422,266 @@ export function ResponsiveArt({ name, alt, priority = false, fit = 'contain', st
   // Browser-native source selection starts before hydration; the critical hero
   // decodes synchronously, while lower-page scenes decode lazily.
   return <View style={style}><picture style={{display:'block',width:'100%',height:'100%'}}><source type="image/avif" sizes={sizes} srcSet={`${smallAvif.uri} ${smallAsset.width ?? 640}w, ${mediumAvif ? `${mediumAvif.uri} ${mediumAsset?.width ?? 960}w, ` : ''}${avif.uri} ${largeAsset.width ?? 1280}w`} />{image}</picture></View>;
+}
+
+/** One static-media playback authority for all Home creative films. */
+export function IllustrativeFilm({
+  name,
+  posterName,
+  alt,
+  paused = false,
+  resetOnDial = false,
+  onTime,
+  loop = true,
+  priority = false,
+  fit = "cover",
+  sizes,
+  style,
+  softEdges = false,
+  testID = "illustrative-film",
+  videoTestID = "illustrative-film-video",
+}: {
+  name: string;
+  posterName: string;
+  alt: string;
+  paused?: boolean;
+  resetOnDial?: boolean;
+  onTime?: (seconds: number) => void;
+  loop?: boolean;
+  priority?: boolean;
+  fit?: "cover" | "contain";
+  sizes?: string;
+  style?: ViewStyle;
+  softEdges?: boolean;
+  testID?: string;
+  videoTestID?: string;
+}) {
+  const reduced = useReducedMotion();
+  const globallyPaused = usePublicMotionPaused();
+  const stopped = paused || globallyPaused;
+  const host = useRef<View>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [entered, setEntered] = useState(false);
+  const [needsPlay, setNeedsPlay] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const source = REGISTRY[name];
+  const uri = source === undefined ? undefined : Asset.fromModule(source).uri;
+  const responsive = REGISTRY[`${posterName}-640`] !== undefined;
+  const posterSource = REGISTRY[posterName];
+  const poster =
+    posterSource === undefined ? undefined : Asset.fromModule(posterSource).uri;
+  const saveData =
+    typeof navigator !== "undefined" &&
+    Boolean(
+      (navigator as Navigator & { connection?: { saveData?: boolean } })
+        .connection?.saveData,
+    );
+  useEffect(() => {
+    if (
+      Platform.OS !== "web" ||
+      !host.current ||
+      typeof IntersectionObserver === "undefined"
+    )
+      return;
+    let loadTimer: ReturnType<typeof setTimeout> | undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const inView = entries.some((e) => e.isIntersecting);
+        setVisible(inView);
+        if (loadTimer) clearTimeout(loadTimer);
+        if (inView && !reduced && !stopped && !saveData && !entered) {
+          if (priority) loadTimer = setTimeout(() => setEntered(true), 2200);
+          else setEntered(true);
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(host.current as unknown as Element);
+    return () => {
+      observer.disconnect();
+      if (loadTimer) clearTimeout(loadTimer);
+    };
+  }, [reduced, stopped, saveData, priority, entered]);
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    const synchronize = () => {
+      if (
+        visible &&
+        entered &&
+        !stopped &&
+        !reduced &&
+        !saveData &&
+        !document.hidden
+      )
+        el.play().catch((error) => {
+          if (error.name === "NotAllowedError") setNeedsPlay(true);
+        });
+      else el.pause();
+    };
+    synchronize();
+    document.addEventListener("visibilitychange", synchronize);
+    return () => {
+      document.removeEventListener("visibilitychange", synchronize);
+      el.pause();
+    };
+  }, [visible, entered, stopped, reduced, saveData, uri]);
+  useEffect(() => {
+    if (resetOnDial && video.current) video.current.currentTime = 0;
+  }, [resetOnDial]);
+  if (Platform.OS !== "web")
+    return (
+      <Media
+        name={responsive ? `${posterName}-1280` : posterName}
+        alt={alt}
+        contentFit={fit}
+        style={[{ width: "100%", height: "100%" }, style] as ImageStyle[]}
+      />
+    );
+  return (
+    <View
+      ref={host}
+      testID={testID}
+      {...{ dataSet: { creativeMedia: name } }}
+      style={[
+        {
+          position: "relative",
+          width: "100%",
+          height: "100%",
+          overflow: "hidden",
+        },
+        style,
+      ]}
+    >
+      <View
+        testID="illustrative-film-poster"
+        aria-hidden={ready}
+        style={{ position: "absolute", inset: 0, opacity: ready ? 0 : 1 }}
+      >
+        {responsive ? (
+          <ResponsiveArt
+            name={posterName}
+            alt={alt}
+            priority={priority}
+            fit={fit}
+            sizes={sizes}
+            style={{ width: "100%", height: "100%" }}
+          />
+        ) : (
+          <img
+            src={poster}
+            alt={alt}
+            loading={priority ? "eager" : "lazy"}
+            style={{
+              width: "100%",
+              height: "100%",
+              display: "block",
+              objectFit: fit,
+            }}
+          />
+        )}
+      </View>
+      <video
+        ref={video}
+        data-testid={videoTestID}
+        data-creative-film={name}
+        aria-hidden={!ready}
+        src={entered ? uri : undefined}
+        muted
+        playsInline
+        loop={loop}
+        preload="none"
+        aria-label={alt}
+        onTimeUpdate={
+          onTime ? (e) => onTime(e.currentTarget.currentTime) : undefined
+        }
+        onLoadStart={() => {
+          setReady(false);
+          setEnded(false);
+        }}
+        onLoadedData={() => setReady(true)}
+        onPlay={() => {
+          setNeedsPlay(false);
+          setEnded(false);
+        }}
+        onEnded={() => setEnded(true)}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: fit,
+          opacity: ready ? 1 : 0,
+          ...(softEdges
+            ? {
+                width: "auto",
+                height: "auto",
+                maxWidth: "100%",
+                maxHeight: "100%",
+                margin: "auto",
+                maskImage:
+                  "radial-gradient(ellipse closest-side at center,black 35%,transparent 100%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse closest-side at center,black 35%,transparent 100%)",
+              }
+            : {}),
+        }}
+      />
+      {(needsPlay || ended) && !stopped && !reduced && !saveData && (
+        <button
+          type="button"
+          data-material="satin"
+          data-variant="agent"
+          data-tone="electric"
+          data-shape="pill"
+          onClick={() => {
+            setEntered(true);
+            if (ended && video.current) video.current.currentTime = 0;
+            video.current?.play().catch(() => {});
+          }}
+          style={{
+            position: "absolute",
+            bottom: 12,
+            right: 12,
+            minHeight: 44,
+            padding: "8px 14px",
+            fontSize: 13,
+            fontFamily: "inherit",
+          }}
+        >
+          {ended ? "Replay motion study" : "Play motion preview"}
+        </button>
+      )}
+    </View>
+  );
+}
+
+/** The phone uses the same player and browser preferences as every other showcase. */
+export function PhoneCallFilm({
+  paused,
+  resetOnDial,
+  onPhase,
+  loop = true,
+}: {
+  paused: boolean;
+  resetOnDial: boolean;
+  onPhase: (phase: number) => void;
+  loop?: boolean;
+}) {
+  return (
+    <IllustrativeFilm
+      name="premium/phone-call-film"
+      posterName="premium/phone-call-poster"
+      alt="Original generated footage of a fictional person dialing and speaking in a simulated call"
+      paused={paused}
+      resetOnDial={resetOnDial}
+      onTime={(seconds) => onPhase(seconds < 2.6 ? 1 : 2)}
+      loop={loop}
+      testID="phone-call-film"
+      videoTestID="phone-call-video"
+      style={{ position: "absolute", inset: 0 }}
+    />
+  );
 }

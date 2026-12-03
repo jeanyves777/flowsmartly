@@ -1,9 +1,13 @@
 /** Home-only illustrative product compositions. No live generation or workflow calls. */
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Platform, Text, TextInput, View, type ViewStyle } from "react-native";
 import Svg, { Path } from "react-native-svg";
-import { ResponsiveArt } from "./media";
-import { useInView } from "./motion";
+import { ResponsiveArt, PhoneCallFilm, IllustrativeFilm } from "./media";
+import {
+  useSceneVisible,
+  useReducedMotion,
+  usePublicMotionPaused,
+} from "./motion";
 import { SatinControl } from "./ui";
 import { PremiumIcon as Icon, usePremiumDesign } from "./premium-primitives";
 import { hexToRgba } from "@/theme/tokens";
@@ -19,8 +23,8 @@ function Stage({
   style?: ViewStyle;
   paused?: boolean;
 }) {
-  const [visible, setVisible] = useState(false);
-  const ref = useInView(() => setVisible(true));
+  const ref = useRef<unknown>(null);
+  const visible = useSceneVisible(ref);
   return (
     <View
       ref={ref as never}
@@ -327,8 +331,14 @@ export function CampaignProductScene({
                   overflow: "hidden",
                 }}
               >
-                <ResponsiveArt
-                  name={`premium/${sample ? "story-founder" : "story-product"}`}
+                <IllustrativeFilm
+                  name={
+                    sample
+                      ? "premium/motion-website"
+                      : "premium/motion-campaign"
+                  }
+                  posterName={`premium/${sample ? "story-founder" : "story-product"}`}
+                  loop={!sample}
                   fit="cover"
                   alt={
                     sample
@@ -461,158 +471,455 @@ export function CampaignProductScene({
 export function PhoneProductScene({
   stage,
   playing,
+  motionPaused,
+  onStart,
+  onEnd,
 }: {
   stage: number;
   playing: boolean;
+  motionPaused: boolean;
+  onStart: () => void;
+  onEnd: () => void;
 }) {
-  const { s, l, t, p } = usePremiumDesign();
+  const { s, l, p } = usePremiumDesign();
+  const [phase, setPhase] = useState(2);
+  const [dialpad, setDialpad] = useState(false);
+  const [digits, setDigits] = useState("2025550148");
+  const [muted, setMuted] = useState(false);
+  const state = stage === 0 ? phase : stage;
+  const labels = ["Call preview", "Dialing…", "Connected", "Call complete"];
   return (
     <Stage
       id="story-phone"
       style={{
-        flex: 1,
-        minHeight: l.isPhone ? 690 : 700,
-        paddingTop: 22,
-        paddingBottom: 28,
+        minHeight: l.isPhone ? 730 : 810,
+        alignItems: "center",
+        justifyContent: "center",
+        paddingTop: 28,
+        paddingBottom: 40,
       }}
     >
-      <Surface
-        id="story-call-workspace"
-        style={{
-          position: "absolute",
-          top: 12,
-          left: 0,
-          right: 0,
-          padding: 16,
-          transform: [{ rotate: "2deg" }],
-          backgroundColor: hexToRgba(p.signals.lavender, 0.09),
-        }}
-      >
-        <View style={s.row}>
-          <Icon name="headset" />
-          <Eyebrow>PHONE AGENT / WORKSPACE</Eyebrow>
-        </View>
-        <View style={{ flexDirection: "row", gap: 6 }}>
-          <Chip>Business instructions</Chip>
-          <Chip tone="lavender">Sample call</Chip>
-        </View>
-      </Surface>
+      <View
+        testID="phone-light-field"
+        pointerEvents="none"
+        style={{ position: "absolute", inset: 0 }}
+      />
       <View
         testID="premium-phone-device"
         style={{
-          width: l.isPhone ? 248 : 280,
-          minHeight: 435,
-          alignSelf: "center",
-          marginTop: 92,
-          padding: 22,
-          borderRadius: 36,
-          borderWidth: 5,
-          borderColor: hexToRgba(t.text, 0.16),
+          width: l.isPhone ? 300 : 350,
+          height: l.isPhone ? 650 : 750,
+          borderRadius: 47,
+          padding: 7,
           backgroundColor: p.navy,
-          gap: 18,
-          alignItems: "center",
-          transform: [{ rotate: "-4deg" }],
-          boxShadow: `14px 24px 50px ${p.shadow}`,
+          position: "relative",
         }}
       >
         <View
+          testID="phone-volume-rocker"
           style={{
-            width: 76,
-            height: 6,
-            borderRadius: 8,
-            backgroundColor: hexToRgba(p.buttonInk, 0.2),
+            position: "absolute",
+            left: -4,
+            top: 130,
+            width: 4,
+            height: 58,
+            borderRadius: 3,
+            backgroundColor: p.signalInk.champagne,
           }}
         />
-        <Text style={{ ...s.note, color: p.buttonInk }}>
-          FLOWAGENT · CALL PREVIEW
-        </Text>
-        <ResponsiveArt
-          name="premium/os-agent-orb"
-          alt="FlowAgent intelligence orb"
-          sizes="140px"
-          style={{ width: 135, height: 125 }}
-        />
-        <Text
+        <View
           style={{
-            ...s.h3,
-            fontSize: 22,
-            lineHeight: 28,
-            color: p.buttonInk,
-            textAlign: "center",
+            position: "absolute",
+            right: -4,
+            top: 160,
+            width: 4,
+            height: 74,
+            borderRadius: 3,
+            backgroundColor: p.signalInk.champagne,
+          }}
+        />
+        <View
+          testID="phone-screen"
+          style={{
+            flex: 1,
+            borderRadius: 40,
+            overflow: "hidden",
+            backgroundColor: p.navy,
           }}
         >
-          {
-            [
-              "Ready when you are",
-              "Incoming sample call",
-              "A warmer first hello",
-              "The next step, captured",
-            ][stage]
-          }
-        </Text>
-        <Wave light />
-        <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
-          <View
-            testID="story-call-indicator"
-            style={{
-              width: 7,
-              height: 7,
-              borderRadius: 5,
-              backgroundColor: p.signals.turquoise,
-            }}
+          <PhoneCallFilm
+            paused={motionPaused || (stage !== 0 && (!playing || stage === 3))}
+            resetOnDial={stage === 1}
+            onPhase={setPhase}
+            loop={stage === 0}
           />
-          <Text style={{ ...s.note, color: p.buttonInk }}>
-            {playing
-              ? "Simulated conversation"
-              : "Illustrative call experience"}
-          </Text>
+          <View
+            testID="phone-screen-light"
+            pointerEvents="none"
+            style={{ position: "absolute", inset: 0 }}
+          />
+          <View
+            style={{
+              position: "absolute",
+              top: 15,
+              left: 21,
+              right: 21,
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
+          >
+            <Text style={{ ...s.note, color: p.buttonInk, fontWeight: "700" }}>
+              9:41
+            </Text>
+            <View
+              style={{
+                width: 90,
+                height: 25,
+                borderRadius: 20,
+                backgroundColor: p.navy,
+                position: "absolute",
+                left: "50%",
+                marginLeft: -45,
+                top: -8,
+              }}
+            />
+            <View style={{ flexDirection: "row", gap: 5 }}>
+              <Icon name="signal" color={p.buttonInk} size={10} />
+              <Icon name="wifi" color={p.buttonInk} size={10} />
+              <Icon name="battery-full" color={p.buttonInk} size={13} />
+            </View>
+          </View>
+          <View
+            style={{
+              position: "absolute",
+              top: 63,
+              left: 20,
+              right: 20,
+              alignItems: "center",
+              gap: 6,
+            }}
+          >
+            <Text
+              style={{
+                ...s.note,
+                color: p.buttonInk,
+                fontWeight: "700",
+                letterSpacing: 1,
+              }}
+            >
+              FLOWAGENT / CALL DEMO
+            </Text>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                paddingHorizontal: 10,
+                paddingVertical: 6,
+                borderRadius: 15,
+                backgroundColor: hexToRgba(p.navy, 0.7),
+              }}
+            >
+              <View
+                testID="story-call-indicator"
+                style={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: 4,
+                  backgroundColor:
+                    state === 1 ? p.signals.champagne : p.signals.turquoise,
+                }}
+              />
+              <Text
+                testID="phone-live-state"
+                accessibilityLiveRegion={stage === 0 ? "none" : "polite"}
+                style={{ ...s.note, color: p.buttonInk }}
+              >
+                {labels[state]} · Simulation
+              </Text>
+            </View>
+          </View>
+          <View
+            testID="phone-call-overlay"
+            style={{
+              position: "absolute",
+              bottom: 21,
+              left: 18,
+              right: 18,
+              alignItems: "center",
+              gap: 12,
+            }}
+          >
+            {dialpad ? (
+              <View style={{ width: "100%", gap: 8 }}>
+                <View
+                  style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+                >
+                  <Text
+                    testID="phone-dial-number"
+                    numberOfLines={1}
+                    style={{
+                      ...s.text,
+                      flex: 1,
+                      minWidth: 0,
+                      fontSize: 18,
+                      color: p.buttonInk,
+                      textAlign: "center",
+                      letterSpacing: 1,
+                    }}
+                  >
+                    {digits || "Enter sample digits"}
+                  </Text>
+                  <SatinControl
+                    accessibilityRole="button"
+                    accessibilityLabel="Hide sample dial pad"
+                    onPress={() => setDialpad(false)}
+                    variant="icon"
+                    shape="circle"
+                    style={{
+                      width: 44,
+                      height: 44,
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Icon name="chevron-down" color={p.buttonInk} size={16} />
+                  </SatinControl>
+                </View>
+                <View
+                  style={{
+                    flexDirection: "row",
+                    flexWrap: "wrap",
+                    justifyContent: "center",
+                    gap: 7,
+                  }}
+                >
+                  {[
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "*",
+                    "0",
+                    "#",
+                  ].map((d) => (
+                    <SatinControl
+                      key={d}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Sample dial digit ${d}`}
+                      onPress={() => setDigits((v) => (v + d).slice(-15))}
+                      shape="circle"
+                      variant="secondary"
+                      style={{
+                        width: 54,
+                        height: 44,
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Text
+                        style={{ ...s.text, color: p.buttonInk, fontSize: 20 }}
+                      >
+                        {d}
+                      </Text>
+                    </SatinControl>
+                  ))}
+                </View>
+                <View
+                  style={{
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    gap: 10,
+                  }}
+                >
+                  <SatinControl
+                    accessibilityRole="button"
+                    accessibilityLabel="Delete sample dial digit"
+                    onPress={() => setDigits((v) => v.slice(0, -1))}
+                    variant="icon"
+                    style={{
+                      width: 44,
+                      height: 44,
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Icon name="delete-left" color={p.buttonInk} size={16} />
+                  </SatinControl>
+                  <SatinControl
+                    accessibilityRole="button"
+                    accessibilityLabel="Call demo — start simulated phone call"
+                    onPress={() => {
+                      setDialpad(false);
+                      onStart();
+                    }}
+                    variant="agent"
+                    style={{
+                      minHeight: 44,
+                      paddingHorizontal: 18,
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Text
+                      style={{
+                        ...s.caption,
+                        color: p.buttonInk,
+                        fontWeight: "700",
+                      }}
+                    >
+                      Call demo
+                    </Text>
+                  </SatinControl>
+                </View>
+              </View>
+            ) : (
+              <>
+                <Text
+                  style={{
+                    ...s.h3,
+                    color: p.buttonInk,
+                    fontSize: 28,
+                    lineHeight: 34,
+                    textAlign: "center",
+                  }}
+                >
+                  {stage === 3 ? "The next step, captured" : "Sample caller"}
+                </Text>
+                <Text
+                  style={{ ...s.note, color: p.buttonInk, textAlign: "center" }}
+                >
+                  {stage === 3
+                    ? "Summary prepared for your review"
+                    : state === 1
+                      ? `${digits} · Example digits`
+                      : "In-call preview · Original generated footage"}
+                </Text>
+                <View
+                  testID="phone-voice-activity"
+                  style={{ height: 65, justifyContent: "center" }}
+                >
+                  <Wave light />
+                </View>
+                <View
+                  style={{
+                    flexDirection: "row",
+                    gap: 20,
+                    alignItems: "center",
+                  }}
+                >
+                  <View style={{ alignItems: "center", gap: 6 }}>
+                    <SatinControl
+                      accessibilityRole="button"
+                      accessibilityLabel="Toggle illustrative microphone"
+                      aria-pressed={muted}
+                      onPress={() => setMuted((v) => !v)}
+                      shape="circle"
+                      variant="icon"
+                      style={{
+                        width: 48,
+                        height: 48,
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Icon
+                        name={muted ? "microphone-slash" : "microphone"}
+                        color={p.buttonInk}
+                        size={18}
+                      />
+                    </SatinControl>
+                    <Text style={{ ...s.note, color: p.buttonInk }}>Mute</Text>
+                  </View>
+                  <View style={{ alignItems: "center", gap: 6 }}>
+                    <SatinControl
+                      accessibilityRole="button"
+                      accessibilityLabel="Open sample dial pad"
+                      onPress={() => setDialpad(true)}
+                      shape="circle"
+                      variant="icon"
+                      style={{
+                        width: 48,
+                        height: 48,
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Icon name="grip" color={p.buttonInk} size={18} />
+                    </SatinControl>
+                    <Text style={{ ...s.note, color: p.buttonInk }}>
+                      Keypad
+                    </Text>
+                  </View>
+                  <View style={{ alignItems: "center", gap: 6 }}>
+                    <SatinControl
+                      accessibilityRole="button"
+                      accessibilityLabel={
+                        stage === 3
+                          ? "Replay simulated phone call"
+                          : "End simulated phone call"
+                      }
+                      onPress={stage === 3 ? onStart : onEnd}
+                      tone="coral"
+                      shape="circle"
+                      variant="icon"
+                      style={{
+                        width: 52,
+                        height: 52,
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Icon name="phone-slash" color={p.buttonInk} size={20} />
+                    </SatinControl>
+                    <Text style={{ ...s.note, color: p.buttonInk }}>
+                      {stage === 3 ? "Replay" : "End"}
+                    </Text>
+                  </View>
+                </View>
+              </>
+            )}
+            <Text
+              style={{
+                ...s.note,
+                color: p.buttonInk,
+                fontSize: 10,
+                textAlign: "center",
+              }}
+            >
+              Illustrative footage · No real connection
+            </Text>
+          </View>
         </View>
       </View>
-      <Surface
-        id="story-call-transcript"
-        style={{
-          position: "absolute",
-          top: l.isPhone ? 195 : 205,
-          left: 0,
-          width: l.isPhone ? 155 : 190,
-          padding: 13,
-          transform: [{ rotate: "-2deg" }],
-        }}
-      >
-        <Eyebrow>CALL EXCERPT</Eyebrow>
-        <Text style={s.caption}>“Is the spring edit available?”</Text>
-        <Text style={{ ...s.caption, color: p.signalInk.lavender }}>
-          “Yes. What can I help with?”
-        </Text>
-      </Surface>
-      <Surface
-        id="story-call-followup"
-        style={{
-          marginTop: -14,
-          marginLeft: l.isPhone ? 30 : 80,
-          marginRight: 0,
-          gap: 10,
-        }}
-      >
-        <View style={[s.row, { gap: 8 }]}>
-          <Icon name="file-lines" size={16} />
-          <Text style={{ ...s.caption, fontWeight: "700" }}>
-            A conversation, connected.
+      {stage === 3 && (
+        <View
+          testID="phone-summary-chip"
+          style={{
+            marginTop: 20,
+            flexDirection: "row",
+            gap: 8,
+            alignItems: "center",
+            padding: 12,
+            borderRadius: 14,
+            backgroundColor: p.materials.glass,
+            borderWidth: 1,
+            borderColor: p.line,
+          }}
+        >
+          <Icon name="circle-check" size={15} />
+          <Text style={s.caption}>
+            Sample summary + follow-up ready to review
           </Text>
         </View>
-        <Text style={s.caption}>
-          {stage === 3
-            ? "Sample summary: customer asked about the spring collection. Follow-up prepared for review."
-            : "Call summary, customer context and the next step in one place."}
-        </Text>
-        <View style={{ flexDirection: "row", gap: 6, flexWrap: "wrap" }}>
-          <Chip>Summary</Chip>
-          <Chip tone="champagne">Follow-up draft</Chip>
-          <Chip tone="lavender">Review queue</Chip>
-        </View>
-      </Surface>
-      <Text style={[s.note, { marginTop: 16, textAlign: "center" }]}>
-        Fictional call · No phone connection or credits used.
+      )}
+      <Text style={[s.note, { marginTop: 22, textAlign: "center" }]}>
+        Demo only · No real calls or customer credits used.
       </Text>
     </Stage>
   );
@@ -659,15 +966,18 @@ export function OrchestrationProductScene() {
       <View
         style={{
           position: "absolute",
-          left: "28%",
-          right: "28%",
-          top: 128,
-          height: 190,
+          left: 0,
+          right: 0,
+          top: 118,
+          height: 230,
         }}
         testID="story-orchestration-orb"
       >
-        <ResponsiveArt
-          name="premium/os-agent-orb"
+        <IllustrativeFilm
+          name="premium/motion-coordination"
+          posterName="premium/automation-orbit"
+          softEdges
+          fit="contain"
           alt="FlowAgent coordinating sample tasks"
           sizes="240px"
           style={{ width: "100%", height: "100%" }}
@@ -731,6 +1041,24 @@ export function OrchestrationProductScene() {
 export function CommerceProductScene({ active }: { active: string }) {
   const { s, l, p } = usePremiumDesign();
   const [template, setTemplate] = useState(0);
+  const [buildStep, setBuildStep] = useState(2);
+  const reduced = useReducedMotion();
+  const motionPaused = usePublicMotionPaused();
+  useEffect(() => {
+    if (reduced || motionPaused || buildStep === 2) return;
+    const id = setTimeout(() => setBuildStep((v) => v + 1), 850);
+    return () => clearTimeout(id);
+  }, [buildStep, reduced, motionPaused]);
+  const advancePreview = () => {
+    if (reduced || motionPaused) {
+      setBuildStep((v) => (v + 1) % 3);
+      if (buildStep === 2) setTemplate((v) => 1 - v);
+    } else {
+      setTemplate((v) => 1 - v);
+      setBuildStep(0);
+    }
+  };
+
   const isShop = active === "FlowShop";
   const isSite = active === "Websites & SEO";
   const isList = active === "ListSmartly";
@@ -805,12 +1133,53 @@ export function CommerceProductScene({ active }: { active: string }) {
                   : "Customer workspace / Sample data"}
           </Text>
         </View>
+        {(isShop || isSite) && (
+          <View
+            testID="story-build-progress"
+            accessibilityLiveRegion="polite"
+            style={{
+              paddingHorizontal: 12,
+              paddingVertical: 8,
+              flexDirection: "row",
+              gap: 6,
+              alignItems: "center",
+            }}
+          >
+            <Text style={s.note}>Preview animation</Text>
+            {["Layout", "Content", "Review"].map((label, i) => (
+              <View
+                key={label}
+                style={{
+                  padding: 5,
+                  borderRadius: 7,
+                  backgroundColor: i === buildStep ? p.soft : undefined,
+                }}
+              >
+                <Text
+                  style={{
+                    ...s.note,
+                    fontWeight: i === buildStep ? "700" : "400",
+                  }}
+                >
+                  {label}
+                  {i < buildStep ? " ✓" : ""}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
         {isShop || isSite ? (
           <View
             style={{ height: l.isPhone ? 330 : 400, backgroundColor: p.navy }}
           >
-            <ResponsiveArt
-              name={`premium/${isShop ? (template ? "story-founder" : "story-product") : template ? "story-product" : "story-founder"}`}
+            <IllustrativeFilm
+              name={
+                (isShop ? !template : template)
+                  ? "premium/motion-campaign"
+                  : "premium/motion-website"
+              }
+              posterName={`premium/${isShop ? (template ? "story-founder" : "story-product") : template ? "story-product" : "story-founder"}`}
+              loop={Boolean(isShop ? !template : template)}
               alt={
                 isShop
                   ? "Original campaign product media in a fictional storefront"
@@ -831,7 +1200,15 @@ export function CommerceProductScene({ active }: { active: string }) {
                 backgroundColor: hexToRgba(p.navy, 0.52),
               }}
             />
-            <View style={{ padding: 18, gap: 24 }}>
+            <View
+              testID="story-builder-content"
+              style={{
+                padding: 18,
+                gap: 24,
+                opacity:
+                  !reduced && !motionPaused && buildStep === 0 ? 0.22 : 1,
+              }}
+            >
               <View style={[s.between, { gap: 8 }]}>
                 <Text
                   style={{
@@ -947,7 +1324,7 @@ export function CommerceProductScene({ active }: { active: string }) {
                 ? "Preview a fresh look for my business website"
                 : "Bring my business presence into view"
           }
-          onAdvance={() => setTemplate((v) => 1 - v)}
+          onAdvance={advancePreview}
         />
       </View>
       <View
@@ -1025,33 +1402,59 @@ export function CreativeProductPreview({
           </Chip>
         </View>
         {voice ? (
-          <View
-            style={{
-              padding: 18,
-              gap: 18,
-              flex: 1,
-              backgroundColor: hexToRgba(p.signals.turquoise, 0.08),
-            }}
-          >
-            <Text style={{ ...s.text, fontWeight: "600" }}>
-              {output
-                ? "“Your next possibility is already in motion.”"
-                : "“A new chapter starts with one idea.”"}
-            </Text>
-            <Wave />
+          <View style={{ flex: 1, position: "relative", overflow: "hidden" }}>
+            <IllustrativeFilm
+              name="premium/motion-voice"
+              posterName="premium/voice-studio-sculpture"
+              alt="Original Voice Studio microphone with vibrating diaphragm and flowing sonic ribbons"
+              paused={paused}
+              style={{ position: "absolute", inset: 0 }}
+            />
             <View
-              style={{ flexDirection: "row", gap: 8, justifyContent: "center" }}
+              style={{
+                position: "absolute",
+                bottom: 8,
+                left: 8,
+                right: 8,
+                padding: 8,
+                borderRadius: 10,
+                backgroundColor: hexToRgba(p.navy, 0.78),
+                gap: 3,
+              }}
             >
-              <Chip>Warm / Clear</Chip>
-              <Chip tone="champagne">00:18 · Sample</Chip>
+              <Text style={{ ...s.note, color: p.buttonInk }}>
+                {output
+                  ? "“Your next possibility is already in motion.”"
+                  : "“A new chapter starts with one idea.”"}
+              </Text>
+              <View
+                style={{
+                  height: 40,
+                  overflow: "hidden",
+                  justifyContent: "center",
+                }}
+              >
+                <Wave light />
+              </View>
             </View>
           </View>
         ) : (
           <View style={{ flex: 1, position: "relative" }}>
-            <ResponsiveArt
-              name={`premium/${output ? "story-product" : art}`}
+            <IllustrativeFilm
+              name={`premium/motion-${output ? "campaign" : kind === "image" ? "bloom" : kind === "film" ? "gateway" : "velocity"}`}
+              posterName={`premium/${output ? "story-product" : art}`}
+              loop={Boolean(output || kind === "image")}
+              paused={paused}
               fit="cover"
-              alt="Original generated creative shown inside an illustrative editing workspace"
+              alt={
+                output
+                  ? "Original animated product campaign with a turning blue bottle and moving leaves"
+                  : kind === "film"
+                    ? "Original cinematic explorer turning toward a moving luminous portal"
+                    : kind === "video"
+                      ? "Original cinematic blue car scene with changing reflections and environmental motion"
+                      : "Original dimensional glass flower with moving petals, droplets and illumination"
+              }
               style={{ width: "100%", height: "100%" }}
             />
             <View

@@ -20,9 +20,11 @@ import {
   Animated,
   Reveal,
   PremiumMotionStyles,
+  PublicMotionProvider,
+  useSceneVisible,
   useReducedMotion,
 } from "./motion";
-import { ResponsiveArt } from "./media";
+import { ResponsiveArt, IllustrativeFilm } from "./media";
 import { BrandLogo } from "./brand-logo";
 import {
   PremiumIcon as Icon,
@@ -70,6 +72,8 @@ function SceneLink({
 function HeroArtwork() {
   const { s, l, p } = usePremiumDesign();
   const reduced = useReducedMotion();
+  const sceneRef = useRef<unknown>(null);
+  const sceneVisible = useSceneVisible(sceneRef);
   const x = useSharedValue(0);
   const y = useSharedValue(0);
   const tilt = useAnimatedStyle(() => ({
@@ -83,6 +87,8 @@ function HeroArtwork() {
   return (
     <View
       testID="premium-hero-stage"
+      ref={sceneRef as never}
+      {...{ dataSet: { sceneVisible: sceneVisible ? "true" : "false" } }}
       onPointerMove={(event) => {
         if (reduced || l.isCompact) return;
         x.value = withTiming((event.nativeEvent.offsetX / 650 - 0.5) * 9, {
@@ -116,8 +122,11 @@ function HeroArtwork() {
         style={{ position: "absolute", inset: 0 } as ViewStyle}
       >
         <View style={{ width: "100%", height: "100%" }}>
-          <ResponsiveArt
-            name="premium/flowagent-orbit"
+          <IllustrativeFilm
+            name="premium/motion-hero"
+            posterName="premium/flowagent-orbit"
+            softEdges
+            fit="contain"
             priority
             alt="Original FlowAgent intelligence sculpture: a luminous blue glass sphere, polished chrome orbit and amber core"
             style={{ width: "100%", height: "100%" }}
@@ -615,19 +624,19 @@ function MarketingScene() {
     </Band>
   );
 }
-function PhoneScene() {
+function PhoneScene({ motionPaused }: { motionPaused: boolean }) {
   const { s, l } = usePremiumDesign();
   const reduced = useReducedMotion();
   const [stage, setStage] = useState(0);
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
-    if (!playing || reduced || stage === 3) return;
+    if (!playing || reduced || motionPaused || stage === 3) return;
     const id = setTimeout(
       () => setStage((n) => n + 1),
-      stage === 1 ? 2200 : 3200,
+      stage === 1 ? 2800 : 5000,
     );
     return () => clearTimeout(id);
-  }, [playing, reduced, stage]);
+  }, [playing, reduced, motionPaused, stage]);
   return (
     <View testID="premium-editorial-section" style={s.section}>
       <View
@@ -669,7 +678,7 @@ function PhoneScene() {
             <SceneLink href={ROUTES.callAgent}>Explore Phone Agent</SceneLink>
           </View>
           <Text style={s.note}>
-            Simulated call · No call is placed and no credits are used.
+            Simulated call · No real connection or FlowSmartly credits used.
           </Text>
         </View>
         <View
@@ -679,7 +688,19 @@ function PhoneScene() {
             width: l.isStacked ? "100%" : undefined,
           }}
         >
-          <PhoneProductScene stage={stage} playing={playing} />
+          <PhoneProductScene
+            stage={stage}
+            playing={playing}
+            motionPaused={motionPaused}
+            onStart={() => {
+              setStage(1);
+              setPlaying(true);
+            }}
+            onEnd={() => {
+              setStage(3);
+              setPlaying(false);
+            }}
+          />
         </View>
       </View>
     </View>
@@ -1032,34 +1053,36 @@ export function PremiumHome() {
   const ask = () => setComposerOpen(true);
   return (
     <PublicMaterialProvider>
-      <PremiumMotionStyles paused={motionPaused} />
-      <PageShell
-        presentation="premium"
-        onAskFlowAgent={ask}
-        overlay={
-          <FlowAgentComposer
-            open={composerOpen}
-            onOpenChange={setComposerOpen}
-            motionPaused={motionPaused}
-            onToggleMotion={() => setMotionPaused((v) => !v)}
-          />
-        }
-        title="The Agentic Business Operating System"
-        description="An agentic system that understands goals, coordinates tools and specialized agents, executes work within defined authority, and improves from verified results."
-        cta={false}
-        footer="compact"
-        jsonLd={[organizationJsonLd(), webSiteJsonLd()]}
-      >
-        <Hero />
-        <CreativeCarousel />
-        <MarketingScene />
-        <PhoneScene />
-        <AutomationScene />
-        <CommerceScene />
-        <BusinessScene />
-        <PremiumPricing />
-        <Closing onAsk={ask} />
-      </PageShell>
+      <PublicMotionProvider paused={motionPaused}>
+        <PremiumMotionStyles paused={motionPaused} />
+        <PageShell
+          presentation="premium"
+          onAskFlowAgent={ask}
+          overlay={
+            <FlowAgentComposer
+              open={composerOpen}
+              onOpenChange={setComposerOpen}
+              motionPaused={motionPaused}
+              onToggleMotion={() => setMotionPaused((v) => !v)}
+            />
+          }
+          title="The Agentic Business Operating System"
+          description="An agentic system that understands goals, coordinates tools and specialized agents, executes work within defined authority, and improves from verified results."
+          cta={false}
+          footer="compact"
+          jsonLd={[organizationJsonLd(), webSiteJsonLd()]}
+        >
+          <Hero />
+          <CreativeCarousel />
+          <MarketingScene />
+          <PhoneScene motionPaused={motionPaused} />
+          <AutomationScene />
+          <CommerceScene />
+          <BusinessScene />
+          <PremiumPricing />
+          <Closing onAsk={ask} />
+        </PageShell>
+      </PublicMotionProvider>
     </PublicMaterialProvider>
   );
 }

@@ -2,6 +2,10 @@ import { useTokens } from '@/theme/v5-theme-provider';
 import { premiumTokens, hexToRgba } from '@/theme/tokens';
 import {
   createElement,
+  createContext,
+  useContext,
+  type ReactNode,
+  type RefObject,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -38,6 +42,20 @@ const ENTER_DURATION = 520;
 const EASE = Easing.out(Easing.cubic);
 
 export { useReducedMotion };
+
+const PublicMotionContext=createContext(false);
+export function PublicMotionProvider({paused,children}:{paused:boolean;children:ReactNode}) {
+  return <PublicMotionContext.Provider value={paused}>{children}</PublicMotionContext.Provider>;
+}
+export const usePublicMotionPaused=()=>useContext(PublicMotionContext);
+
+
+/** Reusable visibility snapshot for resource-conscious scene motion. */
+export function useSceneVisible(ref:RefObject<unknown>) {
+  const [visible,setVisible]=useState(false);
+  useEffect(()=>{if(Platform.OS!=='web'||!ref.current||typeof IntersectionObserver==='undefined')return;const observer=new IntersectionObserver(entries=>setVisible(entries.some(entry=>entry.isIntersecting)),{threshold:.1});observer.observe(ref.current as Element);return()=>observer.disconnect();},[ref]);
+  return visible;
+}
 
 type HostNode = {
   getBoundingClientRect?: () => { top: number; bottom: number };
@@ -451,8 +469,6 @@ export function PremiumMotionStyles({
       ${scope} [data-testid="flowagent-composer"] { left:12px !important; right:12px !important; width:auto !important; }
       ${scope} [data-testid="premium-hero-float-a"], ${scope} [data-testid="premium-hero-float-b"] { display:none !important; }
       ${scope} [data-testid="premium-hero-mobile-tag-a"], ${scope} [data-testid="premium-hero-mobile-tag-b"] { display:flex !important; }
-      ${scope} [data-testid="premium-phone-halo"] { width:310px !important; height:310px !important; }
-      ${scope} [data-testid="premium-phone-device"] { width:270px !important; transform:rotate(-4deg) !important; }
       ${scope} [data-testid="premium-dash-main"] { padding:14px !important; }
       ${scope} [data-testid="premium-activity-tabs"] { flex-wrap:wrap; max-width:100%; }
       ${scope} div:has(> [data-testid="marketing-theater"]) { background:radial-gradient(ellipse at 90% 20%,${hexToRgba(p.signals.champagne,.09)},transparent 70%),${p.navy} !important; }
@@ -485,7 +501,6 @@ export function PremiumMotionStyles({
     ${scope} [data-testid="public-pricing-plan"]:nth-child(2) { border-top-color:${p.blue} !important; }
     ${scope} [data-testid="public-pricing-plan"]:nth-child(3) { border-top-color:${p.signals.turquoise} !important; }
     ${scope} :is([data-testid="flowagent-composer-frame"],[data-testid="flowagent-composer-panel"]) { background:var(--fs-smoke) !important; backdrop-filter:blur(14px); box-shadow:0 12px 40px ${p.shadow}; border:1px solid var(--fs-edge); }
-    ${scope} [data-testid="premium-phone-device"] { background:linear-gradient(155deg,${hexToRgba(p.signals.turquoise,.08)},transparent 45%),${p.navy} !important; box-shadow:0 35px 80px ${p.shadow}; }
     ${scope} [data-testid="premium-editorial-section"] { background-image:radial-gradient(ellipse at 100% 30%,${hexToRgba(p.signals.coral,.05)},transparent 65%); }
     ${scope} [data-testid="public-mega-panel"] { background:var(--fs-smoke) !important; border:1px solid var(--fs-edge); border-radius:24px; padding:24px; backdrop-filter:blur(24px); box-shadow:0 25px 65px ${p.shadow}; }
     ${scope} [data-testid="premium-menu-heading"] { gap:6px; padding:0 4px 22px; }
@@ -575,7 +590,6 @@ export function PremiumMotionStyles({
     ${scope} [data-testid="premium-radial-gauge"] { filter:drop-shadow(0 3px 5px ${p.shadow}); }
     ${scope} [data-testid="os-sankey-stream"] { stroke-dasharray:none !important; animation:none !important; }
     ${scope} #os-charts-active [data-testid="os-ribbon-highlight"] { stroke-dasharray:20 140; animation:os-ribbon-trace 14s linear infinite; }
-    ${scope} #os-charts-active :is([data-testid="os-sidebar-agent"] picture,[data-testid="premium-agent-insight"] picture) { animation:os-orbital-float 10s ease-in-out infinite; }
     ${scope} #os-charts-active [data-testid="os-atmosphere-wave"] { animation:os-wave-breathe 16s ease-in-out infinite alternate; transform-origin:center; }
     @keyframes os-ribbon-trace { to { stroke-dashoffset:-160; } }
     @keyframes os-orbital-float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-5px) rotate(1deg); } }
@@ -623,7 +637,6 @@ export function PremiumMotionStyles({
 
     :is(${scope},[data-testid="premium-mobile-menu"]) [data-material="satin"][data-shape="circle"] { border-radius:50% !important; }
     :is(${scope},[data-testid="premium-mobile-menu"]) [data-material="satin"][data-shape="pill"] { border-radius:999px !important; }
-    ${scope} #os-charts-active :is([data-testid="os-atmospheric-waves"],[data-testid="os-banner-waves"]) picture { animation:os-artwork-wave 20s ease-in-out infinite alternate; transform-origin:center; }
     @keyframes os-artwork-wave { from { transform:translateX(-10px) scale(1.02); } to { transform:translateX(10px) scale(1.05); } }
     :is(${scope},[data-testid="premium-mobile-menu"]) [data-material="satin"][data-shape="panel"] { border-radius:24px !important; }
     ${scope} [data-testid="os-sankey-stream"] { transition:opacity .45s ease,stroke-width .45s ease; filter:drop-shadow(0 3px 2px ${p.shadow}); }
@@ -687,6 +700,24 @@ export function PremiumMotionStyles({
     @keyframes story-indicator { 0%,100% { opacity:.45; } 50% { opacity:1; } }
     @media (hover:hover) { ${scope} :is([data-testid="story-site-browser"],[data-testid="premium-channel-preview"]) { transition:translate .35s ease,box-shadow .35s ease; } ${scope} :is([data-testid="story-site-browser"],[data-testid="premium-channel-preview"]):hover { translate:0 -3px; } }
 
+    /* Full handset scene: human footage lives inside the device, never an enclosing feature card. */
+    ${scope} [data-testid="premium-phone-device"] { flex-shrink:0; border:1px solid ${hexToRgba(p.signals.champagne,.42)}; background:linear-gradient(110deg,${hexToRgba(p.signals.champagne,.5)},${p.navy} 12%,${p.navy} 90%,${hexToRgba(p.signals.lavender,.5)}) !important; box-shadow:14px 25px 65px ${p.shadow}; transform:perspective(1200px) rotateY(-7deg) rotateZ(-2deg); }
+    ${scope} [data-story-active="true"] [data-testid="premium-phone-device"] { animation:phone-handset-float 12s ease-in-out infinite; }
+    ${scope} [data-testid="phone-screen-light"] { background:linear-gradient(180deg,${hexToRgba(p.navy,.74)},transparent 24%,transparent 38%,${hexToRgba(p.navy,.82)} 66%,${hexToRgba(p.navy,.98)}); }
+    ${scope} [data-testid="phone-light-field"] { background:radial-gradient(ellipse at 25% 40%,${hexToRgba(p.signals.electric,.16)},transparent 54%),radial-gradient(ellipse at 78% 60%,${hexToRgba(p.signals.lavender,.13)},transparent 55%); }
+    ${scope} [data-story-active="true"] [data-testid="phone-light-field"] { animation:phone-light-drift 14s ease-in-out infinite alternate; }
+    ${scope} [data-testid="phone-call-overlay"] [data-material="satin"] { --satin-ink:#FFFFFF; background:${hexToRgba(p.navy,.62)} !important; border-color:${hexToRgba('#FFFFFF',.22)} !important; backdrop-filter:blur(8px); }
+    ${scope} [data-testid="phone-call-overlay"] [data-tone="coral"] { background:${hexToRgba(p.signals.coral,.8)} !important; border-color:${hexToRgba(p.signals.coral,.7)} !important; }
+    ${scope} [data-testid="phone-call-overlay"] [data-variant="agent"] { background:linear-gradient(110deg,${p.blue},${p.violet}) !important; }
+    ${scope} [data-testid="phone-summary-chip"] { animation:fs-menu-in .3s ease both; }
+    ${scope} [data-story-active="true"] [data-testid="premium-phone-device"]:is(:hover,:focus-within,:active) { animation-play-state:paused; }
+    @keyframes phone-handset-float { 0%,100% { transform:perspective(1200px) translateY(0) rotateY(-7deg) rotateZ(-2deg); } 50% { transform:perspective(1200px) translateY(-10px) rotateY(4deg) rotateZ(1deg); } }
+    @keyframes phone-light-drift { from { opacity:.65; translate:-6px 0; } to { opacity:1; translate:6px -6px; } }
+    @media (max-width:360px) { ${scope} [data-testid="premium-phone-device"] { width:280px !important; height:610px !important; } }
+
+    ${scope} [data-testid="story-builder-content"] { transition:opacity .55s ease; }
+    ${scope} [data-creative-film], ${scope} [data-testid="illustrative-film-poster"] { transition:opacity .45s ease; }
+    ${scope} [data-scene-visible="false"] *, ${scope} [data-scene-visible="false"] *::before, ${scope} [data-scene-visible="false"] *::after { animation-play-state:paused !important; }
     /* Paint the critical text/image before decorative motion begins. */
     ${scope} [data-testid="premium-hero-stage"] [data-testid="premium-floating-art"] { animation-delay:3s; }
     @keyframes fs-menu-in { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }

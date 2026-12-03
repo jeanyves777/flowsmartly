@@ -20,12 +20,12 @@ import Svg, {
 } from "react-native-svg";
 import FontAwesome6 from "./font-awesome";
 import { FONT_SANS, PrimaryButton, SatinControl } from "./ui";
-import { ImageAsset, ResponsiveArt } from "./media";
+import { ImageAsset, ResponsiveArt, IllustrativeFilm } from "./media";
 import { useRouter } from "expo-router";
 import { ROUTES } from "./nav";
 import { BrandLogo } from "./brand-logo";
 import { LinearGradient } from "expo-linear-gradient";
-import { useInView } from "./motion";
+import { useInView, useSceneVisible } from "./motion";
 import { useTokens } from "@/theme/v5-theme-provider";
 import { hexToRgba, premiumTokens } from "@/theme/tokens";
 
@@ -185,6 +185,7 @@ export function BusinessOSDemo() {
   const ink = p.signalInk;
   const [entered, setEntered] = useState(false);
   const chartRef = useInView(() => setEntered(true), { threshold: 0.1 });
+  const sceneVisible = useSceneVisible(chartRef);
   const [active, setActive] = useState(0);
   const [period, setPeriod] = useState(0);
   const [flow, setFlow] = useState(0);
@@ -236,6 +237,7 @@ export function BusinessOSDemo() {
       ref={chartRef as never}
       nativeID={entered ? "os-charts-active" : undefined}
       testID="premium-dashboard"
+      {...{ dataSet: { sceneVisible: sceneVisible ? "true" : "false" } }}
       style={{
         width: "100%",
         maxWidth: 1360,
@@ -358,8 +360,11 @@ export function BusinessOSDemo() {
             </View>
           ))}
           <View testID="os-sidebar-agent">
-            <ResponsiveArt
-              name="premium/os-sidebar-sculpture"
+            <IllustrativeFilm
+              name="premium/motion-sidebar"
+              posterName="premium/os-sidebar-sculpture"
+              fit="contain"
+              softEdges
               alt="Original satin chrome orbital sculpture with turquoise and amber glass spheres"
               sizes="220px"
               style={{ width: 222, height: 240, marginLeft: -18 }}
@@ -393,54 +398,63 @@ export function BusinessOSDemo() {
                 A coordinated view of signals, creativity and outcomes.
               </Text>
             </View>
-            <View testID="os-heading-controls" style={{flexDirection:"row",alignItems:"center",justifyContent:"flex-end",gap:10,flexWrap:"wrap"}}>
-            <SatinControl
-              tone="champagne"
-              accessibilityRole="button"
-              accessibilityLabel={`${period ? "Last 30 days" : "Last 7 days"} sample chart window. Activate to change`}
-              onPress={() => setPeriod((v) => 1 - v)}
-              testID="os-period-selector"
-            >
-              <Icon name="calendar-days" tone="champagne" size={12} />
-              <Text style={text}>
-                {period ? "Last 30 days" : "Last 7 days"}
-              </Text>
-              <Icon name="chevron-down" size={9} />
-            </SatinControl>{" "}
             <View
-              testID="premium-activity-tabs"
-              style={{ flexDirection: "row", gap: 4 }}
-              role="group"
-              aria-label="Sample business activity"
+              testID="os-heading-controls"
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "flex-end",
+                gap: 10,
+                flexWrap: "wrap",
+              }}
             >
-              {ACTIVITIES.map((v, i) => (
-                <SatinControl
-                  variant="tab"
-                  key={v.label}
-                  testID={`activity-${i}`}
-                  accessibilityRole="button"
-                  aria-pressed={i === active}
-                  onPress={() => setActive(i)}
-                  style={{
-                    paddingHorizontal: 14,
-                    minHeight: 36,
-                    justifyContent: "center",
-                    borderRadius: 8,
-                    backgroundColor: i === active ? p.soft : undefined,
-                  }}
-                >
-                  <Text
+              <SatinControl
+                tone="champagne"
+                accessibilityRole="button"
+                accessibilityLabel={`${period ? "Last 30 days" : "Last 7 days"} sample chart window. Activate to change`}
+                onPress={() => setPeriod((v) => 1 - v)}
+                testID="os-period-selector"
+              >
+                <Icon name="calendar-days" tone="champagne" size={12} />
+                <Text style={text}>
+                  {period ? "Last 30 days" : "Last 7 days"}
+                </Text>
+                <Icon name="chevron-down" size={9} />
+              </SatinControl>{" "}
+              <View
+                testID="premium-activity-tabs"
+                style={{ flexDirection: "row", gap: 4 }}
+                role="group"
+                aria-label="Sample business activity"
+              >
+                {ACTIVITIES.map((v, i) => (
+                  <SatinControl
+                    variant="tab"
+                    key={v.label}
+                    testID={`activity-${i}`}
+                    accessibilityRole="button"
+                    aria-pressed={i === active}
+                    onPress={() => setActive(i)}
                     style={{
-                      ...text,
-                      color: i === active ? p.accent : t.textMuted,
-                      fontWeight: i === active ? "700" : "400",
+                      paddingHorizontal: 14,
+                      minHeight: 36,
+                      justifyContent: "center",
+                      borderRadius: 8,
+                      backgroundColor: i === active ? p.soft : undefined,
                     }}
                   >
-                    {v.label}
-                  </Text>
-                </SatinControl>
-              ))}
-            </View>
+                    <Text
+                      style={{
+                        ...text,
+                        color: i === active ? p.accent : t.textMuted,
+                        fontWeight: i === active ? "700" : "400",
+                      }}
+                    >
+                      {v.label}
+                    </Text>
+                  </SatinControl>
+                ))}
+              </View>
             </View>
           </View>
 
@@ -1100,45 +1114,256 @@ export function BusinessOSDemo() {
 }
 
 // Single geometry model for DOM nodes, measured SVG ports, masking and ribbons.
-const FLOW_LAYOUT = {width:640,height:220,nodeWidth:120,nodeHeight:44,columns:[0,260,520],rows:[40,110,180],portStep:12,band:10};
-function flowCurve(x0:number,x1:number,y0:number,y1:number,offset=0) {
-  const bend=(x1-x0)*.52;
-  return `M${x0} ${y0+offset} C${x0+bend} ${y0+offset} ${x1-bend} ${y1+offset} ${x1} ${y1+offset}`;
+const FLOW_LAYOUT = {
+  width: 640,
+  height: 220,
+  nodeWidth: 120,
+  nodeHeight: 44,
+  columns: [0, 260, 520],
+  rows: [40, 110, 180],
+  portStep: 12,
+  band: 10,
+};
+function flowCurve(x0: number, x1: number, y0: number, y1: number, offset = 0) {
+  const bend = (x1 - x0) * 0.52;
+  return `M${x0} ${y0 + offset} C${x0 + bend} ${y0 + offset} ${x1 - bend} ${y1 + offset} ${x1} ${y1 + offset}`;
 }
-function flowBand(x0:number,x1:number,y0:number,y1:number,width:number) {
-  const bend=(x1-x0)*.52;const half=width/2;
-  return `${flowCurve(x0,x1,y0,y1,-half)} L${x1} ${y1+half} C${x1-bend} ${y1+half} ${x0+bend} ${y0+half} ${x0} ${y0+half} Z`;
+function flowBand(
+  x0: number,
+  x1: number,
+  y0: number,
+  y1: number,
+  width: number,
+) {
+  const bend = (x1 - x0) * 0.52;
+  const half = width / 2;
+  return `${flowCurve(x0, x1, y0, y1, -half)} L${x1} ${y1 + half} C${x1 - bend} ${y1 + half} ${x0 + bend} ${y0 + half} ${x0} ${y0 + half} Z`;
 }
-function FlowVisualization({flow,onFlow,text,muted}:{flow:number;onFlow:(value:number)=>void;text:TextStyle;muted:TextStyle}) {
-  const t=useTokens();const p=premiumTokens(t);const g=FLOW_LAYOUT;
-  const [measuredWidth,setMeasuredWidth]=useState(g.width);
-  const scale=measuredWidth/g.width;const columns=g.columns.map(x=>x*scale);const nodeWidth=g.nodeWidth*scale;const cap=g.nodeHeight/2;
+function FlowVisualization({
+  flow,
+  onFlow,
+  text,
+  muted,
+}: {
+  flow: number;
+  onFlow: (value: number) => void;
+  text: TextStyle;
+  muted: TextStyle;
+}) {
+  const t = useTokens();
+  const p = premiumTokens(t);
+  const g = FLOW_LAYOUT;
+  const [measuredWidth, setMeasuredWidth] = useState(g.width);
+  const scale = measuredWidth / g.width;
+  const columns = g.columns.map((x) => x * scale);
+  const nodeWidth = g.nodeWidth * scale;
+  const cap = g.nodeHeight / 2;
   // Port centerlines extend into the capsule caps. The exact capsule mask trims
   // the faces to the curved edges, with no paint beneath text or icons.
-  const segments=CHANNELS.flatMap((ch,i)=>[0,1,2].flatMap(j=>[
-    {id:`in-${i}-${j}`,x0:columns[0]+nodeWidth-cap,x1:columns[1]+cap,y0:g.rows[i]+(j-1)*g.portStep,y1:g.rows[j]+(i-1)*g.portStep,from:p.signals[ch.tone],to:p.signals[CHANNELS[j].tone],channel:i},
-    {id:`out-${i}-${j}`,x0:columns[1]+nodeWidth-cap,x1:columns[2]+cap,y0:g.rows[j]+(i-1)*g.portStep,y1:g.rows[i]+(j-1)*g.portStep,from:p.signals[CHANNELS[j].tone],to:p.signals[ch.tone],channel:i},
-  ]));
-  return <ScrollView horizontal role="region" tabIndex={0} showsHorizontalScrollIndicator={false} contentContainerStyle={{flexGrow:1}} accessibilityLabel="Illustrative channel flow diagram">
-    <View testID="os-flow-layout" onLayout={event=>{const width=event.nativeEvent.layout.width;setMeasuredWidth(previous=>Math.abs(width-previous)>.5?width:previous);}} style={{width:g.width,minWidth:g.width,flexGrow:1,height:g.height}}>
-      <Svg testID="os-flow-svg" width="100%" height={g.height} viewBox={`0 0 ${measuredWidth} ${g.height}`} preserveAspectRatio="none" role="img" accessibilityLabel="Illustrative channel ribbons join three balanced node columns at their curved edges">
-        <Defs>
-          <Mask id="os-flow-open-space" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" maskType="luminance" x="0" y="0" width={measuredWidth} height={g.height}>
-            <Rect x="0" y="0" width={measuredWidth} height={g.height} fill="#FFFFFF"/>
-            {columns.flatMap((x,j)=>g.rows.map((y,i)=><Rect testID="os-flow-node-mask" key={`${j}-${i}`} x={x} y={y-cap} width={nodeWidth} height={g.nodeHeight} rx={cap} fill="#000000"/>))}
-          </Mask>
-          {segments.map(s=><Gradient key={s.id} id={`ribbon-${s.id}`} x1="0" y1="0" x2="1" y2="0"><Stop offset="0" stopColor={s.from} stopOpacity=".92"/><Stop offset=".32" stopColor={s.from} stopOpacity=".76"/><Stop offset=".68" stopColor={s.to} stopOpacity=".9"/><Stop offset="1" stopColor={s.to} stopOpacity=".95"/></Gradient>)}
-          <Gradient id="ribbon-satin-shade" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor="#FFFFFF" stopOpacity=".18"/><Stop offset=".35" stopColor="#FFFFFF" stopOpacity=".025"/><Stop offset="1" stopColor="#071449" stopOpacity=".24"/></Gradient>
-        </Defs>
-        {segments.map(s=><Path key={s.id} testID="os-sankey-stream" mask="url(#os-flow-open-space)" d={flowBand(s.x0,s.x1,s.y0,s.y1,g.band)} fill={`url(#ribbon-${s.id})`} opacity={flow===s.channel?.85:.52}/>) }
-        {segments.map(s=><Path key={`shade-${s.id}`} mask="url(#os-flow-open-space)" d={flowBand(s.x0,s.x1,s.y0,s.y1,g.band)} fill="url(#ribbon-satin-shade)"/>)}
-        {segments.map(s=><Path key={`light-${s.id}`} testID="os-ribbon-highlight" mask="url(#os-flow-open-space)" d={flowCurve(s.x0,s.x1,s.y0,s.y1,-g.band*.35)} stroke="#FFFFFF" strokeOpacity=".13" strokeWidth="1" strokeLinecap="butt" fill="none"/>)}
-      </Svg>
-      {[["Social","Creative","Review"],["Email","Campaigns","Approval"],["Store","Journeys","Outcomes"]].flatMap((row,i)=>row.map((name,j)=><SatinControl key={name} testID={j===0?`os-flow-source-${i}`:`os-flow-node-${j}-${i}`} tone={CHANNELS[i].tone} variant="node" selected={flow===i} onPress={()=>onFlow(i)} onHoverIn={()=>onFlow(i)} onFocus={()=>onFlow(i)} accessibilityRole="button" accessibilityHint={`Inspect the ${CHANNELS[i].name} sample path`} style={{position:'absolute',left:`${g.columns[j]/g.width*100}%`,top:g.rows[i]-cap,width:`${g.nodeWidth/g.width*100}%`,height:g.nodeHeight,alignItems:'center',justifyContent:'center'}}>
-        <View style={{flexDirection:'row',alignItems:'center',gap:7}}>{j===0&&<Icon name={['share-nodes','envelope','bag-shopping'][i]} tone={CHANNELS[i].tone} size={14}/>}<View style={{gap:1}}><Text style={{...text,fontSize:12,lineHeight:15,fontWeight:'700'}}>{name}</Text><Text style={{...muted,fontSize:9,lineHeight:12}}>{FLOW_DETAILS[i][j]}</Text></View></View>
-      </SatinControl>))}
-    </View>
-  </ScrollView>;
+  const segments = CHANNELS.flatMap((ch, i) =>
+    [0, 1, 2].flatMap((j) => [
+      {
+        id: `in-${i}-${j}`,
+        x0: columns[0] + nodeWidth - cap,
+        x1: columns[1] + cap,
+        y0: g.rows[i] + (j - 1) * g.portStep,
+        y1: g.rows[j] + (i - 1) * g.portStep,
+        from: p.signals[ch.tone],
+        to: p.signals[CHANNELS[j].tone],
+        channel: i,
+      },
+      {
+        id: `out-${i}-${j}`,
+        x0: columns[1] + nodeWidth - cap,
+        x1: columns[2] + cap,
+        y0: g.rows[j] + (i - 1) * g.portStep,
+        y1: g.rows[i] + (j - 1) * g.portStep,
+        from: p.signals[CHANNELS[j].tone],
+        to: p.signals[ch.tone],
+        channel: i,
+      },
+    ]),
+  );
+  return (
+    <ScrollView
+      horizontal
+      role="region"
+      tabIndex={0}
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={{ flexGrow: 1 }}
+      accessibilityLabel="Illustrative channel flow diagram"
+    >
+      <View
+        testID="os-flow-layout"
+        onLayout={(event) => {
+          const width = event.nativeEvent.layout.width;
+          setMeasuredWidth((previous) =>
+            Math.abs(width - previous) > 0.5 ? width : previous,
+          );
+        }}
+        style={{
+          width: g.width,
+          minWidth: g.width,
+          flexGrow: 1,
+          height: g.height,
+        }}
+      >
+        <Svg
+          testID="os-flow-svg"
+          width="100%"
+          height={g.height}
+          viewBox={`0 0 ${measuredWidth} ${g.height}`}
+          preserveAspectRatio="none"
+          role="img"
+          accessibilityLabel="Illustrative channel ribbons join three balanced node columns at their curved edges"
+        >
+          <Defs>
+            <Mask
+              id="os-flow-open-space"
+              maskUnits="userSpaceOnUse"
+              maskContentUnits="userSpaceOnUse"
+              maskType="luminance"
+              x="0"
+              y="0"
+              width={measuredWidth}
+              height={g.height}
+            >
+              <Rect
+                x="0"
+                y="0"
+                width={measuredWidth}
+                height={g.height}
+                fill="#FFFFFF"
+              />
+              {columns.flatMap((x, j) =>
+                g.rows.map((y, i) => (
+                  <Rect
+                    testID="os-flow-node-mask"
+                    key={`${j}-${i}`}
+                    x={x}
+                    y={y - cap}
+                    width={nodeWidth}
+                    height={g.nodeHeight}
+                    rx={cap}
+                    fill="#000000"
+                  />
+                )),
+              )}
+            </Mask>
+            {segments.map((s) => (
+              <Gradient
+                key={s.id}
+                id={`ribbon-${s.id}`}
+                x1="0"
+                y1="0"
+                x2="1"
+                y2="0"
+              >
+                <Stop offset="0" stopColor={s.from} stopOpacity=".92" />
+                <Stop offset=".32" stopColor={s.from} stopOpacity=".76" />
+                <Stop offset=".68" stopColor={s.to} stopOpacity=".9" />
+                <Stop offset="1" stopColor={s.to} stopOpacity=".95" />
+              </Gradient>
+            ))}
+            <Gradient id="ribbon-satin-shade" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor="#FFFFFF" stopOpacity=".18" />
+              <Stop offset=".35" stopColor="#FFFFFF" stopOpacity=".025" />
+              <Stop offset="1" stopColor="#071449" stopOpacity=".24" />
+            </Gradient>
+          </Defs>
+          {segments.map((s) => (
+            <Path
+              key={s.id}
+              testID="os-sankey-stream"
+              mask="url(#os-flow-open-space)"
+              d={flowBand(s.x0, s.x1, s.y0, s.y1, g.band)}
+              fill={`url(#ribbon-${s.id})`}
+              opacity={flow === s.channel ? 0.85 : 0.52}
+            />
+          ))}
+          {segments.map((s) => (
+            <Path
+              key={`shade-${s.id}`}
+              mask="url(#os-flow-open-space)"
+              d={flowBand(s.x0, s.x1, s.y0, s.y1, g.band)}
+              fill="url(#ribbon-satin-shade)"
+            />
+          ))}
+          {segments.map((s) => (
+            <Path
+              key={`light-${s.id}`}
+              testID="os-ribbon-highlight"
+              mask="url(#os-flow-open-space)"
+              d={flowCurve(s.x0, s.x1, s.y0, s.y1, -g.band * 0.35)}
+              stroke="#FFFFFF"
+              strokeOpacity=".13"
+              strokeWidth="1"
+              strokeLinecap="butt"
+              fill="none"
+            />
+          ))}
+        </Svg>
+        {[
+          ["Social", "Creative", "Review"],
+          ["Email", "Campaigns", "Approval"],
+          ["Store", "Journeys", "Outcomes"],
+        ].flatMap((row, i) =>
+          row.map((name, j) => (
+            <SatinControl
+              key={name}
+              testID={
+                j === 0 ? `os-flow-source-${i}` : `os-flow-node-${j}-${i}`
+              }
+              tone={CHANNELS[i].tone}
+              variant="node"
+              selected={flow === i}
+              onPress={() => onFlow(i)}
+              onHoverIn={() => onFlow(i)}
+              onFocus={() => onFlow(i)}
+              accessibilityRole="button"
+              accessibilityHint={`Inspect the ${CHANNELS[i].name} sample path`}
+              style={{
+                position: "absolute",
+                left: `${(g.columns[j] / g.width) * 100}%`,
+                top: g.rows[i] - cap,
+                width: `${(g.nodeWidth / g.width) * 100}%`,
+                height: g.nodeHeight,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <View
+                style={{ flexDirection: "row", alignItems: "center", gap: 7 }}
+              >
+                {j === 0 && (
+                  <Icon
+                    name={["share-nodes", "envelope", "bag-shopping"][i]}
+                    tone={CHANNELS[i].tone}
+                    size={14}
+                  />
+                )}
+                <View style={{ gap: 1 }}>
+                  <Text
+                    style={{
+                      ...text,
+                      fontSize: 12,
+                      lineHeight: 15,
+                      fontWeight: "700",
+                    }}
+                  >
+                    {name}
+                  </Text>
+                  <Text style={{ ...muted, fontSize: 9, lineHeight: 12 }}>
+                    {FLOW_DETAILS[i][j]}
+                  </Text>
+                </View>
+              </View>
+            </SatinControl>
+          )),
+        )}
+      </View>
+    </ScrollView>
+  );
 }
 
 function LinearGradientBar({
@@ -1160,15 +1385,22 @@ function LinearGradientBar({
       <Defs>
         <Gradient id={`cylinder-${id}`} x1="0" y1="0" x2="1" y2="0">
           <Stop offset="0" stopColor={color} stopOpacity=".5" />
-          <Stop offset=".16" stopColor={color} stopOpacity=".8" /><Stop offset=".34" stopColor={color} />
+          <Stop offset=".16" stopColor={color} stopOpacity=".8" />
+          <Stop offset=".34" stopColor={color} />
           <Stop offset=".52" stopColor={color} />
-          <Stop offset=".78" stopColor={color} stopOpacity=".88" /><Stop offset="1" stopColor={color} stopOpacity=".45" />
+          <Stop offset=".78" stopColor={color} stopOpacity=".88" />
+          <Stop offset="1" stopColor={color} stopOpacity=".45" />
         </Gradient>
         <RadialGradient id={`cap-${id}`} cx=".35" cy=".25" r=".8">
           <Stop offset="0" stopColor={color} />
           <Stop offset="1" stopColor={color} stopOpacity=".7" />
         </RadialGradient>
-        <Gradient id={`satin-${id}`} x1="0" y1="0" x2="1" y2="0"><Stop offset="0" stopColor="#071449" stopOpacity=".15"/><Stop offset=".3" stopColor="#FFFFFF" stopOpacity=".16"/><Stop offset=".65" stopColor="#FFFFFF" stopOpacity="0"/><Stop offset="1" stopColor="#071449" stopOpacity=".24"/></Gradient>
+        <Gradient id={`satin-${id}`} x1="0" y1="0" x2="1" y2="0">
+          <Stop offset="0" stopColor="#071449" stopOpacity=".15" />
+          <Stop offset=".3" stopColor="#FFFFFF" stopOpacity=".16" />
+          <Stop offset=".65" stopColor="#FFFFFF" stopOpacity="0" />
+          <Stop offset="1" stopColor="#071449" stopOpacity=".24" />
+        </Gradient>
       </Defs>
       <Ellipse cx="15" cy="94" rx="14" ry="5" fill={color} opacity=".5" />
       <Rect
