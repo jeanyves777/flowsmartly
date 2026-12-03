@@ -6,7 +6,6 @@ import {
 } from 'react-native-reanimated';
 import {
   Platform,
-  Pressable,
   ScrollView,
   Text,
   View,
@@ -14,7 +13,7 @@ import {
 } from 'react-native';
 import { Link } from 'expo-router';
 import { PageShell } from './page-shell';
-import { Heading, PrimaryButton, SecondaryButton, ButtonRow, Band } from './ui';
+import { Heading, PrimaryButton, SecondaryButton, ButtonRow, Band, PublicMaterialProvider, SatinControl as Pressable } from './ui';
 import {
   Animated,
   Reveal,
@@ -672,6 +671,8 @@ function MarketingScene() {
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
             {CHANNELS.map((name) => (
               <Pressable
+                tone={name === "Social" ? "turquoise" : name === "Email" ? "lavender" : name === "SMS" ? "champagne" : name === "WhatsApp" ? "emerald" : "coral"}
+                variant="chip"
                 key={name}
                 accessibilityRole="button"
                 aria-pressed={name === channel}
@@ -1408,7 +1409,7 @@ export function PremiumHome() {
   const [motionPaused, setMotionPaused] = useState(false);
   const ask = () => setComposerOpen(true);
   return (
-    <>
+    <PublicMaterialProvider>
       <PremiumMotionStyles paused={motionPaused} />
       <PageShell
         presentation="premium"
@@ -1437,6 +1438,6 @@ export function PremiumHome() {
         <PremiumPricing />
         <Closing onAsk={ask} />
       </PageShell>
-    </>
+    </PublicMaterialProvider>
   );
 }

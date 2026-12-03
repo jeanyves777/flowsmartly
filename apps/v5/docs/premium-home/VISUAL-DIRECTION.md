@@ -4,7 +4,7 @@ The owner's December 2, 2026 directive establishes this as a UI rule for the ent
 
 ## Materials have jobs
 
-- **Matte:** information-dense cards, pricing, navigation items and working controls. Calm grounds, fine borders, readable text; no default reflection or gradient.
+- **Matte:** information-dense cards and pricing. Calm grounds, fine borders, readable text; no default reflection or gradient.
 - **Smoked glass:** layered navigation, dropdowns, mobile menus and floating composer. Controlled translucency and limited blur, with enough tint for readability.
 - **Subtle clear glass:** selected artwork overlays. Let the illustration supply depth; keep text opaque.
 - **Selective gloss:** an intentional focal object, highlighted FlowAgent destination or final conversion scene. Gloss is an accent, never the default card recipe.
@@ -12,6 +12,8 @@ The owner's December 2, 2026 directive establishes this as a UI rule for the ent
 - **Ambient lighting:** soft, local and low-opacity. Avoid repeating the same blue-violet wash on every panel.
 
 Different materials must complement one another. Do not reinstate a universal glossy gradient, reflection, shadow or blur across all components.
+
+Control surfaces follow the owner’s later, more specific [satin-glass material rule](BUTTON-MATERIAL.md). Unselected navigation is quiet; selected items and actions receive the stronger dimensional treatment. This refines the earlier matte-control wording without removing color or depth.
 
 ## Color has meaning
 
@@ -32,3 +34,11 @@ Charts and demonstrations are real frontend elements. Tooltips work with pointer
 The current application of this rule is **public Home only**, behind the existing reversible presentation switch on `design/v5-premium-experience`. The rule should govern subsequent approved redesign work, but it does not authorize redesigning other public pages, authenticated workspaces, or production activation. Existing architecture, APIs, auth, pricing, billing, credit and workflow authorities remain unchanged.
 
 Review light and dark, desktop/tablet/mobile, keyboard navigation, contrast, reduced motion and performance for each approved extension. Public demos must disclose fictional sample data and execute no real workflows or credit-consuming requests.
+
+## Approved orbital dashboard reference
+
+The owner has selected the generated FlowSmartly orbital dashboard concept as the primary reference for the Home dashboard demonstration. Preserve its composition and dimensional color: amber/turquoise/violet KPI treatments, translucent flowing ribbons, saturated satin cylindrical bars, large dimensional doughnut/radial charts, orbital sidebar artwork, atmospheric wave filaments and an artwork-led FlowAgent action banner.
+
+Reduce specular reflections by approximately 25–30% from the concept, particularly on KPI surfaces and buttons; reduce border brightness modestly. Do not interpret matte as flat, desaturated or dimensionless. Keep expressive typography and a compact balanced composition. Use the official existing FlowSmartly logo, not an image-generated replacement. Charts, controls, text and navigation must remain real frontend components, with generated art confined to decorative assets. Use the existing motion authority for restrained entrances, flowing highlights and orbital movement; reduced motion and pause controls still take precedence.
+
+This reference decision does not approve production activation or authorize redesigning any other page.

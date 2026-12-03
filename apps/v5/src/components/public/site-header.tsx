@@ -12,6 +12,8 @@ import { AUTH, goToRegister, goToLogin } from '@/lib/destinations';
 import { ImageAsset } from './media';
 import { MAIN_NAV, ROUTES, type MainNavItem, type NavGroup, type NavLink } from './nav';
 import {
+  satinControlData,
+  useSatinControls,
   FONT_SANS,
   PrimaryButton,
   SecondaryButton,
@@ -90,11 +92,13 @@ function Brand() {
  * with it. The 44px hit area is the same either way — only the box goes.
  */
 function ThemeToggle({ bare }: { bare?: boolean } = {}) {
+  const satin = useSatinControls();
   const styles = useHeaderStyles();
   const t = useTokens();
   const { mode, cycleMode } = useV5Theme();
   return (
     <Pressable
+      {...(satin ? satinControlData("electric","icon","circle") : {})}
       onPress={cycleMode}
       accessibilityRole="button"
       accessibilityLabel={`Theme: ${mode}. Change theme`}
@@ -155,6 +159,7 @@ function NavTrigger({
           Pressable in `<Link asChild>` renders an unstyled anchor around it,
           which collapses to its intrinsic width and overlaps the whole row. */}
       <Link
+        {...(premium ? satinControlData("electric","navigation") : {})}
         href={item.href as never}
         accessibilityRole="link"
         style={[styles.navButton, highlight && styles.navButtonActive] as never}>
@@ -241,7 +246,7 @@ function MegaPanel({
                     key={link.href}
                     href={link.href as never}
                     onPress={onNavigate}
-                    testID="premium-capability-link"
+                    testID="premium-capability-link" {...satinControlData("turquoise","secondary")}
                     style={{ textDecorationLine: "none" }}
                   >
                     <View testID="premium-menu-icon">
@@ -764,6 +769,7 @@ function MobileNavOverlay({
               ref={closeRef}
               onPress={onClose}
               accessibilityRole="button"
+              {...(premium ? satinControlData("electric","icon","circle") : {})}
               accessibilityLabel="Close navigation menu"
               style={({ pressed }) => [
                 styles.plainIconButton,
@@ -796,7 +802,7 @@ function MobileNavOverlay({
         >
           {premium && (
             <Pressable
-              testID="premium-mobile-agent"
+              testID="premium-mobile-agent" {...satinControlData("lavender","secondary","rounded")}
               accessibilityRole="button"
                 onPress={() => {
                 onClose();
@@ -806,26 +812,17 @@ function MobileNavOverlay({
               <View testID="premium-menu-icon">
                 <FontAwesome6
                   name="wand-magic-sparkles"
-                  size={24}
+                  size={18}
                   color={t.brand}
                   aria-hidden
                 />
               </View>
-              <View style={{ flex: 1, gap: 7 }}>
+              <View style={{ flex: 1, gap: 3 }}>
+
                 <Text
                   style={{
                     fontFamily: FONT_SANS,
-                    fontSize: 12,
-                    letterSpacing: 1.5,
-                    color: t.brand,
-                  }}
-                >
-                  YOUR BUSINESS, CONNECTED
-                </Text>
-                <Text
-                  style={{
-                    fontFamily: FONT_SANS,
-                    fontSize: 25,
+                    fontSize: 16, lineHeight:20,
                     fontWeight: "700",
                     color: t.text,
                   }}
@@ -835,16 +832,16 @@ function MobileNavOverlay({
                 <Text
                   style={{
                     fontFamily: FONT_SANS,
-                    fontSize: 13,
-                    lineHeight: 20,
+                    fontSize: 12,
+                    lineHeight: 18,
                     color: t.textMuted,
                   }}
                 >
-                  One goal. Your next move, prepared.
+                  Explore your next move.
                 </Text>
               </View>
               <FontAwesome6
-                name="arrow-up-right-from-square"
+                name="arrow-right"
                 size={16}
                 color={t.brand}
                 aria-hidden
@@ -873,6 +870,7 @@ function MobileNavOverlay({
                     accessibilityLabel={
                       active ? `${item.label}, current page` : undefined
                     }
+                    {...(premium ? satinControlData(index===2?"lavender":"turquoise","navigation") : {})}
                     style={styles.overlayRow as never}
                   >
                     {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={t.brand} aria-hidden />}
@@ -898,6 +896,7 @@ function MobileNavOverlay({
               >
                 <Pressable
                   accessibilityRole="button"
+                  {...(premium ? satinControlData(index===1?"coral":index===2?"lavender":index===3?"champagne":"electric","navigation") : {})}
                   accessibilityLabel={item.label}
                   // Both spellings on purpose: `accessibilityState` is the
                   // native contract and `aria-expanded` is the only one
@@ -1021,10 +1020,11 @@ export function SiteHeader({ mainRef, presentation, onAskFlowAgent }: { mainRef:
               header variant before hydration on web. */}
           {web || compact ? (
             <View nativeID="fs-header-compact" style={styles.headerActions}>
-              {presentation === 'premium' && <Pressable testID="ask-flowagent-nav" accessibilityRole="button" onPress={onAskFlowAgent} style={{minHeight:44,paddingHorizontal:14,borderRadius:30,justifyContent:'center',borderWidth:1,borderColor:t.violet}}><Text style={{fontFamily:FONT_SANS,color:t.text,fontSize:13,fontWeight:'700'}}>Ask FlowAgent</Text></Pressable>}
+              {presentation === 'premium' && <Pressable testID="ask-flowagent-nav" {...satinControlData("lavender","agent","pill")} accessibilityRole="button" onPress={onAskFlowAgent} style={{minHeight:44,paddingHorizontal:14,borderRadius:30,justifyContent:'center',borderWidth:1,borderColor:t.violet}}><Text style={{fontFamily:FONT_SANS,color:t.text,fontSize:13,fontWeight:'700'}}>Ask FlowAgent</Text></Pressable>}
               <ThemeToggle />
               <Pressable
                 ref={menuTriggerRef}
+                {...(presentation === "premium" ? satinControlData("electric","icon") : {})}
                 onPress={() => setMenuOpen((open) => !open)}
                 accessibilityRole="button"
                 accessibilityLabel={menuOpen ? 'Close navigation' : 'Open navigation'}
@@ -1077,7 +1077,7 @@ export function SiteHeader({ mainRef, presentation, onAskFlowAgent }: { mainRef:
                 ) : null}
               </View>
               <View nativeID="fs-header-desktop" style={styles.headerActions}>
-                {presentation === 'premium' && <Pressable testID="ask-flowagent-nav" accessibilityRole="button" onPress={onAskFlowAgent} style={{minHeight:44,paddingHorizontal:14,borderRadius:30,justifyContent:'center',borderWidth:1,borderColor:t.violet}}><Text style={{fontFamily:FONT_SANS,color:t.text,fontSize:13,fontWeight:'700'}}>Ask FlowAgent</Text></Pressable>}
+                {presentation === 'premium' && <Pressable testID="ask-flowagent-nav" {...satinControlData("lavender","agent","pill")} accessibilityRole="button" onPress={onAskFlowAgent} style={{minHeight:44,paddingHorizontal:14,borderRadius:30,justifyContent:'center',borderWidth:1,borderColor:t.violet}}><Text style={{fontFamily:FONT_SANS,color:t.text,fontSize:13,fontWeight:'700'}}>Ask FlowAgent</Text></Pressable>}
               <ThemeToggle />
                 <Pressable
                   {...(web ? { href: AUTH.login } : {})}

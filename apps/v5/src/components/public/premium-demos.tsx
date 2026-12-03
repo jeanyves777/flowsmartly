@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Pressable,
   StyleSheet,
   Text,
   View,
@@ -12,6 +11,7 @@ import FontAwesome6 from './font-awesome';
 import {
   Heading,
   FONT_SANS,
+  SatinControl as Pressable,
   PrimaryButton,
   SecondaryButton,
   useTypeScale,

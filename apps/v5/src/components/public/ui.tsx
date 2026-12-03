@@ -3,13 +3,14 @@ import { LinearGradient } from 'expo-linear-gradient';
 import {
   Children,
   createContext,
+  forwardRef,
   Fragment,
   isValidElement,
   type ReactNode,
   useContext,
   useMemo,
 } from 'react';
-import { Platform, Pressable, StyleSheet, Text, type TextStyle, View, type ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, type TextStyle, View, type ViewStyle, type PressableProps } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { trackCta } from '@/lib/analytics';
 import { accentText, elevation, hexToRgba, type ThemeTokens } from '@/theme/tokens';
@@ -1074,6 +1075,30 @@ const SIZES: Record<ButtonSize, { height: number; padding: number; font: number;
   lg: { height: 54, padding: 26, font: 16, radius: 11 },
 };
 
+/** Shared satin-glass control authority. Opted in by the Home presentation;
+ * other approved public pages retain their existing button presentation. */
+export type SatinTone = 'electric' | 'lavender' | 'turquoise' | 'emerald' | 'amber' | 'coral' | 'champagne';
+export type SatinShape = 'rounded' | 'pill' | 'circle' | 'panel';
+export type SatinVariant = 'primary' | 'secondary' | 'navigation' | 'tab' | 'chip' | 'node' | 'agent' | 'icon';
+const PublicMaterialContext = createContext(false);
+export function PublicMaterialProvider({children}:{children:ReactNode}) {
+  return <PublicMaterialContext.Provider value>{children}</PublicMaterialContext.Provider>;
+}
+export function useSatinControls(){ return useContext(PublicMaterialContext); }
+export function satinControlData(tone:SatinTone='electric',variant:SatinVariant='secondary',shape:SatinShape='rounded') {
+  return Platform.OS === 'web' ? {dataSet:{material:'satin',tone,variant,shape}} : {};
+}
+export const SatinControl = forwardRef<View, PressableProps & {tone?:SatinTone;variant?:SatinVariant;selected?:boolean;shape?:SatinShape}>(
+  function SatinControl({tone='electric',variant='secondary',shape='rounded',selected,style,children,...props},ref) {
+    const t=useTokens();
+    return <Pressable {...props} ref={ref} {...satinControlData(tone,variant,shape)}
+      {...(selected === undefined ? {} : {'aria-pressed':selected})}
+      style={state=>[{position:'relative',minHeight:36,borderRadius:12,borderWidth:1,borderColor:hexToRgba(t.brand,.22),backgroundColor:hexToRgba(t.surface,.82),opacity:state.pressed?.9:1},typeof style==='function'?style(state):style]}>
+      {state=><>{typeof children==='function'?children(state):children}</>}
+    </Pressable>;
+  }
+);
+
 type ButtonProps = {
   label: string;
   disabled?: boolean;
@@ -1117,6 +1142,7 @@ export function PrimaryButton({
   trackId,
   webHref,
 }: ButtonProps & { webHref?: string }) {
+  const satin = useContext(PublicMaterialContext);
   const t = useTokens();
   const s = SIZES[size];
   const href = Platform.OS === 'web' && !disabled && !loading ? webHref : undefined;
@@ -1128,6 +1154,7 @@ export function PrimaryButton({
   return (
     <Pressable
       testID="public-primary-button"
+      {...(satin ? satinControlData("electric","primary","pill") : {})}
       {...(href ? { href } : {})}
       disabled={disabled || loading}
       accessibilityState={{ disabled: disabled || loading, busy: loading }}
@@ -1177,6 +1204,7 @@ export function SecondaryButton({
   accessibilityLabel,
   trackId,
 }: ButtonProps) {
+  const satin = useContext(PublicMaterialContext);
   const t = useTokens();
   const s = SIZES[size];
   const handlePress = () => {
@@ -1187,6 +1215,7 @@ export function SecondaryButton({
   return (
     <Pressable
       testID="public-secondary-button"
+      {...(satin ? satinControlData("electric","secondary") : {})}
       disabled={disabled || loading}
       accessibilityState={{ disabled: disabled || loading, busy: loading }}
       onPress={handlePress}

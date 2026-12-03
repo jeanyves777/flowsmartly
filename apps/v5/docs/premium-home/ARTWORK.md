@@ -25,3 +25,14 @@ Artwork was requested without text, logos or UI. All headings, controls, campaig
 - [video-velocity — WebP preview](../../assets/images/v5w/premium/video-velocity-1280.webp) · [AVIF](../../assets/images/v5w/premium/video-velocity-1280.avif)
 - [automation-orbit — WebP preview](../../assets/images/v5w/premium/automation-orbit-1280.webp) · [AVIF](../../assets/images/v5w/premium/automation-orbit-1280.avif)
 - [commerce-glass — WebP preview](../../assets/images/v5w/premium/commerce-glass-1280.webp) · [AVIF](../../assets/images/v5w/premium/commerce-glass-1280.avif)
+
+## Approved orbital dashboard assets
+
+Two further original OpenAI GPT Image assets implement the owner's approved dashboard concept, with restrained satin reflections and transparent backgrounds:
+
+- [FlowAgent orbital sculpture](../../assets/images/v5w/premium/os-agent-orb-1280.webp): luminous blue-violet glass, amber core and satin chrome orbital rings on a low plinth. Used as a separate animated layer in the real FlowAgent banner.
+- [Sidebar orbital sculpture](../../assets/images/v5w/premium/os-sidebar-sculpture-1280.webp): intersecting satin-metal ellipses with turquoise and amber glass spheres. Used as separate sidebar artwork.
+
+Each has registered 640px and original-size/up-to-1280px AVIF/WebP variants. They retain transparency, use browser-native responsive selection and lazy loading, and are generated only during development. The approved UI concept itself is never shipped as a flattened interface image. Its generated wordmark is replaced by the official existing FlowSmartly logo in the implementation.
+
+- [Atmospheric silk artwork](../../assets/images/v5w/premium/os-atmospheric-silk-1280.webp): original transparent turquoise/lavender/champagne wave artwork generated with OpenAI GPT Image. Used behind the dashboard and in the FlowAgent banner as separate, lazy-loaded AVIF/WebP layers. It replaces the geometric vector background, while all chart geometry and controls remain real frontend elements.

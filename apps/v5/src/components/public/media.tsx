@@ -20,6 +20,20 @@ import { isArtboard, isCutout } from './media-cutouts';
  * referenced.
  */
 const REGISTRY: Record<string, number> = {
+  'premium/os-atmospheric-silk-640': require('../../../assets/images/v5w/premium/os-atmospheric-silk-640.webp'),
+  'premium/os-atmospheric-silk-640-avif': require('../../../assets/images/v5w/premium/os-atmospheric-silk-640.avif'),
+  'premium/os-atmospheric-silk-1280': require('../../../assets/images/v5w/premium/os-atmospheric-silk-1280.webp'),
+  'premium/os-atmospheric-silk-1280-avif': require('../../../assets/images/v5w/premium/os-atmospheric-silk-1280.avif'),
+
+  'premium/os-agent-orb-640': require('../../../assets/images/v5w/premium/os-agent-orb-640.webp'),
+  'premium/os-agent-orb-640-avif': require('../../../assets/images/v5w/premium/os-agent-orb-640.avif'),
+  'premium/os-agent-orb-1280': require('../../../assets/images/v5w/premium/os-agent-orb-1280.webp'),
+  'premium/os-agent-orb-1280-avif': require('../../../assets/images/v5w/premium/os-agent-orb-1280.avif'),
+  'premium/os-sidebar-sculpture-640': require('../../../assets/images/v5w/premium/os-sidebar-sculpture-640.webp'),
+  'premium/os-sidebar-sculpture-640-avif': require('../../../assets/images/v5w/premium/os-sidebar-sculpture-640.avif'),
+  'premium/os-sidebar-sculpture-1280': require('../../../assets/images/v5w/premium/os-sidebar-sculpture-1280.webp'),
+  'premium/os-sidebar-sculpture-1280-avif': require('../../../assets/images/v5w/premium/os-sidebar-sculpture-1280.avif'),
+
   'premium/flowagent-orbit-960-avif': require('../../../assets/images/v5w/premium/flowagent-orbit-960.avif'),
   'premium/flowagent-orbit-960': require('../../../assets/images/v5w/premium/flowagent-orbit-960.webp'),
   /* AVIF delivery with the original WebP fallbacks retained. */
@@ -354,8 +368,8 @@ function createStyles(t: ThemeTokens) {
 
 /** Native responsive artwork, resolved through the existing registry. The browser
  * selects an optimized source before hydration; no generation runs for visitors. */
-export function ResponsiveArt({ name, alt, priority = false, fit = 'contain', style }: {
-  name: string; alt: string; priority?: boolean; fit?: 'contain' | 'cover'; style?: ViewStyle;
+export function ResponsiveArt({ name, alt, priority = false, fit = 'contain', style, sizes = '(max-width: 639px) 94vw, (max-width: 1119px) 86vw, 55vw' }: {
+  name: string; alt: string; priority?: boolean; fit?: 'contain' | 'cover'; style?: ViewStyle; sizes?: string;
 }) {
   const source = REGISTRY[`${name}-1280`];
   const small = REGISTRY[`${name}-640`];
@@ -370,7 +384,6 @@ export function ResponsiveArt({ name, alt, priority = false, fit = 'contain', st
   const smallAvif = Asset.fromModule(REGISTRY[`${name}-640-avif`]);
   const mediumAvifSource = REGISTRY[`${name}-960-avif`];
   const mediumAvif = mediumAvifSource === undefined ? null : Asset.fromModule(mediumAvifSource);
-  const sizes = '(max-width: 639px) 94vw, (max-width: 1119px) 86vw, 55vw';
   const webpSources = `${smallAsset.uri} ${smallAsset.width ?? 640}w, ${mediumAsset ? `${mediumAsset.uri} ${mediumAsset.width ?? 960}w, ` : ''}${largeAsset.uri} ${largeAsset.width ?? 1280}w`;
   const image = <img src={largeAsset.uri} srcSet={webpSources} sizes={sizes}
     alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding={priority ? 'sync' : 'async'}

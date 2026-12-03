@@ -5,7 +5,7 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
-import { Platform, Pressable, Text, TextInput, View } from 'react-native';
+import { Platform, Text, TextInput, View } from 'react-native';
 import { Link } from 'expo-router';
 import { useReducedMotion } from './motion';
 import {
@@ -14,7 +14,7 @@ import {
   PremiumIcon,
   usePremiumDesign,
 } from './premium-primitives';
-import { PrimaryButton } from './ui';
+import { PrimaryButton, SatinControl as Pressable } from './ui';
 import { FLOWAGENT_APP, goToFlowAgent } from '@/lib/destinations';
 import { getConsentPreferences, onConsentChange } from '@/lib/analytics';
 import { ROUTES } from './nav';
@@ -138,6 +138,7 @@ export function FlowAgentComposer({
             </View>
             <Pressable
               accessibilityRole="button"
+              variant="icon" shape="circle"
               accessibilityLabel="Close FlowAgent preview"
               style={s.roundButton}
               onPress={close}
@@ -269,6 +270,7 @@ export function FlowAgentComposer({
           />
           <Pressable
             accessibilityRole="button"
+            variant="agent" shape="circle"
             accessibilityLabel="Open your FlowAgent question"
             onPress={submit}
             style={{
