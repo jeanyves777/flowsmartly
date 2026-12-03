@@ -1,3 +1,4 @@
+import { CompanyPageScene } from '@/components/public/company-page-scenes';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -351,6 +352,7 @@ export default function ContactPage() {
               Whether you have a question, need a demo, or want to explore how FlowSmartly can help
               your team scale—we&apos;re here and ready to help.
             </Text>
+            <CompanyPageScene kind="contact" compact />
             <View style={styles.promises}>
               {PROMISES.map((promise) => (
                 <View key={promise} style={styles.promiseRow}>
@@ -629,7 +631,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
    * 3-up needs ~1024 before the widest CTA ("Contact Partnerships") stops
    * ellipsizing inside its card, so everything below that is a single column.
    */
-  const helpColumns = l.isCompact ? 1 : 3;
+  const helpColumns = 1;
 
   const twoUp: ViewStyle = { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0 };
   const rowLabel: TextStyle = { ...type.caption, color: t.text, fontWeight: '700' };
@@ -793,10 +795,10 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       flexBasis: 'auto',
       borderWidth: 1,
       borderColor: t.border,
-      borderRadius: 16,
+      borderRadius: 24,
       backgroundColor: t.surfaceRaised,
-      padding: l.isPhone ? 16 : 20,
-      gap: 11,
+      padding: l.isPhone ? 22 : 30,
+      gap: 16,
       ...(elevation(t, 1) as object),
     },
     helpIcon: {
@@ -807,7 +809,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       justifyContent: 'center',
     },
     helpCardTitle: {},
-    helpCardBody: { ...type.bodySm, color: t.textMuted },
+    helpCardBody: { ...type.body, color: t.textMuted, maxWidth: 760 },
     helpCardSpacer: { flexGrow: 1, flexShrink: 0, flexBasis: 'auto' },
     accentButton: {
       minHeight: 44,

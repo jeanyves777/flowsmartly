@@ -1,3 +1,4 @@
+import { CompanyPageScene } from '@/components/public/company-page-scenes';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
@@ -49,10 +50,12 @@ export default function StatusPage() {
         ]),
       ]}>
       <OpenSection style={styles.heroSection}>
-        <Reveal style={styles.heroCopy} distance={16}>
+        <View style={styles.heroRow}><Reveal style={styles.heroCopy} distance={16}>
           <Heading level={1} style={type.display}>Platform status and support</Heading>
           <Text style={styles.heroBody}>Live availability and incident history are unavailable on this page.</Text>
         </Reveal>
+
+        <View style={styles.heroArt}><CompanyPageScene kind="status" /></View></View>
 
         <Reveal style={styles.banner} distance={16} delay={80}>
           <View style={styles.bannerIcon}>
@@ -87,8 +90,9 @@ export default function StatusPage() {
         <Heading level={2} style={type.h2}>Services</Heading>
         <View style={styles.serviceList}>
           {SERVICES.map((service, index) => (
-            <Reveal key={service.name} delay={30 + index * 40} distance={10}>
+            <Reveal key={service.name} style={styles.serviceCell} delay={30 + index * 40} distance={10}>
               <View {...{dataSet:{publicSurface:"panel"}}} style={styles.serviceCard}>
+                <View style={styles.serviceIcon}><FontAwesome6 name={(['display','envelope','wand-magic-sparkles','phone','store','location-dot'][index]) as never} size={24} color={[t.brand,t.violet,t.orange,t.green,t.pink,t.brand][index]} aria-hidden /></View>
                 <Heading level={3} style={styles.serviceName}>{service.name}</Heading>
                 <Text style={styles.serviceDescription}>{service.description}</Text>
               </View>
@@ -105,7 +109,9 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
 
   return StyleSheet.create({
     heroSection: { gap: l.isPhone ? 22 : 28, paddingTop: l.isPhone ? 24 : 36 },
-    heroCopy: { gap: 14, maxWidth: 760 },
+    heroRow: {flexDirection: stacked ? 'column' : 'row', alignItems: 'center', gap: 36},
+    heroCopy: { gap: 18, flexGrow: 1, flexShrink: 1, flexBasis: stacked ? 'auto' : 0, minWidth: 0 },
+    heroArt: {width: stacked ? '100%' : undefined, flexGrow: 1, flexShrink: 1, flexBasis: stacked ? 'auto' : 0, minWidth: 0},
     heroBody: { ...type.body, maxWidth: 680 },
     banner: {
       flexDirection: stacked ? 'column' : 'row',
@@ -133,16 +139,16 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       : { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, gap: 5 },
     bannerMeta: { ...type.bodySm, color: t.textMuted },
     bannerButtons: stacked ? { width: '100%', minWidth: 0 } : { flexGrow: 0, flexShrink: 0 },
-    serviceList: { marginTop: 20, gap: l.isPhone ? 10 : 12 },
+    serviceList: { marginTop: 30, flexDirection: 'row', flexWrap: 'wrap', gap: 20 },
+    serviceCell: {width: stacked ? '100%' : '47%', flexGrow: 1, minWidth: 0},
+    serviceIcon: {width: 52, height: 52, alignItems: 'center', justifyContent: 'center', borderRadius: 16, backgroundColor: t.surfaceRaised, marginBottom: 12},
     serviceCard: {
-      borderWidth: 1,
+      borderBottomWidth: 1,
       borderColor: t.border,
-      borderRadius: 15,
-      backgroundColor: t.surfaceMuted,
-      padding: l.isPhone ? 14 : 16,
-      gap: 4,
+      paddingVertical: l.isPhone ? 22 : 30,
+      gap: 12,
     },
-    serviceName: { ...type.h4, color: t.text },
-    serviceDescription: { ...type.bodySm, color: t.textMuted },
+    serviceName: { ...type.h3, color: t.text },
+    serviceDescription: { ...type.body, color: t.textMuted },
   });
 }

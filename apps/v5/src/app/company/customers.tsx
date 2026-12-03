@@ -1,3 +1,4 @@
+import { CompanyPageScene } from '@/components/public/company-page-scenes';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
@@ -239,12 +240,7 @@ function Hero() {
       </Reveal>
 
       <Reveal style={styles.heroPanel} distance={18} delay={90}>
-        <Media
-          name="scenes/marketplace-collaboration"
-          alt="A growth team working together on a campaign"
-          style={styles.heroImage}
-          radius={18}
-        />
+        <CompanyPageScene kind="customers" />
       </Reveal>
     </OpenSection>
   );
@@ -264,7 +260,7 @@ function Workflows() {
   // Cells carry an explicit basis and never grow, so narrowing the count to the
   // number of results keeps one filtered workflow from sitting alone in a
   // three-wide row.
-  const base = l.isPhone ? 1 : l.isTablet ? 1 : 3;
+  const base = 1;
   const columns = Math.max(1, Math.min(base, visible.length));
 
   return (
@@ -304,13 +300,13 @@ function Workflows() {
             distance={14}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
             <View {...{dataSet:{publicSurface:"panel"}}} style={styles.storyCard}>
-              <Artwork
+              <View style={{width: l.isStacked ? '100%' : '44%', flexShrink: 0}}><Artwork
                 name={workflow.art}
                 alt=""
                 height={styles.storyImage.height as number}
                 radius={0}
                 inset={12}
-              />
+              /></View>
               <View style={styles.storyBody}>
                 <Chip label={workflow.industry} tone={workflow.tone} />
                 <Heading level={3} style={styles.storyTitle}>{workflow.title}</Heading>
@@ -444,7 +440,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
   const heroImage: ImageStyle = { width: '100%', height: l.isPhone ? 230 : stacked ? 320 : 400 };
   const storyImage: ImageStyle = {
     width: '100%',
-    height: l.isPhone ? 190 : l.isTablet ? 230 : 200,
+    height: l.isPhone ? 250 : 340,
   };
   const cardBase: ViewStyle = {
     borderWidth: 1,
@@ -516,6 +512,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     filterChipTextActive: { color: accentText(t.brand, t) },
     resultCount: { ...type.caption, color: t.textSubtle, fontWeight: '700', marginTop: 16 },
     storyCard: {
+      flexDirection: l.isStacked ? 'column' : 'row', alignItems: 'center',
       borderWidth: 1,
       borderColor: t.border,
       borderRadius: 16,
@@ -527,7 +524,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       ...(elevation(t, 1) as ViewStyle),
     },
     storyBody: {
-      padding: l.isPhone ? 15 : 17,
+      padding: l.isPhone ? 22 : 32,
       gap: 8,
       flexGrow: 1,
       flexShrink: 1,

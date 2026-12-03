@@ -1,3 +1,4 @@
+import { CompanyPageScene } from '@/components/public/company-page-scenes';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
@@ -97,28 +98,28 @@ const PATHS: Path[] = [
     title: 'Agencies',
     icon: 'briefcase',
     tone: 'brand',
-    blurb: 'Run FlowSmartly for your clients from one workspace, with billing and reporting per account.',
+    blurb: 'Explore how FlowSmartly can support the client work your agency delivers.',
     note: 'Best for marketing and growth agencies',
   },
   {
     title: 'Technology Partners',
     icon: 'plug',
     tone: 'violet',
-    blurb: 'Build an integration on our API and put it in front of every FlowSmartly customer.',
+    blurb: 'Discuss a technical connection and confirm the integration scope with the team.',
     note: 'Best for SaaS and platform builders',
   },
   {
     title: 'Affiliates',
     icon: 'link',
     tone: 'orange',
-    blurb: 'Recommend FlowSmartly to your audience and earn on every account that sticks.',
+    blurb: 'Discuss introducing FlowSmartly to your audience and confirm applicable referral terms.',
     note: 'Best for creators, consultants and communities',
   },
   {
-    title: 'Certified Experts',
+    title: 'Independent Experts',
     icon: 'award',
     tone: 'green',
-    blurb: 'Get certified, get listed, and take on implementation work sent to you by us.',
+    blurb: 'Bring your implementation experience and discuss ways to support businesses.',
     note: 'Best for independent operators',
   },
 ];
@@ -130,18 +131,18 @@ const PATHS: Path[] = [
  * this cost me" belongs next to "Apply to partner", not six sections later.
  */
 const TERMS: string[] = [
-  'Free to join — no fee and no minimum commitment',
-  'Non-exclusive — keep every other partnership you have',
-  'Every application is read by a person, not scored by a form',
+  'Confirm program availability and commercial terms with the team',
+  'Discuss the scope that fits your existing business',
+  'Share your expertise and the customers you serve',
 ];
 
 const BENEFITS = [
-  'A partner manager who knows your book of business',
-  'Free sandbox workspaces for building and demos',
-  'Co-marketing, case studies and launch support',
-  'Certification and enablement for your whole team',
-  'Early access to features before general release',
-  'Priority support with a dedicated escalation path',
+  'Discuss who will coordinate the relationship',
+  'Confirm demo and development access',
+  'Explore appropriate launch and marketing support',
+  'Discuss training and enablement needs',
+  'Confirm available product access',
+  'Agree support responsibilities and escalation routes',
 ];
 
 type RevenueStream = { title: string; body: string; icon: string; tone: Tone; detail: string };
@@ -149,24 +150,24 @@ type RevenueStream = { title: string; body: string; icon: string; tone: Tone; de
 const REVENUE: RevenueStream[] = [
   {
     title: 'Referral commissions',
-    body: 'Send us an introduction and earn recurring commission for as long as the account is active.',
+    body: 'Discuss introductions, attribution and any applicable commission agreement.',
     icon: 'share-nodes',
     tone: 'brand',
-    detail: 'Recurring, not one-off',
+    detail: 'Terms confirmed in writing',
   },
   {
     title: 'Resell & implementation',
-    body: 'Own the relationship, the billing and the setup work, at partner pricing.',
+    body: 'Explore implementation services and confirm the relevant commercial arrangements.',
     icon: 'store',
     tone: 'violet',
-    detail: 'Partner margin on every seat',
+    detail: 'Scope agreed together',
   },
   {
     title: 'Co-sell with FlowSmartly',
-    body: 'Work deals together with our team, and take the services that come with them.',
+    body: 'Discuss opportunities where product knowledge and your services can work together.',
     icon: 'handshake-angle',
     tone: 'green',
-    detail: 'Shared pipeline, shared wins',
+    detail: 'Confirm responsibilities first',
   },
 ];
 
@@ -188,21 +189,21 @@ const STEPS: Step[] = [
   {
     number: '1',
     title: 'Apply',
-    body: 'Tell us about your business and the customers you serve. We reply within two working days.',
+    body: 'Tell us about your business and the customers you serve.',
     icon: 'file-signature',
     tone: 'brand',
   },
   {
     number: '2',
     title: 'Enable',
-    body: 'Get certified, set up your sandbox and meet the partner team who will work with you.',
+    body: 'Confirm the scope, access and support needed to work together.',
     icon: 'graduation-cap',
     tone: 'violet',
   },
   {
     number: '3',
     title: 'Grow',
-    body: 'Launch together, track everything in the partner portal and get paid every month.',
+    body: 'Agree a plan, responsibilities and commercial terms before launching.',
     icon: 'chart-line',
     tone: 'green',
   },
@@ -396,50 +397,19 @@ function Hero() {
         </View>
       </Reveal>
 
-      {/*
-        One translate-only reveal wraps the whole diagram. The overlay measures
-        every node against the field, so a per-tile stagger or a scale here would
-        leave the wires pointing at empty space.
-      */}
       <Reveal style={styles.heroPanel} distance={18} delay={90}>
-        <ConnectorSurface field={field} style={styles.promiseField}>
-          <Connectors
-            field={field}
-            links={links}
-            color={t.brand}
-            circular={['hub']}
-            strokeWidth={2}
-            dash="0.5 6"
-            flow
-          />
-          <View style={styles.promiseRow}>
-            <PromiseTile item={customers} field={field} />
-            <PromiseTile item={revenue} field={field} />
-          </View>
-          <View {...field.node('hub')} style={styles.hub}>
-            <Media
-              name="flowsmartly-mark"
-              alt="FlowSmartly"
-              contentFit="contain"
-              radius={0}
-              style={styles.hubMark}
-            />
-          </View>
-          <View style={styles.promiseRow}>
-            <PromiseTile item={together} field={field} />
-            <PromiseTile item={trusted} field={field} />
-          </View>
-        </ConnectorSurface>
+        <CompanyPageScene kind="partners" />
       </Reveal>
     </OpenSection>
   );
 }
 
 function Paths() {
+  const router = useRouter();
   const styles = useStyles();
   const t = useTokens();
   const l = useLayout();
-  const columns = l.isPhone ? 1 : l.isTablet ? 2 : 4;
+  const columns = l.isPhone ? 1 : 2;
 
   return (
     <Band tone="surface" art={{ variant: 'docs', color: t.brand, side: 'right' }}>
@@ -462,10 +432,7 @@ function Paths() {
               <Text style={styles.cardBody}>{path.blurb}</Text>
               <View style={styles.cardSpacer} />
               <Text style={styles.cardMeta}>{path.note}</Text>
-              <View style={styles.linkRow}>
-                <Text style={[styles.linkText, { color: accentText(accent(t, path.tone), t) }]}>Learn more</Text>
-                <FontAwesome6 name="arrow-right" size={12} color={accent(t, path.tone)}  aria-hidden={true}/>
-              </View>
+<SecondaryButton label="Discuss this partnership" onPress={() => router.push(contactHref('partnership') as never)} />
             </View>
           </Reveal>
         ))}
@@ -500,10 +467,10 @@ function ValueAndRevenue() {
         <Reveal style={styles.twoUpCol} distance={16} delay={90}>
           <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
             <Heading level={2} style={styles.panelTitle}>
-              Multiple ways to grow your recurring revenue
+              Explore the commercial fit
             </Heading>
             <Text style={styles.panelBody}>
-              Refer, resell or sell alongside us — most partners end up doing all three.
+              These are topics for a partnership discussion, not guaranteed commercial entitlements.
             </Text>
             <View style={styles.revenueList}>
               {REVENUE.map((stream) => (
@@ -534,22 +501,9 @@ function Integrations() {
       <SectionHead
         label="INTEGRATIONS"
         title="Integrate. Extend. Deliver more value."
-        body="Ship an integration against our API, or plug FlowSmartly into the stack your customers already run."
+        body="Review existing integrations, then discuss the connection your business needs."
       />
 
-      <View style={styles.grid}>
-        {BRANDS.map((brand, index) => (
-          <Reveal
-            key={brand}
-            delay={40 + index * 45}
-            distance={10}
-            style={[styles.cell, { flexBasis: cellBasis(3) }]}>
-            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.brandTile}>
-              <BrandLogo name={brand} size={26} />
-            </View>
-          </Reveal>
-        ))}
-      </View>
 
       <Pressable
         accessibilityRole="link"
@@ -685,7 +639,7 @@ export default function PartnersPage() {
   return (
     <PageShell
       title="Partners"
-      description="Build, sell and grow with FlowSmartly — recurring revenue, real enablement and a partner team for agencies, platforms, affiliates and certified experts."
+      description="Explore partnership conversations for agencies, technology businesses, affiliates and independent experts."
       jsonLd={[
         breadcrumbJsonLd([
           { name: 'Home', path: ROUTES.home },
@@ -699,7 +653,7 @@ export default function PartnersPage() {
       </View>
       <Integrations />
       <Journey />
-      <Proof />
+
       <Closing />
     </PageShell>
   );
@@ -826,7 +780,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     pressed: { opacity: 0.86 },
 
     /* partner paths ------------------------------------------------ */
-    pathCard: { ...cardBase, gap: 10, flexGrow: 1, flexShrink: 1, flexBasis: 'auto' },
+    pathCard: { ...cardBase, padding: l.isPhone ? 24 : 32, borderRadius: 24, gap: 18, flexGrow: 1, flexShrink: 1, flexBasis: 'auto' },
 
     /* value + revenue ---------------------------------------------- */
     twoUp: {
