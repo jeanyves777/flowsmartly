@@ -63,7 +63,7 @@ export function LegalLayout({title,updated,intro,sections,sidebarCard,aside,chil
   });
   return <LegalSections.Provider value={sections}><View style={[open,styles.shell]}>
     <View style={styles.hero}>
-      <View style={styles.heroAtmosphere}><ResponsiveArt name="premium/os-atmospheric-silk" alt="" fit="cover" style={{width:'100%',height:'100%',opacity:t.ground==='dark'?.4:.17}} /></View>
+      <View style={styles.heroAtmosphere}><ResponsiveArt name="premium/os-atmospheric-silk" alt="" priority fit="cover" style={{width:'100%',height:'100%',opacity:t.ground==='dark'?.4:.17}} /></View>
       <Reveal style={styles.heroCopy} distance={16}>
         <SectionLabel>FLOWSMARTLY / LEGAL</SectionLabel>
         <Heading level={1} style={[type.display,styles.title]}>{title}</Heading>

@@ -29,7 +29,7 @@ export function CompanyPageScene({ kind, compact = false }: { kind: CompanyScene
   const styles=useMemo(()=>createStyles(t,l,compact),[t,l,compact]);
   const signal=p.signals[content.accent as keyof typeof p.signals];
   return <View testID={`company-scene-${kind}`} style={styles.scene}>
-    <View style={styles.atmosphere}><ResponsiveArt name="premium/os-atmospheric-silk" alt="" fit="cover" style={{width:'100%',height:'100%',opacity:t.ground==='dark'?.6:.28}}/></View>
+    <View style={styles.atmosphere}><ResponsiveArt name="premium/os-atmospheric-silk" alt="" priority={!compact} fit="cover" style={{width:'100%',height:'100%',opacity:t.ground==='dark'?.6:.28}}/></View>
     <View style={styles.topline}><View style={[styles.signal,{backgroundColor:hexToRgba(signal,.12),borderColor:hexToRgba(signal,.3)}]}><FontAwesome6 name={content.icon as never} size={17} color={signal} aria-hidden/></View><Text style={styles.eyebrow}>{content.label}</Text></View>
     <View testID="premium-floating-art" style={styles.art}><ResponsiveArt name={content.art} alt="" priority fit="contain" style={{width:'100%',height:'100%'}}/></View>
     <Reveal distance={10} style={styles.workspace}>
