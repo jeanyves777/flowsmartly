@@ -1,0 +1,47 @@
+{
+  "lcp": [],
+  "memory": [
+    {
+      "route": "/",
+      "heapBytes": 14271464,
+      "nodes": 4048,
+      "documents": 1,
+      "screens": 1
+    },
+    {
+      "route": "/pricing",
+      "heapBytes": 18658128,
+      "nodes": 4885,
+      "documents": 1,
+      "screens": 2
+    },
+    {
+      "route": "/resources",
+      "heapBytes": 25728932,
+      "nodes": 7157,
+      "documents": 1,
+      "screens": 3
+    },
+    {
+      "route": "/company/about",
+      "heapBytes": 27749136,
+      "nodes": 7717,
+      "documents": 1,
+      "screens": 4
+    },
+    {
+      "route": "/platform/flowagent",
+      "heapBytes": 30995748,
+      "nodes": 9093,
+      "documents": 1,
+      "screens": 5
+    },
+    {
+      "route": "/",
+      "heapBytes": 36237300,
+      "nodes": 12950,
+      "documents": 1,
+      "screens": 6
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "width": 390,
+    "clipsVerified": [
+      "motion-bloom",
+      "motion-velocity",
+      "motion-gateway",
+      "motion-voice",
+      "motion-campaign",
+      "phone-call-film",
+      "motion-coordination",
+      "motion-campaign",
+      "motion-website"
+    ],
+    "heroVideo": false,
+    "realFramesAdvance": true,
+    "sharedPause": true,
+    "offscreenPause": true,
+    "localBuildSequence": true,
+    "runtimeErrors": [],
+    "mutatingRequests": [],
+    "productionProviderRequests": []
+  },
+  {
+    "width": 1536,
+    "clipsVerified": [
+      "motion-bloom",
+      "motion-velocity",
+      "motion-gateway",
+      "motion-voice",
+      "motion-campaign",
+      "phone-call-film",
+      "motion-coordination",
+      "motion-campaign",
+      "motion-website",
+      "motion-sidebar"
+    ],
+    "heroVideo": false,
+    "realFramesAdvance": true,
+    "sharedPause": true,
+    "offscreenPause": true,
+    "localBuildSequence": true,
+    "runtimeErrors": [],
+    "mutatingRequests": [],
+    "productionProviderRequests": []
+  },
+  {
+    "mode": "reduced-motion",
+    "staticFallbacks": true,
+    "movieRequests": 0
+  },
+  {
+    "mode": "save-data",
+    "staticFallbacks": true,
+    "movieRequests": 0
+  }
+]

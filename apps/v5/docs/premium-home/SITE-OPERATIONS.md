@@ -31,7 +31,7 @@ The official header/mobile-menu logo now uses the existing priority-media author
 
 | Diagnostic | Before this pass | After |
 | --- | ---: | ---: |
-| Six-visit Chromium JS heap after GC | 36.24 MB | 17.09 MB |
+| Six-visit Chromium JS heap after GC | 36.24 MB | 17.07 MB |
 | Retained DOM nodes after those visits | 12,950 | 3,962 |
 | Active public page presentations | 6 | 1 |
 | Mobile median Lighthouse LCP | 10.16s | 9.16s |

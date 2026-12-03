@@ -1,0 +1,54 @@
+{
+  "lcp": [
+    {
+      "at": 476,
+      "size": 422500,
+      "url": "http://127.0.0.1:3000/assets/assets/images/v5w/premium/flowagent-orbit-960.e417abe1ab963bc4b5e8f00bd8ce488b.avif",
+      "element": "<img src=\"/assets/assets/images/v5w/premium/flowagent-orbit-1280.1b05bdd869642c1341d13ac0a4a91d71.webp\" srcset=\"/assets/assets/images/v5w/premium/flowagent-orbit-640.d54f28048cdffc397f7c7e8bd793f14e.webp 640w, /assets/assets/images/v5w/premium/flowagent-orbit-960.e6de8fa9d20891c1d5860b047fbfccca.webp 960w, /assets/assets/images/v5w/premium/flowagent-orbit-1280.1b05bdd869642c1341d13ac0a4a91d71.webp 1254w\" sizes=\"(max-width: 639px) 94vw, (max-width: 1119px) 86vw, 55vw\" alt=\"Original FlowAgent inte"
+    }
+  ],
+  "memory": [
+    {
+      "route": "/",
+      "heapBytes": 14245228,
+      "nodes": 4023,
+      "documents": 1,
+      "screens": 1
+    },
+    {
+      "route": "/pricing",
+      "heapBytes": 12472564,
+      "nodes": 1096,
+      "documents": 1,
+      "screens": 1
+    },
+    {
+      "route": "/resources",
+      "heapBytes": 13780720,
+      "nodes": 1123,
+      "documents": 1,
+      "screens": 1
+    },
+    {
+      "route": "/company/about",
+      "heapBytes": 13077064,
+      "nodes": 694,
+      "documents": 1,
+      "screens": 1
+    },
+    {
+      "route": "/platform/flowagent",
+      "heapBytes": 14761116,
+      "nodes": 1504,
+      "documents": 1,
+      "screens": 1
+    },
+    {
+      "route": "/",
+      "heapBytes": 17074076,
+      "nodes": 3962,
+      "documents": 1,
+      "screens": 1
+    }
+  ]
+}

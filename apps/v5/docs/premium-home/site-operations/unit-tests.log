@@ -1,0 +1,24 @@
+
+> v5@1.0.0 test:analytics
+> node --test scripts/analytics.test.cjs scripts/public-performance.test.cjs
+
+✔ first touch survives initialization; optional storage waits for consent and marketing fields stay gated (147.970381ms)
+✔ rejection drops the queue, attribution and later replay (49.267212ms)
+✔ marketing opt-in includes bounded campaign fields, withdrawal removes them (57.1088ms)
+✔ GPC overrides saved marketing permission (73.913925ms)
+✔ cross-tab withdrawal updates cached consent and clears optional data (17.82243ms)
+✔ blocked browser storage never breaks consent or tracking (23.573755ms)
+✔ expired, future and malformed consent asks again; attribution is not immortal (109.758984ms)
+✔ events and debug history are bounded; provider errors do not break controls (34.623676ms)
+✔ event properties do not expose entered personal information or URL queries (31.356908ms)
+✔ referrer classification respects domain boundaries and first touch (56.67539ms)
+✔ performance collection is consent-gated, bounded, scoped to its document and fully disposable (160.411062ms)
+✔ native runtime does not touch browser globals (44.704627ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1064.595879

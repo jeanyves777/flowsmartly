@@ -1,0 +1,17 @@
+[
+  {
+    "categoryConsent": true,
+    "attributionGated": true,
+    "performanceConsent": true,
+    "crossTabWithdrawal": true,
+    "scrollBefore": 1400,
+    "scrollAfter": 1400,
+    "singleActiveScreen": true,
+    "errors": [],
+    "externalRequests": [],
+    "mutations": []
+  },
+  {
+    "gpcOverridesMarketing": true
+  }
+]
