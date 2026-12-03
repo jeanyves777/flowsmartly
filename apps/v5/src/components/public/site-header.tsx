@@ -4,7 +4,7 @@ import { Link, usePathname } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject, type ReactNode } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { accentText, elevation, hexToRgba, type ThemeTokens } from '@/theme/tokens';
+import { accentText, elevation, hexToRgba, premiumTokens, type ThemeTokens } from '@/theme/tokens';
 import { BP, useLayout, type Layout } from '@/theme/use-responsive';
 import { useTokens, useV5Theme } from '@/theme/v5-theme-provider';
 import { trackCta } from '@/lib/analytics';
@@ -36,9 +36,13 @@ import {
  */
 
 /** Keep web accordion content mounted for reversible layout motion; inert closes keyboard access. */
-function MobileAccordion({open,children}:{open:boolean;children:ReactNode}) {
+function MobileAccordion({ open, children }: { open: boolean; children: ReactNode }) {
   if (Platform.OS !== 'web') return open ? <View>{children}</View> : null;
-  return <div className="fs-mobile-accordion" data-open={open} inert={!open} aria-hidden={!open}><div>{children}</div></div>;
+  return (
+    <div className="fs-mobile-accordion" data-open={open} inert={!open} aria-hidden={!open}>
+      <div>{children}</div>
+    </div>
+  );
 }
 
 /** Is `href` the route being viewed (or a section of it)? */
@@ -656,6 +660,7 @@ function MobileNavOverlay({
   );
   const styles = useHeaderStyles();
   const t = useTokens();
+  const menuSignals = premiumTokens(t).signals;
   const pathname = usePathname();
   const closeRef = useRef<View | null>(null);
 
@@ -879,7 +884,7 @@ function MobileNavOverlay({
                     {...(premium ? satinControlData(index===2?"lavender":"turquoise","navigation") : {})}
                     style={styles.overlayRow as never}
                   >
-                    {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={[t.brand,'#39BDAF','#AA8BF5','#C9AD78',t.brand][index]} aria-hidden />}
+                    {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={[t.brand,menuSignals.turquoise,menuSignals.lavender,menuSignals.champagne,t.brand][index]} aria-hidden />}
                     <Text
                       style={[
                         styles.overlayLabel,
@@ -919,7 +924,7 @@ function MobileNavOverlay({
                     pressed && styles.overlayRowPressed,
                   ]}
                 >
-                  {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={[t.brand,'#39BDAF','#AA8BF5','#C9AD78',t.brand][index]} aria-hidden />}
+                  {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={[t.brand,menuSignals.turquoise,menuSignals.lavender,menuSignals.champagne,t.brand][index]} aria-hidden />}
                     <Text
                     style={[
                       styles.overlayLabel,
