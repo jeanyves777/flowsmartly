@@ -1,0 +1,56 @@
+{
+  "artwork": [
+    {
+      "name": "menu-character",
+      "provider": "OpenAI GPT Image",
+      "original": "exec-ea9e2a6e-5b4b-4ab4-a0e2-6e7310a4bf06.png",
+      "delivery": [
+        "assets/images/v5w/premium/menu-character-640.webp",
+        "assets/images/v5w/premium/menu-character-1280.webp",
+        "assets/images/v5w/premium/menu-character-640.avif",
+        "assets/images/v5w/premium/menu-character-1280.avif"
+      ]
+    },
+    {
+      "name": "menu-creative",
+      "provider": "OpenAI GPT Image",
+      "original": "exec-f3c19308-3e34-4e6a-81dd-936e006bdeba.png",
+      "delivery": [
+        "assets/images/v5w/premium/menu-creative-640.webp",
+        "assets/images/v5w/premium/menu-creative-640.avif",
+        "assets/images/v5w/premium/menu-creative-1280.avif",
+        "assets/images/v5w/premium/menu-creative-1280.webp"
+      ]
+    },
+    {
+      "name": "footer-brand",
+      "provider": "OpenAI GPT Image",
+      "original": "exec-dce8e2ce-4fc4-4690-a40d-d31d75d61b63.png",
+      "delivery": [
+        "assets/images/v5w/premium/footer-brand-1280.webp",
+        "assets/images/v5w/premium/footer-brand-640.avif",
+        "assets/images/v5w/premium/footer-brand-640.webp",
+        "assets/images/v5w/premium/footer-brand-1280.avif"
+      ]
+    },
+    {
+      "name": "footer-waves",
+      "provider": "OpenAI GPT Image",
+      "original": "exec-7517e7d6-c252-4265-865e-24e6392ec0ac.png",
+      "delivery": [
+        "assets/images/v5w/premium/footer-waves-640.webp",
+        "assets/images/v5w/premium/footer-waves-640.avif",
+        "assets/images/v5w/premium/footer-waves-1280.webp",
+        "assets/images/v5w/premium/footer-waves-1280.avif"
+      ]
+    }
+  ],
+  "characterAnimation": {
+    "status": "blocked",
+    "provider": "Runway",
+    "result": "account_limitation",
+    "reason": "workspace_limit",
+    "accountBalanceObserved": 15,
+    "fallbackModelRetried": false
+  }
+}

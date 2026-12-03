@@ -60,3 +60,9 @@ The owner's latest reference establishes a full, dimensional product object and 
 Produce original OpenAI GPT Image artwork, animate suitable references through authorized Runway image-to-video, optimize during development, then integrate through the existing media and motion authorities. Use purposeful atmospheric light and the established material/color balance. Avoid unnecessary full-screen video backgrounds and repetitive glow. Keep responsive still fallbacks, viewport pause, reduced-motion and data-saving behavior. No provider credentials, runtime creative APIs or visitor credit charges.
 
 This is the direction for future approved work; implementation remains Home only until explicit owner approval. The remote checkpoint `design/v5-premium-checkpoint-2026-12-02` is retained for recovery.
+
+## Owner header/footer reference and hero exception — December 3
+
+The supplied capsule-header / cinematic mega-menu / atmospheric-footer mockup is the direct composition reference for the Home chrome. Preserve the current authoritative link hierarchy and all legal/social destinations; do not invent unsupported search, enterprise, language or subscription behavior. Use the existing contact updates handoff where no direct subscription authority exists. Keep compact mobile navigation, readable proportions and native interactive text/controls. New character animation is not complete until the virtual character moves naturally; a floating still is not a substitute.
+
+The main Home hero is an explicit exception to the generated-video approach: retain its original responsive orbital artwork and refine frontend motion only. Do not mount or download a hero video. Other approved capability scenes may retain generated films. Home-only approval isolation remains mandatory.

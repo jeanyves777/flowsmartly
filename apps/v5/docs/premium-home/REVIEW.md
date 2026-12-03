@@ -1,6 +1,6 @@
 # FlowSmartly V5 premium Home — owner review
 
-> Latest owner revision: [Original AI motion and full phone experience](AI-MOTION-REVISION.md). Earlier evidence below is retained for comparison.
+> Latest owner revision: [Header/footer and mobile refinements — character animation pending](NAVIGATION-REVISION.md). Earlier evidence below is retained for comparison.
 
 [Open the isolated Home preview](https://3f3106f25abc819194795593fdcfb465--3000--preview.chatgpt.site/)
 
