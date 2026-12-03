@@ -15,7 +15,7 @@ import { accentText, elevation, softFill, type ThemeTokens } from '@/theme/token
 import { useLayout, type Layout } from '@/theme/use-responsive';
 import { useTokens } from '@/theme/v5-theme-provider';
 import { ROUTES } from './nav';
-import { FONT_SANS, buildTypeScale } from './ui';
+import { FONT_SANS, buildTypeScale, satinControlData, useSatinControls } from './ui';
 
 /* ------------------------------------------------------------------ */
 /* the categories, described the way the cookies policy describes them */
@@ -104,6 +104,7 @@ export function useConsentPreferences(): ConsentCategories | null {
  *  - It renders nothing on the server, and nothing once a choice exists.
  */
 export function ConsentNotice() {
+  const satin = useSatinControls();
   const t = useTokens();
   const l = useLayout();
   const router = useRouter();
@@ -253,6 +254,7 @@ export function ConsentNotice() {
                 accessibilityRole="button"
                 accessibilityLabel="Close cookie preferences"
                 onPress={() => setPanelOpen(false)}
+                {...(satin ? satinControlData('silver', 'icon', 'circle') : {})}
                 style={({ pressed }) => [styles.panelClose, pressed ? styles.pressed : null]}>
                 <FontAwesome6 name="xmark" size={15} color={t.textMuted}  aria-hidden={true}/>
               </Pressable>
@@ -350,11 +352,13 @@ function ConsentButton({
   primary?: boolean;
   quiet?: boolean;
 }) {
+  const satin = useSatinControls();
   const t = useTokens();
   const l = useLayout();
   const styles = useMemo(() => createStyles(t, l), [t, l]);
   return (
     <Pressable
+      {...(satin ? satinControlData(primary ? 'blue' : 'silver', primary ? 'primary' : quiet ? 'navigation' : 'secondary') : {})}
       accessibilityRole="button"
       accessibilityLabel={a11yLabel ?? label}
       onPress={onPress}
@@ -385,6 +389,7 @@ function Toggle({
   label: string;
   onChange: (next: boolean) => void;
 }) {
+  const satin = useSatinControls();
   const t = useTokens();
   const l = useLayout();
   const styles = useMemo(() => createStyles(t, l), [t, l]);
@@ -401,7 +406,7 @@ function Toggle({
       aria-checked={value}
       onPress={() => onChange(!value)}
       style={styles.toggleHit}>
-      <View style={[styles.toggleTrack, value ? styles.toggleTrackOn : null]}>
+      <View {...(satin ? satinControlData(value ? 'blue' : 'silver', 'tab', 'pill') : {})} style={[styles.toggleTrack, value ? styles.toggleTrackOn : null]}>
         <View style={[styles.toggleKnob, value ? styles.toggleKnobOn : null]} />
       </View>
     </Pressable>
@@ -413,6 +418,7 @@ function Toggle({
  * means a visitor can see what they chose without opening anything.
  */
 export function ConsentFooterLink({ useVisibleLabel = false }: { useVisibleLabel?: boolean } = {}) {
+  const satin = useSatinControls();
   const t = useTokens();
   const l = useLayout();
   const styles = useMemo(() => createStyles(t, l), [t, l]);
@@ -427,6 +433,7 @@ export function ConsentFooterLink({ useVisibleLabel = false }: { useVisibleLabel
   return (
     <Pressable
       accessibilityRole="button"
+      {...(satin ? satinControlData('clear', 'navigation') : {})}
       accessibilityLabel={useVisibleLabel ? undefined : "Open cookie settings"}
       onPress={openConsentPreferences}
       style={({ pressed }) => [styles.footerLink, pressed ? styles.pressed : null]}>
@@ -439,12 +446,14 @@ export function ConsentFooterLink({ useVisibleLabel = false }: { useVisibleLabel
 
 /** Opens the panel from inside page content — the cookies policy uses it. */
 export function ConsentPreferencesButton() {
+  const satin = useSatinControls();
   const t = useTokens();
   const l = useLayout();
   const styles = useMemo(() => createStyles(t, l), [t, l]);
   return (
     <Pressable
       accessibilityRole="button"
+      {...(satin ? satinControlData('silver', 'secondary') : {})}
       accessibilityLabel="Open cookie settings"
       onPress={openConsentPreferences}
       style={({ pressed }) => [styles.withdraw, styles.withdrawPrimary, pressed ? styles.pressed : null]}>
@@ -456,12 +465,14 @@ export function ConsentPreferencesButton() {
 
 /** Used by the cookies policy page so "withdraw consent" is a real control. */
 export function ConsentWithdrawButton() {
+  const satin = useSatinControls();
   const t = useTokens();
   const l = useLayout();
   const styles = useMemo(() => createStyles(t, l), [t, l]);
   return (
     <Pressable
       accessibilityRole="button"
+      {...(satin ? satinControlData('champagne', 'secondary') : {})}
       accessibilityLabel="Withdraw consent and clear the stored choice"
       onPress={() => resetConsent()}
       style={({ pressed }) => [styles.withdraw, pressed ? styles.pressed : null]}>
