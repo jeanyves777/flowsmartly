@@ -1,3 +1,4 @@
+import { PlatformNarrative } from '@/components/public/platform-page-scenes';
 import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
 import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
@@ -451,6 +452,8 @@ return (
           { name: 'FlowAgent', path: ROUTES.flowAgent },
         ]),
       ]}>
+      {premium ? (<PlatformNarrative kind="agent" facts={[...CAPABILITIES, ...STEPS]}></PlatformNarrative>) : (<>
+
       {/* ------------------------------------------------ hero */}
       <OpenSection>
         <View style={styles.heroRow}>
@@ -845,6 +848,8 @@ return (
           </Reveal>
         </View>
       </OpenSection>
+
+      </>)}
     </PageShell>
   );
 }

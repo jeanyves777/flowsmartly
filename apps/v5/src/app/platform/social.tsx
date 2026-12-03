@@ -1,3 +1,4 @@
+import { PlatformNarrative, PlatformContentChapters } from '@/components/public/platform-page-scenes';
 import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
 import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
@@ -589,6 +590,15 @@ return (
           { name: 'Social', path: ROUTES.social },
         ]),
       ]}>
+      {premium ? (<PlatformNarrative kind="social" facts={SAFETY}><PlatformContentChapters chapters={[
+ {label:'THE PUBLISHING CALENDAR',title:'A considered week. Every channel in view.',body:'Prepare posts in a shared calendar, review the queue and keep publishing permissions visible.',kind:'timeline',items:WEEK.map(day=>({title:`${day.day} ${day.date}`,body:day.slots.map(slot=>`${slot.channel} · ${slot.time}${slot.draft ? ' · Draft' : ''}`).join(' / ')})),notes:PUBLISH_RIGHTS.map(item=>`${item.role}: ${item.note}`)},
+ {label:'ADAPT THE MESSAGE',title:'One creative. The right fit for each network.',body:'Review network-specific captions, crops and creative treatments rather than sending an identical post everywhere.',kind:'gallery',items:ADAPT_VARIANTS.map(item=>({title:item.label,body:`${item.ratio} · ${item.caption}`,media:item.media,alt:item.label,brand:item.channel})),notes:ADAPT_TICKS},
+ {label:'THE SHARED INBOX',title:'Keep the conversation connected.',body:'Review comments, mentions and direct messages, then connect the next step to the customer context.',kind:'conversation',items:INBOX.map(item=>({title:`${item.person} · ${item.kind}`,body:item.message,media:item.media,brand:item.channel})),notes:LEAD_FLOW.map(item=>`${item.title}: ${item.note}`)},
+ {label:'SOCIAL PERFORMANCE',title:'Understand what deserves your next move.',body:'Review channel measurements and recommendations with the reasoning attached. These are sample measurements, not customer results.',kind:'signals',items:PERFORMANCE.map(item=>({title:item.label,value:`${item.prefix}${item.target}${item.suffix}`,body:`${item.delta} illustrative change`})),notes:RECOMMENDATIONS.map(item=>`${item.title}: ${item.body}`)},
+ {label:'CREATOR CONTENT + APPROVALS',title:'Bring the content together. Keep the final word.',body:'Review community content and the approval chain before anything is published.',kind:'gallery',items:UGC.map(item=>({title:item.handle,body:item.note,media:item.media,alt:item.alt})),notes:APPROVAL_CHAIN.map(item=>`${item.label}: ${item.state}`)},
+ {label:'A CONNECTED SOCIAL WORKSPACE',title:'Keep your existing tools in the loop.',body:'Connect content, conversations and downstream business work.',kind:'canvas',items:INTEGRATION_CARDS.map(item=>({title:item.title,body:item.body}))}
+]} /></PlatformNarrative>) : (<>
+
       {/* ------------------------------------------------ hero */}
       <Reveal style={open} distance={22}>
         <View style={styles.heroRow}>
@@ -1216,6 +1226,8 @@ return (
           })}
         </View>
       </Band>
+
+      </>)}
     </PageShell>
   );
 }

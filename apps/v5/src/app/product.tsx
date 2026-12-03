@@ -1,3 +1,4 @@
+import { PlatformNarrative } from '@/components/public/platform-page-scenes';
 import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
 import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
@@ -865,6 +866,8 @@ return (
           { name: 'Product', path: ROUTES.product },
         ]),
       ]}>
+      {premium ? (<PlatformNarrative kind="product" facts={MODULE_CARDS}></PlatformNarrative>) : (<>
+
       {/* ------------------------------------------------ hero */}
       <Reveal testID="fs-product-hero" style={[open, asideBand]} distance={22}>
         <View nativeID="fs-product-hero-row" style={styles.heroRow}>
@@ -1349,6 +1352,8 @@ return (
           </View>
         </View>
       </OpenSection>
+
+      </>)}
     </PageShell>
   );
 }

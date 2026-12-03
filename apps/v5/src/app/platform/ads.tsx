@@ -1,3 +1,4 @@
+import { PlatformNarrative, PlatformContentChapters } from '@/components/public/platform-page-scenes';
 import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
 import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
@@ -745,6 +746,14 @@ return (
           { name: 'Ads', path: ROUTES.ads },
         ]),
       ]}>
+      {premium ? (<PlatformNarrative kind="ads" facts={[...CROSS_CHANNEL_POINTS.map((body, index) => ({ title: ['Meta placements', 'Google and LinkedIn', 'Provider availability'][index], body })), ...DISCLOSURE_POINTS]}><PlatformContentChapters chapters={[
+ {label:'CREATIVE APPROACHES',title:'Explore the angle before the launch.',body:'Prepare creative variants from your media and brand context, then review the copy and settings before launch.',kind:'gallery',items:VARIANT_CARDS.map(item=>({title:item.title,body:item.angle,media:item.media,alt:item.alt})),notes:[...REUSE_POINTS,...BRAND_POINTS]},
+ {label:'CONNECTED AUDIENCES',title:'Start with the customer context.',body:'Build the audience from connected sources and review consent and suppression settings.',kind:'canvas',items:AUDIENCE_SOURCES.map(item=>({title:item.label,body:item.note}))},
+ {label:'BUDGET + HUMAN REVIEW',title:'Keep the final word on spend.',body:'Review campaign guardrails, budget ceilings and provider eligibility before supported work runs. Values shown here are illustrative settings.',kind:'timeline',items:GUARDS.map(item=>({title:item.label,body:`${item.value} · ${item.note}`}))},
+ {label:'PERFORMANCE + REASONING',title:'Read the signals. See your next move.',body:'Review reported performance and proposed optimizations in context. These sample metrics are illustrative, not guaranteed campaign results.',kind:'signals',items:PERF_TILES.map(item=>({title:item.label,value:`${item.prefix}${item.target}${item.suffix}`,body:'Sample campaign measurement'})),notes:RECOMMENDATIONS.map(item=>`${item.title}: ${item.reason}`)},
+ {label:'CHANGE HISTORY',title:'Know what changed, and who reviewed it.',body:'Keep campaign changes, ownership and scope visible alongside the campaign.',kind:'timeline',items:AUDIT_ROWS.map(item=>({title:item.change,body:`${item.time} · ${item.who} · ${item.scope}`}))}
+]} /></PlatformNarrative>) : (<>
+
       {/* ------------------------------------------------ hero */}
       <Reveal style={[open, asideBand]} distance={22}>
         {/* These product heroes all run copy-left, mockup-right, and the copy
@@ -1497,6 +1506,8 @@ return (
           </View>
         </Reveal>
       </Band>
+
+      </>)}
     </PageShell>
   );
 }

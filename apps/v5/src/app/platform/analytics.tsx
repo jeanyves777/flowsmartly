@@ -1,3 +1,5 @@
+import { PlatformNarrative } from '@/components/public/platform-page-scenes';
+import { usePremiumPublicPresentation } from '@/lib/public-presentation';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link } from 'expo-router';
@@ -20,6 +22,7 @@ const REPORTS = [
 ] as const;
 
 export default function AnalyticsPage() {
+  const premium = usePremiumPublicPresentation();
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -35,6 +38,8 @@ export default function AnalyticsPage() {
           { name: 'Analytics', path: ROUTES.analytics },
         ]),
       ]}>
+      {premium ? (<PlatformNarrative kind="analytics" facts={REPORTS}></PlatformNarrative>) : (<>
+
       <OpenSection>
         <View style={[styles.hero, l.isStacked && styles.stacked]}>
           <Reveal style={[styles.heroCopy, l.isStacked && styles.stackedColumn]} distance={16}>
@@ -79,6 +84,8 @@ export default function AnalyticsPage() {
           ))}
         </View>
       </Band>
+
+      </>)}
     </PageShell>
   );
 }
