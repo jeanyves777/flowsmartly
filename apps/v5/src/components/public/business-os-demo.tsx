@@ -162,7 +162,7 @@ function Panel({
           <Text
             style={{
               fontFamily: FONT_SANS,
-              fontSize: 9,
+              fontSize: 11,
               letterSpacing: 1.2,
               fontWeight: "700",
               color: p.signalInk[tone],
@@ -202,7 +202,7 @@ export function BusinessOSDemo() {
   const muted = { ...text, color: t.textMuted, fontSize: 11 };
   const label = {
     ...muted,
-    fontSize: 10,
+    fontSize: 11,
     letterSpacing: 1.4,
     fontWeight: "700" as const,
   };
@@ -382,7 +382,7 @@ export function BusinessOSDemo() {
           style={{ flex: 1, minWidth: 0, padding: 18, gap: 14 }}
         >
           <View testID="os-heading">
-            <View style={{ gap: 3 }}>
+            <View style={{ gap: 3, minWidth: 0, width: "100%", flexShrink: 1 }}>
               <Text
                 style={{
                   ...text,
@@ -679,7 +679,7 @@ export function BusinessOSDemo() {
                           selected={day === i}
                         />
                       </View>
-                      <Text style={{ ...muted, fontSize: 9 }}>
+                      <Text style={{ ...muted, fontSize: 11 }}>
                         {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i]}
                       </Text>
                     </Pressable>
@@ -799,7 +799,7 @@ export function BusinessOSDemo() {
                   <Text style={{ ...text, fontSize: 20, fontWeight: "700" }}>
                     100%
                   </Text>
-                  <Text style={{ ...muted, fontSize: 9 }}>sample mix</Text>
+                  <Text style={{ ...muted, fontSize: 11 }}>sample mix</Text>
                 </View>
                 <View style={{ gap: 10 }}>
                   {CHANNELS.map((ch, i) => (
@@ -901,7 +901,7 @@ export function BusinessOSDemo() {
                           backgroundColor: c[v.tone],
                         }}
                       />
-                      <Text style={{ ...muted, fontSize: 9, lineHeight: 12 }}>
+                      <Text style={{ ...muted, fontSize: 11, lineHeight: 16 }}>
                         {v.status}
                       </Text>
                     </View>
@@ -910,7 +910,7 @@ export function BusinessOSDemo() {
                     <Text
                       style={{
                         ...muted,
-                        fontSize: 10,
+                        fontSize: 11,
                         lineHeight: 14,
                         color: ink[v.tone],
                         fontWeight: "700",
@@ -941,7 +941,7 @@ export function BusinessOSDemo() {
               {!platforms.length && (
                 <Text style={muted}>No sample connections match.</Text>
               )}
-              <Text style={{ ...muted, fontSize: 9, lineHeight: 12 }}>
+              <Text style={{ ...muted, fontSize: 11, lineHeight: 16 }}>
                 Illustrative connections. No live accounts.
               </Text>
             </Panel>
@@ -1353,7 +1353,7 @@ function FlowVisualization({
                   >
                     {name}
                   </Text>
-                  <Text style={{ ...muted, fontSize: 9, lineHeight: 12 }}>
+                  <Text style={{ ...muted, fontSize: 11, lineHeight: 16 }}>
                     {FLOW_DETAILS[i][j]}
                   </Text>
                 </View>

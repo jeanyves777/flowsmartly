@@ -772,7 +772,7 @@ export function premiumTokens(t: ThemeTokens) {
     soft: hexToRgba(t.brand, dark ? 0.10 : 0.05),
     shadow: hexToRgba(t.shadowColor, dark ? 0.32 : 0.12),
     ringShadow: dark ? '#17366D' : '#C0D4F5',
-    navy: '#071449', violet: '#6C2CFF', blue: '#0A63D6', amber: '#FCA620',
+    navy: '#071449', navigationGround: '#0B1433', violet: '#6C2CFF', blue: '#0A63D6', amber: '#FCA620',
     canvas: dark ? t.background : '#F7F9FD',
     lavender: '#F0ECFF',
     buttonInk: '#FFFFFF',

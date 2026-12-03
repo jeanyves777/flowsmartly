@@ -55,7 +55,7 @@ export function PageShell({
       <Seo title={title} description={description} {...seo} />
       <SiteHeader mainRef={mainRef} presentation={presentation} onAskFlowAgent={onAskFlowAgent} />
       <ScrollView testID="public-page-scroll" onScroll={presentation === 'premium' ? (event) => setScrolled(event.nativeEvent.contentOffset.y > 24) : undefined} scrollEventThrottle={32} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <View style={[styles.content,presentation === 'premium' && {paddingBottom:160}] }>
+        <View style={[styles.content,presentation === 'premium' && {paddingBottom:0}] }>
           {/*
             THE PAGE'S ONE `<main>`.
 
@@ -82,7 +82,7 @@ export function PageShell({
               showCta={cta}
             />
           </View>
-          <V5SiteFooter />
+          <V5SiteFooter presentation={presentation} />
         </View>
       </ScrollView>
       {/* Outside the ScrollView so the notice pins to the viewport rather than

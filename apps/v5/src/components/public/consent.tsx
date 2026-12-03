@@ -413,7 +413,7 @@ function Toggle({
  * The footer entry point. Rendering the current state rather than a bare link
  * means a visitor can see what they chose without opening anything.
  */
-export function ConsentFooterLink() {
+export function ConsentFooterLink({ useVisibleLabel = false }: { useVisibleLabel?: boolean } = {}) {
   const t = useTokens();
   const l = useLayout();
   const styles = useMemo(() => createStyles(t, l), [t, l]);
@@ -428,7 +428,7 @@ export function ConsentFooterLink() {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Open cookie settings"
+      accessibilityLabel={useVisibleLabel ? undefined : "Open cookie settings"}
       onPress={openConsentPreferences}
       style={({ pressed }) => [styles.footerLink, pressed ? styles.pressed : null]}>
       <FontAwesome6 name="sliders" size={11} color={t.textSubtle}  aria-hidden={true}/>

@@ -53,7 +53,11 @@ try {
       );
       seen.push(film);
     };
-    await check("premium-hero-stage", "motion-hero");
+    assert.equal(
+      await p.getByTestId("premium-hero-stage").locator("video").count(),
+      0,
+      "Hero preserves original artwork motion without video",
+    );
     for (const [kind, film] of [
       ["image", "bloom"],
       ["video", "velocity"],
@@ -103,7 +107,7 @@ try {
       .click();
     await p.waitForTimeout(350);
     const offscreen = await p
-      .locator('video[data-creative-film="premium/motion-hero"]')
+      .getByTestId("phone-call-video")
       .evaluate((v) => v.paused);
     assert.equal(offscreen, true);
     assert.equal(errors.length, 0);
@@ -112,6 +116,7 @@ try {
     results.push({
       width,
       clipsVerified: seen,
+      heroVideo: false,
       realFramesAdvance: true,
       sharedPause: true,
       offscreenPause: true,

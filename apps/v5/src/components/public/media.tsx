@@ -21,6 +21,22 @@ import { isArtboard, isCutout } from './media-cutouts';
  * referenced.
  */
 const REGISTRY: Record<string, number> = {
+  'premium/menu-character-640': require('../../../assets/images/v5w/premium/menu-character-640.webp'),
+  'premium/menu-character-640-avif': require('../../../assets/images/v5w/premium/menu-character-640.avif'),
+  'premium/menu-character-1280': require('../../../assets/images/v5w/premium/menu-character-1280.webp'),
+  'premium/menu-character-1280-avif': require('../../../assets/images/v5w/premium/menu-character-1280.avif'),
+  'premium/menu-creative-640': require('../../../assets/images/v5w/premium/menu-creative-640.webp'),
+  'premium/menu-creative-640-avif': require('../../../assets/images/v5w/premium/menu-creative-640.avif'),
+  'premium/menu-creative-1280': require('../../../assets/images/v5w/premium/menu-creative-1280.webp'),
+  'premium/menu-creative-1280-avif': require('../../../assets/images/v5w/premium/menu-creative-1280.avif'),
+  'premium/footer-waves-640': require('../../../assets/images/v5w/premium/footer-waves-640.webp'),
+  'premium/footer-waves-640-avif': require('../../../assets/images/v5w/premium/footer-waves-640.avif'),
+  'premium/footer-waves-1280': require('../../../assets/images/v5w/premium/footer-waves-1280.webp'),
+  'premium/footer-waves-1280-avif': require('../../../assets/images/v5w/premium/footer-waves-1280.avif'),
+  'premium/footer-brand-640': require('../../../assets/images/v5w/premium/footer-brand-640.webp'),
+  'premium/footer-brand-640-avif': require('../../../assets/images/v5w/premium/footer-brand-640.avif'),
+  'premium/footer-brand-1280': require('../../../assets/images/v5w/premium/footer-brand-1280.webp'),
+  'premium/footer-brand-1280-avif': require('../../../assets/images/v5w/premium/footer-brand-1280.avif'),
   'premium/motion-hero': require('../../../assets/videos/v5w/hero-motion.mp4'),
   'premium/motion-bloom': require('../../../assets/videos/v5w/bloom-motion.mp4'),
   'premium/motion-velocity': require('../../../assets/videos/v5w/velocity-motion.mp4'),

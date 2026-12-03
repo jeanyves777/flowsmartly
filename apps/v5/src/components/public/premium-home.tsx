@@ -24,7 +24,7 @@ import {
   useSceneVisible,
   useReducedMotion,
 } from "./motion";
-import { ResponsiveArt, IllustrativeFilm } from "./media";
+import { ResponsiveArt } from "./media";
 import { BrandLogo } from "./brand-logo";
 import {
   PremiumIcon as Icon,
@@ -122,11 +122,8 @@ function HeroArtwork() {
         style={{ position: "absolute", inset: 0 } as ViewStyle}
       >
         <View style={{ width: "100%", height: "100%" }}>
-          <IllustrativeFilm
-            name="premium/motion-hero"
-            posterName="premium/flowagent-orbit"
-            softEdges
-            fit="contain"
+          <ResponsiveArt
+            name="premium/flowagent-orbit"
             priority
             alt="Original FlowAgent intelligence sculpture: a luminous blue glass sphere, polished chrome orbit and amber core"
             style={{ width: "100%", height: "100%" }}
@@ -791,12 +788,13 @@ function CommerceScene() {
                 }}
               >
                 <Pressable
+                  testID="commerce-section-selector"
                   accessibilityRole="button"
                   aria-expanded={active === name}
                   onPress={() => setActive(name)}
-                  style={[s.between, { minHeight: 48 }]}
+                  style={[s.between, { minHeight: 52, flexWrap: "nowrap", paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14 }]}
                 >
-                  <Text style={[s.h3, { fontSize: l.isPhone ? 26 : 30 }]}>
+                  <Text style={[s.h3, { fontSize: l.isPhone ? 22 : 28, lineHeight: l.isPhone ? 29 : 35, flexShrink: 1, minWidth: 0 }]}>
                     {name}
                   </Text>
                   <Icon name={active === name ? "minus" : "plus"} />

@@ -1,16 +1,48 @@
-import FontAwesome6 from '@/components/public/font-awesome';
-import { LinearGradient } from 'expo-linear-gradient';
-import { Link, usePathname } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject, type ReactNode } from 'react';
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { accentText, elevation, hexToRgba, premiumTokens, type ThemeTokens } from '@/theme/tokens';
-import { BP, useLayout, type Layout } from '@/theme/use-responsive';
-import { useTokens, useV5Theme } from '@/theme/v5-theme-provider';
-import { trackCta } from '@/lib/analytics';
-import { AUTH, goToRegister, goToLogin } from '@/lib/destinations';
-import { ImageAsset } from './media';
-import { MAIN_NAV, ROUTES, type MainNavItem, type NavGroup, type NavLink } from './nav';
+import FontAwesome6 from "@/components/public/font-awesome";
+import { LinearGradient } from "expo-linear-gradient";
+import { Link, usePathname } from "expo-router";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+  type RefObject,
+  type ReactNode,
+} from "react";
+import {
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
+import {
+  accentText,
+  elevation,
+  hexToRgba,
+  premiumTokens,
+  type ThemeTokens,
+} from "@/theme/tokens";
+import { BP, useLayout, type Layout } from "@/theme/use-responsive";
+import { useTokens, useV5Theme } from "@/theme/v5-theme-provider";
+import { trackCta } from "@/lib/analytics";
+import { AUTH, goToRegister, goToLogin } from "@/lib/destinations";
+import { ImageAsset, ResponsiveArt, IllustrativeFilm } from "./media";
+import {
+  MAIN_NAV,
+  ROUTES,
+  type MainNavItem,
+  type NavGroup,
+  type NavLink,
+} from "./nav";
 import {
   satinControlData,
   useSatinControls,
@@ -19,7 +51,7 @@ import {
   SecondaryButton,
   useTypeScale,
   type TypeScale,
-} from './ui';
+} from "./ui";
 
 /**
  * The one site header. Every route renders this through `PageShell` — the home
@@ -36,10 +68,21 @@ import {
  */
 
 /** Keep web accordion content mounted for reversible layout motion; inert closes keyboard access. */
-function MobileAccordion({ open, children }: { open: boolean; children: ReactNode }) {
-  if (Platform.OS !== 'web') return open ? <View>{children}</View> : null;
+function MobileAccordion({
+  open,
+  children,
+}: {
+  open: boolean;
+  children: ReactNode;
+}) {
+  if (Platform.OS !== "web") return open ? <View>{children}</View> : null;
   return (
-    <div className="fs-mobile-accordion" data-open={open} inert={!open} aria-hidden={!open}>
+    <div
+      className="fs-mobile-accordion"
+      data-open={open}
+      inert={!open}
+      aria-hidden={!open}
+    >
       <div>{children}</div>
     </div>
   );
@@ -52,18 +95,19 @@ function isRouteActive(pathname: string, href: string): boolean {
 }
 
 /** The skip link targets the focusable main landmark in PageShell. */
-export const MAIN_CONTENT_ID = 'fs-main';
+export const MAIN_CONTENT_ID = "fs-main";
 
 function SkipToContent({ mainRef }: { mainRef: RefObject<View | null> }) {
   const styles = useHeaderStyles();
-  if (Platform.OS !== 'web') return null;
+  if (Platform.OS !== "web") return null;
 
   const link = {
     // Leave a native fragment link in the static export. Once hydrated, focus
     // this shell's landmark even when the router keeps an earlier page mounted.
     href: `#${MAIN_CONTENT_ID}`,
     onClick(event: MouseEvent<HTMLAnchorElement>) {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+        return;
       const main = mainRef.current;
       if (!main) return;
       event.preventDefault();
@@ -80,13 +124,17 @@ function SkipToContent({ mainRef }: { mainRef: RefObject<View | null> }) {
 function Brand() {
   const styles = useHeaderStyles();
   return (
-    <Link href={ROUTES.home as never} accessibilityLabel="FlowSmartly home" style={styles.brandLink as never}>
+    <Link
+      href={ROUTES.home as never}
+      accessibilityLabel="FlowSmartly home"
+      style={styles.brandLink as never}
+    >
       {/* The anchor's aria-label is what a screen reader announces, so the alt
           is not read twice — it is here for crawlers, for a failed image and
           for anyone browsing with images off, where an unlabelled wordmark is
           the only thing naming the site. */}
       <ImageAsset
-        source={require('../../../assets/images/v5w/flowsmartly-logo.png')}
+        source={require("../../../assets/images/v5w/flowsmartly-logo.png")}
         style={styles.logo}
         contentFit="contain"
         contentPosition="left"
@@ -108,19 +156,27 @@ function ThemeToggle({ bare }: { bare?: boolean } = {}) {
   const { mode, cycleMode } = useV5Theme();
   return (
     <Pressable
-      {...(satin ? satinControlData("electric","icon","circle") : {})}
+      {...(satin ? satinControlData("electric", "icon", "circle") : {})}
       onPress={cycleMode}
       accessibilityRole="button"
       accessibilityLabel={`Theme: ${mode}. Change theme`}
       style={({ pressed }) => [
         bare ? styles.plainIconButton : styles.iconButton,
         pressed && bare ? styles.plainIconButtonPressed : null,
-      ]}>
+      ]}
+    >
       <FontAwesome6
-        name={mode === 'dark' ? 'moon' : mode === 'grey' ? 'circle-half-stroke' : 'sun'}
+        name={
+          mode === "dark"
+            ? "moon"
+            : mode === "grey"
+              ? "circle-half-stroke"
+              : "sun"
+        }
         size={bare ? 17 : 16}
         color={bare ? t.textMuted : t.text}
-       aria-hidden={true}/>
+        aria-hidden={true}
+      />
     </Pressable>
   );
 }
@@ -147,11 +203,24 @@ function NavTrigger({
 
   return (
     <View
-      {...(premium && Platform.OS === 'web' ? { onKeyDown: (event: {key:string;preventDefault:()=>void}) => {
-        if(event.key !== 'ArrowDown' || !item.columns) return;
-        event.preventDefault(); onOpen();
-        setTimeout(() => document.querySelector<HTMLElement>('[data-testid="public-mega-panel"] a')?.focus(), 80);
-      }} : {})}
+      {...(premium && Platform.OS === "web"
+        ? {
+            onKeyDown: (event: { key: string; preventDefault: () => void }) => {
+              if (event.key !== "ArrowDown" || !item.columns) return;
+              event.preventDefault();
+              onOpen();
+              setTimeout(
+                () =>
+                  document
+                    .querySelector<HTMLElement>(
+                      '[data-testid="public-mega-panel"] a',
+                    )
+                    ?.focus(),
+                80,
+              );
+            },
+          }
+        : {})}
       style={styles.navItemWrap}
       onPointerEnter={() => {
         setHovered(true);
@@ -164,44 +233,71 @@ function NavTrigger({
       }}
       // Link exposes no focus handler, so the wrapper opens the panel for
       // keyboard users when focus lands anywhere inside it.
-      onFocus={onOpen}>
+      onFocus={onOpen}
+    >
       {/* The Link carries the button layout itself — wrapping a styled
           Pressable in `<Link asChild>` renders an unstyled anchor around it,
           which collapses to its intrinsic width and overlaps the whole row. */}
       <Link
-        {...(premium ? satinControlData("electric","navigation") : {})}
+        {...(premium ? satinControlData("electric", "navigation") : {})}
         href={item.href as never}
+        onPress={premium && item.columns ? event=>{event.preventDefault();onOpen();}:undefined}
+        aria-haspopup={item.columns ? true : undefined}
+        aria-expanded={item.columns ? open : undefined}
+        aria-current={active ? "page" : undefined}
         accessibilityRole="link"
-        style={[styles.navButton, highlight && styles.navButtonActive] as never}>
-        <Text style={[styles.navLabel, highlight && { color: t.chipText }]}>{item.label}</Text>
+        style={[styles.navButton, highlight && styles.navButtonActive] as never}
+      >
+        <Text style={[styles.navLabel, highlight && { color: t.chipText }]}>
+          {item.label}
+        </Text>
         {item.columns ? (
           <FontAwesome6
-            name={open ? 'chevron-up' : 'chevron-down'}
+            name={open ? "chevron-up" : "chevron-down"}
             size={9}
             color={highlight ? t.chipText : t.textMuted}
             style={styles.caret}
-           aria-hidden={true}/>
+            aria-hidden={true}
+          />
         ) : null}
       </Link>
     </View>
   );
 }
 
-function MegaLink({ link, onNavigate }: { link: NavLink; onNavigate: () => void }) {
+function MegaLink({
+  link,
+  onNavigate,
+}: {
+  link: NavLink;
+  onNavigate: () => void;
+}) {
   const styles = useHeaderStyles();
   const t = useTokens();
   const [hovered, setHovered] = useState(false);
   return (
-    <View onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)}>
+    <View
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+    >
       <Link
         href={link.href as never}
         onPress={onNavigate}
         accessibilityRole="link"
-        style={[styles.megaLink, hovered && styles.megaLinkActive] as never}>
+        style={[styles.megaLink, hovered && styles.megaLinkActive] as never}
+      >
         {link.icon ? (
-          <FontAwesome6 name={link.icon as never} size={17} color={t.brand} style={styles.megaIcon}  aria-hidden={true}/>
+          <FontAwesome6
+            name={link.icon as never}
+            size={17}
+            color={t.brand}
+            style={styles.megaIcon}
+            aria-hidden={true}
+          />
         ) : null}
-        <Text style={[styles.megaLinkText, hovered && { color: t.brand }]}>{link.label}</Text>
+        <Text style={[styles.megaLinkText, hovered && { color: t.brand }]}>
+          {link.label}
+        </Text>
       </Link>
     </View>
   );
@@ -223,7 +319,6 @@ function MegaPanel({
   premium?: boolean;
 }) {
   const styles = useHeaderStyles();
-  const t = useTokens();
   const [width, setWidth] = useState(0);
   // Centre the card on the nav, then point the caret at whichever trigger is
   // open — measured, so it stays accurate whatever the labels are.
@@ -236,49 +331,89 @@ function MegaPanel({
         testID="public-mega-panel"
         style={[
           styles.mega,
-          { left, opacity: width ? 1 : 0, width: 1080, maxWidth: 1080 },
+          { left, opacity: width ? 1 : 0, width: 1180, maxWidth: 1180 },
         ]}
         onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
       >
-        <View testID="premium-menu-heading">
-          <Text style={styles.megaColumnTitle}>EXPLORE YOUR BUSINESS OS</Text>
-          <Text style={styles.megaLinkText}>
-            One connected system. Endless possibilities.
-          </Text>
-        </View>
         <View testID="premium-menu-layout">
+          <View testID="premium-menu-cinematic">
+            <View testID="premium-menu-character">
+              <ResponsiveArt
+                name="premium/menu-character"
+                alt="Original virtual FlowSmartly guide with an illuminated headset"
+                fit="contain"
+                sizes="210px"
+                style={{ width: "100%", height: "100%" }}
+              />
+            </View>
+            <View testID="premium-menu-feature-copy">
+              <Text style={styles.megaColumnTitle}>
+                EXPLORE{" "}
+                {columns[0]?.title === "Learn"
+                  ? "RESOURCES"
+                  : "YOUR BUSINESS OS"}
+              </Text>
+              <Text testID="premium-menu-feature-title">
+                All your business. AI tools in one place.
+              </Text>
+              <Text testID="premium-menu-feature-description">
+                Create, coordinate and review your next move with FlowSmartly.
+              </Text>
+              <Link
+                href={(overview?.[0]?.href ?? ROUTES.product) as never}
+                onPress={onNavigate}
+                {...satinControlData("lavender", "primary", "pill")}
+                testID="premium-menu-explore"
+              >
+                <Text>Explore the platform</Text>
+                <FontAwesome6 name="arrow-right" size={12} aria-hidden />
+              </Link>
+            </View>
+          </View>
           <View testID="premium-menu-groups">
-            {columns.map((column) => (
+            {columns.map((column, ci) => (
               <View key={column.title} testID="premium-menu-group">
                 <Text style={styles.megaColumnTitle}>{column.title}</Text>
-                {column.links.map((link) => (
+                {column.links.map((link, i) => (
                   <Link
                     key={link.href}
                     href={link.href as never}
                     onPress={onNavigate}
-                    testID="premium-capability-link" {...satinControlData("turquoise","secondary")}
+                    testID="premium-capability-link"
                     style={{ textDecorationLine: "none" }}
                   >
-                    <View testID="premium-menu-icon">
+                    <View
+                      testID="premium-menu-icon"
+                      {...{
+                        dataSet: {
+                          tone: [
+                            "lavender",
+                            "turquoise",
+                            "amber",
+                            "coral",
+                            "electric",
+                          ][(ci + i) % 5],
+                        },
+                      }}
+                    >
                       <FontAwesome6
                         name={(link.icon ?? "layer-group") as never}
-                        size={20}
-                        color={t.brand}
+                        size={17}
                         aria-hidden
                       />
                     </View>
-                    <View style={{ flex: 1, minWidth: 0, gap: 5 }}>
+                    <View
+                      style={{
+                        flexGrow: 1,
+                        flexShrink: 1,
+                        minWidth: 0,
+                        gap: 3,
+                      }}
+                    >
                       <Text style={styles.megaLinkText}>{link.label}</Text>
-                      <Text
-                        style={{
-                          fontFamily: FONT_SANS,
-                          fontSize: 12,
-                          lineHeight: 18,
-                          color: t.textMuted,
-                        }}
-                      >
+                      <Text testID="premium-capability-description">
                         {link.description ??
-                          "Explore this part of your connected workspace."}
+                          "Explore your connected workspace."}
                       </Text>
                     </View>
                   </Link>
@@ -287,80 +422,47 @@ function MegaPanel({
             ))}
           </View>
           <Link
-            href={ROUTES.flowAgent as never}
+            href={ROUTES.aiStudio as never}
             onPress={onNavigate}
-            testID="premium-menu-feature"
+            testID="premium-menu-preview"
             style={{ textDecorationLine: "none" }}
           >
-            <View testID="premium-menu-orbit">
-              <FontAwesome6
-                name="wand-magic-sparkles"
-                size={32}
-                color={t.brand}
-                aria-hidden
+            <View
+              testID="premium-menu-product-scene"
+              style={{ height: 145, width: "100%" }}
+            >
+              <IllustrativeFilm
+                name="premium/motion-bloom"
+                posterName="premium/creative-bloom"
+                alt="Moving glass flower creative preview"
+                style={{ position: "absolute", inset: 0 }}
               />
+              <View
+                style={{
+                  position: "absolute",
+                  right: -6,
+                  top: -5,
+                  width: 110,
+                  height: 100,
+                }}
+              >
+                <ResponsiveArt
+                  name="premium/menu-creative"
+                  alt="Original dimensional creative image, video and audio objects"
+                  sizes="110px"
+                  style={{ width: "100%", height: "100%" }}
+                />
+              </View>
             </View>
-            <Text style={styles.megaColumnTitle}>YOUR NEXT MOVE</Text>
-            <Text
-              style={{
-                fontFamily: FONT_SANS,
-                fontSize: 27,
-                lineHeight: 32,
-                fontWeight: "700",
-                color: t.text,
-              }}
-            >
-              Start with FlowAgent.
+            <Text testID="premium-menu-preview-title">
+              See FlowSmartly in action
             </Text>
-            <Text
-              style={{
-                fontFamily: FONT_SANS,
-                fontSize: 13,
-                lineHeight: 21,
-                color: t.textMuted,
-              }}
-            >
-              Give your business a direction. Discover how your tools work
-              together.
+            <Text testID="premium-capability-description">
+              Explore your creative workspace.
             </Text>
-            <View style={{ gap: 9 }}>
-              {[
-                "Set a goal",
-                "Coordinate your tools",
-                "Review the outcome",
-              ].map((label, i) => (
-                <View
-                  key={label}
-                  style={{
-                    flexDirection: "row",
-                    gap: 10,
-                    alignItems: "center",
-                  }}
-                >
-                  <Text style={{ color: t.brand, fontSize: 12 }}>0{i + 1}</Text>
-                  <Text
-                    style={{
-                      color: t.textMuted,
-                      fontFamily: FONT_SANS,
-                      fontSize: 12,
-                    }}
-                  >
-                    {label}
-                  </Text>
-                </View>
-              ))}
+            <View testID="premium-menu-play">
+              <FontAwesome6 name="play" size={13} aria-hidden />
             </View>
-            <Text
-              style={{
-                fontFamily: FONT_SANS,
-                fontWeight: "700",
-                color: t.brand,
-                marginTop: 10,
-              }}
-            >
-              Meet FlowAgent{" "}
-              <FontAwesome6 name="arrow-right" size={13} aria-hidden />
-            </Text>
           </Link>
         </View>
         <View style={styles.megaFoot}>
@@ -406,26 +508,39 @@ function MegaPanel({
 }
 
 /** The quieter links on the row that closes the card. */
-function MegaFootLink({ link, onNavigate }: { link: NavLink; onNavigate: () => void }) {
+function MegaFootLink({
+  link,
+  onNavigate,
+}: {
+  link: NavLink;
+  onNavigate: () => void;
+}) {
   const styles = useHeaderStyles();
   const t = useTokens();
   const [hovered, setHovered] = useState(false);
   return (
-    <View onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)}>
+    <View
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+    >
       <Link
         href={link.href as never}
         onPress={onNavigate}
         accessibilityRole="link"
-        style={[styles.megaFootLink, hovered && styles.megaLinkActive] as never}>
+        style={[styles.megaFootLink, hovered && styles.megaLinkActive] as never}
+      >
         {link.icon ? (
           <FontAwesome6
             name={link.icon as never}
             size={14}
             color={hovered ? t.brand : t.textSubtle}
             style={styles.megaFootIcon}
-           aria-hidden={true}/>
+            aria-hidden={true}
+          />
         ) : null}
-        <Text style={[styles.megaFootText, hovered && { color: t.brand }]}>{link.label}</Text>
+        <Text style={[styles.megaFootText, hovered && { color: t.brand }]}>
+          {link.label}
+        </Text>
       </Link>
     </View>
   );
@@ -445,22 +560,22 @@ function MegaFootLink({ link, onNavigate }: { link: NavLink; onNavigate: () => v
  * the html shell. Changing a name here means changing it there.
  */
 const NAV_ID = {
-  root: 'fs-nav-root',
-  top: 'fs-nav-top',
-  scroll: 'fs-nav-scroll',
-  actions: 'fs-nav-actions',
+  root: "fs-nav-root",
+  top: "fs-nav-top",
+  scroll: "fs-nav-scroll",
+  actions: "fs-nav-actions",
 } as const;
 
 /** A react-native-web ref *is* the DOM node; on native it is not, and is left alone. */
 function domNode(ref: { current: unknown }): HTMLElement | null {
-  if (Platform.OS !== 'web') return null;
+  if (Platform.OS !== "web") return null;
   const node = ref.current as HTMLElement | null;
-  return node && typeof node === 'object' && 'focus' in node ? node : null;
+  return node && typeof node === "object" && "focus" in node ? node : null;
 }
 
 function focusNode(ref: { current: unknown }) {
   const node = ref.current as { focus?: () => void } | null;
-  if (node && typeof node.focus === 'function') node.focus();
+  if (node && typeof node.focus === "function") node.focus();
 }
 
 /**
@@ -483,7 +598,7 @@ function focusNode(ref: { current: unknown }) {
  * is removed before focus is handed back to the trigger.
  */
 function lockPageBehindOverlay(from: HTMLElement | null): () => void {
-  if (Platform.OS !== 'web' || typeof document === 'undefined') return () => {};
+  if (Platform.OS !== "web" || typeof document === "undefined") return () => {};
 
   const undo: Array<() => void> = [];
 
@@ -492,8 +607,8 @@ function lockPageBehindOverlay(from: HTMLElement | null): () => void {
     const left = el.scrollLeft;
     const overflow = el.style.overflow;
     const overscroll = el.style.overscrollBehavior;
-    el.style.overflow = 'hidden';
-    el.style.overscrollBehavior = 'contain';
+    el.style.overflow = "hidden";
+    el.style.overscrollBehavior = "contain";
     undo.push(() => {
       el.style.overflow = overflow;
       el.style.overscrollBehavior = overscroll;
@@ -507,13 +622,13 @@ function lockPageBehindOverlay(from: HTMLElement | null): () => void {
   freeze(document.body);
   freeze(document.documentElement);
 
-  const root = document.getElementById('root');
+  const root = document.getElementById("root");
   if (root) {
-    const previous = root.getAttribute('aria-hidden');
-    root.setAttribute('aria-hidden', 'true');
+    const previous = root.getAttribute("aria-hidden");
+    root.setAttribute("aria-hidden", "true");
     undo.push(() => {
-      if (previous === null) root.removeAttribute('aria-hidden');
-      else root.setAttribute('aria-hidden', previous);
+      if (previous === null) root.removeAttribute("aria-hidden");
+      else root.setAttribute("aria-hidden", previous);
     });
   }
 
@@ -527,7 +642,7 @@ function findPageScroller(from: HTMLElement | null): HTMLElement | null {
   const scrolls = (el: Element) => {
     const style = window.getComputedStyle(el);
     return (
-      (style.overflowY === 'auto' || style.overflowY === 'scroll') &&
+      (style.overflowY === "auto" || style.overflowY === "scroll") &&
       el.scrollHeight > el.clientHeight + 1
     );
   };
@@ -544,8 +659,8 @@ function findPageScroller(from: HTMLElement | null): HTMLElement | null {
 
   // If the shell is ever rearranged, fall back to a bounded scan rather than
   // silently leaving the page scrollable.
-  const root = document.getElementById('root') ?? document.body;
-  const candidates = root.querySelectorAll('div');
+  const root = document.getElementById("root") ?? document.body;
+  const candidates = root.querySelectorAll("div");
   const limit = Math.min(candidates.length, 400);
   for (let i = 0; i < limit; i++) {
     const el = candidates[i];
@@ -559,7 +674,12 @@ function NavAffordance({ open }: { open: boolean }) {
   const t = useTokens();
   return (
     <View style={styles.navAffordance}>
-      <FontAwesome6 name={open ? 'chevron-up' : 'chevron-down'} size={15} color={t.textMuted}  aria-hidden={true}/>
+      <FontAwesome6
+        name={open ? "chevron-up" : "chevron-down"}
+        size={15}
+        color={t.textMuted}
+        aria-hidden={true}
+      />
     </View>
   );
 }
@@ -581,7 +701,8 @@ function OverlayChildRow({
       onPointerDown={() => setPressed(true)}
       onPointerUp={() => setPressed(false)}
       onPointerCancel={() => setPressed(false)}
-      onPointerLeave={() => setPressed(false)}>
+      onPointerLeave={() => setPressed(false)}
+    >
       <Link
         href={link.href as never}
         onPress={onNavigate}
@@ -589,7 +710,7 @@ function OverlayChildRow({
         // `accessibilityState` is inert on web - react-native-web dropped it -
         // so "you are here" is said in the label, which every platform reads.
         accessibilityState={{ selected: active }}
-        aria-current={active ? 'page' : undefined}
+        aria-current={active ? "page" : undefined}
         accessibilityLabel={active ? `${link.label}, current page` : undefined}
         style={
           [
@@ -597,9 +718,15 @@ function OverlayChildRow({
             active && styles.overlayChildRowActive,
             pressed && styles.overlayRowPressed,
           ] as never
-        }>
+        }
+      >
         {active ? <View style={styles.overlayChildBar} /> : null}
-        <Text style={[styles.overlayChildLabel, active && styles.overlayChildLabelActive]}>
+        <Text
+          style={[
+            styles.overlayChildLabel,
+            active && styles.overlayChildLabelActive,
+          ]}
+        >
           {link.label}
         </Text>
       </Link>
@@ -742,7 +869,9 @@ function MobileNavOverlay({
       <View
         id={NAV_ID.root}
         testID={premium ? "premium-mobile-menu" : undefined}
-        {...(Platform.OS === 'web' ? { dataSet: { closing: String(closing) } } : {})}
+        {...(Platform.OS === "web"
+          ? { dataSet: { closing: String(closing) } }
+          : {})}
         style={styles.overlay}
       >
         {/* FlowSmartly's own gradient, kept as a wash rather than a fill so no
@@ -780,7 +909,9 @@ function MobileNavOverlay({
               ref={closeRef}
               onPress={onClose}
               accessibilityRole="button"
-              {...(premium ? satinControlData("electric","icon","circle") : {})}
+              {...(premium
+                ? satinControlData("electric", "icon", "circle")
+                : {})}
               accessibilityLabel="Close navigation menu"
               style={({ pressed }) => [
                 styles.plainIconButton,
@@ -813,9 +944,10 @@ function MobileNavOverlay({
         >
           {premium && (
             <Pressable
-              testID="premium-mobile-agent" {...satinControlData("lavender","secondary","rounded")}
+              testID="premium-mobile-agent"
+              {...satinControlData("lavender", "secondary", "rounded")}
               accessibilityRole="button"
-                onPress={() => {
+              onPress={() => {
                 onClose();
                 onAskFlowAgent?.();
               }}
@@ -829,11 +961,11 @@ function MobileNavOverlay({
                 />
               </View>
               <View style={{ flex: 1, gap: 3 }}>
-
                 <Text
                   style={{
                     fontFamily: FONT_SANS,
-                    fontSize: 16, lineHeight:20,
+                    fontSize: 16,
+                    lineHeight: 20,
                     fontWeight: "700",
                     color: t.text,
                   }}
@@ -881,14 +1013,42 @@ function MobileNavOverlay({
                     accessibilityLabel={
                       active ? `${item.label}, current page` : undefined
                     }
-                    {...(premium ? satinControlData(index===2?"lavender":"turquoise","navigation") : {})}
+                    {...(premium
+                      ? satinControlData(
+                          index === 2 ? "lavender" : "turquoise",
+                          "navigation",
+                        )
+                      : {})}
                     style={styles.overlayRow as never}
                   >
-                    {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={[t.brand,menuSignals.turquoise,menuSignals.lavender,menuSignals.champagne,t.brand][index]} aria-hidden />}
+                    {premium && (
+                      <FontAwesome6
+                        name={
+                          [
+                            "layer-group",
+                            "shapes",
+                            "wand-magic-sparkles",
+                            "book-open",
+                            "tag",
+                          ][index] as never
+                        }
+                        size={19}
+                        color={
+                          [
+                            t.brand,
+                            menuSignals.turquoise,
+                            menuSignals.lavender,
+                            menuSignals.champagne,
+                            t.brand,
+                          ][index]
+                        }
+                        aria-hidden
+                      />
+                    )}
                     <Text
                       style={[
                         styles.overlayLabel,
-                        premium && {flex:1},
+                        premium && { flex: 1 },
                         active && styles.overlayLabelActive,
                       ]}
                     >
@@ -907,7 +1067,18 @@ function MobileNavOverlay({
               >
                 <Pressable
                   accessibilityRole="button"
-                  {...(premium ? satinControlData(index===1?"coral":index===2?"lavender":index===3?"champagne":"electric","navigation") : {})}
+                  {...(premium
+                    ? satinControlData(
+                        index === 1
+                          ? "coral"
+                          : index === 2
+                            ? "lavender"
+                            : index === 3
+                              ? "champagne"
+                              : "electric",
+                        "navigation",
+                      )
+                    : {})}
                   accessibilityLabel={item.label}
                   // Both spellings on purpose: `accessibilityState` is the
                   // native contract and `aria-expanded` is the only one
@@ -924,11 +1095,34 @@ function MobileNavOverlay({
                     pressed && styles.overlayRowPressed,
                   ]}
                 >
-                  {premium && <FontAwesome6 name={['layer-group','shapes','wand-magic-sparkles','book-open','tag'][index] as never} size={19} color={[t.brand,menuSignals.turquoise,menuSignals.lavender,menuSignals.champagne,t.brand][index]} aria-hidden />}
-                    <Text
+                  {premium && (
+                    <FontAwesome6
+                      name={
+                        [
+                          "layer-group",
+                          "shapes",
+                          "wand-magic-sparkles",
+                          "book-open",
+                          "tag",
+                        ][index] as never
+                      }
+                      size={19}
+                      color={
+                        [
+                          t.brand,
+                          menuSignals.turquoise,
+                          menuSignals.lavender,
+                          menuSignals.champagne,
+                          t.brand,
+                        ][index]
+                      }
+                      aria-hidden
+                    />
+                  )}
+                  <Text
                     style={[
                       styles.overlayLabel,
-                        premium && {flex:1},
+                      premium && { flex: 1 },
                       active && styles.overlayLabelActive,
                     ]}
                   >
@@ -936,7 +1130,36 @@ function MobileNavOverlay({
                   </Text>
                   <NavAffordance open={open} />
                 </Pressable>
-                {premium ? <MobileAccordion open={open}><View style={styles.overlayChildren}>{item.columns.map((column)=>renderGroup(column.title,column.links))}{item.overview?.length ? renderGroup("Overview",item.overview) : null}</View></MobileAccordion> : open ? (
+                {premium ? (
+                  <MobileAccordion open={open}>
+                    <View style={styles.overlayChildren}>
+                      <View testID="premium-mobile-artwork">
+                        <ResponsiveArt
+                          name="premium/menu-creative"
+                          alt="Creative workspace preview objects"
+                          sizes="100px"
+                          style={{ width: 96, height: 70 }}
+                        />
+                        <Text
+                          style={{
+                            fontFamily: FONT_SANS,
+                            color: t.textMuted,
+                            fontSize: 13,
+                            flexShrink: 1,
+                          }}
+                        >
+                          Explore your connected workspace.
+                        </Text>
+                      </View>
+                      {item.columns.map((column) =>
+                        renderGroup(column.title, column.links),
+                      )}
+                      {item.overview?.length
+                        ? renderGroup("Overview", item.overview)
+                        : null}
+                    </View>
+                  </MobileAccordion>
+                ) : open ? (
                   <View style={styles.overlayChildren}>
                     {item.columns.map((column) =>
                       renderGroup(column.title, column.links),
@@ -981,28 +1204,73 @@ function MobileNavOverlay({
 
 /* ------------------------------------------------------------------ */
 
-export function SiteHeader({ mainRef, presentation, onAskFlowAgent }: { mainRef: RefObject<View | null>; presentation?: 'premium'; onAskFlowAgent?: () => void }) {
+export function SiteHeader({
+  mainRef,
+  presentation,
+  onAskFlowAgent,
+}: {
+  mainRef: RefObject<View | null>;
+  presentation?: "premium";
+  onAskFlowAgent?: () => void;
+}) {
   const styles = useHeaderStyles();
   const t = useTokens();
   const l = useLayout();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [menuClosing, setMenuClosing] = useState(false);
+  const dropdownExit = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (dropdownExit.current) clearTimeout(dropdownExit.current);
+    },
+    [],
+  );
+  const retainDropdown = () => {
+    if (dropdownExit.current) clearTimeout(dropdownExit.current);
+    setMenuClosing(false);
+  };
+  const closeDropdown = () => {
+    setMenuClosing(true);
+    dropdownExit.current = setTimeout(() => {
+      setOpenMenu(null);
+      setMenuClosing(false);
+    }, 180);
+  };
   const [centres, setCentres] = useState<Record<string, number>>({});
   const [navWidth, setNavWidth] = useState(0);
-  const compact = l.isCompact || (presentation === 'premium' && !l.isDesktop);
-  const web = Platform.OS === 'web';
-  const openItem = MAIN_NAV.find((item) => item.label === openMenu && item.columns);
+  const compact = l.isCompact || (presentation === "premium" && !l.isDesktop);
+  const web = Platform.OS === "web";
+  const openItem = MAIN_NAV.find(
+    (item) => item.label === openMenu && item.columns,
+  );
   const menuTriggerRef = useRef<View | null>(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   useEffect(() => {
-    if(presentation !== 'premium' || Platform.OS !== 'web') return;
-    const key = (event: KeyboardEvent) => { if(event.key === 'Escape') setOpenMenu(null); };
-    const focus = (event: FocusEvent) => { if(!document.getElementById('fs-header-navigation')?.contains(event.target as Node)) setOpenMenu(null); };
-    document.addEventListener('keydown',key); document.addEventListener('focusin',focus);
-    return () => {document.removeEventListener('keydown',key);document.removeEventListener('focusin',focus);};
+    if (presentation !== "premium" || Platform.OS !== "web") return;
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        const trigger=document.querySelector<HTMLElement>('#fs-header-navigation a[aria-expanded="true"]');
+        if(trigger){event.preventDefault();trigger.focus();}
+        setOpenMenu(null);
+      }
+    };
+    const focus = (event: FocusEvent) => {
+      if (
+        !document
+          .getElementById("fs-header-navigation")
+          ?.contains(event.target as Node)
+      )
+        setOpenMenu(null);
+    };
+    document.addEventListener("keydown", key);
+    document.addEventListener("focusin", focus);
+    return () => {
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("focusin", focus);
+    };
   }, [presentation]);
-
 
   // A viewport that grows past the compact breakpoint while the sheet is open
   // (rotation, a resized desktop window) hands the IA back to the mega menu,
@@ -1018,31 +1286,77 @@ export function SiteHeader({ mainRef, presentation, onAskFlowAgent }: { mainRef:
     // then renders the REAL element for it (`banner` → `<header>`,
     // `navigation` → `<nav>`, `main` → `<main>`, `contentinfo` → `<footer>`).
     // So this is the typed spelling and the one that reaches the DOM.
-    <SafeAreaView edges={['top']} role="banner" style={styles.headerSafe}>
+    <SafeAreaView
+      edges={["top"]}
+      role="banner"
+      {...(presentation === "premium" ? { dataSet: { menuClosing } } : {})}
+      style={styles.headerSafe}
+    >
       {/* First focusable element on the page, and deliberately inside the
           banner so it is not itself a node outside every landmark. */}
       <SkipToContent mainRef={mainRef} />
       {/* The hover region spans the bar *and* the panel, so moving down into
           the menu keeps it open. */}
-      <View onPointerLeave={() => setOpenMenu(null)}>
+      <View
+        onPointerEnter={presentation === "premium" ? retainDropdown : undefined}
+        onPointerLeave={
+          presentation === "premium" ? closeDropdown : () => setOpenMenu(null)
+        }
+      >
         <View nativeID="fs-header-row" style={styles.header}>
           <Brand />
           {/* Static exports cannot know the viewport width. CSS chooses the
               header variant before hydration on web. */}
           {web || compact ? (
             <View nativeID="fs-header-compact" style={styles.headerActions}>
-              {presentation === 'premium' && <Pressable testID="ask-flowagent-nav" {...satinControlData("lavender","agent","pill")} accessibilityRole="button" onPress={onAskFlowAgent} style={{minHeight:44,paddingHorizontal:14,borderRadius:30,justifyContent:'center',borderWidth:1,borderColor:t.violet}}><Text style={{fontFamily:FONT_SANS,color:t.text,fontSize:13,fontWeight:'700'}}>Ask FlowAgent</Text></Pressable>}
+              {presentation === "premium" && (
+                <Pressable
+                  testID="ask-flowagent-nav"
+                  {...satinControlData("lavender", "agent", "pill")}
+                  accessibilityRole="button"
+                  onPress={onAskFlowAgent}
+                  style={{
+                    minHeight: 44,
+                    paddingHorizontal: 14,
+                    borderRadius: 30,
+                    justifyContent: "center",
+                    borderWidth: 1,
+                    borderColor: t.violet,
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontFamily: FONT_SANS,
+                      color: t.text,
+                      fontSize: 13,
+                      fontWeight: "700",
+                    }}
+                  >
+                    Ask FlowAgent
+                  </Text>
+                </Pressable>
+              )}
               <ThemeToggle />
               <Pressable
                 ref={menuTriggerRef}
-                {...(presentation === "premium" ? satinControlData("electric","icon") : {})}
+                {...(presentation === "premium"
+                  ? satinControlData("electric", "icon")
+                  : {})}
                 onPress={() => setMenuOpen((open) => !open)}
                 accessibilityRole="button"
-                accessibilityLabel={menuOpen ? 'Close navigation' : 'Open navigation'}
+                accessibilityLabel={
+                  menuOpen ? "Close navigation" : "Open navigation"
+                }
                 accessibilityState={{ expanded: menuOpen }}
                 aria-expanded={menuOpen}
-                style={styles.iconButton}>
-                <FontAwesome6 name={menuOpen ? 'xmark' : 'bars'} size={18} color={t.text}  aria-hidden={true}/>
+                style={styles.iconButton}
+              >
+                <FontAwesome6
+                  name={menuOpen ? "xmark" : "bars"}
+                  size={18}
+                  color={t.text}
+                  aria-hidden={true}
+                />
               </Pressable>
             </View>
           ) : null}
@@ -1053,15 +1367,21 @@ export function SiteHeader({ mainRef, presentation, onAskFlowAgent }: { mainRef:
                 role="navigation"
                 aria-label="Main"
                 style={styles.navWrap}
-                onLayout={(event) => setNavWidth(event.nativeEvent.layout.width)}>
+                onLayout={(event) =>
+                  setNavWidth(event.nativeEvent.layout.width)
+                }
+              >
                 <View style={styles.nav}>
                   {MAIN_NAV.map((item) => (
                     <NavTrigger
                       key={item.label}
                       item={item}
-                      premium={presentation === 'premium'}
+                      premium={presentation === "premium"}
                       open={openMenu === item.label}
-                      onOpen={() => setOpenMenu(item.columns ? item.label : null)}
+                      onOpen={() => {
+                        retainDropdown();
+                        setOpenMenu(item.columns ? item.label : null);
+                      }}
                       onMeasure={(centre) =>
                         setCentres((current) =>
                           current[item.label] === centre
@@ -1071,7 +1391,8 @@ export function SiteHeader({ mainRef, presentation, onAskFlowAgent }: { mainRef:
                       }
                       active={
                         pathname === item.href ||
-                        (item.href !== '/' && pathname.startsWith(`${item.href}/`))
+                        (item.href !== "/" &&
+                          pathname.startsWith(`${item.href}/`))
                       }
                     />
                   ))}
@@ -1083,21 +1404,48 @@ export function SiteHeader({ mainRef, presentation, onAskFlowAgent }: { mainRef:
                     onNavigate={() => setOpenMenu(null)}
                     triggerCentre={centres[openItem.label] ?? 0}
                     navWidth={navWidth}
-                    premium={presentation === 'premium'}
+                    premium={presentation === "premium"}
                   />
                 ) : null}
               </View>
               <View nativeID="fs-header-desktop" style={styles.headerActions}>
-                {presentation === 'premium' && <Pressable testID="ask-flowagent-nav" {...satinControlData("lavender","agent","pill")} accessibilityRole="button" onPress={onAskFlowAgent} style={{minHeight:44,paddingHorizontal:14,borderRadius:30,justifyContent:'center',borderWidth:1,borderColor:t.violet}}><Text style={{fontFamily:FONT_SANS,color:t.text,fontSize:13,fontWeight:'700'}}>Ask FlowAgent</Text></Pressable>}
-              <ThemeToggle />
+                {presentation === "premium" && (
+                  <Pressable
+                    testID="ask-flowagent-nav"
+                    {...satinControlData("lavender", "agent", "pill")}
+                    accessibilityRole="button"
+                    onPress={onAskFlowAgent}
+                    style={{
+                      minHeight: 44,
+                      paddingHorizontal: 14,
+                      borderRadius: 30,
+                      justifyContent: "center",
+                      borderWidth: 1,
+                      borderColor: t.violet,
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontFamily: FONT_SANS,
+                        color: t.text,
+                        fontSize: 13,
+                        fontWeight: "700",
+                      }}
+                    >
+                      Ask FlowAgent
+                    </Text>
+                  </Pressable>
+                )}
+                <ThemeToggle />
                 <Pressable
                   {...(web ? { href: AUTH.login } : {})}
                   accessibilityRole="link"
                   onPress={() => {
-                    trackCta('header.log-in');
+                    trackCta("header.log-in");
                     if (!web) goToLogin();
                   }}
-                  style={styles.signInButton}>
+                  style={styles.signInButton}
+                >
                   <Text style={styles.signIn}>Log in</Text>
                 </Pressable>
                 <PrimaryButton
@@ -1114,7 +1462,12 @@ export function SiteHeader({ mainRef, presentation, onAskFlowAgent }: { mainRef:
       </View>
 
       {compact && menuOpen ? (
-        <MobileNavOverlay onClose={closeMenu} triggerRef={menuTriggerRef} premium={presentation === 'premium'} onAskFlowAgent={onAskFlowAgent} />
+        <MobileNavOverlay
+          onClose={closeMenu}
+          triggerRef={menuTriggerRef}
+          premium={presentation === "premium"}
+          onAskFlowAgent={onAskFlowAgent}
+        />
       ) : null}
     </SafeAreaView>
   );
@@ -1129,8 +1482,8 @@ function useHeaderStyles() {
   const insets = useSafeAreaInsets();
   // On web the safe area is applied as real CSS `env()` from the html shell,
   // where it can sit inside a `calc()`; the measured inset is the native path.
-  const safeTop = Platform.OS === 'web' ? 0 : insets.top;
-  const safeBottom = Platform.OS === 'web' ? 0 : insets.bottom;
+  const safeTop = Platform.OS === "web" ? 0 : insets.top;
+  const safeBottom = Platform.OS === "web" ? 0 : insets.bottom;
   return useMemo(
     () => createStyles(t, l, type, safeTop, safeBottom),
     [t, l, type, safeTop, safeBottom],
@@ -1163,12 +1516,12 @@ function createStyles(
     // it does neither. 44px tall and t.text on t.surfaceRaised — the same
     // 4.5:1 pairing every paragraph on the site uses — once it is focused.
     skipLink: {
-      position: 'absolute',
+      position: "absolute",
       top: 8,
       left: l.gutter,
       zIndex: 100,
       minHeight: 44,
-      justifyContent: 'center',
+      justifyContent: "center",
       paddingHorizontal: 16,
       borderRadius: 10,
       borderWidth: 2,
@@ -1178,7 +1531,7 @@ function createStyles(
       transform: [{ translateY: -200 }],
       ...(elevation(t, 3) as object),
     },
-    skipLinkText: { ...type.bodySm, color: t.text, fontWeight: '700' },
+    skipLinkText: { ...type.bodySm, color: t.text, fontWeight: "700" },
 
     headerSafe: {
       backgroundColor: t.surface,
@@ -1188,48 +1541,53 @@ function createStyles(
     },
     header: {
       minHeight: 64,
-      width: '100%',
+      width: "100%",
       maxWidth: BP.maxContent,
-      alignSelf: 'center',
+      alignSelf: "center",
       paddingHorizontal: l.gutter,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       gap: 16,
     },
     brandLink: {
       flexShrink: 0,
       height: 44,
-      display: 'flex',
-      flexDirection: 'row',
-      alignItems: 'center',
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
       lineHeight: 0,
     },
     logo: { width: 168, height: 40 },
 
-    nav: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-    navItemWrap: { position: 'relative', flexShrink: 0 },
+    nav: { flexDirection: "row", alignItems: "center", gap: 4 },
+    navItemWrap: { position: "relative", flexShrink: 0 },
     navButton: {
       minHeight: 44,
       paddingHorizontal: 12,
       borderRadius: 9,
-      display: 'flex',
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
       gap: 6,
     },
     navButtonActive: { backgroundColor: t.chipBg },
-    navLabel: { color: t.text, fontSize: 14, fontWeight: '600' , fontFamily: FONT_SANS },
+    navLabel: {
+      color: t.text,
+      fontSize: 14,
+      fontWeight: "600",
+      fontFamily: FONT_SANS,
+    },
     caret: { marginTop: 1 },
 
     /* ---------- mega menu ---------- */
     // A floating card anchored under the nav — not a band across the page.
     // It shrink-wraps its columns so the panel is only as wide as its content.
-    navWrap: { position: 'relative' },
+    navWrap: { position: "relative" },
     mega: {
-      position: 'absolute',
-      top: '100%',
+      position: "absolute",
+      top: "100%",
       left: 0,
       marginTop: 8,
       borderWidth: 1,
@@ -1243,7 +1601,7 @@ function createStyles(
     },
     // A rotated square peeking out of the top edge, pointing at the open tab.
     megaCaret: {
-      position: 'absolute',
+      position: "absolute",
       top: -7,
       width: 14,
       height: 14,
@@ -1252,12 +1610,12 @@ function createStyles(
       borderLeftWidth: 1,
       borderTopColor: t.border,
       borderLeftColor: t.border,
-      transform: [{ rotate: '45deg' }],
+      transform: [{ rotate: "45deg" }],
     },
     // `stretch`, not `flex-start`: a divider is the left border of its own
     // column, so top-aligned columns gave every divider a different length and
     // the card looked torn. Equal-height columns make one clean rule.
-    megaInner: { flexDirection: 'row', alignItems: 'stretch' },
+    megaInner: { flexDirection: "row", alignItems: "stretch" },
     // One fixed width, not min/max. The panel is absolutely positioned, so it
     // shrink-to-fits to its *min*-content while non-shrinking columns lay out at
     // their *max*-content — with a range those two differ and the widest label
@@ -1265,7 +1623,7 @@ function createStyles(
     megaColumn: {
       flexGrow: 0,
       flexShrink: 0,
-      flexBasis: 'auto',
+      flexBasis: "auto",
       width: 236,
       paddingHorizontal: 20,
       gap: 4,
@@ -1274,9 +1632,9 @@ function createStyles(
     // The row that closes the card, so a shorter column ends in a bottom edge
     // rather than in a hole.
     megaFoot: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      flexWrap: 'wrap',
+      flexDirection: "row",
+      alignItems: "center",
+      flexWrap: "wrap",
       rowGap: 2,
       marginTop: 16,
       paddingTop: 12,
@@ -1287,56 +1645,70 @@ function createStyles(
     },
     megaFootLink: {
       minHeight: 44,
-      display: 'flex',
-      flexDirection: 'row',
-      alignItems: 'center',
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
       paddingHorizontal: 10,
       borderRadius: 10,
     },
-    megaFootIcon: { width: 16, marginRight: 8, textAlign: 'center' },
-    megaFootText: { ...type.caption, color: t.textMuted, fontWeight: '600' },
+    megaFootIcon: { width: 16, marginRight: 8, textAlign: "center" },
+    megaFootText: { ...type.caption, color: t.textMuted, fontWeight: "600" },
     megaColumnTitle: {
       ...type.caption,
       color: t.textSubtle,
-      fontWeight: '500',
+      fontWeight: "500",
       marginBottom: 12,
       paddingHorizontal: 10,
     },
     megaLink: {
       minHeight: 46,
-      display: 'flex',
-      flexDirection: 'row',
-      alignItems: 'center',
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
       gap: 12,
       paddingHorizontal: 10,
       borderRadius: 10,
     },
     megaLinkActive: { backgroundColor: t.surfaceMuted },
-    megaIcon: { width: 20, marginRight: 12, textAlign: 'center' },
-    megaLinkText: { color: t.text, fontSize: 15, fontWeight: '600' , fontFamily: FONT_SANS },
+    megaIcon: { width: 20, marginRight: 12, textAlign: "center" },
+    megaLinkText: {
+      color: t.text,
+      fontSize: 15,
+      fontWeight: "600",
+      fontFamily: FONT_SANS,
+    },
 
-    headerActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    headerActions: { flexDirection: "row", alignItems: "center", gap: 10 },
     iconButton: {
       width: 44,
       height: 44,
       borderWidth: 1,
       borderColor: t.border,
       borderRadius: 11,
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
       backgroundColor: t.surfaceRaised,
     },
     /** 44px of hit area, no box: for controls that must not shout. */
     plainIconButton: {
       width: 44,
       height: 44,
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
       borderRadius: 10,
     },
     plainIconButtonPressed: { backgroundColor: t.surfaceMuted },
-    signInButton: { minHeight: 44, paddingHorizontal: 12, justifyContent: 'center' },
-    signIn: { color: t.text, fontSize: 14, fontWeight: '600' , fontFamily: FONT_SANS },
+    signInButton: {
+      minHeight: 44,
+      paddingHorizontal: 12,
+      justifyContent: "center",
+    },
+    signIn: {
+      color: t.text,
+      fontSize: 14,
+      fontWeight: "600",
+      fontFamily: FONT_SANS,
+    },
 
     /* ---------- mobile overlay ---------- */
     // `height: 100%` of the portal's fixed, viewport-sized root — and `#fs-nav-root`
@@ -1344,19 +1716,25 @@ function createStyles(
     // pinned actions clear a mobile URL bar. Deliberately NOT `flex: 1`: a flex
     // basis of 0 would override the height and hand the dvh back to the viewport.
     overlay: {
-      width: '100%',
-      height: '100%',
+      width: "100%",
+      height: "100%",
       flexGrow: 0,
       flexShrink: 0,
-      flexBasis: 'auto',
+      flexBasis: "auto",
       backgroundColor: t.surface,
-      overflow: 'hidden',
+      overflow: "hidden",
     },
-    overlayWash: { position: 'absolute', top: 0, left: 0, right: 0, height: 300 },
+    overlayWash: {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      right: 0,
+      height: 300,
+    },
     overlayTop: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       minHeight: 60,
       paddingHorizontal: l.gutter,
       paddingTop: 6 + safeTop,
@@ -1367,14 +1745,14 @@ function createStyles(
     overlayBrandLink: {
       flexShrink: 0,
       height: 44,
-      display: 'flex',
-      flexDirection: 'row',
-      alignItems: 'center',
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
       lineHeight: 0,
     },
     // Smaller than the header's 168×40: the sheet's job is the nav, not the mark.
     overlayLogo: { width: 146, height: 34 },
-    overlayTopActions: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+    overlayTopActions: { flexDirection: "row", alignItems: "center", gap: 2 },
 
     overlayScroll: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
     overlayScrollContent: { paddingBottom: 12 },
@@ -1383,10 +1761,10 @@ function createStyles(
     overlaySection: { borderBottomWidth: 1, borderBottomColor: t.border },
     overlayRow: {
       minHeight: 64,
-      display: 'flex',
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       gap: 12,
       paddingHorizontal: l.gutter,
     },
@@ -1395,12 +1773,16 @@ function createStyles(
       fontFamily: FONT_SANS,
       fontSize: rowSize,
       lineHeight: Math.round(rowSize * 1.3),
-      fontWeight: '700',
+      fontWeight: "700",
       letterSpacing: -0.2,
       color: t.text,
     },
     overlayLabelActive: { color: accent },
-    navAffordance: { width: 24, alignItems: 'center', justifyContent: 'center' },
+    navAffordance: {
+      width: 24,
+      alignItems: "center",
+      justifyContent: "center",
+    },
 
     overlayChildren: { paddingBottom: 8 },
     // 12px is the one size allowed under 14 — a short, uppercase, tracked label.
@@ -1409,8 +1791,8 @@ function createStyles(
       fontSize: 12,
       lineHeight: 16,
       letterSpacing: 0.9,
-      textTransform: 'uppercase',
-      fontWeight: '700',
+      textTransform: "uppercase",
+      fontWeight: "700",
       color: t.textSubtle,
       paddingTop: 14,
       paddingBottom: 4,
@@ -1419,18 +1801,18 @@ function createStyles(
     },
     overlayChildRow: {
       minHeight: 48,
-      display: 'flex',
+      display: "flex",
       // Explicit, because this style lands on a Link: react-native-web's Text
       // base is `position: static`, and the selected-route bar is absolute.
-      position: 'relative',
-      flexDirection: 'row',
-      alignItems: 'center',
+      position: "relative",
+      flexDirection: "row",
+      alignItems: "center",
       paddingLeft: l.gutter + 14,
       paddingRight: l.gutter,
     },
     overlayChildRowActive: { backgroundColor: t.surfaceMuted },
     overlayChildBar: {
-      position: 'absolute',
+      position: "absolute",
       left: l.gutter,
       top: 9,
       bottom: 9,
@@ -1442,10 +1824,10 @@ function createStyles(
       fontFamily: FONT_SANS,
       fontSize: childSize,
       lineHeight: Math.round(childSize * 1.4),
-      fontWeight: '500',
+      fontWeight: "500",
       color: t.textMuted,
     },
-    overlayChildLabelActive: { color: accent, fontWeight: '700' },
+    overlayChildLabelActive: { color: accent, fontWeight: "700" },
 
     overlayActions: {
       borderTopWidth: 1,
