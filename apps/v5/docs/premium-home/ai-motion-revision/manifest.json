@@ -1,0 +1,697 @@
+{
+  "implementationCommit": "25d4594acbda7ef1a160d5dda120b42716d275dd",
+  "previousImplementationCommit": "5caec151629e0e6ff37a01dbe52a5ebf717cbb5a",
+  "branch": "design/v5-premium-experience",
+  "scope": "Existing V5 public Home presentation only",
+  "preview": "https://3f3106f25abc819194795593fdcfb465--3000--preview.chatgpt.site/",
+  "capturedAt": "2026-12-03",
+  "screenshots": "Full-page images use reduced-motion fallback; live/ contains actual playing frames. Scene close-ups hide surrounding sticky UI; recordings preserve it.",
+  "recordings": [
+    {
+      "file": "recordings/1536-home-motion.mp4",
+      "width": 1536,
+      "height": 1000,
+      "seconds": 55.72
+    },
+    {
+      "file": "recordings/390-home-motion.mp4",
+      "width": 390,
+      "height": 844,
+      "seconds": 52.08
+    }
+  ],
+  "checks": {
+    "typeScript": "pass",
+    "targetedEslint": "pass",
+    "productionExport": "pass",
+    "publicRoutes": 55,
+    "homeBrowserScenarios": 8,
+    "newAxeScans": 18,
+    "newAxeViolations": 0,
+    "runtimeProviderCalls": 0,
+    "mutatingRequests": 0,
+    "mobilePerformanceGate": "OPEN \u2014 median LCP 9.96s vs original 5.51s"
+  },
+  "files": [
+    {
+      "file": "export-build.log",
+      "bytes": 9141,
+      "sha256": "56797c527bee2cade6d1e35e65911bd3cd7fa74ae10bca482d115372908884ea"
+    },
+    {
+      "file": "export-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "export-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "full/1536-dark-full.png",
+      "bytes": 5908304,
+      "sha256": "bae1013fdb15e4082d491decb9f7d75f922d1fb21875ef4c79ac5ab778399bf4"
+    },
+    {
+      "file": "full/1536-dark-viewport.png",
+      "bytes": 725201,
+      "sha256": "ed652204a4a910dcce3fd157caa1646b28b53344a4dbe5236a184ed6b7f18237"
+    },
+    {
+      "file": "full/1536-light-full.png",
+      "bytes": 5738735,
+      "sha256": "2451b98ff1adeec2ccaded80df92fdbef8ce9847f115c98dfc244e03472e8566"
+    },
+    {
+      "file": "full/1536-light-viewport.png",
+      "bytes": 724077,
+      "sha256": "317382bab76444382240ac527ef5e9514131171722f73ea15b22ca86093dc195"
+    },
+    {
+      "file": "full/390-dark-full.png",
+      "bytes": 3354798,
+      "sha256": "711588d973b4ecdd1d11d49ba4f798ae56d687665cc5b68552ebf0a958dd5e75"
+    },
+    {
+      "file": "full/390-dark-viewport.png",
+      "bytes": 266706,
+      "sha256": "0c3da289b7ddd334eee0cb4ca1975987f94d1b4d42c64aef6907a23852080c37"
+    },
+    {
+      "file": "full/390-light-full.png",
+      "bytes": 3242023,
+      "sha256": "8583dfc4c3d87b64b8e3a6a41e15d423275f77cf6638a4bf9ddf158749cede31"
+    },
+    {
+      "file": "full/390-light-viewport.png",
+      "bytes": 263079,
+      "sha256": "7d2d3d9188f774a585abb27849fb2598295aabf148d20a42bb93dbe2edacc558"
+    },
+    {
+      "file": "full/768-dark-full.png",
+      "bytes": 4934555,
+      "sha256": "7bfc39b339154771093772071646a5fe5437d71a75f3a8002043e51b3e07a7c4"
+    },
+    {
+      "file": "full/768-dark-viewport.png",
+      "bytes": 337340,
+      "sha256": "50ef167a2e5d95dfd890f5b3c82585f0a71c9731a9665220b68a7e99ca64b503"
+    },
+    {
+      "file": "full/768-light-full.png",
+      "bytes": 4696140,
+      "sha256": "02a154652814ba69056459c260043d54c421ef6d6d7342d9216062fced5a0f20"
+    },
+    {
+      "file": "full/768-light-viewport.png",
+      "bytes": 325289,
+      "sha256": "fe3f9756c27ef294691ff4122227f85e75211c984dc371d30b5ecae161d22e88"
+    },
+    {
+      "file": "live/1536-dark-premium-commerce-scene.png",
+      "bytes": 362106,
+      "sha256": "aacd6d7b503d8be63ebc96008d00906efec74487c3edf98ebe0e88b4e98d08fd"
+    },
+    {
+      "file": "live/1536-dark-premium-hero-stage.png",
+      "bytes": 416221,
+      "sha256": "52698b1463dbb87618975c7a8c6aa4c5e90c40ad5b71221bc978f36a4036e3ff"
+    },
+    {
+      "file": "live/1536-dark-sidebar.png",
+      "bytes": 59048,
+      "sha256": "69d35adc132e8a39c14952a43b194b6f7b033e95744e72deeaed51130c984d6c"
+    },
+    {
+      "file": "live/1536-dark-story-campaign.png",
+      "bytes": 358685,
+      "sha256": "c3c2c20c90b6b41c250c1c546ddc7e072ec75db0733562553e814e3a4fe369e0"
+    },
+    {
+      "file": "live/1536-dark-story-orchestration.png",
+      "bytes": 221708,
+      "sha256": "d818124d4dcae0bef8073a48bab5993782d50023dfec5ba7c119314be59bc451"
+    },
+    {
+      "file": "live/1536-dark-story-phone.png",
+      "bytes": 514705,
+      "sha256": "92cbe45679effeda3c78ca542b70d5cbb17559182c638ba9f3889eb0787032e0"
+    },
+    {
+      "file": "live/1536-dark-story-studio-film.png",
+      "bytes": 197564,
+      "sha256": "dc7d9c5aa2f87b1f2b5851b5adadcf80381c25d151e5a7470a6b4694c26d0bdb"
+    },
+    {
+      "file": "live/1536-dark-story-studio-image.png",
+      "bytes": 213832,
+      "sha256": "4a3dcae5d4c9cecdc08522e3290e4af896bdff667f226f4321e44b0025ec295b"
+    },
+    {
+      "file": "live/1536-dark-story-studio-video.png",
+      "bytes": 211631,
+      "sha256": "697abcfac333685bab6b1fd1c95fa75c0d2095517665603c9b439822c9808cee"
+    },
+    {
+      "file": "live/1536-dark-story-studio-voice.png",
+      "bytes": 142596,
+      "sha256": "bc530ee7b18923a291b82512a320bd4f1a2a1eb83b8f67cbd26957720ac890f2"
+    },
+    {
+      "file": "live/1536-dark-website.png",
+      "bytes": 395981,
+      "sha256": "f6f247f6992de858536e93839f2527122890096f3933c4c2e45c6f643ee0d12d"
+    },
+    {
+      "file": "live/1536-light-premium-commerce-scene.png",
+      "bytes": 366322,
+      "sha256": "c24d98a06ca4bb3b4ec011a0e7dc7a9f3c3b7e770f1a06c587b2190d35900cf0"
+    },
+    {
+      "file": "live/1536-light-premium-hero-stage.png",
+      "bytes": 415828,
+      "sha256": "dc54793fc0c4e4ec513b073c21fef364aec71019b64ae129cd6553882f85e49f"
+    },
+    {
+      "file": "live/1536-light-sidebar.png",
+      "bytes": 58192,
+      "sha256": "250956ff5854396541a923560aa7de9f6bc5ff4c0b024fceaa944d64f618797a"
+    },
+    {
+      "file": "live/1536-light-story-campaign.png",
+      "bytes": 352911,
+      "sha256": "166429d87eddc9c8aa758ddb5baa0316364224cb5930317b990b7242e9e21fa6"
+    },
+    {
+      "file": "live/1536-light-story-orchestration.png",
+      "bytes": 223268,
+      "sha256": "7f17b10c126c340453c208e68564566e3c87885ed60f68f3ec3fa3e4a15165ca"
+    },
+    {
+      "file": "live/1536-light-story-phone.png",
+      "bytes": 539135,
+      "sha256": "1ab119ac49dcaaa224c84f381e9161f88655bb1532c2fb0bdb5c88875ebb3eb3"
+    },
+    {
+      "file": "live/1536-light-story-studio-film.png",
+      "bytes": 198138,
+      "sha256": "10dd219a851c2e0b477583940a01614b22a35cde271d3daf32639b3801577c18"
+    },
+    {
+      "file": "live/1536-light-story-studio-image.png",
+      "bytes": 214237,
+      "sha256": "a62cd9238ed77c13ecff93c07a6c24d4b1689d860568ebd4491eda0c81b9143a"
+    },
+    {
+      "file": "live/1536-light-story-studio-video.png",
+      "bytes": 211089,
+      "sha256": "c28e535e9b20a7ff1ddbe1cbbc6483123db0f266a37e93ffdb1efc3b2a1fec1c"
+    },
+    {
+      "file": "live/1536-light-story-studio-voice.png",
+      "bytes": 142617,
+      "sha256": "321b7f8f28e32bfc51ebde37b1feb17a0daecd77ddccef23e91c5c7fc990945d"
+    },
+    {
+      "file": "live/1536-light-website.png",
+      "bytes": 400495,
+      "sha256": "1b39242bc2c2774a5c8b6850431ff5d98d4f97c9f857375991334a5cf8d4ee39"
+    },
+    {
+      "file": "live/390-dark-premium-commerce-scene.png",
+      "bytes": 190898,
+      "sha256": "38696962c3c6706c63e47c3a09d658fa0cd1fa54801607ee8486f591a3f070af"
+    },
+    {
+      "file": "live/390-dark-premium-hero-stage.png",
+      "bytes": 130060,
+      "sha256": "d01d26e836f48c6837b3cd826c205d357aca8038c73f3a963ed1ef8050b8f61b"
+    },
+    {
+      "file": "live/390-dark-story-campaign.png",
+      "bytes": 232924,
+      "sha256": "03fb3d20543a1ccd68ffe7b405cf0e0a62e36e47e9d3a8bf7de3ea37862dc0f5"
+    },
+    {
+      "file": "live/390-dark-story-orchestration.png",
+      "bytes": 142546,
+      "sha256": "9c9356fbe6d2fd48935fe44e1c086be9627291d698d5bdf8a6e9900ac3b5b1c1"
+    },
+    {
+      "file": "live/390-dark-story-phone.png",
+      "bytes": 266450,
+      "sha256": "83d6e127f08ff77878d2fdcd895a9c43d88b97c21f1f62b8d5eaa2c3d5d013e0"
+    },
+    {
+      "file": "live/390-dark-story-studio-film.png",
+      "bytes": 122524,
+      "sha256": "57de4436310f3a4f4949e4bb43df66feadbc70b4b01c2fcc9e59e07da83717ba"
+    },
+    {
+      "file": "live/390-dark-story-studio-image.png",
+      "bytes": 124618,
+      "sha256": "2f6ee2f51273418b5d1fd5ad5f41ee8f4de9ada4d388ce95a202e52532e2c4b2"
+    },
+    {
+      "file": "live/390-dark-story-studio-video.png",
+      "bytes": 126522,
+      "sha256": "6854acc92d447a9ebea3edd27f5813c14e51f9b5de2b6f75dbc9969c7e44b91d"
+    },
+    {
+      "file": "live/390-dark-story-studio-voice.png",
+      "bytes": 85416,
+      "sha256": "8e3292cc7e58b0f7f2ed589396d01b96b8b28bad2a9ceaa00886b062aa5e11f6"
+    },
+    {
+      "file": "live/390-dark-website.png",
+      "bytes": 209568,
+      "sha256": "a15ff1909d5c90d5a4d37df24c0ce74ffdab517e412fb64bddacf9487f8c747f"
+    },
+    {
+      "file": "live/390-light-premium-commerce-scene.png",
+      "bytes": 193184,
+      "sha256": "3edb3750efa0ea66ef0555b4cb3ab17eee9f16c3bd2bb91ead24829ab3fae0d9"
+    },
+    {
+      "file": "live/390-light-premium-hero-stage.png",
+      "bytes": 131598,
+      "sha256": "8aa143bdbf39cf91dbdaa0f020229507423fb074f7175f6f39b3652417a8e1c8"
+    },
+    {
+      "file": "live/390-light-story-campaign.png",
+      "bytes": 232533,
+      "sha256": "1efa762c7f91db5647835d16758f639a28a45cd20eca9fbd479e7efd093b76dd"
+    },
+    {
+      "file": "live/390-light-story-orchestration.png",
+      "bytes": 144780,
+      "sha256": "9e973b96dfee3840936c8d0f404a9e9c762c08b6a96b5e3685cb23c90de9aa41"
+    },
+    {
+      "file": "live/390-light-story-phone.png",
+      "bytes": 276178,
+      "sha256": "192ab686f9bb3640117f9a4afd7db8f76e4fdebb5cc9ca63488b90b86d495244"
+    },
+    {
+      "file": "live/390-light-story-studio-film.png",
+      "bytes": 122580,
+      "sha256": "dc175765e2f331d14fc0e07580b4334a4ea1c10c5623552f3e5b6f50bbc6910c"
+    },
+    {
+      "file": "live/390-light-story-studio-image.png",
+      "bytes": 124431,
+      "sha256": "112d17ee1629e60a3c8bba154d5e01628609b843d50bc53380d59e40c6d39cc9"
+    },
+    {
+      "file": "live/390-light-story-studio-video.png",
+      "bytes": 126652,
+      "sha256": "db44a12cae5dad51dbeacaa9467e9791fd214fe40f9f9a838cb8f9e603c49ff8"
+    },
+    {
+      "file": "live/390-light-story-studio-voice.png",
+      "bytes": 85262,
+      "sha256": "bb6cfc1f5e5d301c5f7fb2e8bfeee1a5a7eab9bb05af3c2d1a7a2787642cac3e"
+    },
+    {
+      "file": "live/390-light-website.png",
+      "bytes": 212136,
+      "sha256": "a1f89e9889f210e13c70e48748c09335401077e42454d825607635168018c224"
+    },
+    {
+      "file": "performance/after-1.json",
+      "bytes": 690137,
+      "sha256": "835d34b311e063d95dc940be7d8cc29a3bb013cb24033d6a05ea196930c02f99"
+    },
+    {
+      "file": "performance/after-2.json",
+      "bytes": 697500,
+      "sha256": "34d71bf1da75ed79a45f61197ebfc74cb46aa6d495251202bad563584aa6ed25"
+    },
+    {
+      "file": "performance/after-3.json",
+      "bytes": 691732,
+      "sha256": "833351bdfa76acd1fd67d60b97ce447c394a246be7f2ee0ad17feae510ffb8fb"
+    },
+    {
+      "file": "performance/after-desktop.json",
+      "bytes": 781822,
+      "sha256": "c9fa9168d6fd2df1781662bca39b285b482d5d51ae488d83591f1d2a594b00f0"
+    },
+    {
+      "file": "performance/before-desktop.json",
+      "bytes": 839366,
+      "sha256": "419b052f8c1f181c4912c6c84d5b826f6173c296c108ec4c8443c0bd96214cf4"
+    },
+    {
+      "file": "performance/desktop-summary.json",
+      "bytes": 834,
+      "sha256": "f8fe026b3401371f7e1bd9f580e9a7ebee229fb3df2fb1513475a0b97a8a0157"
+    },
+    {
+      "file": "performance/summary.json",
+      "bytes": 2874,
+      "sha256": "571b8265131236e77093a4ae26152f79dd8687dc3bb854cd6bbf0a88f83e21fc"
+    },
+    {
+      "file": "phone/1536-dark-handset.png",
+      "bytes": 513425,
+      "sha256": "52697cb235e080e19f60e8c1f61582187fdcdaed06dc10c08e21df5d9145dad4"
+    },
+    {
+      "file": "phone/1536-dark-keypad.png",
+      "bytes": 515872,
+      "sha256": "aa345aec687401a88c1135b38cf7ba3197d4bc9a11d9398de44bab2982eae424"
+    },
+    {
+      "file": "phone/1536-dark-section.png",
+      "bytes": 721248,
+      "sha256": "a48dd85334623c3cc2b72f7d7168a07708531bf45dd5c4f42c3152d785599b2b"
+    },
+    {
+      "file": "phone/1536-light-handset.png",
+      "bytes": 492133,
+      "sha256": "d9cc9e84b97a4d772b84e2e1eb1895a040a9feb986753dddaaecdfe26288f37b"
+    },
+    {
+      "file": "phone/1536-light-keypad.png",
+      "bytes": 495933,
+      "sha256": "97193446807374d2b4ef5d59690795c14eed2bf4bf4f5d8619478ca94b0294d9"
+    },
+    {
+      "file": "phone/1536-light-section.png",
+      "bytes": 645646,
+      "sha256": "71239f1b676669938e4630f1978573fe7d26e242282821af32b531b5c17d1ff2"
+    },
+    {
+      "file": "phone/390-dark-handset.png",
+      "bytes": 261294,
+      "sha256": "adcc712ecc8a4dee1597f40d4dfcbcbaf1f60d70db11f1c2e160145f64bf301e"
+    },
+    {
+      "file": "phone/390-dark-keypad.png",
+      "bytes": 263993,
+      "sha256": "ed39a3ba184e864e3c803d0d832cfa8df1538fdb94db7079bce147def5599627"
+    },
+    {
+      "file": "phone/390-dark-section.png",
+      "bytes": 367018,
+      "sha256": "10e8fd431201fc3fe3b57fb0592bec794afeed1cff1da1ee86f47d7dcef1d5e6"
+    },
+    {
+      "file": "phone/390-light-handset.png",
+      "bytes": 263317,
+      "sha256": "864a104285ab744f4e46604be301fed3cf0dd9d0261d28fd6642e944404c25b6"
+    },
+    {
+      "file": "phone/390-light-keypad.png",
+      "bytes": 266140,
+      "sha256": "c2a460f64e41b20f6efe3c0bb62b499b590b15e8d7c46ab1a50963580a805073"
+    },
+    {
+      "file": "phone/390-light-section.png",
+      "bytes": 340683,
+      "sha256": "ae5b9338ff7a420b3da1bd25ce279a77d7ccd44c3b8114f33da3807b6660bb9d"
+    },
+    {
+      "file": "phone/768-dark-handset.png",
+      "bytes": 500211,
+      "sha256": "4e63d67e50ad5b3bb4ae0114df6a1adaedb6c99b9f3ac00cf03e05d54b6a1513"
+    },
+    {
+      "file": "phone/768-dark-keypad.png",
+      "bytes": 502970,
+      "sha256": "f4365022fcc3556d7a56d7ade48b139fd9393bff670f3ada8d284a63499292d4"
+    },
+    {
+      "file": "phone/768-dark-section.png",
+      "bytes": 642785,
+      "sha256": "17358f5c0ff247f8423605c8c55d57ea904f8820bc658ea848f87ee26d0680be"
+    },
+    {
+      "file": "phone/768-light-handset.png",
+      "bytes": 484082,
+      "sha256": "25901cd06353ad6ea9d3dd8fa48fb3778a67c1fa3fd92cb08b3914c114f23676"
+    },
+    {
+      "file": "phone/768-light-keypad.png",
+      "bytes": 487883,
+      "sha256": "a73ead02e8af62c7ca26dde86312fa71a60185bbb80783320725416cb8f5bfd5"
+    },
+    {
+      "file": "phone/768-light-section.png",
+      "bytes": 579902,
+      "sha256": "6204240af870a4424bac9cffc7b5c16aae780d677566b7f2c79a31d32218f58e"
+    },
+    {
+      "file": "phone/accessibility.json",
+      "bytes": 978,
+      "sha256": "326a65531cb76fde58c7e29cbfb9d8b242e49a6012d1236bfbadbc437e031dd0"
+    },
+    {
+      "file": "recordings/1536-home-motion.mp4",
+      "bytes": 4713242,
+      "sha256": "eed7754327aeed4fb4924efe011016ecf4cfedd46a97ed194b09463e9df2e990"
+    },
+    {
+      "file": "recordings/390-home-motion.mp4",
+      "bytes": 2428769,
+      "sha256": "e4d26fc307cb0601bfbd0f3e49ad6835746941c676682724addb449ddec789c5"
+    },
+    {
+      "file": "scenes/1536-dark-premium-commerce-scene.png",
+      "bytes": 393950,
+      "sha256": "977c504cc3593ce9eff4906ffc4ef9be0f927008e7d0c7d61563b874be70f95d"
+    },
+    {
+      "file": "scenes/1536-dark-story-campaign.png",
+      "bytes": 342045,
+      "sha256": "d651680636ef2f2b4b6da3b4468fd7038697299ef7ccd470f52779470d37b4d3"
+    },
+    {
+      "file": "scenes/1536-dark-story-orchestration.png",
+      "bytes": 208578,
+      "sha256": "f2619aa179f55defa3a1afc5b441b105ee100a3d2727c89cf7584f447c413bda"
+    },
+    {
+      "file": "scenes/1536-dark-story-phone.png",
+      "bytes": 513425,
+      "sha256": "52697cb235e080e19f60e8c1f61582187fdcdaed06dc10c08e21df5d9145dad4"
+    },
+    {
+      "file": "scenes/1536-dark-story-studio-image.png",
+      "bytes": 215059,
+      "sha256": "ea5e2d027faac3f802fc9f146dab0a6144b378d07890e98aea18f80d845f4f35"
+    },
+    {
+      "file": "scenes/1536-dark-website.png",
+      "bytes": 432408,
+      "sha256": "cfec495f1f9ce86f002d530f1ea41ddd5f78f3ed23aa94e71f87c8115939941a"
+    },
+    {
+      "file": "scenes/1536-light-premium-commerce-scene.png",
+      "bytes": 391246,
+      "sha256": "b7deebd63f52546f59d398d748bbf8455735b0d9e4c10f9dba13a013efb72849"
+    },
+    {
+      "file": "scenes/1536-light-story-campaign.png",
+      "bytes": 340950,
+      "sha256": "c969364b877a247168537a2404fba828b6a1ac41f28663f78d3e6cd4ddb825b2"
+    },
+    {
+      "file": "scenes/1536-light-story-orchestration.png",
+      "bytes": 209026,
+      "sha256": "158233ab6b20c5dc5ec1c0dd593ead1ba202f7d13b31a0e602db9eed778e3420"
+    },
+    {
+      "file": "scenes/1536-light-story-phone.png",
+      "bytes": 492133,
+      "sha256": "d9cc9e84b97a4d772b84e2e1eb1895a040a9feb986753dddaaecdfe26288f37b"
+    },
+    {
+      "file": "scenes/1536-light-story-studio-image.png",
+      "bytes": 214794,
+      "sha256": "e9442767f2e2b8ddf73e74131ada0b206f4752de68d62f9f8cef3be5f3d24dbc"
+    },
+    {
+      "file": "scenes/1536-light-website.png",
+      "bytes": 429029,
+      "sha256": "345ba2f83653bc20a65a54650a6c49d3fa04a06c5fa2eb80cae0c1725e725141"
+    },
+    {
+      "file": "scenes/390-dark-premium-commerce-scene.png",
+      "bytes": 193161,
+      "sha256": "2b522536658effd56b3cf56b8b9226457f6536f1108ed2208eec51eb6c6dc698"
+    },
+    {
+      "file": "scenes/390-dark-story-campaign.png",
+      "bytes": 230855,
+      "sha256": "74c12c62dfc523cc26005f4b0266aef2c6223f148ed7d2b675360889b2848f69"
+    },
+    {
+      "file": "scenes/390-dark-story-orchestration.png",
+      "bytes": 143352,
+      "sha256": "5da037e3792ebb24e7fb8927054387d7552770649f71f1c1fde4c64e4a085d9b"
+    },
+    {
+      "file": "scenes/390-dark-story-phone.png",
+      "bytes": 261294,
+      "sha256": "adcc712ecc8a4dee1597f40d4dfcbcbaf1f60d70db11f1c2e160145f64bf301e"
+    },
+    {
+      "file": "scenes/390-dark-story-studio-image.png",
+      "bytes": 117395,
+      "sha256": "4307355de45127f7bbbd9f1491ea938930ad6540c8ba831af14594cdbacbfedf"
+    },
+    {
+      "file": "scenes/390-dark-website.png",
+      "bytes": 211314,
+      "sha256": "22f57eacacc6d9b0f431e81a1d9c09abc58ad27021e09dfb75080a7de4e851b0"
+    },
+    {
+      "file": "scenes/390-light-premium-commerce-scene.png",
+      "bytes": 193698,
+      "sha256": "f24d977425ef5e75b124b9b9b0972b87134d450c57287007d559583be3f11f30"
+    },
+    {
+      "file": "scenes/390-light-story-campaign.png",
+      "bytes": 230707,
+      "sha256": "bed640dfea42ff5ddeebf3c36bca6380c91c6e59a54aa8d3f41e81d10cb48d69"
+    },
+    {
+      "file": "scenes/390-light-story-orchestration.png",
+      "bytes": 144111,
+      "sha256": "441d3a187cb637272e51460bc3b9b5ba216fb03dc39cfe05534d1c734c88720e"
+    },
+    {
+      "file": "scenes/390-light-story-phone.png",
+      "bytes": 263317,
+      "sha256": "864a104285ab744f4e46604be301fed3cf0dd9d0261d28fd6642e944404c25b6"
+    },
+    {
+      "file": "scenes/390-light-story-studio-image.png",
+      "bytes": 117309,
+      "sha256": "c0e2f81481e8fbd4a9d0f63fb31f6f70a4cba85b20eade0ef49829e91b6ec885"
+    },
+    {
+      "file": "scenes/390-light-website.png",
+      "bytes": 211429,
+      "sha256": "0f5abc5c4c60316ff7d7bfba2a17d73ba3d12dbf3571c35be10fbae455590d95"
+    },
+    {
+      "file": "scenes/768-dark-premium-commerce-scene.png",
+      "bytes": 378631,
+      "sha256": "73b8392c1c36829a989115aea23eef755fa1e8f9d80682b7442e2f7b3bf9e3fd"
+    },
+    {
+      "file": "scenes/768-dark-story-campaign.png",
+      "bytes": 339592,
+      "sha256": "2438c2e212bfd8c3e2306c0a419c8b671add37abde2427ad96378330ccef63f2"
+    },
+    {
+      "file": "scenes/768-dark-story-orchestration.png",
+      "bytes": 205598,
+      "sha256": "661f7e0f71d2cb86ece08fed03bb5174d0b05e81ef12e044614a666f5b5d8b3a"
+    },
+    {
+      "file": "scenes/768-dark-story-phone.png",
+      "bytes": 500211,
+      "sha256": "4e63d67e50ad5b3bb4ae0114df6a1adaedb6c99b9f3ac00cf03e05d54b6a1513"
+    },
+    {
+      "file": "scenes/768-dark-story-studio-image.png",
+      "bytes": 196142,
+      "sha256": "c1b807a3e302b3398b2418362f9928de25e74e5db39430acc54eb6afb6daad2b"
+    },
+    {
+      "file": "scenes/768-dark-website.png",
+      "bytes": 413642,
+      "sha256": "c7f5ed8bc3db61f838fdef0fddea9ef16c98ed9ac50a3b12896ffe419abaedec"
+    },
+    {
+      "file": "scenes/768-light-premium-commerce-scene.png",
+      "bytes": 379050,
+      "sha256": "7b43f52b8c165e92ef3c41f7693bd4895687186ec58ee84e0fb4564903d3103b"
+    },
+    {
+      "file": "scenes/768-light-story-campaign.png",
+      "bytes": 338761,
+      "sha256": "1f28dcafb38577eeba28c68c443aafcfb8708f933caa60e6a100edaa3586189c"
+    },
+    {
+      "file": "scenes/768-light-story-orchestration.png",
+      "bytes": 206331,
+      "sha256": "075ca4b85638ab377b0675f5e5c0955e36471054c2d7b47619d5976620b4da52"
+    },
+    {
+      "file": "scenes/768-light-story-phone.png",
+      "bytes": 484082,
+      "sha256": "25901cd06353ad6ea9d3dd8fa48fb3778a67c1fa3fd92cb08b3914c114f23676"
+    },
+    {
+      "file": "scenes/768-light-story-studio-image.png",
+      "bytes": 196044,
+      "sha256": "982c03e1dee7348db00bdc99ee87a6bd4a06be83f48d10c28dc964a19be65a66"
+    },
+    {
+      "file": "scenes/768-light-website.png",
+      "bytes": 413354,
+      "sha256": "d0a6c8211eadfd2bf44a158c1f1d2e38c7ee391d1b958cdae2322148af6914ef"
+    },
+    {
+      "file": "scenes/accessibility.json",
+      "bytes": 421,
+      "sha256": "c6356d67325e75ea6374031546cac940c5ca4b7acf765381b3091209cafe26d9"
+    },
+    {
+      "file": "verification/axe-1536-dark.json",
+      "bytes": 1868198,
+      "sha256": "6f1484ccdb8bea22fe96f50aecd61377c7469965d35fe1aca0d5298b20a142af"
+    },
+    {
+      "file": "verification/axe-1536-light.json",
+      "bytes": 1866578,
+      "sha256": "b20f7d8c7b5f4e858ec85f90ea514b98b1a487b5dd388f9f264a68d0a2acc7e0"
+    },
+    {
+      "file": "verification/axe-390-light.json",
+      "bytes": 1583020,
+      "sha256": "6e8651f327d1867bff008585ec638c2f69c6a2f7a33180c56ba6c4309c3ed0d1"
+    },
+    {
+      "file": "verification/axe-768-dark.json",
+      "bytes": 1739977,
+      "sha256": "b9ef0c90c121de7bd65875b5d247a600dcb329246a446060125cc54723bce2d6"
+    },
+    {
+      "file": "verification/no-js-1536.png",
+      "bytes": 675370,
+      "sha256": "f6ad5dcf2729d6da115ac89e835459386ea2d3054b31963c94940092500163f3"
+    },
+    {
+      "file": "verification/no-js-390.png",
+      "bytes": 257167,
+      "sha256": "7e83edb8146bfc94a11707664cc6a7c886288fc9cc402d59fe3b83c6ebba05b4"
+    },
+    {
+      "file": "verification/no-js-768.png",
+      "bytes": 199467,
+      "sha256": "0556db2d1f394d3bccfcaf9e7395f1de16cfed36591455c60af5b3f32c0604d6"
+    },
+    {
+      "file": "verification/summary.json",
+      "bytes": 1130,
+      "sha256": "8f9159111c09e434c881ed959fe07dace6809bbd70473ab9afa75648e013646e"
+    },
+    {
+      "file": "verification-motion/media-controls.json",
+      "bytes": 1212,
+      "sha256": "2aefc2735c354a6caca917aa0e0f8c2c5954be34b207f5f934b2c18916973d1a"
+    },
+    {
+      "file": "verification-phone/phone-controls.json",
+      "bytes": 743,
+      "sha256": "185250a1e4da7138adee5037dee454293cc324db085fccf9f1b24db2c4a38827"
+    }
+  ]
+}

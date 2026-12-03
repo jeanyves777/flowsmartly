@@ -49,3 +49,13 @@ Two original OpenAI GPT Image assets support the Home-only product scenes:
 - `story-founder`: a fictional creative-business founder in a sunlit studio, used in illustrative website/media previews. This is generated sample imagery, not a customer testimonial or real customer data.
 
 Both have responsive 640/1280px AVIF/WebP variants in the existing registry. Hero thumbnails and output-strip images have explicit small display sizes; all new media uses lazy loading. Original cinematic artwork remains in the Creative Studio demonstrations. No generated asset contains flattened navigation, controls, prompts, charts or section text.
+
+### Original generated motion — Home only
+
+The Home now uses ten original Runway motion assets: FlowAgent hero, glass flower, cinematic vehicle, film portal, voice microphone, campaign product, fictional founder, coordinated task network, sidebar orbital sculpture, and a fictional human caller dialing and speaking. Nine use original OpenAI GPT Image references; the caller is original native generated footage. No stock footage is shipped.
+
+OpenAI GPT Image also produced the new `voice-studio-sculpture` satin-metal microphone with blue glass diaphragm and turquoise/lavender sonic ribbons. Its responsive AVIF/WebP stills are the Voice Studio fallback. All existing original artwork remains available.
+
+[Media provenance and optimized delivery metadata](AI-CREATIVE-MEDIA.json) records task IDs, dimensions, duration, byte size and SHA-256. Signed provider download URLs and credentials are deliberately excluded. MP4s are silent H.264 with fast-start metadata, generated and optimized during development. All ten clips total approximately 5.9 MiB on disk; only eligible visible scenes load their clip. Six object studies use matched forward/reverse cycles; human/cinematic single takes expose replay. The phone transitions through a short simulated call.
+
+The shared `IllustrativeFilm` component uses the existing asset registry and motion preference. It pauses offscreen, in hidden tabs, with global/local pause and under reduced motion; data-saving/reduced-motion visitors receive still artwork without video downloads. Controls and sample state transitions remain real frontend elements. Viewing the page triggers no creative generation or visitor credit spending.

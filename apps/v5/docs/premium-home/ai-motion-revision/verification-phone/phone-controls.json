@@ -1,0 +1,34 @@
+[
+  {
+    "width": 390,
+    "lazyLoad": true,
+    "realVideoAdvances": true,
+    "offscreenPause": true,
+    "globalPauseAndResume": true,
+    "workingSampleKeypad": true,
+    "callStateTransitions": true,
+    "summaryAppears": true,
+    "runtimeErrors": [],
+    "mutatingRequests": [],
+    "movieRequests": 1
+  },
+  {
+    "width": 1536,
+    "lazyLoad": true,
+    "realVideoAdvances": true,
+    "offscreenPause": true,
+    "globalPauseAndResume": true,
+    "workingSampleKeypad": true,
+    "callStateTransitions": true,
+    "summaryAppears": true,
+    "runtimeErrors": [],
+    "mutatingRequests": [],
+    "movieRequests": 1
+  },
+  {
+    "reducedMotion": true,
+    "posterOnly": true,
+    "noVideoDownload": true,
+    "manualStages": true
+  }
+]

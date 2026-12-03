@@ -52,3 +52,11 @@ The latest control refinement supersedes earlier bevel/lower-lip wording: use on
 ## Product storytelling rule
 
 A major Home section needs a composed product scene: a main screen or device, realistic original media, supporting UI layers, concise state labels and controlled ambient motion. One isolated orb, shopping sculpture or abstract block is insufficient. Each scene should have a distinct product identity while inheriting the established materials, typography and controls. Use the existing media registry, theme and motion authority; keep prompts editable, text and controls real, all sample outcomes local, and all motion subject to reduced-motion and the existing pause preference. Do not portray local preview changes as live generation, publishing, scheduling or calls.
+
+## Original moving product scenes — owner creative rule
+
+The owner's latest reference establishes a full, dimensional product object and believable human movement as the quality bar. A phone is a complete device with a visible human caller; supporting UI stays secondary. Major Home showcases combine original generated media with real editable prompts, text, controls, cards and charts. Meaningful movement inside the footage is required; translating a static illustration is not a substitute.
+
+Produce original OpenAI GPT Image artwork, animate suitable references through authorized Runway image-to-video, optimize during development, then integrate through the existing media and motion authorities. Use purposeful atmospheric light and the established material/color balance. Avoid unnecessary full-screen video backgrounds and repetitive glow. Keep responsive still fallbacks, viewport pause, reduced-motion and data-saving behavior. No provider credentials, runtime creative APIs or visitor credit charges.
+
+This is the direction for future approved work; implementation remains Home only until explicit owner approval. The remote checkpoint `design/v5-premium-checkpoint-2026-12-02` is retained for recovery.
