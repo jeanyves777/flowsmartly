@@ -791,7 +791,7 @@ export function PremiumMotionStyles({
     ${scope} [data-testid="premium-updates-field"] input::placeholder { color:${hexToRgba(p.buttonInk,.68)} !important; }
     ${scope} [data-testid="premium-updates-field"] button { color:${p.buttonInk} !important; background:linear-gradient(130deg,${p.blue},${p.violet}) !important; }
     ${scope} [data-testid="premium-updates-disclosure"] { font-size:11px !important; line-height:17px !important; color:${hexToRgba(p.buttonInk,.68)} !important; }
-    ${scope} [data-testid="premium-footer-waves"] { position:absolute; left:-3%; right:-3%; bottom:-20px; height:240px; opacity:.8; pointer-events:none; }
+    ${scope} [data-testid="premium-footer-waves"] { position:absolute; left:-3%; right:-3%; bottom:-20px; height:240px; opacity:.56; pointer-events:none; mask-image:linear-gradient(180deg,transparent,black 38%); }
     ${scope} [data-story-active="true"] [data-testid="premium-footer-waves"] { animation:footer-wave-flow 22s ease-in-out infinite alternate; }
     @keyframes footer-wave-flow { from { transform:translateX(-1%) scale(1.02); } to { transform:translateX(1%) scale(1.06); } }
     ${scope} [data-testid="premium-footer-legal"] { z-index:1; width:100%; max-width:1472px; align-self:center; margin-top:36px; border-top:1px solid ${hexToRgba(p.buttonInk,.12)}; padding-top:16px; flex-direction:row; flex-wrap:wrap; align-items:center; gap:20px; justify-content:space-between; }
@@ -827,7 +827,7 @@ export function PremiumMotionStyles({
     ${scope} [data-testid="premium-menu-character"] img { object-fit:contain !important; }
     ${scope} [data-testid="premium-footer-socials"] a * { color:${p.buttonInk} !important; }
     ${scope} [data-testid="premium-footer-updates"] [role="alert"] { color:${p.signals.coral} !important; font-size:12px; }
-    ${scope} [data-testid="premium-footer-legal"] { background:linear-gradient(180deg,transparent,${hexToRgba(p.navigationGround,.8)}); }
+    ${scope} [data-testid="premium-footer-legal"] { background:transparent; }
     /* Mobile fixes: intrinsic text width must never enlarge a dashboard row. */
     @media (max-width:639px) {
       ${scope} header { margin:8px 10px 0; border-radius:24px; }
