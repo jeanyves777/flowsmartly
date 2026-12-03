@@ -54,7 +54,8 @@
     "audit:agent": "node scripts/agent-readiness.js --strict",
     "qa:web": "npm run build:web && node scripts/mirror-routes.js",
     "content": "node scripts/build-content.js",
-    "content:check": "node scripts/build-content.js --check"
+    "content:check": "node scripts/build-content.js --check",
+    "test:analytics": "node --test scripts/analytics.test.cjs scripts/public-performance.test.cjs"
   },
   "private": true
 }

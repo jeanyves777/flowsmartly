@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { startPublicPerformance } from '@/lib/public-performance';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -15,6 +17,7 @@ function ThemedNavigator() {
 }
 
 export default function RootLayout() {
+  useEffect(startPublicPerformance, []);
   return (
     <SafeAreaProvider>
       <V5LayoutProvider>

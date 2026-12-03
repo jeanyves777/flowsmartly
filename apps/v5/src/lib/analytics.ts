@@ -62,7 +62,9 @@ const DEBUG_KEY = 'fs.analytics.debug';
 const MAX_BUFFER = 200;
 
 const isWeb = Platform.OS === 'web';
-const hasStorage = () => isWeb && typeof localStorage !== 'undefined';
+const hasStorage = () => {
+  try { return isWeb && typeof localStorage !== 'undefined'; } catch { return false; }
+};
 
 let sink: AnalyticsSink | null = null;
 /**
@@ -121,9 +123,16 @@ let consentCache: StoredConsent | null | undefined;
 const listeners = new Set<(value: ConsentCategories | null) => void>();
 
 function readConsent(): StoredConsent | null {
+  if (consentCache && Date.now() - consentCache.at > CONSENT_MAX_AGE_MS) {
+    consentCache = undefined;
+    buffer = [];
+    attribution = null;
+    removeStoredAttribution();
+  }
   if (consentCache !== undefined) return consentCache;
   if (!hasStorage()) return (consentCache = null);
-  const raw = localStorage.getItem(CONSENT_KEY);
+  let raw: string | null;
+  try { raw = localStorage.getItem(CONSENT_KEY); } catch { return (consentCache = null); }
   if (!raw) return (consentCache = null);
   // v0 stored the bare string 'granted' | 'denied'. Honour that decision
   // rather than asking a returning visitor all over again.
@@ -135,14 +144,16 @@ function readConsent(): StoredConsent | null {
       at: Date.now(),
       version: CONSENT_VERSION,
     };
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(migrated)); } catch { /* Session-only migration when storage is unavailable. */ }
     return (consentCache = migrated);
   }
   try {
     const parsed = JSON.parse(raw) as Partial<StoredConsent>;
-    const at = typeof parsed.at === 'number' ? parsed.at : Date.now();
+    const at = parsed.at;
+    if (typeof at !== 'number' || !Number.isFinite(at) || at > Date.now() || typeof parsed.analytics !== 'boolean' || typeof parsed.marketing !== 'boolean') return (consentCache = null);
     // Expired or written by a version that predates a category → ask again.
     if (Date.now() - at > CONSENT_MAX_AGE_MS) return (consentCache = null);
-    if ((parsed.version ?? 0) < CONSENT_VERSION) return (consentCache = null);
+    if (parsed.version !== CONSENT_VERSION) return (consentCache = null);
     return (consentCache = {
       necessary: true,
       analytics: parsed.analytics === true,
@@ -265,7 +276,13 @@ function readStoredAttribution(): Attribution | null {
   if (!hasStorage()) return null;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as Attribution) : null;
+    if (!raw) return null;
+    const value = JSON.parse(raw) as Attribution;
+    if (!value || !Number.isFinite(value.at) || value.at > Date.now() || Date.now() - value.at > CONSENT_MAX_AGE_MS) { removeStoredAttribution(); return null; }
+    const fields = ['source','medium','campaign','term','content','gclid','fbclid','referrer','landingPath'] as const;
+    if (!fields.every(key => value[key] === null || typeof value[key] === 'string' && value[key]!.length <= 256)) { removeStoredAttribution(); return null; }
+    const sanitized = Object.fromEntries(fields.map(key => [key, key === 'referrer' ? safeReferrer(value[key]) : key === 'landingPath' ? safePath(value[key]) : bounded(value[key])])) as Omit<Attribution, 'at'>;
+    return {...sanitized,at:value.at};
   } catch {
     return null;
   }
@@ -301,13 +318,14 @@ function applyConsentToAttribution(value: ConsentCategories | null) {
   if (!value) {
     // Withdrawn: forget it entirely, in memory and in storage.
     attribution = null;
+    delivered.length = 0;
     removeStoredAttribution();
     return;
   }
   // A refusal is not "hide it from the sink" — we stop holding it at all.
   if (!value.marketing && attribution) attribution = stripMarketing(attribution);
   if (value.analytics) persistAttribution();
-  else removeStoredAttribution();
+  else { attribution = null; delivered.length = 0; removeStoredAttribution(); }
 }
 
 /**
@@ -326,7 +344,7 @@ export function captureAttribution(): Attribution | null {
   if (getConsent() === 'denied') return null;
 
   if (!attribution) {
-    attribution = readStoredAttribution() ?? readFirstTouch();
+    attribution = (getConsent() === 'granted' ? readStoredAttribution() : null) ?? readFirstTouch();
   }
   persistAttribution();
   return forConsent(attribution);
@@ -334,8 +352,8 @@ export function captureAttribution(): Attribution | null {
 
 function readFirstTouch(): Attribution {
   const params = new URLSearchParams(window.location.search);
-  const get = (key: string) => params.get(key) || null;
-  const referrer = typeof document === 'undefined' ? null : document.referrer || null;
+  const get = (key: string) => bounded(params.get(key));
+  const referrer = safeReferrer(typeof document === 'undefined' ? null : document.referrer);
   const channel = classifyReferrer(referrer);
 
   const gclid = get('gclid');
@@ -353,7 +371,7 @@ function readFirstTouch(): Attribution {
     gclid,
     fbclid,
     referrer,
-    landingPath: window.location.pathname,
+    landingPath: safePath(window.location.pathname),
     at: Date.now(),
   };
 }
@@ -366,31 +384,9 @@ type ReferrerChannel = { source: string; medium: 'organic' | 'social' | 'referra
  * most important number on the page (how much traffic search earns) unreadable.
  */
 const KNOWN_REFERRERS: [RegExp, string, 'organic' | 'social'][] = [
-  [/(^|\.)google\./, 'google', 'organic'],
-  [/(^|\.)bing\./, 'bing', 'organic'],
-  [/(^|\.)duckduckgo\./, 'duckduckgo', 'organic'],
-  [/(^|\.)search\.yahoo\.|(^|\.)yahoo\./, 'yahoo', 'organic'],
-  [/(^|\.)ecosia\./, 'ecosia', 'organic'],
-  [/(^|\.)search\.brave\./, 'brave', 'organic'],
-  [/(^|\.)startpage\./, 'startpage', 'organic'],
-  [/(^|\.)yandex\./, 'yandex', 'organic'],
-  [/(^|\.)baidu\./, 'baidu', 'organic'],
-  // Answer engines are unpaid discovery too, and this site is written to be
-  // read by them, so they are organic with a source of their own.
-  [/(^|\.)chatgpt\.|(^|\.)openai\./, 'chatgpt', 'organic'],
-  [/(^|\.)perplexity\./, 'perplexity', 'organic'],
-  [/(^|\.)claude\.ai/, 'claude', 'organic'],
-  [/(^|\.)copilot\.microsoft\./, 'copilot', 'organic'],
-  [/(^|\.)gemini\.google\./, 'gemini', 'organic'],
-  [/(^|\.)facebook\.|(^|\.)fb\./, 'facebook', 'social'],
-  [/(^|\.)instagram\./, 'instagram', 'social'],
-  [/(^|\.)linkedin\.|(^|\.)lnkd\./, 'linkedin', 'social'],
-  [/^t\.co$|(^|\.)twitter\.|(^|\.)x\.com/, 'x', 'social'],
-  [/(^|\.)tiktok\./, 'tiktok', 'social'],
-  [/(^|\.)youtube\.|(^|\.)youtu\.be/, 'youtube', 'social'],
-  [/(^|\.)reddit\./, 'reddit', 'social'],
-  [/(^|\.)pinterest\./, 'pinterest', 'social'],
-  [/(^|\.)threads\./, 'threads', 'social'],
+  [/(^|\.)google\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/, 'google', 'organic'],
+  ...([['bing','bing.com'],['duckduckgo','duckduckgo.com'],['yahoo','yahoo.com'],['ecosia','ecosia.org'],['brave','search.brave.com'],['startpage','startpage.com'],['yandex','yandex.ru'],['yandex','yandex.com'],['baidu','baidu.com'],['chatgpt','chatgpt.com'],['chatgpt','openai.com'],['perplexity','perplexity.ai'],['claude','claude.ai'],['copilot','copilot.microsoft.com'],['gemini','gemini.google.com']] as const).map(([source,host]):[RegExp,string,'organic'] => [new RegExp('(^|\\.)'+host.replaceAll('.', '\\.')+'$'),source,'organic']),
+  ...([['facebook','facebook.com'],['facebook','fb.com'],['instagram','instagram.com'],['linkedin','linkedin.com'],['linkedin','lnkd.in'],['x','t.co'],['x','twitter.com'],['x','x.com'],['tiktok','tiktok.com'],['youtube','youtube.com'],['youtube','youtu.be'],['reddit','reddit.com'],['pinterest','pinterest.com'],['threads','threads.net'],['threads','threads.com']] as const).map(([source,host]):[RegExp,string,'social'] => [new RegExp('(^|\\.)'+host.replaceAll('.', '\\.')+'$'),source,'social']),
 ];
 
 /** Channel from the referring host when no UTMs are present. */
@@ -413,7 +409,7 @@ function classifyReferrer(referrer: string | null): ReferrerChannel | null {
 
 export function getAttribution(): Attribution | null {
   if (getConsent() === 'denied') return null;
-  return forConsent(attribution ?? readStoredAttribution());
+  return forConsent(attribution ?? (getConsent() === 'granted' ? readStoredAttribution() : null));
 }
 
 /* ------------------------------------------------------------------ */
@@ -437,7 +433,7 @@ function flush() {
   if (consent !== 'granted' || !sink) return;
   const pending = buffer;
   buffer = [];
-  pending.forEach((event) => sink?.(event, getAttribution()));
+  pending.forEach((event) => { try { sink?.(event, getAttribution()); } catch { /* Isolate provider failures. */ } });
 }
 
 export function track(name: string, props?: AnalyticsEvent['props']) {
@@ -446,9 +442,9 @@ export function track(name: string, props?: AnalyticsEvent['props']) {
   // Denied: not sent, and not kept either — not even in memory.
   if (consent === 'denied') return;
 
-  const event: AnalyticsEvent = { name, props, at: Date.now() };
+  const event: AnalyticsEvent = { name: name.slice(0, 64), props: sanitizeProps(props), at: Date.now() };
   if (sink && consent === 'granted') {
-    sink(event, getAttribution());
+    try { sink(event, getAttribution()); } catch { /* Provider failures must not break the public site. */ }
     return;
   }
   // Held: either the visitor has not answered yet (so this may still become
@@ -549,3 +545,39 @@ function ensureDebugSink() {
 // Checked once at load so the opt-in also catches the first page view. It only
 // reads a flag a developer set by hand; it never writes one.
 ensureDebugSink();
+
+/** Minimal, bounded source information; never retain referrer query strings. */
+function bounded(value: string | null): string | null {
+  if (!value || /@|[\u0000-\u001f]/.test(value)) return null;
+  return value.slice(0, 256);
+}
+function safeReferrer(value: string | null): string | null {
+  if (!value) return null;
+  try { const url = new URL(value); return /^https?:$/.test(url.protocol) ? url.origin : null; } catch { return null; }
+}
+function safePath(value: string | null): string | null {
+  return value ? bounded(value.split(/[?#]/)[0]) : null;
+}
+function sanitizeProps(props: AnalyticsEvent['props']): AnalyticsEvent['props'] {
+  if (!props) return props;
+  return Object.fromEntries(Object.entries(props).slice(0, 24).filter(([key]) => !/^(email|phone|message|prompt|password|token|customer_name)$/i.test(key)).map(([key,value]) => [key.slice(0,64), typeof value === 'string' ? (key === 'path' || key === 'destination' ? safePath(value) : bounded(value)) : typeof value === 'number' && !Number.isFinite(value) ? null : value]));
+}
+/** One root subscription keeps cached screens and other tabs on the same decision. */
+export function synchronizeConsent(): () => void {
+  if (!isWeb || typeof window === 'undefined') return () => {};
+  let signature = JSON.stringify(getConsentPreferences());
+  const unsubscribe = onConsentChange(value => { signature = JSON.stringify(value); });
+  const refresh = () => {
+    consentCache = undefined;
+    const next = JSON.stringify(getConsentPreferences());
+    if (next !== signature) { signature = next; publishConsent(); }
+    else if (getConsent() === 'unknown') removeStoredAttribution();
+  };
+  const storage = (event: StorageEvent) => { if (event.key === CONSENT_KEY || event.key === null) refresh(); };
+  const visible = () => { if (document.visibilityState === 'visible') refresh(); };
+  window.addEventListener('storage', storage);
+  window.addEventListener('focus', refresh);
+  document.addEventListener('visibilitychange', visible);
+  refresh();
+  return () => { unsubscribe(); window.removeEventListener('storage',storage); window.removeEventListener('focus',refresh); document.removeEventListener('visibilitychange',visible); };
+}

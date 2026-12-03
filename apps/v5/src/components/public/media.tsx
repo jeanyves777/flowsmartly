@@ -287,10 +287,10 @@ export type MediaProps = AltProp & {
 };
 
 /** A static, above-the-fold image whose request should start with the HTML. */
-export function PriorityMedia({ name, alt, style }: Pick<MediaProps, 'name' | 'alt' | 'style'>) {
+export function PriorityMedia({ name, alt, style, contentFit, contentPosition }: Pick<MediaProps, 'name' | 'alt' | 'style' | 'contentFit' | 'contentPosition'>) {
   const source = REGISTRY[name];
   if (Platform.OS !== 'web' || source === undefined) {
-    return <Media name={name} alt={alt} style={style} radius={0} />;
+    return <Media name={name} alt={alt} style={style} contentFit={contentFit} contentPosition={contentPosition} radius={0} />;
   }
 
   // Expo Image inserts its active image after mounting. Render the bundled
@@ -303,7 +303,7 @@ export function PriorityMedia({ name, alt, style }: Pick<MediaProps, 'name' | 'a
         alt={alt}
         loading="eager"
         fetchPriority="high"
-        style={{ display: 'block', width: '100%', height: '100%', objectFit: isCutout(name) ? 'contain' : 'cover' }}
+        style={{ display: 'block', width: '100%', height: '100%', objectFit: contentFit === 'contain' ? 'contain' : contentFit === 'cover' ? 'cover' : isCutout(name) ? 'contain' : 'cover', objectPosition: typeof contentPosition === 'string' ? contentPosition : 'center' }}
       />
     </View>
   );

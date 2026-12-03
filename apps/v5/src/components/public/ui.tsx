@@ -218,13 +218,15 @@ const SectionOrder = createContext<number | null>(null);
  * number, and the section *after* it inherited index 0 and skipped its
  * separator. Handing each top-level child its own index makes the hero index 0
  * whatever it is built from. The provider adds no element of its own, so the
- * layout is untouched.
+ * layout is untouched. Premium Home can opt into browser-native offscreen
+ * rendering containment; authored pages with overflowing section art do not.
  */
-export function SectionSequence({ children }: { children: ReactNode }) {
+export function SectionSequence({ children, deferOffscreen = false }: { children: ReactNode; deferOffscreen?: boolean }) {
+  const premium = useSatinControls();
   return (
     <>
       {Children.map(children, (child, index) => (
-        <SectionOrder.Provider value={index}>{child}</SectionOrder.Provider>
+        <SectionOrder.Provider value={index}>{deferOffscreen && premium && Platform.OS === 'web' && index > 0 ? <View {...{dataSet:{publicDeferredSection:'true'}}} style={{minWidth:0,contentVisibility:'auto',containIntrinsicSize:'auto 900px'} as ViewStyle}>{child}</View> : child}</SectionOrder.Provider>
       ))}
     </>
   );

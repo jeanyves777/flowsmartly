@@ -35,7 +35,7 @@ import { BP, useLayout, type Layout } from "@/theme/use-responsive";
 import { useTokens, useV5Theme } from "@/theme/v5-theme-provider";
 import { trackCta } from "@/lib/analytics";
 import { AUTH, goToRegister, goToLogin } from "@/lib/destinations";
-import { ImageAsset, ResponsiveArt, IllustrativeFilm } from "./media";
+import { PriorityMedia, ResponsiveArt, IllustrativeFilm } from "./media";
 import {
   MAIN_NAV,
   ROUTES,
@@ -133,8 +133,8 @@ function Brand() {
           is not read twice — it is here for crawlers, for a failed image and
           for anyone browsing with images off, where an unlabelled wordmark is
           the only thing naming the site. */}
-      <ImageAsset
-        source={require("../../../assets/images/v5w/flowsmartly-logo.png")}
+      <PriorityMedia
+        name="flowsmartly-logo"
         style={styles.logo}
         contentFit="contain"
         contentPosition="left"
@@ -896,8 +896,8 @@ function MobileNavOverlay({
             accessibilityLabel="FlowSmartly home"
             style={styles.overlayBrandLink as never}
           >
-            <ImageAsset
-              source={require("../../../assets/images/v5w/flowsmartly-logo.png")}
+            <PriorityMedia
+              name="flowsmartly-logo"
               style={styles.overlayLogo}
               contentFit="contain"
               contentPosition="left"

@@ -1,6 +1,6 @@
 import { useNavigation, usePathname } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import type { ThemeTokens } from '@/theme/tokens';
 import { BP } from '@/theme/use-responsive';
 import { useTokens } from '@/theme/v5-theme-provider';
@@ -37,9 +37,26 @@ export type PageShellProps = Omit<SeoProps, 'title' | 'description'> & {
  */
 export function PageShell(props: PageShellProps) {
   const premium = usePremiumPublicPresentation();
-  if(props.presentation === 'premium' || !premium) return <PageShellContent {...props} />;
-  return <PublicPageExperience>{({ask,overlay,sections})=><PageShellContent {...props} presentation="premium" detail onAskFlowAgent={ask} overlay={props.overlay ?? overlay}>{sections(props.children)}</PageShellContent>}</PublicPageExperience>;
+  const navigation = useNavigation();
+  const currentPath = usePathname();
+  const [pagePath] = useState(currentPath);
+  const [focused, setFocused] = useState(true);
+  const scrollPosition = useRef(0);
+  useEffect(() => {
+    const synchronize = () => setFocused(navigation.isFocused());
+    synchronize();
+    const focus = navigation.addListener('focus', synchronize);
+    const blur = navigation.addListener('blur', synchronize);
+    return () => {focus();blur();};
+  }, [navigation]);
+  // Expo retains visited routes. Release their expensive public scenes, media,
+  // observers and DOM while retaining the route's own state and scroll offset.
+  if (Platform.OS === 'web' && !focused) return null;
+  const lifecycle = {pagePath,scrollPosition,onScrollPositionChange:(offset:number)=>{if(navigation.isFocused())scrollPosition.current=offset;}};
+  if(props.presentation === 'premium' || !premium) return <PageShellContent {...props} {...lifecycle} />;
+  return <PublicPageExperience pathname={pagePath}>{({ask,overlay,sections})=><PageShellContent {...props} {...lifecycle} presentation="premium" detail onAskFlowAgent={ask} overlay={props.overlay ?? overlay}>{sections(props.children)}</PageShellContent>}</PublicPageExperience>;
 }
+
 function PageShellContent({
   children,
   title,
@@ -50,21 +67,30 @@ function PageShellContent({
   detail = false,
   overlay,
   onAskFlowAgent,
+  pagePath,
+  scrollPosition,
+  onScrollPositionChange,
   ...seo
-}: PageShellProps & {detail?:boolean}) {
+}: PageShellProps & {detail?:boolean;pagePath:string;scrollPosition:{readonly current:number};onScrollPositionChange:(offset:number)=>void}) {
   const t = useTokens();
   const styles = useMemo(() => createStyles(t), [t]);
-  const currentPath = usePathname();
-  const [publicPath] = useState(currentPath);
+  const publicPath = pagePath;
+  const [initialOffset] = useState(() => ({x:0,y:scrollPosition.current}));
   const mainRef = useRef<View>(null);
+  const scrollRef = useRef<ScrollView>(null);
+  useEffect(() => {
+    if (!initialOffset.y) return;
+    const frame = requestAnimationFrame(() => scrollRef.current?.scrollTo({y:initialOffset.y,animated:false}));
+    return () => cancelAnimationFrame(frame);
+  }, [initialOffset]);
   const [scrolled,setScrolled] = useState(false);
-  useRoutePageView(title);
+  useRoutePageView(title,pagePath);
 
   return (
     <View {...{dataSet:{premiumPublic:presentation==='premium'?'true':undefined,publicRoute:encodeURIComponent(publicPath),pageKind:detail?'detail':'home'}}} nativeID={presentation === 'premium' && scrolled ? 'premium-scrolled' : undefined} testID={presentation === 'premium' ? detail ? 'premium-public-page' : 'premium-home' : undefined} style={styles.page}>
       <Seo title={title} description={description} {...seo} />
       <SiteHeader mainRef={mainRef} presentation={presentation} onAskFlowAgent={onAskFlowAgent} />
-      <ScrollView testID="public-page-scroll" onScroll={presentation === 'premium' ? (event) => setScrolled(event.nativeEvent.contentOffset.y > 24) : undefined} scrollEventThrottle={32} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scrollRef} testID="public-page-scroll" contentOffset={initialOffset} onScroll={(event) => {onScrollPositionChange(event.nativeEvent.contentOffset.y);if(presentation === 'premium')setScrolled(event.nativeEvent.contentOffset.y > 24);}} scrollEventThrottle={32} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={[styles.content,presentation === 'premium' && {paddingBottom:0}] }>
           {/*
             THE PAGE'S ONE `<main>`.
@@ -84,7 +110,7 @@ function PageShellContent({
           <View ref={mainRef} nativeID={MAIN_CONTENT_ID} role="main" tabIndex={-1}>
             {/* Hands each section its position on the page, so the separator
                 between two of them is drawn without every route asking. */}
-            <SectionSequence>{children}</SectionSequence>
+            <SectionSequence deferOffscreen={presentation === 'premium' && pagePath === '/'}>{children}</SectionSequence>
             <V5PageEnd
               showProof={footer === 'full' && presentation !== 'premium'}
               showIntegrations={false}
@@ -140,11 +166,9 @@ let reportedPath: string | null = null;
  *    a click on the link for the page you are already on cannot double count,
  *    while A → B → A reports A twice, which is what it is.
  */
-function useRoutePageView(title: string) {
+function useRoutePageView(title: string, ownPath: string) {
   const navigation = useNavigation();
-  const pathname = usePathname();
-  // Frozen at mount — see above. `useState`'s initialiser runs exactly once.
-  const [ownPath] = useState(pathname);
+  // The route identity survives releasing and restoring its presentation.
 
   useEffect(() => {
     if (!navigation) return;

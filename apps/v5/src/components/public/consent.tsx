@@ -37,9 +37,8 @@ const CATEGORIES: {
     icon: 'lock',
     title: 'Strictly necessary',
     body: 'Needed for the site to work at all. It cannot be switched off, and it is never used to profile you.',
-    // Only the decision itself. The appearance you pick is held in memory for
-    // the visit and is not written down — so this must not claim otherwise.
-    stored: 'The record of this decision, and nothing else.',
+    // Consent and the existing theme preference are the only necessary stores.
+    stored: 'Your consent decision and the appearance preference you choose.',
     locked: true,
   },
   {
@@ -54,7 +53,7 @@ const CATEGORIES: {
     key: 'marketing',
     icon: 'bullhorn',
     title: 'Marketing',
-    body: 'Lets us measure which campaign earned a signup and avoid showing you the same ad repeatedly.',
+    body: 'Allows campaign and ad-click attribution. Advertising targeting requires a connected provider and your permission.',
     stored:
       'Ad click identifiers (Google, Meta) and the campaign name on the link you arrived from. Off, and they are dropped rather than hidden.',
   },

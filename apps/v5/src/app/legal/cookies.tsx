@@ -90,11 +90,17 @@ const SITE_STORAGE: StoreRow[] = [
     life: '12 months, then we ask again',
   },
   {
+    key: 'v5:theme',
+    category: 'Strictly necessary',
+    purpose: 'Remembers your chosen appearance; never used for tracking.',
+    life: 'Until you change it or clear browser storage',
+  },
+  {
     key: 'fs.attribution.v1',
     category: 'Analytics',
     purpose:
       'The channel, referrer and first page of your first visit, so we can tell which marketing actually works. First touch only — a later visit never overwrites it. The campaign and ad-click fields are kept only if you also allow Marketing.',
-    life: 'Written only once you allow Analytics; removed the moment you withdraw',
+    life: 'Up to 12 months; removed when you withdraw Analytics',
   },
 ];
 
@@ -277,16 +283,15 @@ export default function CookiesPage() {
           </LegalText>
           <SiteStorageTable />
           <LegalText>
-            Until you make a choice, only the strictly necessary row exists. Anything measured before
+            Until you make a choice, only strictly necessary storage is used. Anything measured before
             that point is held in memory and discarded if you decline — it is never written down and
             never sent. Withdrawing later removes the analytics row again, immediately.
           </LegalText>
           <LegalText>
-            Two things are deliberately absent from that list. The light, grey or dark appearance you
-            pick on this site is not stored at all — it is held in memory for as long as the page is
-            open and resets when you reload, so there is nothing on your device to clear. And
-            fs.analytics.debug, which you may see if you have used our developer console, is only ever
-            read by us and never written: it is a switch you set yourself to watch what would be sent.
+            Your appearance preference is stored locally and is never used for profiling. Performance
+            measurements and event queues remain bounded in memory for this tab; they are discarded
+            on withdrawal or when the tab closes. fs.analytics.debug is a developer switch that we
+            only read, never write; it enables a local console preview and sends nothing to a server.
           </LegalText>
         </LegalSection>
 

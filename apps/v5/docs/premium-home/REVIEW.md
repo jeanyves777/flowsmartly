@@ -121,3 +121,7 @@ No merge into main and no production activation. No redesign of the remaining pu
 ## Latest public rollout
 
 See [PUBLIC-ROLLOUT.md](PUBLIC-ROLLOUT.md) for the complete public-site review.
+
+## Site operations follow-up
+
+See [SITE-OPERATIONS.md](SITE-OPERATIONS.md) for performance, memory, visitor-source and consent work, measurements and remaining provider configuration.

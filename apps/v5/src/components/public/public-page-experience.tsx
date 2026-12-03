@@ -1,6 +1,5 @@
 import { Children, Fragment, type ReactNode, useState } from "react";
 import { View } from "react-native";
-import { usePathname } from "expo-router";
 import { PublicMaterialProvider } from "./ui";
 import {
   PremiumMotionStyles,
@@ -14,7 +13,9 @@ import { PublicPageStyles } from "./public-page-styles";
 /** Approved public design system; no authentication, billing or execution authority. */
 export function PublicPageExperience({
   children,
+  pathname,
 }: {
+  pathname: string;
   children: (controls: {
     ask: () => void;
     overlay: ReactNode;
@@ -23,8 +24,6 @@ export function PublicPageExperience({
 }) {
   const [open, setOpen] = useState(false);
   const [paused, setPaused] = usePublicMotionPreference();
-  const currentPath = usePathname();
-  const [pathname] = useState(currentPath);
   const editorial =
     pathname.startsWith("/legal/") ||
     pathname.includes("/blog/") ||
