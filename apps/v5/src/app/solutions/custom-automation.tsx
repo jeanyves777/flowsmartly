@@ -228,7 +228,7 @@ function Hero() {
           </View>
         </View>
 
-        <View style={styles.heroPanel}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.heroPanel}>
           <CustomAutomationPanel />
         </View>
       </Reveal>
@@ -265,7 +265,7 @@ function HowItWorks() {
             delay={50 + index * 55}
             distance={12}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.stepCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.stepCard}>
               <View style={styles.stepTop}>
                 <View style={[styles.stepNumber, { backgroundColor: softFill(t.orange, t) }]}>
                   <Text style={[styles.stepNumberText, { color: accentText(t.orange, t) }]}>
@@ -316,7 +316,7 @@ function BuiltForYou() {
               delay={50 + index * 55}
               distance={12}
               style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-              <View style={styles.capabilityCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.capabilityCard}>
                 <View style={[styles.capabilityIcon, { backgroundColor: softFill(color, t) }]}>
                   <FontAwesome6 name={item.icon as never} size={16} color={color}  aria-hidden={true}/>
                 </View>

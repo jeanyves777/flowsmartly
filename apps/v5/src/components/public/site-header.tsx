@@ -205,14 +205,15 @@ function NavTrigger({
     <View
       {...(premium && Platform.OS === "web"
         ? {
-            onKeyDown: (event: { key: string; preventDefault: () => void }) => {
+            onKeyDown: (event: { key: string; preventDefault: () => void; currentTarget: HTMLElement }) => {
               if (event.key !== "ArrowDown" || !item.columns) return;
               event.preventDefault();
+              const header = event.currentTarget.closest("header");
               onOpen();
               setTimeout(
                 () =>
-                  document
-                    .querySelector<HTMLElement>(
+                  header
+                    ?.querySelector<HTMLElement>(
                       '[data-testid="public-mega-panel"] a',
                     )
                     ?.focus(),
@@ -1242,24 +1243,25 @@ export function SiteHeader({
   const [navWidth, setNavWidth] = useState(0);
   const compact = l.isCompact || (presentation === "premium" && !l.isDesktop);
   const web = Platform.OS === "web";
+  const activeNavItem = MAIN_NAV.find(item => isRouteActive(pathname, item.href)) ?? (presentation === 'premium' ? MAIN_NAV.find(item => item.columns?.some(column => column.links.some(link => isRouteActive(pathname, link.href)))) : undefined);
   const openItem = MAIN_NAV.find(
     (item) => item.label === openMenu && item.columns,
   );
   const menuTriggerRef = useRef<View | null>(null);
+  const navRef = useRef<View | null>(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   useEffect(() => {
     if (presentation !== "premium" || Platform.OS !== "web") return;
     const key = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        const trigger=document.querySelector<HTMLElement>('#fs-header-navigation a[aria-expanded="true"]');
-        if(trigger){event.preventDefault();trigger.focus();}
+        const trigger=domNode(navRef)?.querySelector<HTMLElement>('a[aria-expanded="true"]');
+        if(trigger?.getClientRects().length){event.preventDefault();trigger.focus();}
         setOpenMenu(null);
       }
     };
     const focus = (event: FocusEvent) => {
       if (
-        !document
-          .getElementById("fs-header-navigation")
+        !domNode(navRef)
           ?.contains(event.target as Node)
       )
         setOpenMenu(null);
@@ -1363,6 +1365,7 @@ export function SiteHeader({
           {web || !compact ? (
             <>
               <View
+                ref={navRef}
                 nativeID="fs-header-navigation"
                 role="navigation"
                 aria-label="Main"
@@ -1389,11 +1392,7 @@ export function SiteHeader({
                             : { ...current, [item.label]: centre },
                         )
                       }
-                      active={
-                        pathname === item.href ||
-                        (item.href !== "/" &&
-                          pathname.startsWith(`${item.href}/`))
-                      }
+                      active={activeNavItem?.label === item.label}
                     />
                   ))}
                 </View>

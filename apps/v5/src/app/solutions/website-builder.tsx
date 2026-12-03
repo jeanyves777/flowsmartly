@@ -1,3 +1,5 @@
+import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
@@ -230,6 +232,8 @@ const FAQ: { q: string; a: string }[] = [
 /* ------------------------------------------------------------------ */
 
 export default function WebsiteBuilderPage() {
+const premium = usePremiumPublicPresentation();
+
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -247,7 +251,60 @@ export default function WebsiteBuilderPage() {
             ? t.pink
             : t.brand;
 
-  return (
+  const legacyHeroVisual = (<Reveal style={styles.heroVisual} distance={16} delay={90}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.promptCard}>
+              <View style={styles.promptHead}>
+                <FontAwesome6 name="wand-magic-sparkles" size={13} color={t.brand}  aria-hidden={true}/>
+                <Text numberOfLines={1} style={styles.promptHeadText}>
+                  Describe your business
+                </Text>
+              </View>
+              <View style={styles.promptBox}>
+                <Text style={styles.promptText}>{PROMPT}</Text>
+              </View>
+              <View style={styles.promptFoot}>
+                <View style={styles.promptCta}>
+                  <Text numberOfLines={1} style={styles.promptCtaText}>
+                    Build my site
+                  </Text>
+                </View>
+                <Text numberOfLines={1} style={styles.promptFootNote}>
+                  ~40 seconds
+                </Text>
+              </View>
+            </View>
+
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.draftCard}>
+              <View style={styles.draftHead}>
+                <Text numberOfLines={1} style={styles.draftTitle}>
+                  Draft site
+                </Text>
+                <Text numberOfLines={1} style={styles.draftPill}>
+                  4 pages
+                </Text>
+              </View>
+              {DRAFT_PAGES.map((page) => (
+                <View key={page.key} style={styles.draftRow}>
+                  <View style={styles.draftDot} />
+                  <View style={styles.draftCopy}>
+                    <Text numberOfLines={1} style={styles.draftLabel}>
+                      {page.label}
+                    </Text>
+                    <Text numberOfLines={1} style={styles.draftNote}>
+                      {page.note}
+                    </Text>
+                  </View>
+                  <FontAwesome6 name="check" size={11} color={t.green}  aria-hidden={true}/>
+                </View>
+              ))}
+              <View style={styles.draftFoot}>
+                <Text numberOfLines={1} style={styles.draftFootText}>
+                  brightsmiledental.com · SSL active
+                </Text>
+              </View>
+            </View>
+          </Reveal>);
+return (
     <PageShell
       title="Website Builder"
       description="Describe your business and get a complete, on-brand website — written, laid out, hosted and connected to the rest of FlowSmartly."
@@ -307,61 +364,11 @@ export default function WebsiteBuilderPage() {
 
           {/* Illustration only — every node here is a View or a Text, never a
               control, so nothing on the page looks clickable and isn't. */}
-          <Reveal style={styles.heroVisual} distance={16} delay={90}>
-            <View style={styles.promptCard}>
-              <View style={styles.promptHead}>
-                <FontAwesome6 name="wand-magic-sparkles" size={13} color={t.brand}  aria-hidden={true}/>
-                <Text numberOfLines={1} style={styles.promptHeadText}>
-                  Describe your business
-                </Text>
-              </View>
-              <View style={styles.promptBox}>
-                <Text style={styles.promptText}>{PROMPT}</Text>
-              </View>
-              <View style={styles.promptFoot}>
-                <View style={styles.promptCta}>
-                  <Text numberOfLines={1} style={styles.promptCtaText}>
-                    Build my site
-                  </Text>
-                </View>
-                <Text numberOfLines={1} style={styles.promptFootNote}>
-                  ~40 seconds
-                </Text>
-              </View>
-            </View>
-
-            <View style={styles.draftCard}>
-              <View style={styles.draftHead}>
-                <Text numberOfLines={1} style={styles.draftTitle}>
-                  Draft site
-                </Text>
-                <Text numberOfLines={1} style={styles.draftPill}>
-                  4 pages
-                </Text>
-              </View>
-              {DRAFT_PAGES.map((page) => (
-                <View key={page.key} style={styles.draftRow}>
-                  <View style={styles.draftDot} />
-                  <View style={styles.draftCopy}>
-                    <Text numberOfLines={1} style={styles.draftLabel}>
-                      {page.label}
-                    </Text>
-                    <Text numberOfLines={1} style={styles.draftNote}>
-                      {page.note}
-                    </Text>
-                  </View>
-                  <FontAwesome6 name="check" size={11} color={t.green}  aria-hidden={true}/>
-                </View>
-              ))}
-              <View style={styles.draftFoot}>
-                <Text numberOfLines={1} style={styles.draftFootText}>
-                  brightsmiledental.com · SSL active
-                </Text>
-              </View>
-            </View>
-          </Reveal>
+          {premium ? <View style={styles.heroVisual}><PublicCapabilityHero pathname={ROUTES.websiteBuilder}/></View> : legacyHeroVisual}
         </View>
       </OpenSection>
+{premium ? <PublicLegacyWorkspace>{legacyHeroVisual}</PublicLegacyWorkspace> : null}
+
 
       {/* ------------------------------------------------ how it works */}
       <Band tone="surface" art={{ variant: 'tasks', color: t.brand, side: 'right' }}>
@@ -378,7 +385,7 @@ export default function WebsiteBuilderPage() {
         <View style={styles.stepGrid}>
           {STEPS.map((step, index) => (
             <Reveal key={step.key} style={styles.stepCell} distance={14} delay={index * 70}>
-              <View style={styles.stepCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.stepCard}>
                 <View style={styles.stepTop}>
                   <View style={[styles.stepIcon, { backgroundColor: softFill(accentOf(step.accent), t) }]}>
                     <FontAwesome6 name={step.icon as never} size={16} color={accentOf(step.accent)}  aria-hidden={true}/>
@@ -407,7 +414,7 @@ export default function WebsiteBuilderPage() {
         <View style={styles.includeGrid}>
           {INCLUDED.map((item, index) => (
             <Reveal key={item.key} style={styles.includeCell} distance={14} delay={index * 50}>
-              <View style={styles.includeCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.includeCard}>
                 <View style={[styles.includeIcon, { backgroundColor: softFill(accentOf(item.accent), t) }]}>
                   <FontAwesome6 name={item.icon as never} size={17} color={accentOf(item.accent)}  aria-hidden={true}/>
                 </View>
@@ -452,7 +459,7 @@ export default function WebsiteBuilderPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.editorCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.editorCard}>
               <View style={styles.editorHead}>
                 <Text numberOfLines={1} style={styles.editorTitle}>
                   Home
@@ -493,7 +500,7 @@ export default function WebsiteBuilderPage() {
       <Band tone="surface" art={{ variant: 'analytics', color: t.brand, side: 'right' }}>
         <View style={styles.splitRowReverse}>
           <Reveal style={styles.splitVisual} distance={16}>
-            <View style={styles.seoCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.seoCard}>
               <View style={styles.seoHead}>
                 <FontAwesome6 name="magnifying-glass" size={13} color={t.brand}  aria-hidden={true}/>
                 <Text numberOfLines={1} style={styles.seoHeadText}>
@@ -547,7 +554,7 @@ export default function WebsiteBuilderPage() {
         <View style={styles.connectGrid}>
           {CONNECTED.map((item, index) => (
             <Reveal key={item.key} style={styles.connectCell} distance={14} delay={index * 60}>
-              <View style={styles.connectCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.connectCard}>
                 <View style={[styles.connectIcon, { backgroundColor: softFill(accentOf(item.accent), t) }]}>
                   <FontAwesome6 name={item.icon as never} size={16} color={accentOf(item.accent)}  aria-hidden={true}/>
                 </View>
@@ -617,7 +624,7 @@ export default function WebsiteBuilderPage() {
         <View style={styles.faqGrid}>
           {FAQ.map((item, index) => (
             <Reveal key={item.q} style={styles.faqCell} distance={12} delay={index * 40}>
-              <View style={styles.faqCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.faqCard}>
                 <Text style={styles.faqQ}>{item.q}</Text>
                 <Text style={styles.faqA}>{item.a}</Text>
               </View>

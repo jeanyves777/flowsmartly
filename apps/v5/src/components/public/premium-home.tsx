@@ -21,6 +21,7 @@ import {
   Reveal,
   PremiumMotionStyles,
   PublicMotionProvider,
+  usePublicMotionPreference,
   useSceneVisible,
   useReducedMotion,
 } from "./motion";
@@ -1047,7 +1048,7 @@ function Closing({ onAsk }: { onAsk: () => void }) {
 }
 export function PremiumHome() {
   const [composerOpen, setComposerOpen] = useState(false);
-  const [motionPaused, setMotionPaused] = useState(false);
+  const [motionPaused, setMotionPaused] = usePublicMotionPreference();
   const ask = () => setComposerOpen(true);
   return (
     <PublicMaterialProvider>

@@ -645,7 +645,7 @@ export default function ListSmartlyPage() {
 
             {/* Makes the primary CTA concrete, and stops the copy column
                 stranding a void beside the dashboard. */}
-            <View style={styles.checkCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.checkCard}>
               <Text style={styles.checkHead}>WHAT THE CHECK FINDS</Text>
               {CHECK_FINDS.map((row) => (
                 <View key={row.key} style={styles.checkRow}>
@@ -702,7 +702,7 @@ export default function ListSmartlyPage() {
                     </View>
                   </View>
 
-                  <View style={styles.healthCard}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.healthCard}>
                     <View style={styles.healthHead}>
                       <ScoreRing value={94} size={l.isPhone ? 84 : 96} stroke={9} color={t.green} track={t.surfaceInset}>
                         <View style={styles.ringCenter}>
@@ -724,7 +724,7 @@ export default function ListSmartlyPage() {
                     </View>
                   </View>
 
-                  <View style={styles.visibilityCard}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.visibilityCard}>
                     <Text style={styles.cardTitle}>AI visibility across platforms</Text>
                     <View style={styles.visibilityList}>
                       {AI_VISIBILITY.map((row) => {
@@ -775,7 +775,7 @@ export default function ListSmartlyPage() {
                   </View>
 
                   <View style={styles.locationsSplit}>
-                    <View style={styles.locationsPanel}>
+                    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.locationsPanel}>
                       <Text style={styles.cardTitle}>Locations</Text>
                       <View style={styles.locationList}>
                         {HERO_LOCATIONS.map((location) => (
@@ -804,7 +804,7 @@ export default function ListSmartlyPage() {
                       </View>
                     </View>
 
-                    <View style={styles.mapPanel}>
+                    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.mapPanel}>
                       <View style={styles.mapGridRow} />
                       <View style={styles.mapGridRowLower} />
                       <View style={styles.mapGridCol} />
@@ -904,7 +904,7 @@ export default function ListSmartlyPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={80}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.panelHead}>
                 <Text style={styles.panelTitle}>Business profile</Text>
                 <View style={styles.panelChip}>
@@ -949,7 +949,7 @@ export default function ListSmartlyPage() {
         <View style={styles.duplicateGrid}>
           {DUPLICATES.map((duplicate, index) => (
             <Reveal key={duplicate.key} style={styles.duplicateCell} distance={16} delay={index * 80}>
-              <View style={styles.duplicateCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.duplicateCard}>
                 <View style={styles.duplicateHead}>
                   <View style={styles.flagIcon}>
                     <FontAwesome6 name="triangle-exclamation" size={13} color={t.warnText}  aria-hidden={true}/>
@@ -1063,8 +1063,8 @@ export default function ListSmartlyPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={80}>
-            <View style={styles.panel}>
-              <View style={styles.reviewCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.reviewCard}>
                 <View style={styles.reviewHead}>
                   <Media
                     name="people/maya-thompson"
@@ -1095,7 +1095,7 @@ export default function ListSmartlyPage() {
                 </Text>
               </View>
 
-              <View style={styles.replyCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.replyCard}>
                 <View style={styles.replyHead}>
                   <View style={styles.replyIcon}>
                     <FontAwesome6 name="wand-magic-sparkles" size={12} color={t.violet}  aria-hidden={true}/>
@@ -1143,7 +1143,7 @@ export default function ListSmartlyPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={80}>
-            <View style={styles.pageCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.pageCard}>
               <Media
                 name="scenes/salon-interior"
                 alt="The interior of the River North salon"
@@ -1225,7 +1225,7 @@ export default function ListSmartlyPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={80}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.scoreHead}>
                 <View style={styles.scoreCopy}>
                   <Text numberOfLines={1} style={styles.scoreLabel}>
@@ -1307,7 +1307,7 @@ export default function ListSmartlyPage() {
 
         <View style={styles.multiRow}>
           <Reveal style={styles.multiPanel} distance={16}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <Text style={styles.cardTitle}>Portfolio health</Text>
               <View style={styles.donutRow}>
                 <Donut
@@ -1342,7 +1342,7 @@ export default function ListSmartlyPage() {
           </Reveal>
 
           <Reveal style={styles.multiPanel} distance={16} delay={80}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.panelHead}>
                 <Text style={styles.panelTitle}>Locations</Text>
                 <View style={styles.panelChip}>
@@ -1395,7 +1395,7 @@ export default function ListSmartlyPage() {
         <View style={styles.teamGrid}>
           {TEAM.map((member, index) => (
             <Reveal key={member.key} style={styles.teamCell} distance={14} delay={index * 60}>
-              <View style={styles.teamCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.teamCard}>
                 <Media
                   name={member.media}
                   alt={`${member.name}, ${member.role}`}
@@ -1423,7 +1423,7 @@ export default function ListSmartlyPage() {
             “REGIO…”. On phone each permission becomes its own card with the
             four roles as labelled chips that wrap. */}
         {l.isPhone ? (
-          <View style={styles.matrixCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.matrixCard}>
             {PERMISSIONS.map((permission) => (
               <View key={permission.key} style={styles.permissionCard}>
                 <Text numberOfLines={2} style={styles.permissionLabel}>
@@ -1449,7 +1449,7 @@ export default function ListSmartlyPage() {
             ))}
           </View>
         ) : (
-          <View style={styles.matrixCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.matrixCard}>
             <View style={styles.matrixHeadRow}>
               <Text numberOfLines={1} style={[styles.matrixHeadCell, styles.matrixLabelCol]}>
                 Permission

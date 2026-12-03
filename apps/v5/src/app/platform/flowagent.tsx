@@ -1,3 +1,5 @@
+import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { Fragment, useMemo } from 'react';
@@ -367,6 +369,8 @@ function BriefStat({
 /* ------------------------------------------------------------------ */
 
 export default function FlowAiPage() {
+const premium = usePremiumPublicPresentation();
+
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -387,7 +391,56 @@ export default function FlowAiPage() {
   // Below phone the ranked table becomes stacked cards; the five columns simply
   // do not survive a 390px viewport without truncating the opportunity itself.
 
-  return (
+  const legacyHeroVisual = (<Reveal style={styles.heroPanel} distance={16} delay={90}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.commandCard}>
+              <View style={styles.commandHead}>
+                <View style={styles.commandHeadCopy}>
+                  <Text style={styles.commandTitle}>Needs your approval</Text>
+                  <Text style={styles.commandSub}>Prepared by FlowAgent</Text>
+                </View>
+                <View style={styles.commandChip}>
+                  <View style={styles.commandDot} />
+                  <Text style={styles.commandChipText}>Live</Text>
+                </View>
+              </View>
+
+              {/*
+                PHONE: four rows, and no mock Review control.
+
+                The card is a picture of the approval queue, not the queue. Six
+                rows each carrying a 44px control that cannot be pressed is
+                562px of the hero on a 390px screen, and the control is also
+                what squeezes the item itself into 191px so every title wraps
+                to two lines. Dropping it gives the title ~294px — most of them
+                then fit on one line — and four rows say "there is a queue and
+                nothing in it has been sent" exactly as well as six.
+
+                The head still says "Needs your approval" and the foot still
+                says nothing has been launched, so removing a control that was
+                never pressable costs the section none of its meaning.
+              */}
+              <View style={styles.oppList}>
+                {(l.isPhone ? QUEUE.slice(0, 4) : QUEUE).map((item) => (
+                  <QueueRow
+                    key={item.title}
+                    item={item}
+                    accent={accentOf(item.accent)}
+                    styles={styles}
+                    t={t}
+                    compact={l.isPhone}
+                  />
+                ))}
+              </View>
+
+              <View style={styles.commandFoot}>
+                <FontAwesome6 name="shield-halved" size={12} color={t.green}  aria-hidden={true}/>
+                <Text style={styles.commandFootText}>
+                  Human approval required — nothing here has been launched.
+                </Text>
+              </View>
+            </View>
+          </Reveal>);
+return (
     <PageShell
       title="FlowAgent"
       // 161 chars — the readiness audit fails a description over 165.
@@ -455,57 +508,11 @@ export default function FlowAiPage() {
             </View>
           </Reveal>
 
-          <Reveal style={styles.heroPanel} distance={16} delay={90}>
-            <View style={styles.commandCard}>
-              <View style={styles.commandHead}>
-                <View style={styles.commandHeadCopy}>
-                  <Text style={styles.commandTitle}>Needs your approval</Text>
-                  <Text style={styles.commandSub}>Prepared by FlowAgent</Text>
-                </View>
-                <View style={styles.commandChip}>
-                  <View style={styles.commandDot} />
-                  <Text style={styles.commandChipText}>Live</Text>
-                </View>
-              </View>
-
-              {/*
-                PHONE: four rows, and no mock Review control.
-
-                The card is a picture of the approval queue, not the queue. Six
-                rows each carrying a 44px control that cannot be pressed is
-                562px of the hero on a 390px screen, and the control is also
-                what squeezes the item itself into 191px so every title wraps
-                to two lines. Dropping it gives the title ~294px — most of them
-                then fit on one line — and four rows say "there is a queue and
-                nothing in it has been sent" exactly as well as six.
-
-                The head still says "Needs your approval" and the foot still
-                says nothing has been launched, so removing a control that was
-                never pressable costs the section none of its meaning.
-              */}
-              <View style={styles.oppList}>
-                {(l.isPhone ? QUEUE.slice(0, 4) : QUEUE).map((item) => (
-                  <QueueRow
-                    key={item.title}
-                    item={item}
-                    accent={accentOf(item.accent)}
-                    styles={styles}
-                    t={t}
-                    compact={l.isPhone}
-                  />
-                ))}
-              </View>
-
-              <View style={styles.commandFoot}>
-                <FontAwesome6 name="shield-halved" size={12} color={t.green}  aria-hidden={true}/>
-                <Text style={styles.commandFootText}>
-                  Human approval required — nothing here has been launched.
-                </Text>
-              </View>
-            </View>
-          </Reveal>
+          {premium ? <View style={styles.heroPanel}><PublicCapabilityHero pathname={ROUTES.flowAgent}/></View> : legacyHeroVisual}
         </View>
       </OpenSection>
+{premium ? <PublicLegacyWorkspace>{legacyHeroVisual}</PublicLegacyWorkspace> : null}
+
 
       {/* ------------------------------------------------ the five states */}
       <Band tone="surface" art={{ variant: 'analytics', color: t.brand, side: 'right' }}>
@@ -599,7 +606,7 @@ export default function FlowAiPage() {
             return (
               <Fragment key={step.title}>
                 <View style={styles.stepCell}>
-                  <View style={styles.stepCard}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.stepCard}>
                     <View style={styles.stepTopRow}>
                       <View style={[styles.stepIcon, { backgroundColor: softFill(accent, t) }]}>
                         <FontAwesome6 name={step.icon as never} size={18} color={accent}  aria-hidden={true}/>
@@ -676,7 +683,7 @@ export default function FlowAiPage() {
           </Reveal>
 
           <Reveal style={styles.strategistPanel} distance={16} delay={90}>
-            <View style={styles.strategistCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.strategistCard}>
               <Text style={styles.strategistCardTitle}>It can</Text>
               {OPPORTUNITY_STRATEGIST.can.map((item) => (
                 <View key={item} style={styles.strategistCanRow}>
@@ -749,7 +756,7 @@ export default function FlowAiPage() {
             const accent = accentOf(control.accent);
             return (
               <Reveal key={control.title} style={styles.controlCell} distance={16} delay={index * 60}>
-                <View style={styles.controlCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.controlCard}>
                   <View style={[styles.controlIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={control.icon as never} size={17} color={accent}  aria-hidden={true}/>
                   </View>
@@ -779,7 +786,7 @@ export default function FlowAiPage() {
       <OpenSection>
         <View style={styles.briefRowOuter}>
           <Reveal style={styles.briefPanel} distance={16}>
-            <View style={styles.briefCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.briefCard}>
               <View style={styles.briefHead}>
                 <View style={styles.briefHeadIcon}>
                   <FontAwesome6 name="envelope-open-text" size={15} color={t.brand}  aria-hidden={true}/>

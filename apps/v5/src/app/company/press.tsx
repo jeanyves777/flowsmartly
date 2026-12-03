@@ -1,14 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { Fragment, useMemo } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type ImageStyle,
-  type ViewStyle,
-} from 'react-native';
+import { StyleSheet, Text, View, type ImageStyle, type ViewStyle } from 'react-native';
 import { Media } from '@/components/public/media';
 import { Reveal } from '@/components/public/motion';
 import { ROUTES } from '@/components/public/nav';
@@ -266,7 +260,7 @@ function CompanyFacts() {
         body="Everything here is current and cleared for publication. If you need something else, ask."
       />
 
-      <View style={styles.factCard}>
+      <View {...{dataSet:{publicSurface:"panel"}}} style={styles.factCard}>
         {FACTS.map((fact, index) => (
           <Fragment key={fact.label}>
             {index > 0 ? <View style={styles.factDivider} /> : null}
@@ -296,7 +290,7 @@ function BrandAssets() {
 
       <View style={styles.assetRow}>
         <Reveal style={styles.assetArt} distance={14}>
-          <View style={styles.assetCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.assetCard}>
             <Media
               name="editorial/press-kit"
               alt="The FlowSmartly press kit — logos, screenshots and guidelines"
@@ -388,7 +382,7 @@ function LogoUsage() {
               delay={50 + index * 80}
               distance={12}
               style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-              <View style={styles.usageCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.usageCard}>
                 <View style={styles.usageHead}>
                   <IconTile icon={card.icon} tone={card.tone} size={42} />
                   <View style={styles.usageHeadCopy}>
@@ -437,7 +431,7 @@ function Leadership() {
             delay={50 + index * 70}
             distance={12}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.leaderCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.leaderCard}>
               <Media
                 name={leader.media}
                 alt={`${leader.name}, ${leader.role}`}

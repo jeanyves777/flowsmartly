@@ -1,7 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { Connectors, ConnectorSurface, useConnectorField, type Link as Wire } from '@/components/public/connectors';
 import { Reveal } from '@/components/public/motion';
 import { ROUTES } from '@/components/public/nav';
@@ -549,7 +550,7 @@ export default function SolutionsPage() {
 
             {/* Three lines under the CTAs, so the copy column carries its own
                 weight beside the dashboard mock instead of leaving a void. */}
-            <View style={styles.startCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.startCard}>
               <Text style={styles.startHead}>HOW STARTING ACTUALLY WORKS</Text>
               {START_STEPS.map((step) => {
                 const accent = accentOf(step.accent);
@@ -652,7 +653,7 @@ export default function SolutionsPage() {
             const accent = accentOf(outcome.accent);
             return (
               <Reveal key={outcome.key} style={styles.outcomeCell} distance={16} delay={index * 70}>
-                <View style={styles.outcomeCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.outcomeCard}>
                   <View style={[styles.outcomeIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={outcome.icon as never} size={18} color={accent}  aria-hidden={true}/>
                   </View>
@@ -722,7 +723,7 @@ export default function SolutionsPage() {
               </Reveal>
 
               <Reveal style={styles.scenarioVisual} distance={16} delay={90}>
-                <View style={styles.mockPanel}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.mockPanel}>
                   <View style={styles.mockHead}>
                     <View style={styles.mockDots}>
                       <View style={[styles.mockDot, { backgroundColor: t.pink }]} />
@@ -848,7 +849,7 @@ export default function SolutionsPage() {
           </Reveal>
 
           <Reveal style={styles.relatedColumn} distance={16} delay={90}>
-            <View style={styles.deeperCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.deeperCard}>
               <Text style={styles.deeperHead}>GO DEEPER</Text>
               {DEEPER.map((item) => (
                 <Pressable

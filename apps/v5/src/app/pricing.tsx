@@ -1,19 +1,10 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import { PUBLIC_BILLING_PLANS } from '@/content/public-billing-plans';
 import { BILLING_OFFERS } from '@/content/billing-offers';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useMemo, useState } from 'react';
 import { useRouter } from 'expo-router';
-import {
-  Linking,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-  type DimensionValue,
-  type TextStyle,
-  type ViewStyle,
-} from 'react-native';
+import { Linking, ScrollView, StyleSheet, Text, View, type DimensionValue, type TextStyle, type ViewStyle } from 'react-native';
 import { trackCta } from '@/lib/analytics';
 import { Reveal } from '@/components/public/motion';
 import { ROUTES } from '@/components/public/nav';
@@ -273,7 +264,7 @@ export default function PricingPage() {
                 accessibilityRole="button"
                 accessibilityState={{ selected: annual }}
                 aria-pressed={annual}
-                accessibilityLabel="Annual billing, save 20 percent"
+                accessibilityLabel={undefined}
                 onPress={() => setAnnual(true)}
                 style={[styles.toggleOption, annual ? styles.toggleOptionOn : null]}>
                 <Text style={[styles.toggleLabel, annual ? styles.toggleLabelOn : null]}>Annual</Text>
@@ -378,7 +369,7 @@ export default function PricingPage() {
           invite a comparison of features against a project scope. */}
       <OpenSection art="none">
         <Reveal distance={14}>
-          <View style={styles.customCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.customCard}>
             <View style={styles.customCopy}>
               <Text style={styles.customEyebrow}>CUSTOM AI AUTOMATION</Text>
               <Heading level={2} style={styles.customTitle}>
@@ -424,7 +415,7 @@ export default function PricingPage() {
       <OpenSection aside={{ variant: 'chart', color: t.brand, side: 'left', at: 'bottom', height: 220 }}>
         <View style={styles.creditsRow}>
           <Reveal style={styles.creditsPanel} distance={16}>
-            <View style={styles.balanceCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.balanceCard}>
               <View style={styles.balanceHead}>
                 <Text style={styles.balanceTitle}>Example month</Text>
                 <Text style={styles.balanceSub}>Illustrative credit use</Text>
@@ -605,7 +596,7 @@ export default function PricingPage() {
             const accent = accentOf(item.accent);
             return (
               <Reveal key={item.title} style={styles.usageCell} distance={16} delay={index * 70}>
-                <View style={styles.usageCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.usageCard}>
                   <View style={styles.usageTop}>
                     <View style={[styles.usageIcon, { backgroundColor: softFill(accent, t) }]}>
                       <FontAwesome6 name={item.icon as never} size={17} color={accent}  aria-hidden={true}/>

@@ -1,3 +1,5 @@
+import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef } from 'react';
@@ -538,7 +540,7 @@ function PillarMock({
   // is that the surface exists, not that it has exactly four lines on it.
   const rows = l.isPhone ? mock.rows.slice(0, 3) : mock.rows;
   return (
-    <View style={styles.mockCard}>
+    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.mockCard}>
       <View style={styles.mockHead}>
         <Text numberOfLines={1} style={styles.mockTitle}>
           {mock.title}
@@ -736,7 +738,7 @@ function CommandCentre({ styles, t, l }: { styles: Styles; t: ThemeTokens; l: La
             const accent = accentOf(stat.accent);
             return (
               <View key={stat.key} style={styles.statCell}>
-                <View style={styles.statTile}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.statTile}>
                   <Text numberOfLines={2} style={styles.statLabel}>
                     {stat.label}
                   </Text>
@@ -803,7 +805,7 @@ function CommandCentre({ styles, t, l }: { styles: Styles; t: ThemeTokens; l: La
             const accent = accentOf(stat.accent);
             return (
               <View key={stat.key} style={styles.statCell}>
-                <View style={styles.statTile}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.statTile}>
                   {/* "Revenue influenced" needs 111px and the tile is 129px
                       wide at 1120, where the hero splits and this grid keeps
                       four columns — so the label wraps rather than clips, and
@@ -837,6 +839,8 @@ function CommandCentre({ styles, t, l }: { styles: Styles; t: ThemeTokens; l: La
 /* ------------------------------------------------------------------ */
 
 export default function ProductPage() {
+const premium = usePremiumPublicPresentation();
+
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -847,7 +851,11 @@ export default function ProductPage() {
   const arrowWidth = arrowWidthFor(l);
   const router = useRouter();
 
-  return (
+  const legacyHeroVisual = (<View style={styles.heroVisual}>
+            <Text style={[type.caption, { color: t.textMuted }]}>Example workspace data</Text>
+            <CommandCentre styles={styles} t={t} l={l} />
+          </View>);
+return (
     <PageShell
       title="How FlowSmartly works"
       description={PRODUCT_FACTS.overview.answer}
@@ -906,12 +914,11 @@ export default function ProductPage() {
             </View>
           </View>
 
-          <View style={styles.heroVisual}>
-            <Text style={[type.caption, { color: t.textMuted }]}>Example workspace data</Text>
-            <CommandCentre styles={styles} t={t} l={l} />
-          </View>
+          {premium ? <View style={styles.heroVisual}><PublicCapabilityHero pathname={ROUTES.product}/></View> : legacyHeroVisual}
         </View>
       </Reveal>
+{premium ? <PublicLegacyWorkspace>{legacyHeroVisual}</PublicLegacyWorkspace> : null}
+
 
       {/* ------------------------------------------------ capability groups */}
       {/* The same five groups as the home page, from the same module. Two
@@ -1045,7 +1052,7 @@ export default function ProductPage() {
             const accent = accentOf(card.accent);
             return (
               <Reveal key={card.key} style={styles.moduleGridCell} distance={16} delay={index * 70}>
-                <View style={styles.moduleCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.moduleCard}>
                   <View style={[styles.moduleCardIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={card.icon as never} size={19} color={accent}  aria-hidden={true}/>
                   </View>
@@ -1101,7 +1108,7 @@ export default function ProductPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.profileCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.profileCard}>
               <View style={styles.profileHead}>
                 <Media
                   name="people/sarah-johnson"
@@ -1151,7 +1158,7 @@ export default function ProductPage() {
                 })}
               </View>
 
-              <View style={styles.nextCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.nextCard}>
                 <View style={styles.nextHead}>
                   <View style={styles.nextIcon}>
                     <FontAwesome6 name="lightbulb" size={12} color={t.orange}  aria-hidden={true}/>
@@ -1244,7 +1251,7 @@ export default function ProductPage() {
             const accent = accentOf(suite.accent);
             return (
               <Reveal key={suite.key} style={styles.suiteCell} distance={16} delay={index * 90}>
-                <View style={styles.suiteCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.suiteCard}>
                   <View style={styles.suiteHead}>
                     <View style={[styles.suiteIcon, { backgroundColor: softFill(accent, t) }]}>
                       <FontAwesome6 name={suite.icon as never} size={21} color={accent}  aria-hidden={true}/>
@@ -1300,7 +1307,7 @@ export default function ProductPage() {
             const accent = accentOf(item.accent);
             return (
               <Reveal key={item.title} style={styles.trustCell} distance={16} delay={index * 70}>
-                <View style={styles.trustCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.trustCard}>
                   <View style={[styles.trustIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={item.icon as never} size={17} color={accent}  aria-hidden={true}/>
                   </View>

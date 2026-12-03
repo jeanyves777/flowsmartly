@@ -1,6 +1,7 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocalSearchParams, usePathname } from "expo-router";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { PageShell } from "../page-shell";
 import { SITE } from "../seo";
 import {

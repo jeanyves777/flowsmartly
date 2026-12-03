@@ -1,3 +1,5 @@
+import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
@@ -565,6 +567,8 @@ function PerformanceChart({
 /* ------------------------------------------------------------------ */
 
 export default function AdsPage() {
+const premium = usePremiumPublicPresentation();
+
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -589,67 +593,7 @@ export default function AdsPage() {
   const chartFallback = Math.max(240, contentWidth - (l.isPhone ? 32 : 44));
   const chartHeight = l.isPhone ? 168 : l.isTablet ? 196 : 224;
 
-  return (
-    <PageShell
-      title="Ads"
-      description="Prepare ad campaigns in FlowSmartly, review budgets and account eligibility, and check results from supported providers."
-      jsonLd={[
-        breadcrumbJsonLd([
-          { name: 'Home', path: ROUTES.home },
-          { name: 'Product', path: ROUTES.product },
-          { name: 'Ads', path: ROUTES.ads },
-        ]),
-      ]}>
-      {/* ------------------------------------------------ hero */}
-      <Reveal style={[open, asideBand]} distance={22}>
-        {/* These product heroes all run copy-left, mockup-right, and the copy
-            column is the shorter of the two — so the empty zone is the band
-            beneath it. */}
-        <View style={styles.heroRow}>
-          <View style={styles.heroCopy}>
-            <SectionLabel>ADS WITH CONNECTED INTELLIGENCE</SectionLabel>
-            <Heading level={1} style={[type.display, styles.heroTitle]}>
-              Plan and manage ad campaigns
-            </Heading>
-            <Text style={[type.body, styles.heroBody]}>
-              Draft campaigns and review creative, targeting, and budget before authorizing paid delivery on an eligible connected account.
-            </Text>
-            <View style={styles.heroButtons}>
-              <ButtonRow>
-                <PrimaryButton
-                  label="Create account"
-                  size="lg"
-                  full={l.isPhone}
-                  icon="arrow-right"
-                  iconRight
-                  trackId="ads.hero.launch"
-                  onPress={() => goToRegister()}
-                />
-                <SecondaryButton
-                  label="Request a demo"
-                  size="lg"
-                  full={l.isPhone}
-                  trackId="ads.hero.demo"
-                  onPress={() => router.push(contactHref('demo') as never)}
-                />
-              </ButtonRow>
-            </View>
-            <View style={styles.proofRow}>
-              {PROOF.map((item) => (
-                <View key={item} style={styles.proofItem}>
-                  <View style={styles.proofIcon}>
-                    <FontAwesome6 name="check" size={9} color={t.green}  aria-hidden={true}/>
-                  </View>
-                  <Text numberOfLines={1} style={styles.proofText}>
-                    {item}
-                  </Text>
-                </View>
-              ))}
-            </View>
-
-          </View>
-
-          <View style={styles.heroVisual}>
+  const legacyHeroVisual = (<View style={styles.heroVisual}>
             <View style={styles.console}>
               <View style={styles.consoleHead}>
                 <View style={styles.consoleBadge}>
@@ -670,7 +614,7 @@ export default function AdsPage() {
               </View>
 
               {/* builder */}
-              <View style={styles.panel}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
                 <Text style={styles.panelTitle}>Campaign builder</Text>
                 {/* Three rows on a phone, four everywhere else. "Bid strategy:
                     Maximize conversions" is the one row that is a setting
@@ -722,7 +666,7 @@ export default function AdsPage() {
               </View>
 
               {/* creative variants */}
-              <View style={styles.panel}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
                 <Text style={styles.panelTitle}>Creative variants</Text>
                 <View style={styles.heroVariantRow}>
                   {HERO_VARIANTS.map((variant) => (
@@ -789,7 +733,68 @@ export default function AdsPage() {
                 )}
               </View>
             </View>
+          </View>);
+return (
+    <PageShell
+      title="Ads"
+      description="Prepare ad campaigns in FlowSmartly, review budgets and account eligibility, and check results from supported providers."
+      jsonLd={[
+        breadcrumbJsonLd([
+          { name: 'Home', path: ROUTES.home },
+          { name: 'Product', path: ROUTES.product },
+          { name: 'Ads', path: ROUTES.ads },
+        ]),
+      ]}>
+      {/* ------------------------------------------------ hero */}
+      <Reveal style={[open, asideBand]} distance={22}>
+        {/* These product heroes all run copy-left, mockup-right, and the copy
+            column is the shorter of the two — so the empty zone is the band
+            beneath it. */}
+        <View style={styles.heroRow}>
+          <View style={styles.heroCopy}>
+            <SectionLabel>ADS WITH CONNECTED INTELLIGENCE</SectionLabel>
+            <Heading level={1} style={[type.display, styles.heroTitle]}>
+              Plan and manage ad campaigns
+            </Heading>
+            <Text style={[type.body, styles.heroBody]}>
+              Draft campaigns and review creative, targeting, and budget before authorizing paid delivery on an eligible connected account.
+            </Text>
+            <View style={styles.heroButtons}>
+              <ButtonRow>
+                <PrimaryButton
+                  label="Create account"
+                  size="lg"
+                  full={l.isPhone}
+                  icon="arrow-right"
+                  iconRight
+                  trackId="ads.hero.launch"
+                  onPress={() => goToRegister()}
+                />
+                <SecondaryButton
+                  label="Request a demo"
+                  size="lg"
+                  full={l.isPhone}
+                  trackId="ads.hero.demo"
+                  onPress={() => router.push(contactHref('demo') as never)}
+                />
+              </ButtonRow>
+            </View>
+            <View style={styles.proofRow}>
+              {PROOF.map((item) => (
+                <View key={item} style={styles.proofItem}>
+                  <View style={styles.proofIcon}>
+                    <FontAwesome6 name="check" size={9} color={t.green}  aria-hidden={true}/>
+                  </View>
+                  <Text numberOfLines={1} style={styles.proofText}>
+                    {item}
+                  </Text>
+                </View>
+              ))}
+            </View>
+
           </View>
+
+          {premium ? <View style={styles.heroVisual}><PublicCapabilityHero pathname={ROUTES.ads}/></View> : legacyHeroVisual}
 
         </View>
 
@@ -808,6 +813,8 @@ export default function AdsPage() {
           </View>
         </View>
       </Reveal>
+{premium ? <PublicLegacyWorkspace>{legacyHeroVisual}</PublicLegacyWorkspace> : null}
+
 
       {/* ------------------------------------------------ cross-channel */}
       <OpenSection>
@@ -836,7 +843,7 @@ export default function AdsPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelCardHead}>
                 <Text numberOfLines={1} style={styles.panelCardTitle}>
                   Example budget split
@@ -900,7 +907,7 @@ export default function AdsPage() {
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
             <View style={styles.boostRow}>
-              <View style={styles.boostCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.boostCard}>
                 <View style={styles.boostBadge}>
                   <FontAwesome6 name="arrow-trend-up" size={10} color={t.green}  aria-hidden={true}/>
                   <Text style={styles.boostBadgeText}>Example social creative</Text>
@@ -935,7 +942,7 @@ export default function AdsPage() {
                 )}
               </View>
 
-              <View style={styles.boostCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.boostCard}>
                 <View style={[styles.boostBadge, styles.boostBadgeBrand]}>
                   <FontAwesome6 name="bullhorn" size={10} color={t.brand}  aria-hidden={true}/>
                   <Text style={[styles.boostBadgeText, styles.boostBadgeTextBrand]}>Ad draft</Text>
@@ -978,7 +985,7 @@ export default function AdsPage() {
             const accent = accentOf(variant.accent);
             return (
               <Reveal key={variant.key} style={styles.variantCell} distance={16} delay={index * 80}>
-                <View style={styles.variantCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.variantCard}>
                   <Media name={variant.media} alt={variant.alt} style={styles.variantImage} radius={12} />
                   <View style={styles.variantHead}>
                     <Text numberOfLines={1} style={styles.variantTitle}>
@@ -1150,7 +1157,7 @@ export default function AdsPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.approvalCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.approvalCard}>
               <View style={styles.approvalCardHead}>
                 <View style={styles.approvalCardIcon}>
                   <FontAwesome6 name="user-check" size={15} color={t.brand}  aria-hidden={true}/>
@@ -1236,7 +1243,7 @@ export default function AdsPage() {
         </Reveal>
 
         <Reveal style={styles.chartWrap} distance={16}>
-          <View style={styles.chartCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.chartCard}>
             <View style={styles.perfTiles}>
               {PERF_TILES.map((tile) => (
                 <View key={tile.key} style={styles.perfTileCell}>
@@ -1359,7 +1366,7 @@ export default function AdsPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.discCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.discCard}>
               <Media
                 name="scenes/campaign-spring-product"
                 alt="Ad creative preview with an AI-generated disclosure label"
@@ -1425,7 +1432,7 @@ export default function AdsPage() {
           the change is the headline, the rest sit on labelled lines.
         */}
         <Reveal style={styles.tableWrap} distance={16}>
-          <View style={styles.tableCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.tableCard}>
             {l.isPhone ? (
               <View style={styles.recordList}>
                 {AUDIT_ROWS.map((row) => (

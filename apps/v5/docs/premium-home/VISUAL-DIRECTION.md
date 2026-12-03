@@ -66,3 +66,7 @@ This is the direction for future approved work; implementation remains Home only
 The supplied capsule-header / cinematic mega-menu / atmospheric-footer mockup is the direct composition reference for the Home chrome. Preserve the current authoritative link hierarchy and all legal/social destinations; do not invent unsupported search, enterprise, language or subscription behavior. Use the existing contact updates handoff where no direct subscription authority exists. Keep compact mobile navigation, readable proportions and native interactive text/controls. New character animation is not complete until the virtual character moves naturally; a floating still is not a substitute.
 
 The main Home hero is an explicit exception to the generated-video approach: retain its original responsive orbital artwork and refine frontend motion only. Do not mount or download a hero video. Other approved capability scenes may retain generated films. Home-only approval isolation remains mandatory.
+
+## December 3 scope approval
+
+The owner approved the current design as the reusable public UI baseline and authorized the remaining public pages. See [LOCKED-UI.md](LOCKED-UI.md) and [PUBLIC-ROLLOUT.md](PUBLIC-ROLLOUT.md). This does not authorize authenticated workspace redesign or production activation.

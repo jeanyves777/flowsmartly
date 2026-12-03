@@ -1,15 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { Fragment, useCallback, useMemo, useState } from 'react';
-import {
-  Linking,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type DimensionValue,
-  type ViewStyle,
-} from 'react-native';
+import { Linking, StyleSheet, Text, View, type DimensionValue, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { ArrowLink } from '@/components/public/connectors';
 import { Media } from '@/components/public/media';
@@ -773,7 +766,7 @@ function LiveMock({ styles, t }: { styles: Styles; t: ThemeTokens }) {
 function CenterMock({ styles, t }: { styles: Styles; t: ThemeTokens }) {
   return (
     <View style={styles.mock}>
-      <View style={styles.mockPanel}>
+      <View {...{dataSet:{publicSurface:"panel"}}} style={styles.mockPanel}>
         <View style={styles.mockHead}>
           <Text numberOfLines={1} style={styles.mockTitle}>
             Sales Training 101
@@ -789,7 +782,7 @@ function CenterMock({ styles, t }: { styles: Styles; t: ThemeTokens }) {
           9 of 12 lessons complete
         </Text>
       </View>
-      <View style={styles.certificateCard}>
+      <View {...{dataSet:{publicSurface:"panel"}}} style={styles.certificateCard}>
         <View style={styles.certificateIcon}>
           <FontAwesome6 name="certificate" size={15} color={t.orange}  aria-hidden={true}/>
         </View>
@@ -817,7 +810,7 @@ function AnalyticsMock({
 }) {
   return (
     <View style={styles.mock}>
-      <View style={styles.mockPanel}>
+      <View {...{dataSet:{publicSurface:"panel"}}} style={styles.mockPanel}>
         <Text numberOfLines={1} style={styles.mockTitle}>
           Learner progress
         </Text>
@@ -857,7 +850,7 @@ function AnalyticsMock({
           </View>
         </View>
       </View>
-      <View style={styles.completionTile}>
+      <View {...{dataSet:{publicSurface:"panel"}}} style={styles.completionTile}>
         <View style={styles.completionCopy}>
           <Text numberOfLines={1} style={styles.mockFootText}>
             Completion rate
@@ -954,7 +947,7 @@ export default function FlowLearnerPage() {
               ))}
             </View>
 
-            <View style={styles.factCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.factCard}>
               <Text style={styles.factLabel}>WHAT IT REPLACES</Text>
               {REPLACES.map((item) => {
                 const accent = accentOf(item.accent);
@@ -1015,7 +1008,7 @@ export default function FlowLearnerPage() {
               {/* ---------------------------- plan + canvas */}
               <View style={styles.workspaceSplit}>
                 <View style={styles.planCol}>
-                  <View style={styles.panel}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
                     <View style={styles.panelHead}>
                       <Text numberOfLines={1} style={styles.panelTitle}>
                         AI training plan
@@ -1047,7 +1040,7 @@ export default function FlowLearnerPage() {
                 </View>
 
                 <View style={styles.canvasCol}>
-                  <View style={styles.panel}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
                     <View style={styles.panelHead}>
                       <Text numberOfLines={1} style={styles.panelTitle}>
                         Slide 4 · Draw
@@ -1083,7 +1076,7 @@ export default function FlowLearnerPage() {
               </View>
 
               {/* ---------------------------- live room setup */}
-              <View style={styles.panel}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
                 <View style={styles.panelHead}>
                   <Text numberOfLines={1} style={styles.panelTitle}>
                     Live room setup
@@ -1204,7 +1197,7 @@ export default function FlowLearnerPage() {
             const accent = accentOf(area.accent);
             return (
               <Reveal key={area.key} style={styles.areaCell} distance={16} delay={index * 60}>
-                <View style={styles.areaCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.areaCard}>
                   <View style={styles.areaHead}>
                     <View style={[styles.areaIcon, { backgroundColor: softFill(accent, t) }]}>
                       <FontAwesome6 name={area.icon as never} size={18} color={accent}  aria-hidden={true}/>
@@ -1259,7 +1252,7 @@ export default function FlowLearnerPage() {
             return (
               <Fragment key={step.key}>
                 <View style={styles.stepCell}>
-                  <View style={styles.stepCard}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.stepCard}>
                     <View style={styles.stepTopRow}>
                       <View style={[styles.stepIcon, { backgroundColor: softFill(accent, t) }]}>
                         <FontAwesome6 name={step.icon as never} size={18} color={accent}  aria-hidden={true}/>
@@ -1317,7 +1310,7 @@ export default function FlowLearnerPage() {
           </Reveal>
 
           <Reveal style={styles.stackPanelCol} distance={16} delay={90}>
-            <View style={styles.stackPanel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.stackPanel}>
               <View style={styles.stackPanelIcon}>
                 <FontAwesome6 name="circle-nodes" size={17} color={t.brand}  aria-hidden={true}/>
               </View>
@@ -1353,7 +1346,7 @@ export default function FlowLearnerPage() {
             const accent = accentOf(audience.accent);
             return (
               <Reveal key={audience.key} style={styles.audienceCell} distance={16} delay={index * 70}>
-                <View style={styles.audienceCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.audienceCard}>
                   <View style={[styles.audienceIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={audience.icon as never} size={19} color={accent}  aria-hidden={true}/>
                   </View>

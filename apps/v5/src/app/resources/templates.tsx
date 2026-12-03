@@ -1,15 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import {
-  Linking,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type ImageStyle,
-  type ViewStyle,
-} from 'react-native';
+import { Linking, StyleSheet, Text, View, type ImageStyle, type ViewStyle } from 'react-native';
 import { Media } from '@/components/public/media';
 import { Reveal } from '@/components/public/motion';
 import { ROUTES } from '@/components/public/nav';
@@ -418,7 +411,7 @@ function Library() {
       </Text>
 
       {visible.length === 0 ? (
-        <View style={styles.emptyCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.emptyCard}>
           <FontAwesome6 name="file-lines" size={16} color={t.textSubtle}  aria-hidden={true}/>
           <Text style={styles.emptyText}>
             {`No ${filter} template has been published yet. Pick another channel above, or start from a blank canvas in AI Studio.`}
@@ -432,7 +425,7 @@ function Library() {
               delay={40 + Math.min(index, 11) * 50}
               distance={12}
               style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-              <View style={styles.templateCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.templateCard}>
                 <Media name={item.art} alt={item.alt} style={styles.templateImage} radius={13} />
                 <View style={styles.templateBody}>
                   <Chip label={item.type} tone={TYPE_TONE[item.type]} />
@@ -483,7 +476,7 @@ function Bundles() {
               delay={60 + index * 80}
               distance={14}
               style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-              <View style={styles.bundleCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.bundleCard}>
                 <View style={[styles.bundleIcon, { backgroundColor: softFill(color, t) }]}>
                   <FontAwesome6 name={bundle.icon as never} size={18} color={color}  aria-hidden={true}/>
                 </View>
@@ -541,7 +534,7 @@ function BuiltToBeEdited() {
               delay={50 + index * 70}
               distance={12}
               style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-              <View style={styles.pointCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.pointCard}>
                 <View style={[styles.pointIcon, { backgroundColor: softFill(color, t) }]}>
                   <FontAwesome6 name={point.icon as never} size={17} color={color}  aria-hidden={true}/>
                 </View>

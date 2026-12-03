@@ -1,7 +1,10 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
+import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, View, type ImageStyle, type ViewStyle } from 'react-native';
+import { Linking, StyleSheet, Text, View, type ImageStyle, type ViewStyle } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { contactHref, goToRegister } from '@/lib/destinations';
 import { ArrowLink } from '@/components/public/connectors';
@@ -385,7 +388,7 @@ function StudioMock({ styles, t, l }: { styles: Styles; t: ThemeTokens; l: Layou
   const swatches = [t.brand, t.violet, t.pink, t.orange, t.green];
 
   return (
-    <View style={styles.studioCard}>
+    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.studioCard}>
       <View style={styles.studioBar}>
         <View style={styles.studioBarCopy}>
           <View style={styles.studioBadge}>
@@ -472,7 +475,7 @@ function StudioMock({ styles, t, l }: { styles: Styles; t: ThemeTokens; l: Layou
               <Text style={styles.kitTitle}>Brand Kit</Text>
 
               <View style={styles.kitLogoRow}>
-                <View style={styles.kitLogoTile}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.kitLogoTile}>
                   <FontAwesome6 name="shapes" size={15} color={t.violet}  aria-hidden={true}/>
                 </View>
                 <View style={styles.kitLogoCopy}>
@@ -536,6 +539,8 @@ function StudioMock({ styles, t, l }: { styles: Styles; t: ThemeTokens; l: Layou
 /* ------------------------------------------------------------------ */
 
 export default function AiStudioPage() {
+const premium = usePremiumPublicPresentation();
+
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -555,7 +560,10 @@ export default function AiStudioPage() {
     [industry],
   );
 
-  return (
+  const legacyHeroVisual = (<View style={styles.heroVisual}>
+            <StudioMock styles={styles} t={t} l={l} />
+          </View>);
+return (
     <PageShell
       title="AI Studio"
       description="Generate images, videos, posts, emails, ads, product copy, presentations and branded assets from one intelligent creative workspace."
@@ -614,11 +622,11 @@ export default function AiStudioPage() {
             </View>
           </View>
 
-          <View style={styles.heroVisual}>
-            <StudioMock styles={styles} t={t} l={l} />
-          </View>
+          {premium ? <View style={styles.heroVisual}><PublicCapabilityHero pathname={ROUTES.aiStudio}/></View> : legacyHeroVisual}
         </View>
       </Reveal>
+{premium ? <PublicLegacyWorkspace>{legacyHeroVisual}</PublicLegacyWorkspace> : null}
+
 
       {/* ------------------------------------------------ formats */}
       <OpenSection>
@@ -638,7 +646,7 @@ export default function AiStudioPage() {
             const accent = accentOf(format.accent);
             return (
               <Reveal key={format.title} style={styles.formatCell} distance={16} delay={index * 55}>
-                <View style={styles.formatCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.formatCard}>
                   <View style={[styles.formatIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={format.icon as never} size={18} color={accent}  aria-hidden={true}/>
                   </View>
@@ -669,7 +677,7 @@ export default function AiStudioPage() {
               ))}
             </View>
 
-            <View style={styles.setupCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.setupCard}>
               <Text style={styles.setupLabel}>HOW THE BRIEF IS BUILT</Text>
               {BRAND_SETUP.map((step, index) => (
                 <View key={step.title} style={styles.setupRow}>
@@ -686,7 +694,7 @@ export default function AiStudioPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="palette" size={14} color={t.brand}  aria-hidden={true}/>
@@ -702,7 +710,7 @@ export default function AiStudioPage() {
               </View>
 
               <View style={styles.kitInlineRow}>
-                <View style={styles.kitInlineTile}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.kitInlineTile}>
                   <FontAwesome6 name="shapes" size={16} color={t.violet}  aria-hidden={true}/>
                 </View>
                 <View style={styles.swatchRow}>
@@ -746,7 +754,7 @@ export default function AiStudioPage() {
         </View>
 
         <View style={styles.briefRow}>
-          <View style={styles.briefCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.briefCard}>
             <Text style={styles.briefLabel}>THE BRIEF</Text>
             <Text style={styles.briefText}>
               Launch the spring collection. Bright and optimistic, 15% off through Sunday, everything
@@ -775,7 +783,7 @@ export default function AiStudioPage() {
               const accent = accentOf(output.accent);
               return (
                 <Reveal key={output.title} style={styles.outputCell} distance={14} delay={index * 70}>
-                  <View style={styles.outputCard}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.outputCard}>
                     <Media name={output.media} alt={output.alt} style={styles.outputImage} radius={11} />
                     <Text numberOfLines={1} style={styles.outputTitle}>
                       {output.title}
@@ -807,7 +815,7 @@ export default function AiStudioPage() {
 
         <View style={styles.pairGrid}>
           <Reveal style={styles.pairCell} distance={16}>
-            <View style={styles.pairCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.pairCard}>
               <View style={styles.pairHead}>
                 <View style={[styles.pairIcon, { backgroundColor: softFill(t.violet, t) }]}>
                   <FontAwesome6 name="wand-magic-sparkles" size={17} color={t.violet}  aria-hidden={true}/>
@@ -846,7 +854,7 @@ export default function AiStudioPage() {
           </Reveal>
 
           <Reveal style={styles.pairCell} distance={16} delay={90}>
-            <View style={styles.pairCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.pairCard}>
               <View style={styles.pairHead}>
                 <View style={[styles.pairIcon, { backgroundColor: softFill(t.brand, t) }]}>
                   <FontAwesome6 name="film" size={17} color={t.brand}  aria-hidden={true}/>
@@ -920,7 +928,7 @@ export default function AiStudioPage() {
                 const accent = accentOf(item.accent);
                 return (
                   <Reveal key={item.title} style={styles.collabCell} distance={14} delay={index * 60}>
-                    <View style={styles.collabCard}>
+                    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.collabCard}>
                       <View style={[styles.collabIcon, { backgroundColor: softFill(accent, t) }]}>
                         <FontAwesome6 name={item.icon as never} size={15} color={accent}  aria-hidden={true}/>
                       </View>
@@ -934,7 +942,7 @@ export default function AiStudioPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="clock-rotate-left" size={14} color={t.brand}  aria-hidden={true}/>
@@ -980,7 +988,7 @@ export default function AiStudioPage() {
                 ))}
               </View>
 
-              <View style={styles.commentCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.commentCard}>
                 <Media
                   name="people/megan-roberts"
                   alt="Megan Roberts"
@@ -1063,7 +1071,7 @@ export default function AiStudioPage() {
                 style={styles.templateCell}
                 distance={16}
                 delay={index * 60}>
-                <View style={styles.templateCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.templateCard}>
                   <Media
                     name={template.media}
                     alt={template.alt}
@@ -1100,7 +1108,7 @@ export default function AiStudioPage() {
 
         <View style={styles.trustRow}>
           <Reveal style={styles.trustVisual} distance={16}>
-            <View style={styles.ringCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.ringCard}>
               <ScoreRing
                 value={98}
                 size={l.isPhone ? 128 : 150}
@@ -1129,7 +1137,7 @@ export default function AiStudioPage() {
               const accent = accentOf(item.accent);
               return (
                 <Reveal key={item.title} style={styles.trustCell} distance={16} delay={index * 60}>
-                  <View style={styles.trustCard}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.trustCard}>
                     <View style={[styles.trustIcon, { backgroundColor: softFill(accent, t) }]}>
                       <FontAwesome6 name={item.icon as never} size={16} color={accent}  aria-hidden={true}/>
                     </View>

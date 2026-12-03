@@ -17,7 +17,7 @@ import { Platform, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
-  useReducedMotion,
+  useReducedMotion as useSystemReducedMotion,
   useSharedValue,
   withDelay,
   withTiming,
@@ -41,8 +41,20 @@ import Animated, {
 const ENTER_DURATION = 520;
 const EASE = Easing.out(Easing.cubic);
 
-export { useReducedMotion };
+export function useReducedMotion() { const system = useSystemReducedMotion(); const paused = useContext(PublicMotionContext); return system || paused; }
 
+// One session-scoped public motion preference; it never touches business state or provider APIs.
+let publicMotionPaused = false;
+const motionPreferenceListeners = new Set<() => void>();
+const subscribeMotionPreference = (listener: () => void) => { motionPreferenceListeners.add(listener); return () => { motionPreferenceListeners.delete(listener); }; };
+export function usePublicMotionPreference() {
+ const paused = useSyncExternalStore(subscribeMotionPreference, () => publicMotionPaused, () => false);
+ const setPaused = useCallback((next: boolean | ((value: boolean) => boolean)) => {
+  publicMotionPaused = typeof next === 'function' ? next(publicMotionPaused) : next;
+  motionPreferenceListeners.forEach(listener => listener());
+ }, []);
+ return [paused, setPaused] as const;
+}
 const PublicMotionContext=createContext(false);
 export function PublicMotionProvider({paused,children}:{paused:boolean;children:ReactNode}) {
   return <PublicMotionContext.Provider value={paused}>{children}</PublicMotionContext.Provider>;
@@ -324,15 +336,16 @@ export function useGrowIn({ duration = 700, delay = 0 } = {}) {
 
 export { Animated };
 
-/** Shared premium motion vocabulary. Scoped to the Home review presentation so
- * other public routes retain their approved presentation until the owner gate. */
+/** Shared premium motion vocabulary. Review roots are scoped per route;
+ * the classic presentation and authenticated applications are unaffected. */
 export function PremiumMotionStyles({
   paused = false,
-}: { paused?: boolean } = {}) {
+  scope: requestedScope,
+}: { paused?: boolean; scope?: string } = {}) {
   const t = useTokens();
   const p = premiumTokens(t);
   if (Platform.OS !== 'web') return null;
-  const scope = '[data-testid="premium-home"]';
+  const scope = requestedScope ?? '[data-testid="premium-home"]';
   return createElement(
     'style',
     { 'data-premium-motion': true },
@@ -731,7 +744,7 @@ export function PremiumMotionStyles({
     ${scope} header :is(a,button) > div { color:${p.buttonInk} !important; }
     ${scope} #fs-header-navigation { position:static; }
     ${scope} #fs-header-navigation a[data-material="satin"] { border-radius:24px !important; min-height:40px; background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
-    ${scope} #fs-header-navigation a[data-material="satin"]:is(:hover,:focus-visible,[aria-expanded="true"]) { border-color:${hexToRgba(p.signals.lavender,.65)} !important; background:radial-gradient(ellipse at 90% 100%,${hexToRgba(p.violet,.5)},transparent 70%),linear-gradient(135deg,${hexToRgba(p.blue,.62)},${hexToRgba(p.navy,.8)}) !important; box-shadow:inset 0 1px ${hexToRgba(p.buttonInk,.18)},0 0 16px ${hexToRgba(p.violet,.2)} !important; }
+    ${scope} #fs-header-navigation a[data-material="satin"]:is(:hover,:focus-visible,[aria-expanded="true"],[aria-current="page"]) { border-color:${hexToRgba(p.signals.lavender,.65)} !important; background:radial-gradient(ellipse at 90% 100%,${hexToRgba(p.violet,.5)},transparent 70%),linear-gradient(135deg,${hexToRgba(p.blue,.62)},${hexToRgba(p.navy,.8)}) !important; box-shadow:inset 0 1px ${hexToRgba(p.buttonInk,.18)},0 0 16px ${hexToRgba(p.violet,.2)} !important; }
     ${scope} #fs-header-desktop { gap:9px; }
     ${scope} #fs-header-desktop [data-testid="public-secondary-button"],${scope} header [aria-label^="Theme:"] { background:${hexToRgba(p.buttonInk,.045)} !important; border-color:${hexToRgba(p.signals.lavender,.22)} !important; }
     ${scope} header [data-testid="public-primary-button"] { border-radius:26px !important; }

@@ -265,7 +265,7 @@ function SearchResults({ query, results }: { query: string; results: SearchEntry
       </Reveal>
 
       {results.length === 0 ? (
-        <View style={styles.emptyCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.emptyCard}>
           <FontAwesome6 name="magnifying-glass" size={16} color={t.textSubtle}  aria-hidden={true}/>
           <Text style={styles.emptyText}>
             {`No results for “${term}”. Try a single keyword, browse the product topics below, or send it to our support team and we will answer it directly.`}
@@ -342,7 +342,7 @@ function Topics() {
               <Link
                 href={topic.href as never}
                 accessibilityRole="link"
-                accessibilityLabel={`Open ${topic.title} help`}
+                accessibilityLabel={`Browse articles — ${topic.title} help`}
                 style={styles.linkRow as never}>
                 <Text style={[styles.linkText, { color: accentText(accent(t, topic.tone), t) }]}>Browse articles</Text>
                 <FontAwesome6 name="arrow-right" size={12} color={accent(t, topic.tone)}  aria-hidden={true}/>

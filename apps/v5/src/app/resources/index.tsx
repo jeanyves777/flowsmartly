@@ -1,19 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import {
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  type DimensionValue,
-  type ImageStyle,
-  type TextStyle,
-  type ViewStyle,
-} from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, TextInput, View, type DimensionValue, type ImageStyle, type TextStyle, type ViewStyle } from 'react-native';
 import { useAnimatedStyle } from 'react-native-reanimated';
 import { BrandLogo } from '@/components/public/brand-logo';
 import { Media } from '@/components/public/media';
@@ -517,7 +506,7 @@ function Hero({ query, onQuery }: { query: string; onQuery: (next: string) => vo
       </Reveal>
 
       <Reveal style={styles.heroPanel} distance={18} delay={90}>
-        <View style={styles.featuredCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.featuredCard}>
           <Media
             name="editorial/guide-playbook-cover"
             alt="The cover of the Connected Growth Playbook"
@@ -578,7 +567,7 @@ function SearchResults({ query, results }: { query: string; results: SearchEntry
       </Reveal>
 
       {results.length === 0 ? (
-        <View style={styles.emptyCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.emptyCard}>
           <FontAwesome6 name="magnifying-glass" size={16} color={t.textSubtle}  aria-hidden={true}/>
           <Text style={styles.emptyText}>
             {`No results for “${term}”. Try a shorter word, browse the categories below, or ask our support team and we will point you at the right place.`}
@@ -755,7 +744,7 @@ function AcademyCard({ path, index }: { path: AcademyPath; index: number }) {
   }));
 
   return (
-    <View style={styles.academyCard}>
+    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.academyCard}>
       <View style={styles.academyHead}>
         <IconTile icon={path.icon} tone={path.tone} size={44} />
         <View style={styles.academyHeadCopy}>
@@ -854,9 +843,9 @@ function Developers() {
 
       <View style={styles.devRow}>
         <View style={styles.devCode}>
-          <View style={styles.codeCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.codeCard}>
             <View style={styles.codeHead}>
-              <View style={styles.codeTabs}>
+              <View role="tablist" aria-label="API example language" style={styles.codeTabs}>
                 {SNIPPETS.map((item, index) => (
                   <Pressable
                     key={item.id}
@@ -907,8 +896,8 @@ function Developers() {
           </View>
         </View>
 
-        <View style={styles.devPanel}>
-          <View style={styles.integrationCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.devPanel}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.integrationCard}>
             <Text style={styles.panelTitle}>Popular integrations</Text>
             <Text style={styles.panelBody}>
               Connect the tools you already run. Data flows both ways and lands on the same customer
@@ -918,7 +907,7 @@ function Developers() {
             <View style={styles.integrationList}>
               {INTEGRATIONS.map((item) => (
                 <View key={item.brand} style={styles.integrationRow}>
-                  <View style={styles.brandTile}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.brandTile}>
                     <BrandLogo name={item.brand} size={22} />
                   </View>
                   <View style={styles.integrationCopy}>
@@ -971,7 +960,7 @@ function WhatsNew() {
             delay={50 + index * 70}
             distance={12}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.changeCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.changeCard}>
               <Chip label={change.kind} tone={toneOf(change.kind)} />
               <Text style={styles.cardTitle}>{change.title}</Text>
               <Text style={styles.cardBody}>{change.body}</Text>

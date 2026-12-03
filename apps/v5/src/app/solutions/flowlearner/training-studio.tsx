@@ -1,15 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo } from 'react';
-import {
-  Linking,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type DimensionValue,
-  type ViewStyle,
-} from 'react-native';
+import { Linking, StyleSheet, Text, View, type DimensionValue, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { ConnectorSurface, Connectors, useConnectorField } from '@/components/public/connectors';
 import { Media } from '@/components/public/media';
@@ -696,7 +689,7 @@ export default function TrainingStudioPage() {
                     {TOOLS.map((tool) => (
                       <View
                         key={tool.key}
-                        accessibilityLabel={tool.label}
+                        accessibilityRole="image" accessibilityLabel={`Illustrative ${tool.label} tool`}
                         style={[styles.tool, tool.active ? styles.toolActive : null]}>
                         <FontAwesome6
                           name={tool.icon as never}
@@ -816,7 +809,7 @@ export default function TrainingStudioPage() {
                   </View>
 
                   <Text style={styles.paneLabel}>Speaker notes</Text>
-                  <View style={styles.notesCard}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.notesCard}>
                     <Text style={styles.notesText}>
                       Draw the four boxes before you name them. Ask the room where their own deals
                       stall, then circle it.
@@ -850,7 +843,7 @@ export default function TrainingStudioPage() {
               ))}
             </View>
 
-            <View style={styles.factCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.factCard}>
               <Text style={styles.factLabel}>WHAT THE FIRST DRAFT INCLUDES</Text>
               {DRAFT_INCLUDES.map((item) => {
                 const accent = accentOf(item.accent);
@@ -870,7 +863,7 @@ export default function TrainingStudioPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.planCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.planCard}>
               <View style={styles.planHead}>
                 <View style={styles.planIcon}>
                   <FontAwesome6 name="wand-magic-sparkles" size={14} color={t.brand}  aria-hidden={true}/>
@@ -942,7 +935,7 @@ export default function TrainingStudioPage() {
             const accent = accentOf(moment.accent);
             return (
               <Reveal key={moment.key} style={styles.momentCell} distance={16} delay={index * 55}>
-                <View style={styles.momentCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.momentCard}>
                   <View style={styles.momentTop}>
                     <View style={[styles.momentIcon, { backgroundColor: softFill(accent, t) }]}>
                       <FontAwesome6 name={moment.icon as never} size={16} color={accent}  aria-hidden={true}/>
@@ -962,7 +955,7 @@ export default function TrainingStudioPage() {
       <Band tone="violet" art={{ variant: 'docs', color: t.violet, side: 'left' }}>
         <View style={styles.splitRow}>
           <Reveal style={styles.splitVisual} distance={16}>
-            <View style={styles.boardCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.boardCard}>
               <View style={styles.boardHead}>
                 <View style={styles.boardTools}>
                   {TOOLS.slice(0, 5).map((tool, index) => (
@@ -1159,7 +1152,7 @@ export default function TrainingStudioPage() {
             const accent = accentOf(item.accent);
             return (
               <Reveal key={item.key} style={styles.activityCell} distance={16} delay={index * 60}>
-                <View style={styles.activityCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.activityCard}>
                   <View style={[styles.activityIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={item.icon as never} size={16} color={accent}  aria-hidden={true}/>
                   </View>
@@ -1172,7 +1165,7 @@ export default function TrainingStudioPage() {
         </View>
 
         <Reveal style={styles.quizWrap} distance={16}>
-          <View style={styles.quizCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.quizCard}>
             <View style={styles.quizMain}>
               <View style={styles.quizHead}>
                 <View style={styles.quizBadge}>
@@ -1304,7 +1297,7 @@ export default function TrainingStudioPage() {
             const accent = accentOf(card.accent);
             return (
               <Reveal key={card.key} style={styles.mediaCell} distance={16} delay={index * 65}>
-                <View style={styles.mediaCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.mediaCard}>
                   <View style={styles.mediaArt}>
                     {card.art === 'image' || card.art === 'video' ? (
                       <Media
@@ -1379,7 +1372,7 @@ export default function TrainingStudioPage() {
             const accent = accentOf(template.accent);
             return (
               <Reveal key={template.key} style={styles.templateCell} distance={16} delay={index * 55}>
-                <View style={styles.templateCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.templateCard}>
                   <View style={styles.templateHead}>
                     <View style={[styles.templateIcon, { backgroundColor: softFill(accent, t) }]}>
                       <FontAwesome6 name={template.icon as never} size={15} color={accent}  aria-hidden={true}/>
@@ -1415,7 +1408,7 @@ export default function TrainingStudioPage() {
 
         <View style={styles.collabRow}>
           <Reveal style={styles.collabCell} distance={16}>
-            <View style={styles.collabCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.collabCard}>
               <Text style={styles.paneLabel}>In this lesson right now</Text>
               <View style={styles.editorList}>
                 {EDITORS.map((person) => {
@@ -1477,7 +1470,7 @@ export default function TrainingStudioPage() {
           </Reveal>
 
           <Reveal style={styles.collabCell} distance={16} delay={90}>
-            <View style={styles.collabCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.collabCard}>
               <Text style={styles.paneLabel}>Version history</Text>
               <View style={styles.versionList}>
                 {VERSIONS.map((version) => (
@@ -1561,7 +1554,7 @@ export default function TrainingStudioPage() {
           </Reveal>
 
           <Reveal style={styles.closeVisual} distance={16} delay={90}>
-            <View style={styles.closeCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.closeCard}>
               <Text style={styles.paneLabel}>From topic to taught</Text>
               <View style={styles.closeSteps}>
                 {CLOSE_STEPS.map((step, index) => (

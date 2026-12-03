@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from "expo-router";
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import { PremiumHome } from "@/components/public/premium-home";
 import FontAwesome6 from "@/components/public/font-awesome";
 import { LinearGradient } from "expo-linear-gradient";
@@ -43,7 +43,6 @@ import { BrandLogo } from "@/components/public/brand-logo";
 import { ImageAsset, PriorityMedia } from "@/components/public/media";
 import {
   Animated,
-  useClientHydrated,
   Reveal,
   Stagger,
   useCountUp,
@@ -1960,12 +1959,7 @@ function CustomerIntelligence() {
 
 /** Reversible presentation selection; no API or persisted business state. */
 export default function HomeScreen() {
-  const { experience } = useLocalSearchParams<{ experience?: string }>();
-  // Match the static document on the first client render; apply a review URL
-  // override only after hydration, using Expo's existing route preferences.
-  const hydrated = useClientHydrated();
-  const defaultClassic = process.env.EXPO_PUBLIC_HOME_PRESENTATION === 'classic';
-  const classic = hydrated ? experience === 'classic' || (experience !== 'premium' && defaultClassic) : defaultClassic;
+  const classic = !usePremiumPublicPresentation();
   return classic ? <ClassicHomeScreen /> : <PremiumHome />;
 }
 function ClassicHomeScreen() {

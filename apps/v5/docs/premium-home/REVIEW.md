@@ -117,3 +117,7 @@ Capability labels and destinations were checked against the existing public navi
 ## Owner gate
 
 No merge into main and no production activation. No redesign of the remaining public pages or authenticated portal has begun. Review the actual Home preview and request Home corrections or explicitly approve the visual direction before the language is extended elsewhere.
+
+## Latest public rollout
+
+See [PUBLIC-ROLLOUT.md](PUBLIC-ROLLOUT.md) for the complete public-site review.

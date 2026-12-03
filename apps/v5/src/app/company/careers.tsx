@@ -1,16 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import {
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type DimensionValue,
-  type ImageStyle,
-  type ViewStyle,
-} from 'react-native';
+import { Platform, StyleSheet, Text, View, type DimensionValue, type ImageStyle, type ViewStyle } from 'react-native';
 import { Media } from '@/components/public/media';
 import { Reveal } from '@/components/public/motion';
 import { ROUTES } from '@/components/public/nav';
@@ -363,7 +355,7 @@ function Values() {
             delay={50 + index * 60}
             distance={12}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.valueCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.valueCard}>
               <IconTile icon={value.icon} tone={value.tone} />
               <View style={styles.valueCopy}>
                 <Text style={styles.cardTitle}>{value.title}</Text>
@@ -398,7 +390,7 @@ function Life() {
             delay={60 + index * 80}
             distance={14}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.cultureCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.cultureCard}>
               <Media name={item.media} alt={item.alt} style={styles.cultureImage} radius={0} />
               <View style={styles.cultureBody}>
                 <Text style={styles.cultureCaption}>{item.caption}</Text>
@@ -431,7 +423,7 @@ function Benefits() {
             delay={40 + index * 45}
             distance={12}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.benefitCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.benefitCard}>
               <IconTile icon={benefit.icon} tone={benefit.tone} size={42} />
               <Text style={styles.cardTitle}>{benefit.title}</Text>
               <Text style={styles.cardBody}>{benefit.body}</Text>

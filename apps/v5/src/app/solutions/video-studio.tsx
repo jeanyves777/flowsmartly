@@ -1,7 +1,10 @@
+import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Media } from '@/components/public/media';
 import { Reveal } from '@/components/public/motion';
 import { ROUTES } from '@/components/public/nav';
@@ -81,6 +84,8 @@ const PLANNED = [
 ] as const;
 
 function VideoStudioPage() {
+const premium = usePremiumPublicPresentation();
+
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -105,60 +110,7 @@ function VideoStudioPage() {
     },
   ];
 
-  return (
-    <PageShell
-      title="Video Studio"
-      description="Explore FlowSmartly’s video workflow, preview creative directions and see what is available today and what is planned."
-      jsonLd={[
-        breadcrumbJsonLd([
-          { name: 'Home', path: ROUTES.home },
-          { name: 'Solutions', path: ROUTES.solutions },
-          { name: 'Video Studio', path: ROUTES.videoStudio },
-        ]),
-      ]}>
-      <OpenSection art="none" style={styles.heroSection}>
-        <View style={styles.heroGrid}>
-          <Reveal style={styles.heroCopy} distance={18}>
-            <View style={styles.eyebrow}>
-              <View style={styles.liveDot} />
-              <SectionLabel>VIDEO WORKFLOW · V5</SectionLabel>
-            </View>
-            <Heading level={1} style={[type.display, styles.heroTitle]}>
-              Make your next story feel unmistakably yours.
-            </Heading>
-            <Text style={[type.body, styles.heroBody]}>
-              Explore the creative direction behind product films, campaigns, social video and voice. A thoughtful starting point for a video workflow that is still taking shape.
-            </Text>
-            <View style={styles.heroActions}>
-              <ButtonRow>
-                <PrimaryButton
-                  label="Create an account"
-                  size="lg"
-                  full={l.isPhone}
-                  icon="arrow-right"
-                  iconRight
-                  trackId="video-studio.hero.create-account"
-                  onPress={goToRegister}
-                />
-                <SecondaryButton
-                  label="Talk to the team"
-                  size="lg"
-                  full={l.isPhone}
-                  icon="arrow-up-right-from-square"
-                  trackId="video-studio.hero.talk-to-team"
-                  onPress={() => router.push(contactHref('demo') as never)}
-                />
-              </ButtonRow>
-            </View>
-            <View style={styles.heroNote}>
-              <FontAwesome6 name="circle-info" size={14} color={t.textMuted} aria-hidden={true} />
-              <Text style={[type.caption, styles.heroNoteText]}>
-                Video generation and provider controls are planned; this page does not submit a video request.
-              </Text>
-            </View>
-          </Reveal>
-
-          <Reveal style={styles.previewWrap} delay={80} distance={14}>
+  const legacyHeroVisual = (<Reveal style={styles.previewWrap} delay={80} distance={14}>
             <View style={styles.previewFrame}>
               <View style={styles.previewTopline}>
                 <View style={styles.previewBrand}>
@@ -218,7 +170,61 @@ function VideoStudioPage() {
                 <PrimaryButton label="Create your account" size="md" icon="arrow-right" iconRight trackId="video-studio.preview.create-account" onPress={goToRegister} />
               </View>
             </View>
+          </Reveal>);
+return (
+    <PageShell
+      title="Video Studio"
+      description="Explore FlowSmartly’s video workflow, preview creative directions and see what is available today and what is planned."
+      jsonLd={[
+        breadcrumbJsonLd([
+          { name: 'Home', path: ROUTES.home },
+          { name: 'Solutions', path: ROUTES.solutions },
+          { name: 'Video Studio', path: ROUTES.videoStudio },
+        ]),
+      ]}>
+      <OpenSection art="none" style={styles.heroSection}>
+        <View style={styles.heroGrid}>
+          <Reveal style={styles.heroCopy} distance={18}>
+            <View style={styles.eyebrow}>
+              <View style={styles.liveDot} />
+              <SectionLabel>VIDEO WORKFLOW · V5</SectionLabel>
+            </View>
+            <Heading level={1} style={[type.display, styles.heroTitle]}>
+              Make your next story feel unmistakably yours.
+            </Heading>
+            <Text style={[type.body, styles.heroBody]}>
+              Explore the creative direction behind product films, campaigns, social video and voice. A thoughtful starting point for a video workflow that is still taking shape.
+            </Text>
+            <View style={styles.heroActions}>
+              <ButtonRow>
+                <PrimaryButton
+                  label="Create an account"
+                  size="lg"
+                  full={l.isPhone}
+                  icon="arrow-right"
+                  iconRight
+                  trackId="video-studio.hero.create-account"
+                  onPress={goToRegister}
+                />
+                <SecondaryButton
+                  label="Talk to the team"
+                  size="lg"
+                  full={l.isPhone}
+                  icon="arrow-up-right-from-square"
+                  trackId="video-studio.hero.talk-to-team"
+                  onPress={() => router.push(contactHref('demo') as never)}
+                />
+              </ButtonRow>
+            </View>
+            <View style={styles.heroNote}>
+              <FontAwesome6 name="circle-info" size={14} color={t.textMuted} aria-hidden={true} />
+              <Text style={[type.caption, styles.heroNoteText]}>
+                Video generation and provider controls are planned; this page does not submit a video request.
+              </Text>
+            </View>
           </Reveal>
+
+          {premium ? <View style={styles.previewWrap}><PublicCapabilityHero pathname={ROUTES.videoStudio}/></View> : legacyHeroVisual}
         </View>
         <View style={styles.heroFoot}>
           <Text style={styles.heroFootLabel}>A CLEARER CREATIVE START</Text>
@@ -226,6 +232,8 @@ function VideoStudioPage() {
           <Text style={styles.heroFootLabel}>BUILT AROUND WHAT WORKS TODAY</Text>
         </View>
       </OpenSection>
+{premium ? <PublicLegacyWorkspace>{legacyHeroVisual}</PublicLegacyWorkspace> : null}
+
 
       <Band tone="violet" style={styles.band}>
         <View style={styles.sectionHead}>

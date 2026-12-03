@@ -1,4 +1,4 @@
-/** Home-only illustrative product compositions. No live generation or workflow calls. */
+/** Owner-approved public product compositions. No live generation or workflow calls. */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Platform, Text, TextInput, View, type ViewStyle } from "react-native";
 import Svg, { Path } from "react-native-svg";

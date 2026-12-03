@@ -9,6 +9,8 @@ import { ConsentNotice } from './consent';
 import { Seo, type SeoProps } from './seo';
 import { MAIN_CONTENT_ID, SiteHeader } from './site-header';
 import { V5PageEnd, V5SiteFooter } from './v5-footer';
+import { usePremiumPublicPresentation } from '@/lib/public-presentation';
+import { PublicPageExperience } from './public-page-experience';
 import { SectionSequence } from '@/components/public/ui';
 
 export type PageShellProps = Omit<SeoProps, 'title' | 'description'> & {
@@ -33,25 +35,33 @@ export type PageShellProps = Omit<SeoProps, 'title' | 'description'> & {
  * their own sections; the chrome, the max-width column and the page background
  * live here so all routes line up with each other.
  */
-export function PageShell({
+export function PageShell(props: PageShellProps) {
+  const premium = usePremiumPublicPresentation();
+  if(props.presentation === 'premium' || !premium) return <PageShellContent {...props} />;
+  return <PublicPageExperience>{({ask,overlay,sections})=><PageShellContent {...props} presentation="premium" detail onAskFlowAgent={ask} overlay={props.overlay ?? overlay}>{sections(props.children)}</PageShellContent>}</PublicPageExperience>;
+}
+function PageShellContent({
   children,
   title,
   description,
   cta = true,
   footer = 'compact',
   presentation,
+  detail = false,
   overlay,
   onAskFlowAgent,
   ...seo
-}: PageShellProps) {
+}: PageShellProps & {detail?:boolean}) {
   const t = useTokens();
   const styles = useMemo(() => createStyles(t), [t]);
+  const currentPath = usePathname();
+  const [publicPath] = useState(currentPath);
   const mainRef = useRef<View>(null);
   const [scrolled,setScrolled] = useState(false);
   useRoutePageView(title);
 
   return (
-    <View nativeID={presentation === 'premium' && scrolled ? 'premium-scrolled' : undefined} testID={presentation === 'premium' ? 'premium-home' : undefined} style={styles.page}>
+    <View {...{dataSet:{premiumPublic:presentation==='premium'?'true':undefined,publicRoute:encodeURIComponent(publicPath),pageKind:detail?'detail':'home'}}} nativeID={presentation === 'premium' && scrolled ? 'premium-scrolled' : undefined} testID={presentation === 'premium' ? detail ? 'premium-public-page' : 'premium-home' : undefined} style={styles.page}>
       <Seo title={title} description={description} {...seo} />
       <SiteHeader mainRef={mainRef} presentation={presentation} onAskFlowAgent={onAskFlowAgent} />
       <ScrollView testID="public-page-scroll" onScroll={presentation === 'premium' ? (event) => setScrolled(event.nativeEvent.contentOffset.y > 24) : undefined} scrollEventThrottle={32} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>

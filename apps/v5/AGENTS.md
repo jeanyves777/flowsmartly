@@ -300,3 +300,7 @@ the existing theme authority. Do not apply an identical blue-violet gloss to eve
 surface. This is a rule for the entire new-build visual direction; implementation
 remains Home-only until the owner explicitly approves broader scope. It does not
 authorize backend, API, auth, billing, workflow or production changes.
+
+## Public-site rollout approval (December 3, 2026)
+
+The owner explicitly approved locking the current design/components and extending them to all remaining public pages. This supersedes the earlier Home-only scope gate for public marketing pages. Follow [the locked UI contract](docs/premium-home/LOCKED-UI.md). Preserve original destinations, functionality, content, SEO and system authorities. Authenticated workspaces remain excluded. Keep work on the isolated redesign branch and await complete-public-site review before production activation or merge.

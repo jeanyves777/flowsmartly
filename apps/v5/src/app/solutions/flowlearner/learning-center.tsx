@@ -1,15 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo } from 'react';
-import {
-  Linking,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type DimensionValue,
-  type ViewStyle,
-} from 'react-native';
+import { Linking, StyleSheet, Text, View, type DimensionValue, type ViewStyle } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { Media } from '@/components/public/media';
 import { Reveal, useCountUp } from '@/components/public/motion';
@@ -474,7 +467,7 @@ function CourseCard({
   const t = useTokens();
   const fill: DimensionValue = `${Math.max(3, progress)}%`;
   return (
-    <View style={styles.courseCard}>
+    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.courseCard}>
       <Media name={media} alt={alt} style={styles.courseArt} radius={10} />
       <Text numberOfLines={1} style={styles.courseTitle}>
         {title}
@@ -645,7 +638,7 @@ export default function LearningCenterPage() {
               <SectionLabel>FLOWLEARNER · LEARNING CENTER</SectionLabel>
               <Pressable
                 accessibilityRole="link"
-                accessibilityLabel="Back to the FlowLearner overview"
+                accessibilityLabel="All of FlowLearner — overview"
                 onPress={() => router.push(ROUTES.flowLearner as never)}
                 style={({ pressed }) => [styles.backLink, pressed ? styles.pressed : null]}>
                 <FontAwesome6 name="arrow-left" size={10} color={t.textMuted}  aria-hidden={true}/>
@@ -698,7 +691,7 @@ export default function LearningCenterPage() {
               ))}
             </View>
 
-            <View style={styles.factCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.factCard}>
               <Text style={styles.factLabel}>FROM PUBLISH TO CERTIFICATE</Text>
               {ARC.map((item) => {
                 const accent = accentOf(item.accent);
@@ -741,7 +734,7 @@ export default function LearningCenterPage() {
               </View>
 
               {/* continue where you left off */}
-              <View style={styles.resumeCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.resumeCard}>
                 <View style={styles.resumeArtWrap}>
                   <Media
                     name="editorial/resource-getting-started"
@@ -868,7 +861,7 @@ export default function LearningCenterPage() {
             const accent = accentOf(mode.accent);
             return (
               <Reveal key={mode.key} style={styles.trioCell} distance={14} delay={index * 70}>
-                <View style={styles.featureCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.featureCard}>
                   <View style={[styles.featureIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={mode.icon as never} size={17} color={accent}  aria-hidden={true}/>
                   </View>
@@ -903,7 +896,7 @@ export default function LearningCenterPage() {
 
         <View style={styles.splitRow}>
           <Reveal style={styles.splitHalf} distance={14}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="circle-play" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1003,7 +996,7 @@ export default function LearningCenterPage() {
 
         <View style={styles.splitRow}>
           <Reveal style={styles.splitHalf} distance={14}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="clipboard-question" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1063,7 +1056,7 @@ export default function LearningCenterPage() {
           </Reveal>
 
           <Reveal style={styles.splitHalf} distance={14} delay={80}>
-            <View style={styles.scoreCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.scoreCard}>
               <View style={styles.scoreTop}>
                 <Text numberOfLines={1} style={styles.scoreValue}>
                   8 / 10
@@ -1113,7 +1106,7 @@ export default function LearningCenterPage() {
             const accent = accentOf(rule.accent);
             return (
               <Reveal key={rule.key} style={styles.quadCell} distance={14} delay={index * 60}>
-                <View style={styles.featureCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.featureCard}>
                   <View style={[styles.featureIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={rule.icon as never} size={16} color={accent}  aria-hidden={true}/>
                   </View>
@@ -1140,7 +1133,7 @@ export default function LearningCenterPage() {
 
         <View style={styles.splitRow}>
           <Reveal style={styles.splitHalf} distance={14}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="chart-line" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1196,7 +1189,7 @@ export default function LearningCenterPage() {
           </Reveal>
 
           <Reveal style={styles.splitHalf} distance={14} delay={80}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="award" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1323,7 +1316,7 @@ export default function LearningCenterPage() {
             const accent = accentOf(mode.accent);
             return (
               <Reveal key={mode.key} style={styles.quadCell} distance={14} delay={index * 60}>
-                <View style={styles.priceCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.priceCard}>
                   <View style={[styles.featureIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={mode.icon as never} size={16} color={accent}  aria-hidden={true}/>
                   </View>
@@ -1346,7 +1339,7 @@ export default function LearningCenterPage() {
         <View style={styles.trioGrid}>
           {COMMERCE_POINTS.map((point, index) => (
             <Reveal key={point.key} style={styles.trioCell} distance={14} delay={index * 60}>
-              <View style={styles.commerceCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.commerceCard}>
                 <View style={styles.commerceIcon}>
                   <FontAwesome6 name={point.icon as never} size={14} color={t.brand}  aria-hidden={true}/>
                 </View>
@@ -1393,7 +1386,7 @@ export default function LearningCenterPage() {
             const accent = accentOf(item.accent);
             return (
               <Reveal key={item.key} style={styles.quadCell} distance={14} delay={index * 60}>
-                <View style={styles.featureCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.featureCard}>
                   <View style={[styles.featureIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={item.icon as never} size={16} color={accent}  aria-hidden={true}/>
                   </View>
@@ -1423,7 +1416,7 @@ export default function LearningCenterPage() {
             const accent = accentOf(device.accent);
             return (
               <Reveal key={device.key} style={styles.trioCell} distance={14} delay={index * 70}>
-                <View style={styles.deviceCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.deviceCard}>
                   <View style={[styles.deviceIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={device.icon as never} size={19} color={accent}  aria-hidden={true}/>
                   </View>

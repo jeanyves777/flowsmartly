@@ -1,14 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type ImageStyle,
-  type ViewStyle,
-} from 'react-native';
+import { StyleSheet, Text, View, type ImageStyle, type ViewStyle } from 'react-native';
 import { Artwork } from '@/components/public/artwork';
 import { Reveal } from '@/components/public/motion';
 import { ROUTES } from '@/components/public/nav';
@@ -422,7 +416,7 @@ function Library() {
       </Reveal>
 
       <View style={styles.controlRow}>
-        <View style={styles.chipRow}>
+        <View role="tablist" aria-label="Guide topics" style={styles.chipRow}>
           {TOPICS.map((item) => {
             const active = item === topic;
             return (
@@ -445,7 +439,7 @@ function Library() {
       </View>
 
       {visible.length === 0 ? (
-        <View style={styles.emptyCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.emptyCard}>
           <FontAwesome6 name="book-open" size={16} color={t.textSubtle}  aria-hidden={true}/>
           <Text style={styles.emptyText}>
             {`No ${topic} guide has been published yet — new playbooks land every month.`}
@@ -504,7 +498,7 @@ function Paths() {
             delay={60 + index * 80}
             distance={14}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.pathCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.pathCard}>
               <View style={styles.pathHead}>
                 <IconTile icon={path.icon} tone={path.tone} size={44} />
                 <View style={styles.pathHeadCopy}>

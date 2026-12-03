@@ -333,7 +333,7 @@ export default function AboutPage() {
         <View style={styles.leaderGrid}>
           {LEADERS.map((leader, index) => (
             <Reveal key={leader.name} style={styles.leaderCell} distance={16} delay={index * 70}>
-              <View style={styles.leaderCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.leaderCard}>
                 <Media
                   name={leader.media}
                   alt={`${leader.name}, ${leader.role}`}
@@ -368,7 +368,7 @@ export default function AboutPage() {
             const accent = accentOf(value.accent);
             return (
               <Reveal key={value.title} style={styles.valueCell} distance={16} delay={index * 60}>
-                <View style={styles.valueCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.valueCard}>
                   <View style={[styles.valueIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={value.icon as never} size={17} color={accent}  aria-hidden={true}/>
                   </View>
@@ -387,7 +387,7 @@ export default function AboutPage() {
       <OpenSection>
         <View style={styles.closeRow}>
           <Reveal style={styles.closeCell} distance={16}>
-            <View style={styles.closeCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.closeCard}>
               <View style={[styles.closeIcon, { backgroundColor: softFill(t.brand, t) }]}>
                 <FontAwesome6 name="users" size={18} color={t.brand}  aria-hidden={true}/>
               </View>
@@ -408,7 +408,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal style={styles.closeCell} distance={16} delay={80}>
-            <View style={styles.closeCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.closeCard}>
               <View style={[styles.closeIcon, { backgroundColor: softFill(t.orange, t) }]}>
                 <FontAwesome6 name="handshake" size={18} color={t.orange}  aria-hidden={true}/>
               </View>

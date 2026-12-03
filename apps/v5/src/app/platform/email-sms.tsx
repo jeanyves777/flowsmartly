@@ -1,3 +1,5 @@
+import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo } from 'react';
@@ -406,7 +408,7 @@ function ResultTile({
 /** The email canvas + phone preview that carries the hero. */
 function ComposerMock({ styles, t, l }: { styles: Styles; t: ThemeTokens; l: Layout }) {
   return (
-    <View style={styles.composerCard}>
+    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.composerCard}>
       <View style={styles.composerBar}>
         <View style={styles.composerBarCopy}>
           <View style={styles.composerBadge}>
@@ -492,7 +494,7 @@ function ComposerMock({ styles, t, l }: { styles: Styles; t: ThemeTokens; l: Lay
       </View>
 
       <View style={styles.composerCards}>
-        <View style={styles.miniCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.miniCard}>
           <Text style={styles.miniLabel}>AUDIENCE</Text>
           <Text style={styles.miniValue}>12,480</Text>
           <Text style={styles.miniNote}>contacts match, consent checked</Text>
@@ -507,7 +509,7 @@ function ComposerMock({ styles, t, l }: { styles: Styles; t: ThemeTokens; l: Lay
           </View>
         </View>
 
-        <View style={styles.miniCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.miniCard}>
           <Text style={styles.miniLabel}>DELIVERABILITY</Text>
           <View style={styles.deliveryRow}>
             <ScoreRing
@@ -545,6 +547,8 @@ function ComposerMock({ styles, t, l }: { styles: Styles; t: ThemeTokens; l: Lay
 /* ------------------------------------------------------------------ */
 
 export default function EmailSmsPage() {
+const premium = usePremiumPublicPresentation();
+
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -556,7 +560,10 @@ export default function EmailSmsPage() {
 
   const wideTable = !l.isCompact;
 
-  return (
+  const legacyHeroVisual = (<View style={styles.heroVisual}>
+            <ComposerMock styles={styles} t={t} l={l} />
+          </View>);
+return (
     <PageShell
       title="Email + SMS"
       description="Build campaigns and automated journeys for email, SMS and MMS — with segmentation, deliverability and consent handled for you."
@@ -614,11 +621,11 @@ export default function EmailSmsPage() {
             </View>
           </View>
 
-          <View style={styles.heroVisual}>
-            <ComposerMock styles={styles} t={t} l={l} />
-          </View>
+          {premium ? <View style={styles.heroVisual}><PublicCapabilityHero pathname={ROUTES.emailSms}/></View> : legacyHeroVisual}
         </View>
       </Reveal>
+{premium ? <PublicLegacyWorkspace>{legacyHeroVisual}</PublicLegacyWorkspace> : null}
+
 
       {/* ------------------------------------------------ 01 email builder */}
       <OpenSection>
@@ -638,7 +645,7 @@ export default function EmailSmsPage() {
               ))}
             </View>
 
-            <View style={styles.includeCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.includeCard}>
               <Text style={styles.includeLabel}>INCLUDED IN EVERY BUILD</Text>
               {BUILDER_INCLUDED.map((item) => (
                 <View key={item.title} style={styles.includeRow}>
@@ -655,7 +662,7 @@ export default function EmailSmsPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <Text style={styles.panelLabel}>BLOCKS</Text>
               <View style={styles.blockWrap}>
                 {BLOCKS.map((block) => (
@@ -687,7 +694,7 @@ export default function EmailSmsPage() {
                 ))}
               </View>
 
-              <View style={styles.assistCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.assistCard}>
                 <View style={styles.assistHead}>
                   <View style={styles.assistIcon}>
                     <FontAwesome6 name="wand-magic-sparkles" size={12} color={t.violet}  aria-hidden={true}/>
@@ -731,7 +738,7 @@ export default function EmailSmsPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.smsRow}>
                 <View style={styles.phoneFrameCompact}>
                   <View style={styles.phoneNotch} />
@@ -797,7 +804,7 @@ export default function EmailSmsPage() {
             const accent = accentOf(journey.accent);
             return (
               <Reveal key={journey.title} style={styles.journeyCell} distance={16} delay={index * 65}>
-                <View style={styles.journeyCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.journeyCard}>
                   <View style={[styles.journeyIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={journey.icon as never} size={18} color={accent}  aria-hidden={true}/>
                   </View>
@@ -860,7 +867,7 @@ export default function EmailSmsPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="filter" size={14} color={t.brand}  aria-hidden={true}/>
@@ -895,7 +902,7 @@ export default function EmailSmsPage() {
                 ))}
               </View>
 
-              <View style={styles.matchCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.matchCard}>
                 <View style={styles.matchDot} />
                 <Text numberOfLines={1} style={styles.matchValue}>
                   4,182
@@ -923,7 +930,7 @@ export default function EmailSmsPage() {
 
         <View style={styles.deliverGrid}>
           <Reveal style={styles.deliverCell} distance={16}>
-            <View style={styles.deliverCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.deliverCard}>
               <View style={[styles.deliverIcon, { backgroundColor: softFill(t.brand, t) }]}>
                 <FontAwesome6 name="lock" size={16} color={t.brand}  aria-hidden={true}/>
               </View>
@@ -948,7 +955,7 @@ export default function EmailSmsPage() {
             const accent = accentOf(tile.accent);
             return (
               <Reveal key={tile.label} style={styles.deliverCell} distance={16} delay={(index + 1) * 65}>
-                <View style={styles.deliverCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.deliverCard}>
                   <View style={[styles.deliverIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={tile.icon as never} size={16} color={accent}  aria-hidden={true}/>
                   </View>
@@ -978,7 +985,7 @@ export default function EmailSmsPage() {
             <View style={styles.consentGrid}>
               {CONSENT_FEATURES.map((item, index) => (
                 <Reveal key={item.title} style={styles.consentCell} distance={14} delay={index * 60}>
-                  <View style={styles.consentCard}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.consentCard}>
                     <View style={styles.consentIcon}>
                       <FontAwesome6 name={item.icon as never} size={14} color={t.brand}  aria-hidden={true}/>
                     </View>
@@ -991,7 +998,7 @@ export default function EmailSmsPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="sliders" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1023,7 +1030,7 @@ export default function EmailSmsPage() {
                 ))}
               </View>
 
-              <View style={styles.optOutCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.optOutCard}>
                 <View style={styles.optOutIcon}>
                   <FontAwesome6 name="right-from-bracket" size={12} color={t.textMuted}  aria-hidden={true}/>
                 </View>
@@ -1066,7 +1073,7 @@ export default function EmailSmsPage() {
 
         <View style={styles.pairGrid}>
           <Reveal style={styles.pairCell} distance={16}>
-            <View style={styles.pairCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.pairCard}>
               <View style={styles.pairHead}>
                 <View style={[styles.pairIcon, { backgroundColor: softFill(t.violet, t) }]}>
                   <FontAwesome6 name="code-branch" size={16} color={t.violet}  aria-hidden={true}/>
@@ -1115,7 +1122,7 @@ export default function EmailSmsPage() {
           </Reveal>
 
           <Reveal style={styles.pairCell} distance={16} delay={90}>
-            <View style={styles.pairCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.pairCard}>
               <View style={styles.pairHead}>
                 <View style={[styles.pairIcon, { backgroundColor: softFill(t.orange, t) }]}>
                   <FontAwesome6 name="clock" size={16} color={t.orange}  aria-hidden={true}/>
@@ -1178,7 +1185,7 @@ export default function EmailSmsPage() {
           ))}
         </View>
 
-        <View style={styles.tableCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.tableCard}>
           <View style={styles.tableHeadRow}>
             <Text numberOfLines={1} style={styles.tableCaption}>
               Top campaigns this month

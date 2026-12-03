@@ -1,5 +1,6 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import { Link } from 'expo-router';
-import { StyleSheet, Text, View, Pressable, type ImageStyle } from 'react-native';
+import { StyleSheet, Text, View, type ImageStyle } from 'react-native';
 import { Media } from '@/components/public/media';
 import { Reveal } from '@/components/public/motion';
 import { ROUTES } from '@/components/public/nav';

@@ -1,3 +1,5 @@
+import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { Fragment, useCallback, useMemo } from 'react';
@@ -442,7 +444,7 @@ function StatTile({
 
 function ChannelMark({ channel, size, styles }: { channel: string; size: number; styles: Styles }) {
   return (
-    <View style={styles.markTile}>
+    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.markTile}>
       <BrandLogo name={channel} size={size} />
     </View>
   );
@@ -453,6 +455,8 @@ function ChannelMark({ channel, size, styles }: { channel: string; size: number;
 /* ------------------------------------------------------------------ */
 
 export default function SocialPage() {
+const premium = usePremiumPublicPresentation();
+
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -461,69 +465,8 @@ export default function SocialPage() {
   const accentOf = useAccent();
   const router = useRouter();
 
-  return (
-    <PageShell
-      title="Social"
-      description="Plan every network on one calendar, adapt each post to where it lands, and keep every comment, mention and DM in a single inbox."
-      jsonLd={[
-        breadcrumbJsonLd([
-          { name: 'Home', path: ROUTES.home },
-          { name: 'Product', path: ROUTES.product },
-          { name: 'Social', path: ROUTES.social },
-        ]),
-      ]}>
-      {/* ------------------------------------------------ hero */}
-      <Reveal style={open} distance={22}>
-        <View style={styles.heroRow}>
-          <View style={styles.heroCopy}>
-            <SectionLabel>ONE SOCIAL WORKSPACE</SectionLabel>
-            <Heading level={1} style={[type.display, styles.heroTitle]}>
-              Plan once. Publish everywhere. Learn from every interaction.
-            </Heading>
-            {/* Two strings, not one clamped one. The wide sentence is written
-                for a 540px column and runs to four lines at 362px; the phone
-                one keeps both claims — one calendar, one inbox — in two.
-                `numberOfLines` stays as a floor, not as the mechanism. */}
-            <Text numberOfLines={l.isPhone ? 3 : undefined} style={[type.body, styles.heroBody]}>
-              {l.isPhone
-                ? 'One calendar for every network. Every comment, mention and message in one inbox.'
-                : 'One calendar for every network, captions and media adapted to each one, and every comment, mention and message waiting in a single inbox.'}
-            </Text>
-            <View style={styles.heroButtons}>
-              <ButtonRow>
-                <PrimaryButton
-                  label="Create account"
-                  size="lg"
-                  full={l.isPhone}
-                  trackId="social.hero.start-free"
-                  onPress={() => goToRegister()}
-                />
-                <SecondaryButton
-                  label="Watch a demo"
-                  size="lg"
-                  icon="play"
-                  full={l.isPhone}
-                  trackId="social.hero.demo"
-                  onPress={() => router.push(contactHref('demo') as never)}
-                />
-              </ButtonRow>
-            </View>
-            <View style={styles.proofRow}>
-              {PROOF.map((item) => (
-                <View key={item} style={styles.proofItem}>
-                  <View style={styles.proofIcon}>
-                    <FontAwesome6 name="check" size={9} color={t.green}  aria-hidden={true}/>
-                  </View>
-                  <Text numberOfLines={1} style={styles.proofText}>
-                    {item}
-                  </Text>
-                </View>
-              ))}
-            </View>
-          </View>
-
-          <View style={styles.heroVisual}>
-            <View style={styles.plannerCard}>
+  const legacyHeroVisual = (<View style={styles.heroVisual}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.plannerCard}>
               <View style={styles.plannerBar}>
                 <View style={styles.plannerBarCopy}>
                   <Text numberOfLines={1} style={styles.plannerTitle}>
@@ -634,9 +577,73 @@ export default function SocialPage() {
                 </View>
               </View>
             </View>
+          </View>);
+return (
+    <PageShell
+      title="Social"
+      description="Plan every network on one calendar, adapt each post to where it lands, and keep every comment, mention and DM in a single inbox."
+      jsonLd={[
+        breadcrumbJsonLd([
+          { name: 'Home', path: ROUTES.home },
+          { name: 'Product', path: ROUTES.product },
+          { name: 'Social', path: ROUTES.social },
+        ]),
+      ]}>
+      {/* ------------------------------------------------ hero */}
+      <Reveal style={open} distance={22}>
+        <View style={styles.heroRow}>
+          <View style={styles.heroCopy}>
+            <SectionLabel>ONE SOCIAL WORKSPACE</SectionLabel>
+            <Heading level={1} style={[type.display, styles.heroTitle]}>
+              Plan once. Publish everywhere. Learn from every interaction.
+            </Heading>
+            {/* Two strings, not one clamped one. The wide sentence is written
+                for a 540px column and runs to four lines at 362px; the phone
+                one keeps both claims — one calendar, one inbox — in two.
+                `numberOfLines` stays as a floor, not as the mechanism. */}
+            <Text numberOfLines={l.isPhone ? 3 : undefined} style={[type.body, styles.heroBody]}>
+              {l.isPhone
+                ? 'One calendar for every network. Every comment, mention and message in one inbox.'
+                : 'One calendar for every network, captions and media adapted to each one, and every comment, mention and message waiting in a single inbox.'}
+            </Text>
+            <View style={styles.heroButtons}>
+              <ButtonRow>
+                <PrimaryButton
+                  label="Create account"
+                  size="lg"
+                  full={l.isPhone}
+                  trackId="social.hero.start-free"
+                  onPress={() => goToRegister()}
+                />
+                <SecondaryButton
+                  label="Watch a demo"
+                  size="lg"
+                  icon="play"
+                  full={l.isPhone}
+                  trackId="social.hero.demo"
+                  onPress={() => router.push(contactHref('demo') as never)}
+                />
+              </ButtonRow>
+            </View>
+            <View style={styles.proofRow}>
+              {PROOF.map((item) => (
+                <View key={item} style={styles.proofItem}>
+                  <View style={styles.proofIcon}>
+                    <FontAwesome6 name="check" size={9} color={t.green}  aria-hidden={true}/>
+                  </View>
+                  <Text numberOfLines={1} style={styles.proofText}>
+                    {item}
+                  </Text>
+                </View>
+              ))}
+            </View>
           </View>
+
+          {premium ? <View style={styles.heroVisual}><PublicCapabilityHero pathname={ROUTES.social}/></View> : legacyHeroVisual}
         </View>
       </Reveal>
+{premium ? <PublicLegacyWorkspace>{legacyHeroVisual}</PublicLegacyWorkspace> : null}
+
 
       {/* ------------------------------------------------ 01 calendar */}
       <OpenSection>
@@ -656,7 +663,7 @@ export default function SocialPage() {
               <Tick text="Conflicts, blackout dates and campaign windows are enforced automatically." styles={styles} t={t} />
             </View>
 
-            <View style={styles.coverCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.coverCard}>
               <Text style={styles.coverLabel}>ALL ON THE SAME GRID</Text>
               <View style={styles.coverRow}>
                 {CHANNEL_PREVIEWS.map((preview) => (
@@ -672,7 +679,7 @@ export default function SocialPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="calendar-days" size={14} color={t.brand}  aria-hidden={true}/>
@@ -806,7 +813,7 @@ export default function SocialPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.tabRow}>
                 {ADAPT_TABS.map((channel, index) => (
                   <View key={channel} style={[styles.tab, index === 0 ? styles.tabActive : null]}>
@@ -818,7 +825,7 @@ export default function SocialPage() {
               <View style={styles.adaptRow}>
                 {ADAPT_VARIANTS.map((v) => (
                   <View key={v.channel} style={styles.adaptCell}>
-                    <View style={styles.adaptCard}>
+                    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.adaptCard}>
                       <View style={styles.adaptHead}>
                         <BrandLogo name={v.channel} size={14} />
                         <Text numberOfLines={1} style={styles.adaptTitle}>
@@ -869,7 +876,7 @@ export default function SocialPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.filterRow}>
                 {INBOX_FILTERS.map((filter) => (
                   <View key={filter.label} style={[styles.filterChip, filter.active ? styles.filterChipActive : null]}>
@@ -945,7 +952,7 @@ export default function SocialPage() {
             return (
               <Fragment key={step.title}>
                 <View style={styles.flowCell}>
-                  <View style={styles.flowCard}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.flowCard}>
                     <View style={styles.flowTopRow}>
                       <View style={[styles.flowIcon, { backgroundColor: softFill(accent, t) }]}>
                         <FontAwesome6 name={step.icon as never} size={17} color={accent}  aria-hidden={true}/>
@@ -1050,7 +1057,7 @@ export default function SocialPage() {
         <View style={styles.ugcGrid}>
           {UGC.map((item, index) => (
             <Reveal key={item.media} style={styles.ugcCell} distance={14} delay={index * 50}>
-              <View style={styles.ugcCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.ugcCard}>
                 <Media name={item.media} alt={item.alt} style={styles.ugcImage} radius={11} />
                 <Text numberOfLines={1} style={styles.ugcHandle}>
                   {item.handle}
@@ -1080,7 +1087,7 @@ export default function SocialPage() {
             <View style={styles.safetyGrid}>
               {SAFETY.map((item, index) => (
                 <Reveal key={item.title} style={styles.safetyCell} distance={14} delay={index * 60}>
-                  <View style={styles.safetyCard}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.safetyCard}>
                     <View style={styles.safetyIcon}>
                       <FontAwesome6 name={item.icon as never} size={14} color={t.brand}  aria-hidden={true}/>
                     </View>
@@ -1100,7 +1107,7 @@ export default function SocialPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="circle-check" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1146,7 +1153,7 @@ export default function SocialPage() {
                 })}
               </View>
 
-              <View style={styles.rightsCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.rightsCard}>
                 <Text style={styles.rightsLabel}>WHO CAN DO WHAT</Text>
                 {PUBLISH_RIGHTS.map((right) => (
                   <View key={right.role} style={styles.rightsRow}>
@@ -1197,7 +1204,7 @@ export default function SocialPage() {
             const accent = accentOf(card.accent);
             return (
               <Reveal key={card.title} style={styles.integrationCell} distance={16} delay={index * 70}>
-                <View style={styles.integrationCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.integrationCard}>
                   <View style={[styles.integrationIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={card.icon as never} size={16} color={accent}  aria-hidden={true}/>
                   </View>

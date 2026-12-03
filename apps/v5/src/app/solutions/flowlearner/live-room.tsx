@@ -1,17 +1,9 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback, useMemo } from 'react';
-import {
-  Linking,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-  type DimensionValue,
-  type ViewStyle,
-} from 'react-native';
+import { Linking, ScrollView, StyleSheet, Text, View, type DimensionValue, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Media } from '@/components/public/media';
 import { Reveal, useCountUp } from '@/components/public/motion';
@@ -563,7 +555,7 @@ export default function LiveRoomPage() {
               <View style={styles.roomBody}>
                 {/* stage: presenter + whiteboard */}
                 <View style={styles.stage}>
-                  <View style={styles.presenterTile}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.presenterTile}>
                     {/* Biased above centre so the face sits in the frame the
                         way a camera would put it, rather than dead centre. */}
                     <Media
@@ -582,7 +574,7 @@ export default function LiveRoomPage() {
                     <View style={styles.speakingRing} />
                   </View>
 
-                  <View style={styles.boardTile}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.boardTile}>
                     <View style={styles.boardTileHead}>
                       <Text numberOfLines={1} style={styles.boardTileTitle}>
                         Shared whiteboard
@@ -621,7 +613,7 @@ export default function LiveRoomPage() {
 
                 {/* side: participants + chat */}
                 <View style={styles.side}>
-                  <View style={styles.sidePanel}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.sidePanel}>
                     <View style={styles.panelHead}>
                       <Text style={styles.paneLabel}>Participants</Text>
                       <Text numberOfLines={1} style={styles.panelCount}>
@@ -668,7 +660,7 @@ export default function LiveRoomPage() {
                     </View>
                   </View>
 
-                  <View style={styles.sidePanel}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.sidePanel}>
                     <View style={styles.panelHead}>
                       <Text style={styles.paneLabel}>Chat</Text>
                       <Text numberOfLines={1} style={styles.panelCount}>
@@ -708,7 +700,7 @@ export default function LiveRoomPage() {
                 {CONTROLS.map((control) => (
                   <View
                     key={control.key}
-                    accessibilityLabel={control.label}
+                    accessibilityRole="image" accessibilityLabel={`Illustrative ${control.label} control`}
                     style={[
                       styles.controlButton,
                       control.on ? styles.controlOn : null,
@@ -743,7 +735,7 @@ export default function LiveRoomPage() {
             const accent = accentOf(item.accent);
             return (
               <Reveal key={item.key} style={styles.featureCell} distance={16} delay={index * 60}>
-                <View style={styles.featureCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.featureCard}>
                   <View style={[styles.featureIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={item.icon as never} size={16} color={accent}  aria-hidden={true}/>
                   </View>
@@ -757,7 +749,7 @@ export default function LiveRoomPage() {
 
         <View style={styles.participationRow}>
           <Reveal style={styles.participationCell} distance={16}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelCardHead}>
                 <View style={styles.panelCardIcon}>
                   <FontAwesome6 name="chart-simple" size={14} color={t.brand}  aria-hidden={true}/>
@@ -812,7 +804,7 @@ export default function LiveRoomPage() {
           </Reveal>
 
           <Reveal style={styles.participationCell} distance={16} delay={90}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelCardHead}>
                 <View style={styles.panelCardIcon}>
                   <FontAwesome6 name="circle-question" size={14} color={t.brand}  aria-hidden={true}/>
@@ -863,7 +855,7 @@ export default function LiveRoomPage() {
       <Band tone="surface" art={{ variant: 'docs', color: t.brand, side: 'right' }}>
         <View style={styles.splitRow}>
           <Reveal style={styles.splitVisual} distance={16}>
-            <View style={styles.sharedBoardCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.sharedBoardCard}>
               <View style={styles.sharedBoardHead}>
                 <Text numberOfLines={1} style={styles.sharedBoardTitle}>
                   Everyone can draw
@@ -977,13 +969,13 @@ export default function LiveRoomPage() {
         </Reveal>
 
         <Reveal style={styles.matrixWrap} distance={16}>
-          <View style={styles.matrixCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.matrixCard}>
             {/*
               Eight capability rows across four role columns cannot compress below
               roughly 620px without the labels truncating, so the matrix scrolls
               inside its own card rather than pushing the page sideways.
             */}
-            <ScrollView
+            <ScrollView tabIndex={0} role="region" accessibilityLabel="Scrollable sample data preview"
               horizontal
               showsHorizontalScrollIndicator={!l.isPhone}
               contentContainerStyle={styles.matrixScroll}>
@@ -1060,7 +1052,7 @@ export default function LiveRoomPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.breakoutCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.breakoutCard}>
               <View style={styles.breakoutHead}>
                 <View style={styles.breakoutHeadCopy}>
                   <Text numberOfLines={1} style={styles.breakoutTitle}>
@@ -1081,7 +1073,7 @@ export default function LiveRoomPage() {
                   const accent = accentOf(room.accent);
                   return (
                     <View key={room.key} style={styles.roomCell}>
-                      <View style={styles.roomCard}>
+                      <View {...{dataSet:{publicSurface:"panel"}}} style={styles.roomCard}>
                         <View style={styles.roomCardHead}>
                           <View style={[styles.roomBadge, { backgroundColor: softFill(accent, t) }]}>
                             <Text numberOfLines={1} style={[styles.roomBadgeText, { color: accentText(accent, t) }]}>
@@ -1146,7 +1138,7 @@ export default function LiveRoomPage() {
             const accent = accentOf(item.accent);
             return (
               <Reveal key={item.key} style={styles.replayCell} distance={16} delay={index * 65}>
-                <View style={styles.featureCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.featureCard}>
                   <View style={[styles.featureIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={item.icon as never} size={16} color={accent}  aria-hidden={true}/>
                   </View>
@@ -1159,7 +1151,7 @@ export default function LiveRoomPage() {
         </View>
 
         <Reveal style={styles.replayWrap} distance={16}>
-          <View style={styles.replayCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.replayCard}>
             <View style={styles.replayHead}>
               <View style={styles.replayHeadCopy}>
                 <Text numberOfLines={1} style={styles.replayTitle}>
@@ -1238,7 +1230,7 @@ export default function LiveRoomPage() {
               </Text>
             </View>
 
-            <View style={styles.factCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.factCard}>
               <Text style={styles.factLabel}>BEFORE THE DOORS OPEN</Text>
               {BEFORE_DOORS.map((item) => {
                 const accent = accentOf(item.accent);
@@ -1258,7 +1250,7 @@ export default function LiveRoomPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.setupCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.setupCard}>
               <View style={styles.setupHead}>
                 <View style={styles.setupIcon}>
                   <FontAwesome6 name="sliders" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1338,7 +1330,7 @@ export default function LiveRoomPage() {
         </View>
 
         <Reveal style={styles.summaryWrap} distance={16}>
-          <View style={styles.summaryCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.summaryCard}>
             <View style={styles.summaryHead}>
               <View style={styles.summaryIcon}>
                 <FontAwesome6 name="clipboard-check" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1410,7 +1402,7 @@ export default function LiveRoomPage() {
           </Reveal>
 
           <Reveal style={styles.closeVisual} distance={16} delay={90}>
-            <View style={styles.closeCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.closeCard}>
               <Text style={styles.paneLabel}>What you need</Text>
               <View style={styles.closeList}>
                 <View style={styles.closeItem}>

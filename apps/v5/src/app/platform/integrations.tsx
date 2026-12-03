@@ -1,7 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, TextInput, View, type ViewStyle } from 'react-native';
+import { Platform, StyleSheet, Text, TextInput, View, type ViewStyle } from 'react-native';
 import { contactHref } from '@/lib/destinations';
 import { BrandLogo } from '@/components/public/brand-logo';
 import { Reveal } from '@/components/public/motion';
@@ -315,12 +316,12 @@ function Hero({ onBrowse }: { onBrowse: () => void }) {
       </Reveal>
 
       <Reveal style={styles.heroPanel} distance={18} delay={90}>
-        <View style={styles.mosaicCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.mosaicCard}>
           <Text style={styles.panelTitle}>Connected most often</Text>
           <View style={styles.mosaic}>
             {MOSAIC.map((item) => (
               <View key={item.brand} style={[styles.cell, { flexBasis: cellBasis(3) }]}>
-                <View style={styles.mosaicTile}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.mosaicTile}>
                   <BrandLogo name={item.brand} size={24} label={item.label} />
                   <Text style={styles.mosaicLabel} numberOfLines={1}>
                     {item.label}
@@ -408,7 +409,7 @@ function Directory() {
       </Text>
 
       {visible.length === 0 ? (
-        <View style={styles.emptyCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.emptyCard}>
           <FontAwesome6 name="plug-circle-exclamation" size={20} color={t.textSubtle}  aria-hidden={true}/>
           <Text style={styles.emptyTitle}>Nothing matches that yet</Text>
           <Text style={styles.emptyBody}>
@@ -424,8 +425,8 @@ function Directory() {
               delay={40 + Math.min(index, 11) * 45}
               distance={12}
               style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-              <View style={styles.integrationCard}>
-                <View style={styles.brandTile}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.integrationCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.brandTile}>
                   <BrandLogo name={item.brand} size={22} label={item.name} />
                 </View>
                 <Text style={styles.cardTitle} numberOfLines={1}>
@@ -464,9 +465,9 @@ function FeaturedIntegrations() {
             delay={60 + index * 80}
             distance={14}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.featuredCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.featuredCard}>
               <View style={styles.featuredHead}>
-                <View style={styles.featuredTile}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.featuredTile}>
                   <BrandLogo name={item.brand} size={30} label={item.name} />
                 </View>
                 <Chip label={item.chip} tone={item.tone} />
@@ -516,7 +517,7 @@ function TwoWays({ onBrowse }: { onBrowse: () => void }) {
 
       <View style={styles.pairRow}>
         <Reveal style={styles.pairCell} distance={14}>
-          <View style={styles.pairCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.pairCard}>
             <View style={styles.pairIcon}>
               <FontAwesome6 name="plug" size={18} color={t.brand}  aria-hidden={true}/>
             </View>
@@ -543,7 +544,7 @@ function TwoWays({ onBrowse }: { onBrowse: () => void }) {
         </Reveal>
 
         <Reveal style={styles.pairCell} distance={14} delay={90}>
-          <View style={styles.pairCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.pairCard}>
             <View style={styles.pairIconAlt}>
               <FontAwesome6 name="code" size={18} color={t.violet}  aria-hidden={true}/>
             </View>

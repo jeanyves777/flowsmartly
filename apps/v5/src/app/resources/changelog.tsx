@@ -1,7 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, TextInput, View, type ViewStyle } from 'react-native';
 import { Reveal } from '@/components/public/motion';
 import { CHANGELOG } from '@/content/changelog.generated';
 import type { ChangelogEntry } from '@/content/types';
@@ -176,7 +177,7 @@ function Timeline({ filter }: { filter: Filter }) {
       </Reveal>
 
       {total === 0 ? (
-        <View style={styles.emptyCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.emptyCard}>
           <FontAwesome6 name="code-branch" size={16} color={t.textSubtle}  aria-hidden={true}/>
           <Text style={styles.emptyText}>
             {`No ${filter} entries in the releases shown here. Switch the tag above to see the rest of the history.`}
@@ -218,7 +219,7 @@ function Timeline({ filter }: { filter: Filter }) {
                     <FontAwesome6 name={kindIcon(entry.kind) as never} size={12} color={color}  aria-hidden={true}/>
                   </View>
 
-                  <View style={styles.entryCard}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.entryCard}>
                     <View style={styles.entryHead}>
                       <View style={[styles.chip, { backgroundColor: softFill(color, t) }]}>
                         <Text style={[styles.chipText, { color: accentText(color, t) }]}>{entry.kind}</Text>

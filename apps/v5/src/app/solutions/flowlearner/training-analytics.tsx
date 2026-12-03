@@ -1,16 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import {
-  Linking,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-  type DimensionValue,
-  type ViewStyle,
-} from 'react-native';
+import { Linking, ScrollView, StyleSheet, Text, View, type DimensionValue, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { Media } from '@/components/public/media';
 import { Reveal, useCountUp } from '@/components/public/motion';
@@ -761,7 +753,7 @@ export default function TrainingAnalyticsPage() {
               <SectionLabel>FLOWLEARNER · TRAINING ANALYTICS</SectionLabel>
               <Pressable
                 accessibilityRole="link"
-                accessibilityLabel="Back to the FlowLearner overview"
+                accessibilityLabel="All of FlowLearner — overview"
                 onPress={() => router.push(ROUTES.flowLearner as never)}
                 style={({ pressed }) => [styles.backLink, pressed ? styles.pressed : null]}>
                 <FontAwesome6 name="arrow-left" size={10} color={t.textMuted}  aria-hidden={true}/>
@@ -812,7 +804,7 @@ export default function TrainingAnalyticsPage() {
               ))}
             </View>
 
-            <View style={styles.factCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.factCard}>
               <Text style={styles.factLabel}>WHERE THE NUMBERS COME FROM</Text>
               {SOURCES.map((item) => {
                 const accent = accentOf(item.accent);
@@ -871,7 +863,7 @@ export default function TrainingAnalyticsPage() {
 
               <View style={styles.dashSplit}>
                 <View style={styles.dashChartCol}>
-                  <View style={styles.dashPanel}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.dashPanel}>
                     <View style={styles.panelHead}>
                       <Text numberOfLines={1} style={styles.panelTitle}>
                         Attendance over time
@@ -892,7 +884,7 @@ export default function TrainingAnalyticsPage() {
                 </View>
 
                 <View style={styles.dashMixCol}>
-                  <View style={styles.dashPanel}>
+                  <View {...{dataSet:{publicSurface:"panel"}}} style={styles.dashPanel}>
                     <View style={styles.panelHead}>
                       <Text numberOfLines={1} style={styles.panelTitle}>
                         Completion
@@ -933,7 +925,7 @@ export default function TrainingAnalyticsPage() {
                 </View>
               </View>
 
-              <View style={styles.dashPanel}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.dashPanel}>
                 <View style={styles.panelHead}>
                   <Text numberOfLines={1} style={styles.panelTitle}>
                     Top courses
@@ -986,8 +978,8 @@ export default function TrainingAnalyticsPage() {
         </Reveal>
 
         <Reveal style={styles.tableWrap} distance={16}>
-          <View style={styles.tableCard}>
-            <ScrollView
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.tableCard}>
+            <ScrollView tabIndex={0} role="region" accessibilityLabel="Scrollable sample data preview"
               horizontal
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.tableScroll}>
@@ -1065,7 +1057,7 @@ export default function TrainingAnalyticsPage() {
         </Reveal>
 
         <Reveal style={styles.funnelWrap} distance={16}>
-          <View style={styles.funnelCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.funnelCard}>
             {FUNNEL.map((stage, index) => {
               const accent = accentOf(stage.accent);
               const share = Math.round((stage.value / FUNNEL[0].value) * 100);
@@ -1137,7 +1129,7 @@ export default function TrainingAnalyticsPage() {
         </View>
 
         <Reveal style={styles.panelWrap} distance={16}>
-          <View style={styles.panelCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
             <View style={styles.panelHead}>
               <View style={styles.panelIcon}>
                 <FontAwesome6 name="gauge-high" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1183,7 +1175,7 @@ export default function TrainingAnalyticsPage() {
             const accent = accentOf(stat.accent);
             return (
               <Reveal key={stat.key} style={styles.quadCell} distance={14} delay={index * 60}>
-                <View style={styles.plainTile}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.plainTile}>
                   <Text numberOfLines={1} style={[styles.statValue, { color: accentText(accent, t) }]}>
                     {stat.value}
                   </Text>
@@ -1200,7 +1192,7 @@ export default function TrainingAnalyticsPage() {
         </View>
 
         <Reveal style={styles.panelWrap} distance={16}>
-          <View style={styles.panelCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
             <View style={styles.panelHead}>
               <View style={styles.panelIcon}>
                 <FontAwesome6 name="triangle-exclamation" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1258,7 +1250,7 @@ export default function TrainingAnalyticsPage() {
 
         <View style={styles.splitRow}>
           <Reveal style={styles.splitHalf} distance={14}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="certificate" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1281,7 +1273,7 @@ export default function TrainingAnalyticsPage() {
           </Reveal>
 
           <Reveal style={styles.splitHalf} distance={14} delay={80}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="graduation-cap" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1342,7 +1334,7 @@ export default function TrainingAnalyticsPage() {
 
         <View style={styles.splitRow}>
           <Reveal style={styles.splitHalf} distance={14}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="coins" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1370,7 +1362,7 @@ export default function TrainingAnalyticsPage() {
           </Reveal>
 
           <Reveal style={styles.splitHalf} distance={14} delay={80}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="chart-line" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1418,7 +1410,7 @@ export default function TrainingAnalyticsPage() {
         <View style={styles.segmentGrid}>
           {SEGMENTS.map((segment, index) => (
             <Reveal key={segment.key} style={styles.segmentCell} distance={14} delay={index * 60}>
-              <View style={styles.panelCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
                 <View style={styles.panelHead}>
                   <View style={styles.panelIcon}>
                     <FontAwesome6 name={segment.icon as never} size={14} color={t.brand}  aria-hidden={true}/>
@@ -1459,7 +1451,7 @@ export default function TrainingAnalyticsPage() {
 
         <View style={styles.splitRow}>
           <Reveal style={styles.splitHalf} distance={14}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="envelope-open-text" size={14} color={t.brand}  aria-hidden={true}/>
@@ -1507,7 +1499,7 @@ export default function TrainingAnalyticsPage() {
           </Reveal>
 
           <Reveal style={styles.splitHalf} distance={14} delay={80}>
-            <View style={styles.panelCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panelCard}>
               <View style={styles.panelHead}>
                 <View style={styles.panelIcon}>
                   <FontAwesome6 name="users" size={14} color={t.brand}  aria-hidden={true}/>

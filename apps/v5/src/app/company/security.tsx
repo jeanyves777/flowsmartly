@@ -409,7 +409,7 @@ function Protections() {
             delay={50 + index * 60}
             distance={12}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.protectionCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.protectionCard}>
               <IconTile icon={item.icon} tone={item.tone} />
               <Text style={styles.cardTitle}>{item.title}</Text>
               <Text style={styles.cardBody}>{item.body}</Text>
@@ -471,7 +471,7 @@ function Testing() {
             delay={50 + index * 70}
             distance={12}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.testCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.testCard}>
               <IconTile icon={item.icon} tone={item.tone} />
               <Text style={styles.cardTitle}>{item.title}</Text>
               <Text style={styles.cardBody}>{item.body}</Text>
@@ -554,7 +554,7 @@ function Residency() {
 
       <View style={styles.splitRow}>
         <Reveal style={styles.splitCell} distance={14}>
-          <View style={styles.splitCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.splitCard}>
             <IconTile icon="handshake-angle" tone="brand" />
             <Text style={styles.cardTitle}>Subprocessors</Text>
             <Text style={styles.cardBody}>
@@ -580,7 +580,7 @@ function Residency() {
         </Reveal>
 
         <Reveal style={styles.splitCell} distance={14} delay={80}>
-          <View style={styles.splitCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.splitCard}>
             <IconTile icon="globe" tone="violet" />
             <Text style={styles.cardTitle}>Data residency</Text>
             <Text style={styles.cardBody}>

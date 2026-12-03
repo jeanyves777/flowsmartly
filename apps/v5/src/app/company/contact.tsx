@@ -1,17 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import {
-  Linking,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  type TextStyle,
-  type ViewStyle,
-} from 'react-native';
+import { Linking, Platform, StyleSheet, Text, TextInput, View, type TextStyle, type ViewStyle } from 'react-native';
 import { ROUTES } from '@/components/public/nav';
 import { PageShell } from '@/components/public/page-shell';
 import { Reveal } from '@/components/public/motion';
@@ -530,7 +521,7 @@ export default function ContactPage() {
             const accent = accentOf(card.accent);
             return (
               <Reveal key={card.title} style={styles.helpCell} distance={16} delay={index * 90}>
-                <View style={styles.helpCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.helpCard}>
                   <View style={[styles.helpIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={card.icon as never} size={19} color={accent}  aria-hidden={true}/>
                   </View>
@@ -583,7 +574,7 @@ export default function ContactPage() {
               })}
             </View>
 
-            <View style={styles.trustCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.trustCard}>
               <View style={styles.trustIcon}>
                 <FontAwesome6 name="lock" size={14} color={t.brand}  aria-hidden={true}/>
               </View>

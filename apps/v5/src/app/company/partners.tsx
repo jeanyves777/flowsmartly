@@ -1,7 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { BrandLogo } from '@/components/public/brand-logo';
 import {
   ArrowLink,
@@ -455,7 +456,7 @@ function Paths() {
             delay={50 + index * 70}
             distance={12}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.pathCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.pathCard}>
               <IconTile icon={path.icon} tone={path.tone} />
               <Text style={styles.cardTitle}>{path.title}</Text>
               <Text style={styles.cardBody}>{path.blurb}</Text>
@@ -481,7 +482,7 @@ function ValueAndRevenue() {
     <Band tone="green" art={{ variant: 'tasks', color: t.green, side: 'left' }}>
       <View style={styles.twoUp}>
         <Reveal style={styles.twoUpCol} distance={16}>
-          <View style={styles.panel}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
             <Heading level={2} style={styles.panelTitle}>
               More value for you and your customers
             </Heading>
@@ -497,7 +498,7 @@ function ValueAndRevenue() {
         </Reveal>
 
         <Reveal style={styles.twoUpCol} distance={16} delay={90}>
-          <View style={styles.panel}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
             <Heading level={2} style={styles.panelTitle}>
               Multiple ways to grow your recurring revenue
             </Heading>
@@ -543,7 +544,7 @@ function Integrations() {
             delay={40 + index * 45}
             distance={10}
             style={[styles.cell, { flexBasis: cellBasis(3) }]}>
-            <View style={styles.brandTile}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.brandTile}>
               <BrandLogo name={brand} size={26} />
             </View>
           </Reveal>
@@ -579,7 +580,7 @@ function Journey() {
       <View style={styles.stepStrip}>
         {STEPS.map((step, index) => (
           <View key={step.title} style={styles.stepGroup}>
-            <View style={styles.stepCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.stepCard}>
               <View style={styles.stepTop}>
                 <View style={[styles.stepNumber, { backgroundColor: accent(t, step.tone) }]}>
                   <Text style={styles.stepNumberText}>{step.number}</Text>

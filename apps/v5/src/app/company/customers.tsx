@@ -1,15 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import {
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type ImageStyle,
-  type ViewStyle,
-} from 'react-native';
+import { Platform, StyleSheet, Text, View, type ImageStyle, type ViewStyle } from 'react-native';
 import { Artwork } from '@/components/public/artwork';
 import { Media } from '@/components/public/media';
 import { Reveal } from '@/components/public/motion';
@@ -310,7 +303,7 @@ function Workflows() {
             delay={50 + index * 70}
             distance={14}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.storyCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.storyCard}>
               <Artwork
                 name={workflow.art}
                 alt=""
@@ -356,7 +349,7 @@ function Capabilities() {
             delay={40 + index * 55}
             distance={12}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <View style={styles.outcomeCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.outcomeCard}>
               <View style={styles.outcomeHead}>
                 <IconTile icon={capability.icon} tone={capability.tone} size={42} />
                 <Heading level={3} style={styles.outcomeProduct}>

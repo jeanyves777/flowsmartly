@@ -88,7 +88,7 @@ export default function StatusPage() {
         <View style={styles.serviceList}>
           {SERVICES.map((service, index) => (
             <Reveal key={service.name} delay={30 + index * 40} distance={10}>
-              <View style={styles.serviceCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.serviceCard}>
                 <Heading level={3} style={styles.serviceName}>{service.name}</Heading>
                 <Text style={styles.serviceDescription}>{service.description}</Text>
               </View>

@@ -1,15 +1,10 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
+import { PublicPhonePreview } from "@/components/public/public-page-scenes";
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo } from 'react';
-import {
-  Linking,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type DimensionValue,
-  type ViewStyle,
-} from 'react-native';
+import { Linking, StyleSheet, Text, View, type DimensionValue, type ViewStyle } from 'react-native';
 import {
   Easing,
   useAnimatedStyle,
@@ -334,7 +329,7 @@ function Waveform({ height, color, styles }: { height: number; color: string; st
   }, [reduced, phase]);
 
   return (
-    <View style={[styles.wave, { height }]} accessibilityLabel="Live call audio">
+    <View style={[styles.wave, { height }]} accessibilityRole="image" accessibilityLabel="Illustrative call audio waveform">
       {WAVE_SEEDS.map((seed, index) => (
         <WaveBar
           key={index}
@@ -441,7 +436,7 @@ function FlowColumn({
   t: ThemeTokens;
 }) {
   return (
-    <View style={styles.flowCard}>
+    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.flowCard}>
       <View style={styles.flowHead}>
         <View style={[styles.flowHeadIcon, { backgroundColor: softFill(accent, t) }]}>
           <FontAwesome6 name={icon as never} size={15} color={accent}  aria-hidden={true}/>
@@ -485,6 +480,8 @@ function FlowColumn({
 /* ------------------------------------------------------------------ */
 
 export default function CallAgentPage() {
+const premium = usePremiumPublicPresentation();
+
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -496,95 +493,7 @@ export default function CallAgentPage() {
 
   const maxVolume = Math.max(...CALL_VOLUME.map((month) => month.value));
 
-  return (
-    <PageShell
-      title="Call Agent"
-      description="An AI voice agent that answers every call, books appointments, qualifies leads, takes orders and hands over to a human the moment it should."
-      jsonLd={[
-        breadcrumbJsonLd([
-          { name: 'Home', path: ROUTES.home },
-          { name: 'Solutions', path: ROUTES.solutions },
-          { name: 'Call Agent', path: ROUTES.callAgent },
-        ]),
-      ]}>
-      {/* ------------------------------------------------ hero */}
-      <Reveal style={[open, asideBand]} distance={22}>
-        {/* These product heroes all run copy-left, mockup-right, and the copy
-            column is the shorter of the two — so the empty zone is the band
-            beneath it. */}
-        <View style={styles.heroRow}>
-          <View style={styles.heroCopy}>
-            <SectionLabel>AI VOICE THAT WORKS FOR YOUR BUSINESS</SectionLabel>
-            <Heading level={1} style={[type.display, styles.heroTitle]}>
-              Never miss a call—or the opportunity behind it.
-            </Heading>
-            <Text style={[type.body, styles.heroBody]}>
-              A voice agent that picks up on the first ring, understands what the caller wants, does
-              it, and writes the whole thing back into your customer record.
-            </Text>
-            <View style={styles.heroButtons}>
-              <ButtonRow>
-                <PrimaryButton
-                  label="Create account"
-                  size="lg"
-                  full={l.isPhone}
-                  icon="arrow-right"
-                  iconRight
-                  trackId="call-agent.hero.build"
-                  onPress={() => goToRegister()}
-                />
-                <SecondaryButton
-                  label="Hear a demo"
-                  size="lg"
-                  icon="play"
-                  full={l.isPhone}
-                  trackId="call-agent.hero.hear-demo"
-                  onPress={() => router.push(contactHref('demo') as never)}
-                />
-              </ButtonRow>
-            </View>
-            <View style={styles.proofRow}>
-              {PROOF.map((item) => (
-                <View key={item} style={styles.proofItem}>
-                  <View style={styles.proofIcon}>
-                    <FontAwesome6 name="check" size={9} color={t.green}  aria-hidden={true}/>
-                  </View>
-                  <Text numberOfLines={1} style={styles.proofText}>
-                    {item}
-                  </Text>
-                </View>
-              ))}
-            </View>
-
-            {/* The console beside this is ~230px taller than the copy. A single
-                attributed line is the honest way to fill it — the page has no
-                other customer voice on it. */}
-            <View style={styles.heroQuote}>
-              <View style={styles.heroQuoteStars}>
-                {[0, 1, 2, 3, 4].map((star) => (
-                  <FontAwesome6 key={star} name="star" size={12} color={t.orange} solid  aria-hidden={true}/>
-                ))}
-              </View>
-              <Text style={styles.heroQuoteText}>
-                “It picks up on the first ring at nine at night. We stopped losing the bookings we
-                never knew we were missing.”
-              </Text>
-              {/* No portrait: every registered face is already a named person
-                  somewhere else on the site, and reusing one here would give the
-                  same face three different identities. A short attribution
-                  carries the quote on its own. */}
-              <View style={styles.heroQuoteAuthorCopy}>
-                <Text numberOfLines={1} style={styles.heroQuoteName}>
-                  Elena Moreau
-                </Text>
-                <Text numberOfLines={1} style={styles.heroQuoteRole}>
-                  Owner, Northside Studio
-                </Text>
-              </View>
-            </View>
-          </View>
-
-          <View style={styles.heroVisual}>
+  const legacyCallVisual = (<View style={styles.heroVisual}>
             <View style={styles.console}>
               <View style={styles.consoleHead}>
                 <View style={styles.liveChip}>
@@ -673,7 +582,7 @@ export default function CallAgentPage() {
                 {CALL_CONTROLS.map((control) => (
                   <View
                     key={control.key}
-                    accessibilityLabel={control.label}
+                    accessibilityRole="image" accessibilityLabel={control.label}
                     style={[styles.controlButton, control.danger ? styles.controlDanger : null]}>
                     <FontAwesome6
                       name={control.icon as never}
@@ -684,9 +593,100 @@ export default function CallAgentPage() {
                 ))}
               </View>
             </View>
+          </View>);
+return (
+    <PageShell
+      title="Call Agent"
+      description="An AI voice agent that answers every call, books appointments, qualifies leads, takes orders and hands over to a human the moment it should."
+      jsonLd={[
+        breadcrumbJsonLd([
+          { name: 'Home', path: ROUTES.home },
+          { name: 'Solutions', path: ROUTES.solutions },
+          { name: 'Call Agent', path: ROUTES.callAgent },
+        ]),
+      ]}>
+      {/* ------------------------------------------------ hero */}
+      <Reveal style={[open, asideBand]} distance={22}>
+        {/* These product heroes all run copy-left, mockup-right, and the copy
+            column is the shorter of the two — so the empty zone is the band
+            beneath it. */}
+        <View style={styles.heroRow}>
+          <View style={styles.heroCopy}>
+            <SectionLabel>AI VOICE THAT WORKS FOR YOUR BUSINESS</SectionLabel>
+            <Heading level={1} style={[type.display, styles.heroTitle]}>
+              Never miss a call—or the opportunity behind it.
+            </Heading>
+            <Text style={[type.body, styles.heroBody]}>
+              A voice agent that picks up on the first ring, understands what the caller wants, does
+              it, and writes the whole thing back into your customer record.
+            </Text>
+            <View style={styles.heroButtons}>
+              <ButtonRow>
+                <PrimaryButton
+                  label="Create account"
+                  size="lg"
+                  full={l.isPhone}
+                  icon="arrow-right"
+                  iconRight
+                  trackId="call-agent.hero.build"
+                  onPress={() => goToRegister()}
+                />
+                <SecondaryButton
+                  label="Hear a demo"
+                  size="lg"
+                  icon="play"
+                  full={l.isPhone}
+                  trackId="call-agent.hero.hear-demo"
+                  onPress={() => router.push(contactHref('demo') as never)}
+                />
+              </ButtonRow>
+            </View>
+            <View style={styles.proofRow}>
+              {PROOF.map((item) => (
+                <View key={item} style={styles.proofItem}>
+                  <View style={styles.proofIcon}>
+                    <FontAwesome6 name="check" size={9} color={t.green}  aria-hidden={true}/>
+                  </View>
+                  <Text numberOfLines={1} style={styles.proofText}>
+                    {item}
+                  </Text>
+                </View>
+              ))}
+            </View>
+
+            {/* The console beside this is ~230px taller than the copy. A single
+                attributed line is the honest way to fill it — the page has no
+                other customer voice on it. */}
+            <View style={styles.heroQuote}>
+              <View style={styles.heroQuoteStars}>
+                {[0, 1, 2, 3, 4].map((star) => (
+                  <FontAwesome6 key={star} name="star" size={12} color={t.orange} solid  aria-hidden={true}/>
+                ))}
+              </View>
+              <Text style={styles.heroQuoteText}>
+                “It picks up on the first ring at nine at night. We stopped losing the bookings we
+                never knew we were missing.”
+              </Text>
+              {/* No portrait: every registered face is already a named person
+                  somewhere else on the site, and reusing one here would give the
+                  same face three different identities. A short attribution
+                  carries the quote on its own. */}
+              <View style={styles.heroQuoteAuthorCopy}>
+                <Text numberOfLines={1} style={styles.heroQuoteName}>
+                  Elena Moreau
+                </Text>
+                <Text numberOfLines={1} style={styles.heroQuoteRole}>
+                  Owner, Northside Studio
+                </Text>
+              </View>
+            </View>
           </View>
+
+          {premium ? <View style={styles.heroVisual}><PublicPhonePreview /></View> : legacyCallVisual}
         </View>
       </Reveal>
+{premium ? <OpenSection><Heading level={2} style={type.h2}>Explore the sample call workspace</Heading><View testID="public-call-workspace" style={{width:"100%",minWidth:0,marginTop:24}}>{legacyCallVisual}</View></OpenSection> : null}
+
 
       {/* ------------------------------------------------ roles */}
       <OpenSection>
@@ -704,7 +704,7 @@ export default function CallAgentPage() {
             const accent = accentOf(role.accent);
             return (
               <Reveal key={role.key} style={styles.roleCell} distance={16} delay={index * 60}>
-                <View style={styles.roleCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.roleCard}>
                   <View style={[styles.roleIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={role.icon as never} size={18} color={accent}  aria-hidden={true}/>
                   </View>
@@ -745,7 +745,7 @@ export default function CallAgentPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.previewCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.previewCard}>
               <View style={styles.previewHead}>
                 <View style={styles.previewIcon}>
                   <FontAwesome6 name="headset" size={15} color={t.brand}  aria-hidden={true}/>
@@ -921,7 +921,7 @@ export default function CallAgentPage() {
         <View style={styles.capGrid}>
           {/* appointment booking */}
           <Reveal style={styles.capCell} distance={16}>
-            <View style={styles.capCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.capCard}>
               <View style={styles.capHead}>
                 <View style={[styles.capIcon, { backgroundColor: softFill(t.green, t) }]}>
                   <FontAwesome6 name="calendar-check" size={16} color={t.green}  aria-hidden={true}/>
@@ -959,7 +959,7 @@ export default function CallAgentPage() {
 
           {/* lead capture */}
           <Reveal style={styles.capCell} distance={16} delay={70}>
-            <View style={styles.capCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.capCard}>
               <View style={styles.capHead}>
                 <View style={[styles.capIcon, { backgroundColor: softFill(t.brand, t) }]}>
                   <FontAwesome6 name="user-check" size={16} color={t.brand}  aria-hidden={true}/>
@@ -994,7 +994,7 @@ export default function CallAgentPage() {
 
           {/* order taking */}
           <Reveal style={styles.capCell} distance={16} delay={140}>
-            <View style={styles.capCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.capCard}>
               <View style={styles.capHead}>
                 <View style={[styles.capIcon, { backgroundColor: softFill(t.orange, t) }]}>
                   <FontAwesome6 name="receipt" size={16} color={t.orange}  aria-hidden={true}/>
@@ -1044,7 +1044,7 @@ export default function CallAgentPage() {
 
           {/* customer support */}
           <Reveal style={styles.capCell} distance={16} delay={210}>
-            <View style={styles.capCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.capCard}>
               <View style={styles.capHead}>
                 <View style={[styles.capIcon, { backgroundColor: softFill(t.violet, t) }]}>
                   <FontAwesome6 name="life-ring" size={16} color={t.violet}  aria-hidden={true}/>
@@ -1103,7 +1103,7 @@ export default function CallAgentPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.summaryCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.summaryCard}>
               <View style={styles.summaryHead}>
                 <View style={styles.summaryIcon}>
                   <FontAwesome6 name="file-lines" size={15} color={t.brand}  aria-hidden={true}/>
@@ -1184,7 +1184,7 @@ export default function CallAgentPage() {
             const accent = accentOf(card.accent);
             return (
               <Reveal key={card.key} style={styles.trustCell} distance={16} delay={index * 65}>
-                <View style={styles.trustCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.trustCard}>
                   <View style={[styles.trustIcon, { backgroundColor: softFill(accent, t) }]}>
                     <FontAwesome6 name={card.icon as never} size={16} color={accent}  aria-hidden={true}/>
                   </View>
@@ -1224,7 +1224,7 @@ export default function CallAgentPage() {
         </View>
 
         <Reveal style={styles.volumeWrap} distance={16}>
-          <View style={styles.volumeCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.volumeCard}>
             <View style={styles.volumeHead}>
               <Text numberOfLines={1} style={styles.volumeTitle}>
                 Calls answered per month
@@ -1275,7 +1275,7 @@ export default function CallAgentPage() {
           </Reveal>
 
           <Reveal style={styles.priceVisual} distance={16} delay={90}>
-            <View style={styles.priceCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.priceCard}>
               <Text numberOfLines={1} style={styles.priceValue}>
                 15¢
               </Text>

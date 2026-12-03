@@ -1,15 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  type ImageStyle,
-  type ViewStyle,
-} from 'react-native';
+import { StyleSheet, Text, TextInput, View, type ImageStyle, type ViewStyle } from 'react-native';
 import { POST_INDEX, TOPICS as POST_TOPICS } from '@/content/posts.generated';
 import type { CalloutTone, PostMeta } from '@/content/types';
 import { Artwork } from '@/components/public/artwork';
@@ -258,7 +251,7 @@ function Archive({ topic }: { topic: string }) {
       </Reveal>
 
       {visible.length === 0 ? (
-        <View style={styles.emptyCard}>
+        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.emptyCard}>
           <FontAwesome6 name="newspaper" size={16} color={t.textSubtle}  aria-hidden={true}/>
           <Text style={styles.emptyText}>
             {topic === ALL
@@ -391,7 +384,7 @@ export default function BlogPage() {
         <Featured post={FEATURED} />
       ) : (
         <OpenSection>
-          <View style={styles.emptyCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.emptyCard}>
             <FontAwesome6 name="newspaper" size={16} color={t.textSubtle}  aria-hidden={true}/>
             <Text style={styles.emptyText}>
               Nothing published yet. The first pieces are being written.

@@ -149,8 +149,9 @@ export function Heading({
   children: React.ReactNode;
   numberOfLines?: number;
 }) {
+  const premium = useSatinControls();
   return (
-    <Text role="heading" aria-level={level} style={style} numberOfLines={numberOfLines}>
+    <Text role="heading" aria-level={level} style={style} numberOfLines={premium ? undefined : numberOfLines}>
       {children}
     </Text>
   );
@@ -337,7 +338,7 @@ export function OpenSection({
   const band = useAsideBand();
   const reserve = hasAside(children, aside) ? band : null;
   return (
-    <View nativeID={nativeID} style={[open, style, reserve]}>
+    <View {...{dataSet:{publicSectionSurface:"open"}}} nativeID={nativeID} style={[open, style, reserve]}>
       {seam ? <SectionArt {...seam} bleed /> : null}
       {aside ? <SectionAside {...aside} /> : null}
       {children}
@@ -1002,7 +1003,7 @@ export function Band({
   // No `overflow: hidden`: the illustration deliberately hangs above this
   // section into the gap, and clipping would cut it in half.
   return (
-    <View style={[band, style, reserve]}>
+    <View {...{dataSet:{publicBand:tone}}} style={[band, style, reserve]}>
       {seam ? <SectionArt {...seam} /> : null}
       {aside ? <SectionAside {...aside} /> : null}
       {children}
@@ -1075,8 +1076,8 @@ const SIZES: Record<ButtonSize, { height: number; padding: number; font: number;
   lg: { height: 54, padding: 26, font: 16, radius: 11 },
 };
 
-/** Shared satin-glass control authority. Opted in by the Home presentation;
- * other approved public pages retain their existing button presentation. */
+/** Shared satin-glass control authority for the approved public presentation.
+ * The reversible classic presentation retains its original controls. */
 export type SatinTone = 'electric' | 'lavender' | 'turquoise' | 'emerald' | 'amber' | 'coral' | 'champagne';
 export type SatinShape = 'rounded' | 'pill' | 'circle' | 'panel';
 export type SatinVariant = 'primary' | 'secondary' | 'navigation' | 'tab' | 'chip' | 'node' | 'agent' | 'icon';
@@ -1098,6 +1099,22 @@ export const SatinControl = forwardRef<View, PressableProps & {tone?:SatinTone;v
     </Pressable>;
   }
 );
+
+/** Public-route controls reuse the approved satin authority; links and measured nodes retain their authored layout. */
+export const PublicControl = forwardRef<View, PressableProps>(function PublicControl(props, ref) {
+  const premium = useSatinControls();
+  const role = props.accessibilityRole ?? props.role;
+  if(!premium || props.nativeID || (role !== 'button' && role !== 'tab' && role !== 'checkbox' && role !== 'radio')) return <Pressable {...props} ref={ref}/>;
+  const variant = role === 'tab' || role === 'radio' ? 'tab' : props['aria-expanded'] !== undefined ? 'navigation' : 'secondary';
+  const keyboard = Platform.OS === 'web' && role === 'tab' ? {onKeyDown:(event:{key:string;preventDefault:()=>void;currentTarget:HTMLElement})=>{
+    if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+    const group=event.currentTarget.closest('[role="tablist"]');if(!group)return;
+    const tabs=Array.from(group.querySelectorAll<HTMLElement>('[role="tab"]'));const index=tabs.indexOf(event.currentTarget);if(index<0)return;
+    const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    event.preventDefault();tabs[next].focus();tabs[next].click();
+  }} : {};
+  return <SatinControl {...props} {...keyboard} ref={ref} variant={variant}/>;
+});
 
 type ButtonProps = {
   label: string;
@@ -1323,6 +1340,7 @@ export function Card({
   const t = useTokens();
   return (
     <View
+      {...{dataSet:{publicSurface:"card"}}}
       style={[
         {
           borderWidth: 1,

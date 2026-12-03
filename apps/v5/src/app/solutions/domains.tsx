@@ -1,16 +1,8 @@
+import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import {
-  Linking,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  type ViewStyle,
-} from 'react-native';
+import { Linking, ScrollView, StyleSheet, Text, TextInput, View, type ViewStyle } from 'react-native';
 import Svg, { Circle, Ellipse } from 'react-native-svg';
 import { Reveal } from '@/components/public/motion';
 import { ROUTES } from '@/components/public/nav';
@@ -537,7 +529,7 @@ export default function DomainsPage() {
         <View style={styles.stepGrid}>
           {STEPS.map((step, index) => (
             <Reveal key={step.key} style={styles.stepCell} distance={14} delay={index * 70}>
-              <View style={styles.stepCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.stepCard}>
                 <View style={styles.stepTop}>
                   <View style={[styles.stepIcon, { backgroundColor: softFill(accentOf(step.accent), t) }]}>
                     <FontAwesome6 name={step.icon as never} size={16} color={accentOf(step.accent)}  aria-hidden={true}/>
@@ -570,7 +562,7 @@ export default function DomainsPage() {
         <View style={styles.includeGrid}>
           {INCLUDED.map((item, index) => (
             <Reveal key={item.key} style={styles.includeCell} distance={14} delay={index * 50}>
-              <View style={styles.includeCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.includeCard}>
                 <View style={[styles.includeIcon, { backgroundColor: softFill(accentOf(item.accent), t) }]}>
                   <FontAwesome6 name={item.icon as never} size={17} color={accentOf(item.accent)}  aria-hidden={true}/>
                 </View>
@@ -601,7 +593,7 @@ export default function DomainsPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={90}>
-            <View style={styles.dnsCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.dnsCard}>
               <View style={styles.dnsHead}>
                 <Text numberOfLines={1} style={styles.dnsTitle}>
                   DNS records
@@ -610,7 +602,7 @@ export default function DomainsPage() {
                   Managed
                 </Text>
               </View>
-              <ScrollView
+              <ScrollView tabIndex={0} role="region" accessibilityLabel="Scrollable sample data preview"
                 horizontal
                 showsHorizontalScrollIndicator={!l.isPhone}
                 contentContainerStyle={styles.dnsScroll}>
@@ -648,7 +640,7 @@ export default function DomainsPage() {
         <View style={styles.targetGrid}>
           {TARGETS.map((target, index) => (
             <Reveal key={target.key} style={styles.targetCell} distance={14} delay={index * 60}>
-              <View style={styles.targetCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.targetCard}>
                 <View style={[styles.targetIcon, { backgroundColor: softFill(accentOf(target.accent), t) }]}>
                   <FontAwesome6 name={target.icon as never} size={16} color={accentOf(target.accent)}  aria-hidden={true}/>
                 </View>
@@ -676,8 +668,8 @@ export default function DomainsPage() {
         </View>
 
         <Reveal style={styles.priceWrap} distance={14}>
-          <View style={styles.priceCard}>
-            <ScrollView
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.priceCard}>
+            <ScrollView tabIndex={0} role="region" accessibilityLabel="Scrollable sample data preview"
               horizontal
               showsHorizontalScrollIndicator={!l.isPhone}
               contentContainerStyle={styles.priceScroll}>
@@ -734,7 +726,7 @@ export default function DomainsPage() {
         <View style={styles.transferGrid}>
           {TRANSFER.map((item, index) => (
             <Reveal key={item.key} style={styles.transferCell} distance={14} delay={index * 70}>
-              <View style={styles.transferCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.transferCard}>
                 <View style={styles.transferIcon}>
                   <FontAwesome6 name={item.icon as never} size={16} color={t.brand}  aria-hidden={true}/>
                 </View>
@@ -758,7 +750,7 @@ export default function DomainsPage() {
         <View style={styles.faqGrid}>
           {FAQ.map((item, index) => (
             <Reveal key={item.q} style={styles.faqCell} distance={12} delay={index * 40}>
-              <View style={styles.faqCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.faqCard}>
                 <Text style={styles.faqQ}>{item.q}</Text>
                 <Text style={styles.faqA}>{item.a}</Text>
               </View>
@@ -1043,7 +1035,7 @@ function DomainSearch({
         </Pressable>
       </View>
 
-      <View style={styles.resultsPanel}>
+      <View {...{dataSet:{publicSurface:"panel"}}} style={styles.resultsPanel}>
         <Text style={styles.resultsLead}>
           {results.length === 0
             ? 'An example — type a name above to see yours.'

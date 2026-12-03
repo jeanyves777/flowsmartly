@@ -1,3 +1,5 @@
+import { PublicCapabilityHero, PublicLegacyWorkspace } from "@/components/public/public-page-scenes";
+import { usePremiumPublicPresentation } from "@/lib/public-presentation";
 import FontAwesome6 from '@/components/public/font-awesome';
 import { useRouter } from 'expo-router';
 import { Fragment, useMemo } from 'react';
@@ -466,6 +468,8 @@ function DashStat({
 /* ------------------------------------------------------------------ */
 
 export default function FlowShopPage() {
+const premium = usePremiumPublicPresentation();
+
   const t = useTokens();
   const l = useLayout();
   const type = useTypeScale();
@@ -498,7 +502,7 @@ export default function FlowShopPage() {
    * once you have seen the store, so it follows the mock instead.
    */
   const migration = (
-    <View style={styles.migrationCard}>
+    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.migrationCard}>
       <Text style={styles.migrationHead}>ALREADY SELLING SOMEWHERE?</Text>
       {MIGRATION.map((row) => (
         <View key={row.key} style={styles.migrationRow}>
@@ -520,7 +524,137 @@ export default function FlowShopPage() {
     </View>
   );
 
-  return (
+  const legacyHeroVisual = (<Reveal style={styles.heroVisual} distance={16} delay={90}>
+            {/* storefront mock */}
+            <View style={styles.storefront}>
+              <View style={styles.browserBar}>
+                <View style={styles.browserDots}>
+                  <View style={[styles.browserDot, { backgroundColor: t.pink }]} />
+                  <View style={[styles.browserDot, { backgroundColor: t.orange }]} />
+                  <View style={[styles.browserDot, { backgroundColor: t.green }]} />
+                </View>
+                <View style={styles.urlPill}>
+                  <FontAwesome6 name="lock" size={9} color={t.textSubtle}  aria-hidden={true}/>
+                  <Text numberOfLines={1} style={styles.urlText}>
+                    yourbrand.flowshop.com
+                  </Text>
+                </View>
+                <View style={styles.cartPill}>
+                  <FontAwesome6 name="bag-shopping" size={11} color={t.brand}  aria-hidden={true}/>
+                  <Text style={styles.cartCount}>3</Text>
+                </View>
+              </View>
+
+              <View style={styles.storeNav}>
+                <Text numberOfLines={1} style={styles.storeBrand}>
+                  YOUR BRAND
+                </Text>
+                <View style={styles.storeLinks}>
+                  {['Shop', 'Collections', 'About'].map((item) => (
+                    <Text key={item} numberOfLines={1} style={styles.storeLink}>
+                      {item}
+                    </Text>
+                  ))}
+                </View>
+              </View>
+
+              <Media
+                name="scenes/storefront-hero"
+                alt="A storefront hero banner for the spring collection"
+                style={styles.storeHero}
+                radius={12}
+              />
+
+              <View style={styles.storeHeroCaption}>
+                <View style={styles.storeHeroCopy}>
+                  <Text numberOfLines={1} style={styles.storeHeroTitle}>
+                    The spring collection
+                  </Text>
+                  <Text numberOfLines={1} style={styles.storeHeroSub}>
+                    New arrivals • free shipping over $75
+                  </Text>
+                </View>
+                <View style={styles.shopPill}>
+                  <Text style={styles.shopPillText}>Shop now</Text>
+                </View>
+              </View>
+
+              <Text style={styles.stripTitle}>Shop by category</Text>
+              {/* Two on a phone, four everywhere else. Four is two rows of the
+                  identical card — 274px of the storefront mock spent on
+                  repetition, when what the strip has to say is "the store has
+                  categories, with real photography and counts". One row of two
+                  says that; the second row only says it again. */}
+              <View style={styles.categoryGrid}>
+                {(l.isPhone ? CATEGORIES.slice(0, 2) : CATEGORIES).map((category) => (
+                  <View key={category.key} style={styles.categoryCell}>
+                    <View {...{dataSet:{publicSurface:"panel"}}} style={styles.categoryCard}>
+                      <Media
+                        name={category.media}
+                        alt={`${category.label} category`}
+                        style={styles.categoryImage}
+                        radius={10}
+                      />
+                      <Text numberOfLines={1} style={styles.categoryLabel}>
+                        {category.label}
+                      </Text>
+                      <Text numberOfLines={1} style={styles.categoryCount}>
+                        {category.count}
+                      </Text>
+                    </View>
+                  </View>
+                ))}
+              </View>
+            </View>
+
+            {/* dashboard + readiness */}
+            <View style={styles.heroPanelRow}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.dashCard}>
+                <View style={styles.dashHead}>
+                  <View style={styles.dashHeadCopy}>
+                    <Text numberOfLines={1} style={styles.dashTitle}>
+                      FlowShop dashboard
+                    </Text>
+                    <Text numberOfLines={1} style={styles.dashSub}>
+                      Last 30 days
+                    </Text>
+                  </View>
+                  <View style={styles.liveChip}>
+                    <View style={styles.liveDot} />
+                    <Text style={styles.liveText}>Live</Text>
+                  </View>
+                </View>
+                <View style={styles.dashStatGrid}>
+                  <DashStat label="Total sales" target={248760} prefix="$" delta="+24.5%" accent={t.green} styles={styles} />
+                  <DashStat label="Orders" target={1842} delta="+18.7%" accent={t.brand} styles={styles} />
+                  <DashStat label="Visitors" target={23845} delta="+11.2%" accent={t.violet} styles={styles} />
+                </View>
+              </View>
+
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.readyCard}>
+                <View style={styles.readyHead}>
+                  <ScoreRing value={86} size={l.isPhone ? 84 : 92} stroke={9} color={t.green} track={t.surfaceInset}>
+                    <View style={styles.readyCenter}>
+                      <Text style={styles.readyScore}>86</Text>
+                      <Text style={styles.readyOutOf}>/100</Text>
+                    </View>
+                  </ScoreRing>
+                  <View style={styles.readyCopy}>
+                    <Text style={styles.readyTitle}>AI Commerce Readiness</Text>
+                    <Text style={styles.readySub}>
+                      How completely assistants can read, trust and recommend your catalog.
+                    </Text>
+                  </View>
+                </View>
+                <View style={styles.tickList}>
+                  {READINESS.map((item) => (
+                    <Tick key={item} text={item} styles={styles} t={t} />
+                  ))}
+                </View>
+              </View>
+            </View>
+          </Reveal>);
+return (
     <PageShell
       title="FlowShop"
       description="Storefront, catalog, checkout and orders in one system — with product data structured so search engines and AI assistants can recommend what you sell."
@@ -588,136 +722,7 @@ export default function FlowShopPage() {
             {l.isPhone ? null : migration}
           </Reveal>
 
-          <Reveal style={styles.heroVisual} distance={16} delay={90}>
-            {/* storefront mock */}
-            <View style={styles.storefront}>
-              <View style={styles.browserBar}>
-                <View style={styles.browserDots}>
-                  <View style={[styles.browserDot, { backgroundColor: t.pink }]} />
-                  <View style={[styles.browserDot, { backgroundColor: t.orange }]} />
-                  <View style={[styles.browserDot, { backgroundColor: t.green }]} />
-                </View>
-                <View style={styles.urlPill}>
-                  <FontAwesome6 name="lock" size={9} color={t.textSubtle}  aria-hidden={true}/>
-                  <Text numberOfLines={1} style={styles.urlText}>
-                    yourbrand.flowshop.com
-                  </Text>
-                </View>
-                <View style={styles.cartPill}>
-                  <FontAwesome6 name="bag-shopping" size={11} color={t.brand}  aria-hidden={true}/>
-                  <Text style={styles.cartCount}>3</Text>
-                </View>
-              </View>
-
-              <View style={styles.storeNav}>
-                <Text numberOfLines={1} style={styles.storeBrand}>
-                  YOUR BRAND
-                </Text>
-                <View style={styles.storeLinks}>
-                  {['Shop', 'Collections', 'About'].map((item) => (
-                    <Text key={item} numberOfLines={1} style={styles.storeLink}>
-                      {item}
-                    </Text>
-                  ))}
-                </View>
-              </View>
-
-              <Media
-                name="scenes/storefront-hero"
-                alt="A storefront hero banner for the spring collection"
-                style={styles.storeHero}
-                radius={12}
-              />
-
-              <View style={styles.storeHeroCaption}>
-                <View style={styles.storeHeroCopy}>
-                  <Text numberOfLines={1} style={styles.storeHeroTitle}>
-                    The spring collection
-                  </Text>
-                  <Text numberOfLines={1} style={styles.storeHeroSub}>
-                    New arrivals • free shipping over $75
-                  </Text>
-                </View>
-                <View style={styles.shopPill}>
-                  <Text style={styles.shopPillText}>Shop now</Text>
-                </View>
-              </View>
-
-              <Text style={styles.stripTitle}>Shop by category</Text>
-              {/* Two on a phone, four everywhere else. Four is two rows of the
-                  identical card — 274px of the storefront mock spent on
-                  repetition, when what the strip has to say is "the store has
-                  categories, with real photography and counts". One row of two
-                  says that; the second row only says it again. */}
-              <View style={styles.categoryGrid}>
-                {(l.isPhone ? CATEGORIES.slice(0, 2) : CATEGORIES).map((category) => (
-                  <View key={category.key} style={styles.categoryCell}>
-                    <View style={styles.categoryCard}>
-                      <Media
-                        name={category.media}
-                        alt={`${category.label} category`}
-                        style={styles.categoryImage}
-                        radius={10}
-                      />
-                      <Text numberOfLines={1} style={styles.categoryLabel}>
-                        {category.label}
-                      </Text>
-                      <Text numberOfLines={1} style={styles.categoryCount}>
-                        {category.count}
-                      </Text>
-                    </View>
-                  </View>
-                ))}
-              </View>
-            </View>
-
-            {/* dashboard + readiness */}
-            <View style={styles.heroPanelRow}>
-              <View style={styles.dashCard}>
-                <View style={styles.dashHead}>
-                  <View style={styles.dashHeadCopy}>
-                    <Text numberOfLines={1} style={styles.dashTitle}>
-                      FlowShop dashboard
-                    </Text>
-                    <Text numberOfLines={1} style={styles.dashSub}>
-                      Last 30 days
-                    </Text>
-                  </View>
-                  <View style={styles.liveChip}>
-                    <View style={styles.liveDot} />
-                    <Text style={styles.liveText}>Live</Text>
-                  </View>
-                </View>
-                <View style={styles.dashStatGrid}>
-                  <DashStat label="Total sales" target={248760} prefix="$" delta="+24.5%" accent={t.green} styles={styles} />
-                  <DashStat label="Orders" target={1842} delta="+18.7%" accent={t.brand} styles={styles} />
-                  <DashStat label="Visitors" target={23845} delta="+11.2%" accent={t.violet} styles={styles} />
-                </View>
-              </View>
-
-              <View style={styles.readyCard}>
-                <View style={styles.readyHead}>
-                  <ScoreRing value={86} size={l.isPhone ? 84 : 92} stroke={9} color={t.green} track={t.surfaceInset}>
-                    <View style={styles.readyCenter}>
-                      <Text style={styles.readyScore}>86</Text>
-                      <Text style={styles.readyOutOf}>/100</Text>
-                    </View>
-                  </ScoreRing>
-                  <View style={styles.readyCopy}>
-                    <Text style={styles.readyTitle}>AI Commerce Readiness</Text>
-                    <Text style={styles.readySub}>
-                      How completely assistants can read, trust and recommend your catalog.
-                    </Text>
-                  </View>
-                </View>
-                <View style={styles.tickList}>
-                  {READINESS.map((item) => (
-                    <Tick key={item} text={item} styles={styles} t={t} />
-                  ))}
-                </View>
-              </View>
-            </View>
-          </Reveal>
+          {premium ? <View style={styles.heroVisual}><PublicCapabilityHero pathname={ROUTES.flowshop}/></View> : legacyHeroVisual}
 
           {/* Phone only — see `migration`. `migrationCard` drops its own 26px
               offset on the phone so this is separated by the row gap alone
@@ -725,6 +730,8 @@ export default function FlowShopPage() {
           {l.isPhone ? migration : null}
         </View>
       </OpenSection>
+{premium ? <PublicLegacyWorkspace>{legacyHeroVisual}</PublicLegacyWorkspace> : null}
+
 
       {/* ------------------------------------------------ 01 store builder */}
       <Band tone="surface" art={{ variant: 'docs', color: t.brand, side: 'right' }}>
@@ -765,7 +772,7 @@ export default function FlowShopPage() {
             {/* "Change anything you like" is the claim above — this is the list
                 of what that actually covers, and it evens out a 330px void
                 beside the theme picker. */}
-            <View style={styles.editableCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.editableCard}>
               <Text style={styles.editableHead}>WHAT YOU CAN CHANGE, WITHOUT CODE</Text>
               {EDITABLE.map((row) => (
                 <View key={row.key} style={styles.editableRow}>
@@ -784,7 +791,7 @@ export default function FlowShopPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={80}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <Text style={styles.panelTitle}>Choose a theme</Text>
               <View style={styles.themeList}>
                 {THEMES.map((theme, index) => {
@@ -817,7 +824,7 @@ export default function FlowShopPage() {
                 })}
               </View>
 
-              <View style={styles.previewCard}>
+              <View {...{dataSet:{publicSurface:"panel"}}} style={styles.previewCard}>
                 <View style={styles.previewHead}>
                   <Text numberOfLines={1} style={styles.previewLabel}>
                     Aurora preview
@@ -867,7 +874,7 @@ export default function FlowShopPage() {
 
         <View style={styles.catalogRow}>
           <Reveal style={styles.catalogTablePanel} distance={16}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.panelHead}>
                 <Text style={styles.panelTitle}>Products</Text>
                 <View style={styles.panelChip}>
@@ -960,7 +967,7 @@ export default function FlowShopPage() {
           </Reveal>
 
           <Reveal style={styles.catalogCopyPanel} distance={16} delay={80}>
-            <View style={styles.aiCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.aiCard}>
               <View style={styles.aiHead}>
                 <View style={styles.aiIcon}>
                   <FontAwesome6 name="wand-magic-sparkles" size={14} color={t.violet}  aria-hidden={true}/>
@@ -1072,7 +1079,7 @@ export default function FlowShopPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={80}>
-            <View style={styles.checkoutCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.checkoutCard}>
               <View style={styles.checkoutHead}>
                 <Text numberOfLines={1} style={styles.checkoutTitle}>
                   Checkout
@@ -1185,7 +1192,7 @@ export default function FlowShopPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={80}>
-            <View style={styles.codeCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.codeCard}>
               <View style={styles.codeHead}>
                 <FontAwesome6 name="code" size={12} color={t.brand}  aria-hidden={true}/>
                 <Text numberOfLines={1} style={styles.codeTitle}>
@@ -1228,7 +1235,7 @@ export default function FlowShopPage() {
             const width: DimensionValue = `${channel.level}%`;
             return (
               <Reveal key={channel.key} style={styles.channelCell} distance={14} delay={index * 60}>
-                <View style={styles.channelCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.channelCard}>
                   <View style={styles.channelHead}>
                     <View style={styles.channelLogo}>
                       <BrandLogo name={channel.brand} size={22} label={channel.name} />
@@ -1277,7 +1284,7 @@ export default function FlowShopPage() {
                 <Tick key={point} text={point} styles={styles} t={t} />
               ))}
             </View>
-            <View style={styles.attributionCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.attributionCard}>
               <View style={styles.attributionIcon}>
                 <FontAwesome6 name="chart-line" size={13} color={t.green}  aria-hidden={true}/>
               </View>
@@ -1288,7 +1295,7 @@ export default function FlowShopPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={80}>
-            <View style={styles.panel}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.panel}>
               <View style={styles.chainTop}>
                 <Media
                   name="scenes/post-sneakers-lifestyle"
@@ -1356,7 +1363,7 @@ export default function FlowShopPage() {
           </Reveal>
 
           <Reveal style={styles.splitVisual} distance={16} delay={80}>
-            <View style={styles.chatCard}>
+            <View {...{dataSet:{publicSurface:"panel"}}} style={styles.chatCard}>
               <View style={styles.chatHead}>
                 <View style={styles.chatAvatar}>
                   <FontAwesome6 name="headset" size={13} color={t.brand}  aria-hidden={true}/>
@@ -1440,7 +1447,7 @@ export default function FlowShopPage() {
         </View>
 
         <View style={styles.recoverRow}>
-          <View style={styles.recoverCard}>
+          <View {...{dataSet:{publicSurface:"panel"}}} style={styles.recoverCard}>
             <View style={styles.recoverIcon}>
               <FontAwesome6 name="cart-shopping" size={15} color={t.orange}  aria-hidden={true}/>
             </View>
@@ -1490,7 +1497,7 @@ export default function FlowShopPage() {
             const accent = accentOf(card.accent);
             return (
               <Reveal key={card.key} style={styles.themeCell} distance={16} delay={index * 70}>
-                <View style={styles.themeCard}>
+                <View {...{dataSet:{publicSurface:"panel"}}} style={styles.themeCard}>
                   <View style={[styles.themePreview, { backgroundColor: softFill(accent, t) }]}>
                     <View style={[styles.themeBanner, { backgroundColor: accent }]} />
                     <View style={styles.themeBlockRow}>
