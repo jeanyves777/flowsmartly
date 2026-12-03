@@ -67,6 +67,34 @@ function Journey({ stages }: {
     const { s, t, p, l } = usePremiumDesign();
     return <View style={{ gap: 24 }}><ScrollView horizontal focusable tabIndex={0} accessibilityLabel="Workflow stages, scroll horizontally" showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingBottom: 8 }}>{stages.map((stage, i) => <SatinControl key={stage} variant="node" tone={i % 2 ? 'lavender' : 'turquoise'} selected={selected === i} onPress={() => setSelected(i)} accessibilityRole="button" aria-pressed={selected === i} style={{ padding: 18, width: l.isPhone ? 210 : 245, gap: 14 }}><Text style={[s.label, { color: p.accent }]}>0{i + 1}</Text><Text style={[s.text, { color: t.text }]}>{stage}</Text><FontAwesome6 name={selected === i ? 'circle-check' : 'arrow-right'} size={20} color={selected === i ? t.green : t.textMuted}/></SatinControl>)}</ScrollView><Text accessibilityLiveRegion="polite" style={s.small}>{stages[selected]} · Illustrative coordination. Nothing is sent, published or charged in this preview.</Text></View>;
 }
+/** Intrinsic vertical sizing matters here: a zero flex basis collapses mobile copy. */
+function PlatformFactCollection({ kind, facts }: { kind: Kind; facts: readonly Fact[] }) {
+  const { s, l, t, p } = usePremiumDesign();
+  const router = useRouter();
+  return <OpenSection><View testID="platform-capability-facts" style={{ gap: 24, minWidth: 0 }}>
+    <Heading level={2} style={s.h2}>{kind === 'product' ? 'The platform, in your hands.' : kind === 'analytics' ? 'Follow the signal to the source.' : 'Made for the way you work.'}</Heading>
+    {facts.map((fact, index) => {
+      const color = index % 3 === 0 ? t.brand : index % 3 === 1 ? t.violet : t.orange;
+      return <Reveal key={`${fact.title ?? fact.name}-${index}`} distance={14}>
+        <View testID={`platform-capability-fact-${index}`} style={{ paddingVertical: l.isPhone ? 26 : 34, borderBottomWidth: 1, borderBottomColor: p.line, flexDirection: l.isPhone ? 'column' : 'row', gap: l.isPhone ? 18 : 28, alignItems: l.isPhone ? 'stretch' : 'flex-start', minWidth: 0 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: l.isPhone ? 'space-between' : 'flex-start', gap: 16, flexShrink: 0 }}>
+            <View style={{ width: 48, height: 48, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: hexToRgba(color, .10) }}>
+              <FontAwesome6 name={fact.icon ?? 'wand-magic-sparkles'} size={22} color={color}/>
+            </View>
+            <Text style={[s.label, { color: t.textMuted }]}>{String(index + 1).padStart(2, '0')}</Text>
+          </View>
+          <View style={{ flexGrow: l.isPhone ? 0 : 1, flexShrink: l.isPhone ? 0 : 1, flexBasis: l.isPhone ? 'auto' : 0, width: l.isPhone ? '100%' : undefined, minWidth: 0, gap: 14 }}>
+            <Heading level={3} style={s.h3}>{fact.title ?? fact.name}</Heading>
+            <Text style={s.body}>{fact.body ?? fact.blurb ?? fact.data}</Text>
+            {fact.bullets?.map((bullet) => <Text key={bullet} style={s.small}>— {bullet}</Text>)}
+            {fact.href && <SecondaryButton label={`Explore ${fact.title ?? fact.name}`} onPress={() => router.push(fact.href as never)}/>}
+          </View>
+        </View>
+      </Reveal>;
+    })}
+  </View></OpenSection>;
+}
+
 export function PlatformNarrative({ kind, facts = [], children }: {
     kind: Kind;
     facts?: readonly Fact[];
@@ -79,7 +107,7 @@ export function PlatformNarrative({ kind, facts = [], children }: {
     <OpenSection><Reveal style={{ gap: 28, paddingVertical: l.isPhone ? 32 : 66 }}><Text style={s.label}>{copy.label}</Text><Heading level={1} style={[s.display, { fontSize: l.isPhone ? 52 : l.isTablet ? 72 : 92, lineHeight: l.isPhone ? 57 : l.isTablet ? 78 : 99, maxWidth: 1100 }]}>{copy.title}</Heading><Text style={s.body}>{copy.body}</Text><ButtonRow><PrimaryButton label="Start with FlowSmartly" onPress={goToRegister}/><SecondaryButton label={kind === 'social' || kind === 'email' || kind === 'ads' ? "Request a demo" : "Explore pricing"} onPress={() => router.push((kind === 'social' || kind === 'email' || kind === 'ads' ? contactHref('demo') : ROUTES.pricing) as never)}/></ButtonRow></Reveal></OpenSection>
     <OpenSection><Reveal style={{ gap: 28, width: '100%', minWidth: 0 }} distance={20}><Scene kind={kind}/></Reveal></OpenSection>
     <OpenSection><View style={{ gap: 30, paddingVertical: l.isPhone ? 48 : 80 }}><Text style={s.label}>THE CONNECTED EXPERIENCE</Text><Heading level={2} style={s.h2}>{copy.heading}</Heading><Text style={s.body}>{copy.detail}</Text><Journey stages={copy.stages}/></View></OpenSection>
-    {facts.length > 0 && <OpenSection><View style={{ gap: 24 }}><Heading level={2} style={s.h2}>{kind === 'product' ? 'The platform, in your hands.' : kind === 'analytics' ? 'Follow the signal to the source.' : 'Made for the way you work.'}</Heading>{facts.map((fact, index) => <Reveal key={fact.title ?? fact.name ?? index} distance={14}><View style={{ paddingVertical: l.isPhone ? 24 : 34, borderBottomWidth: 1, borderBottomColor: p.line, flexDirection: l.isPhone ? 'column' : 'row', gap: 22, alignItems: 'flex-start' }}><View style={{ width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: hexToRgba(index % 3 === 0 ? t.brand : index % 3 === 1 ? t.violet : t.orange, .10) }}><FontAwesome6 name={fact.icon ?? 'sparkles'} size={23} color={index % 3 === 0 ? t.brand : index % 3 === 1 ? t.violet : t.orange}/></View><View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0, gap: 12 }}><Heading level={3} style={s.h3}>{fact.title ?? fact.name}</Heading><Text style={s.body}>{fact.body ?? fact.blurb ?? fact.data}</Text>{fact.bullets?.map((bullet) => <Text key={bullet} style={s.small}>— {bullet}</Text>)}{fact.href && <SecondaryButton label={`Explore ${fact.title ?? fact.name}`} onPress={() => router.push(fact.href as never)}/>}</View><Text style={[s.label, { color: t.textMuted }]}>0{index + 1}</Text></View></Reveal>)}</View></OpenSection>}
+    {facts.length > 0 && <PlatformFactCollection kind={kind} facts={facts} />}
     {kind === 'product' && <CapabilityGroupsSection />}
     {children}
     <OpenSection><Reveal style={{ paddingVertical: l.isPhone ? 60 : 100, gap: 26, borderTopWidth: 1, borderTopColor: p.line }}><Text style={s.label}>YOUR NEXT CHAPTER</Text><Heading level={2} style={s.h2}>Bring your next move to life.</Heading><Text style={s.body}>Explore FlowSmartly with one workspace and a clear review before supported actions run.</Text><ButtonRow><PrimaryButton label="Create your account" onPress={goToRegister}/><SecondaryButton label="Talk to our team" onPress={() => router.push(contactHref('sales') as never)}/></ButtonRow></Reveal></OpenSection>

@@ -657,9 +657,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       gap: stacked ? 26 : 44,
       paddingTop: l.isPhone ? 24 : 36,
     },
-    heroCopy: stacked
-      ? { width: '100%', minWidth: 0, gap: 14 }
-      : { flexGrow: 1.1, flexShrink: 1, flexBasis: 0, minWidth: 0, gap: 14 },
+    heroCopy: { width: '100%', minWidth: 0, flexGrow: 0, flexShrink: 0, flexBasis: 'auto', gap: 16 },
     heroPanel: stacked
       ? { width: '100%', minWidth: 0 }
       : { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0 },

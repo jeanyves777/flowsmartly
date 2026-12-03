@@ -37,7 +37,7 @@ import FontAwesome6 from '@/components/public/font-awesome';
 import { useLayout } from '@/theme/use-responsive';
 import { useTokens } from '@/theme/v5-theme-provider';
 import { accentText, elevation, hexToRgba, type ThemeTokens } from '@/theme/tokens';
-import { useTypeScale } from '@/components/public/ui';
+import { useSatinControls, useTypeScale } from '@/components/public/ui';
 
 /* ------------------------------------------------------------------ */
 /* grid                                                                */
@@ -136,6 +136,7 @@ export const FeatureCard = memo(function FeatureCard({
   const l = useLayout();
   const t = useTokens();
   const ty = useTypeScale();
+  const premium = useSatinControls();
 
   const gap = l.isPhone ? 12 : 16;
   const columns = featured ? 1 : l.isPhone || l.isTablet ? 2 : wideColumns;
@@ -198,7 +199,7 @@ export const FeatureCard = memo(function FeatureCard({
         a description written for a 1440px column will otherwise run to eight
         lines in a 163px card and reintroduce the wall of text we are removing.
       */}
-      <Text style={s.body} numberOfLines={featured ? 3 : l.isPhone ? 3 : 4}>
+      <Text style={s.body} numberOfLines={premium ? undefined : featured ? 3 : l.isPhone ? 3 : 4}>
         {body}
       </Text>
       {actionLabel ? (

@@ -1,0 +1,146 @@
+[
+  {
+    "route": "/platform/ai-studio",
+    "width": 1536,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/platform/ai-studio",
+    "width": 430,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/platform/ai-studio",
+    "width": 320,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/platform/ai-studio",
+    "width": 390,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/solutions/domains",
+    "width": 430,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/solutions/domains",
+    "width": 1536,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/solutions/domains",
+    "width": 320,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/solutions/domains",
+    "width": 390,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources",
+    "width": 430,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources",
+    "width": 1536,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources",
+    "width": 320,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources",
+    "width": 390,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources/templates",
+    "width": 430,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources/templates",
+    "width": 1536,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources/templates",
+    "width": 320,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources/templates",
+    "width": 390,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources/guides",
+    "width": 430,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources/guides",
+    "width": 1536,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources/guides",
+    "width": 390,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/resources/guides",
+    "width": 320,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/product",
+    "width": 430,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/product",
+    "width": 1536,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/product",
+    "width": 320,
+    "collapsed": [],
+    "overlap": []
+  },
+  {
+    "route": "/product",
+    "width": 390,
+    "collapsed": [],
+    "overlap": []
+  }
+]

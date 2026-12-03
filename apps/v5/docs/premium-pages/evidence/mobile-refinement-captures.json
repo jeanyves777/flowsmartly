@@ -1,0 +1,4472 @@
+[
+  {
+    "route": "/platform/ai-studio",
+    "phase": "before",
+    "width": 390,
+    "theme": "light",
+    "file": "studio-before-390-light.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollClient": 390,
+      "headerBottom": 70,
+      "rows": []
+    }
+  },
+  {
+    "route": "/solutions/domains",
+    "phase": "before",
+    "width": 390,
+    "theme": "light",
+    "file": "domains-before-390-light.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollClient": 390,
+      "headerBottom": 70,
+      "rows": []
+    }
+  },
+  {
+    "route": "/platform/ai-studio",
+    "phase": "after",
+    "width": 320,
+    "theme": "light",
+    "file": "studio-after-320-light.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 320,
+      "scrollWidth": 320,
+      "scrollClient": 320,
+      "headerBottom": 70,
+      "rows": [
+        {
+          "id": "platform-capability-fact-0",
+          "top": 316,
+          "bottom": 572,
+          "height": 256,
+          "width": 292,
+          "children": [
+            {
+              "top": 342,
+              "bottom": 390,
+              "height": 48
+            },
+            {
+              "top": 408,
+              "bottom": 545,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-1",
+          "top": 596,
+          "bottom": 852,
+          "height": 256,
+          "width": 292,
+          "children": [
+            {
+              "top": 622,
+              "bottom": 670,
+              "height": 48
+            },
+            {
+              "top": 688,
+              "bottom": 825,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-2",
+          "top": 876,
+          "bottom": 1132,
+          "height": 256,
+          "width": 292,
+          "children": [
+            {
+              "top": 902,
+              "bottom": 950,
+              "height": 48
+            },
+            {
+              "top": 968,
+              "bottom": 1105,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-3",
+          "top": 1156,
+          "bottom": 1412,
+          "height": 256,
+          "width": 292,
+          "children": [
+            {
+              "top": 1182,
+              "bottom": 1230,
+              "height": 48
+            },
+            {
+              "top": 1248,
+              "bottom": 1385,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-4",
+          "top": 1436,
+          "bottom": 1692,
+          "height": 256,
+          "width": 292,
+          "children": [
+            {
+              "top": 1462,
+              "bottom": 1510,
+              "height": 48
+            },
+            {
+              "top": 1528,
+              "bottom": 1665,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-5",
+          "top": 1716,
+          "bottom": 1972,
+          "height": 256,
+          "width": 292,
+          "children": [
+            {
+              "top": 1742,
+              "bottom": 1790,
+              "height": 48
+            },
+            {
+              "top": 1808,
+              "bottom": 1945,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-6",
+          "top": 1996,
+          "bottom": 2252,
+          "height": 256,
+          "width": 292,
+          "children": [
+            {
+              "top": 2022,
+              "bottom": 2070,
+              "height": 48
+            },
+            {
+              "top": 2088,
+              "bottom": 2225,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-7",
+          "top": 2276,
+          "bottom": 2532,
+          "height": 256,
+          "width": 292,
+          "children": [
+            {
+              "top": 2302,
+              "bottom": 2350,
+              "height": 48
+            },
+            {
+              "top": 2368,
+              "bottom": 2505,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-8",
+          "top": 2556,
+          "bottom": 2812,
+          "height": 256,
+          "width": 292,
+          "children": [
+            {
+              "top": 2582,
+              "bottom": 2630,
+              "height": 48
+            },
+            {
+              "top": 2648,
+              "bottom": 2785,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-9",
+          "top": 2836,
+          "bottom": 3092,
+          "height": 256,
+          "width": 292,
+          "children": [
+            {
+              "top": 2862,
+              "bottom": 2910,
+              "height": 48
+            },
+            {
+              "top": 2928,
+              "bottom": 3065,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-10",
+          "top": 3116,
+          "bottom": 3408,
+          "height": 292,
+          "width": 292,
+          "children": [
+            {
+              "top": 3142,
+              "bottom": 3190,
+              "height": 48
+            },
+            {
+              "top": 3208,
+              "bottom": 3381,
+              "height": 173
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-11",
+          "top": 3432,
+          "bottom": 3688,
+          "height": 256,
+          "width": 292,
+          "children": [
+            {
+              "top": 3458,
+              "bottom": 3506,
+              "height": 48
+            },
+            {
+              "top": 3524,
+              "bottom": 3661,
+              "height": 137
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/solutions/domains",
+    "phase": "after",
+    "width": 320,
+    "theme": "light",
+    "file": "domains-after-320-light.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 320,
+      "scrollWidth": 320,
+      "scrollClient": 320,
+      "headerBottom": 70,
+      "rows": [
+        {
+          "id": "domain-price-com",
+          "top": 550,
+          "bottom": 764,
+          "height": 214,
+          "width": 292,
+          "children": [
+            {
+              "top": 569,
+              "bottom": 611,
+              "height": 42
+            },
+            {
+              "top": 629,
+              "bottom": 654,
+              "height": 25
+            },
+            {
+              "top": 672,
+              "bottom": 745,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-first-year",
+          "top": 691,
+          "bottom": 745,
+          "height": 54,
+          "width": 120.9375,
+          "children": [
+            {
+              "top": 691,
+              "bottom": 709,
+              "height": 18
+            },
+            {
+              "top": 715,
+              "bottom": 745,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-renewal",
+          "top": 691,
+          "bottom": 745,
+          "height": 54,
+          "width": 121.0625,
+          "children": [
+            {
+              "top": 691,
+              "bottom": 709,
+              "height": 18
+            },
+            {
+              "top": 715,
+              "bottom": 745,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co",
+          "top": 780,
+          "bottom": 994,
+          "height": 214,
+          "width": 292,
+          "children": [
+            {
+              "top": 799,
+              "bottom": 841,
+              "height": 42
+            },
+            {
+              "top": 859,
+              "bottom": 884,
+              "height": 25
+            },
+            {
+              "top": 902,
+              "bottom": 975,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-first-year",
+          "top": 921,
+          "bottom": 975,
+          "height": 54,
+          "width": 120.9375,
+          "children": [
+            {
+              "top": 921,
+              "bottom": 939,
+              "height": 18
+            },
+            {
+              "top": 945,
+              "bottom": 975,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-renewal",
+          "top": 921,
+          "bottom": 975,
+          "height": 54,
+          "width": 121.0625,
+          "children": [
+            {
+              "top": 921,
+              "bottom": 939,
+              "height": 18
+            },
+            {
+              "top": 945,
+              "bottom": 975,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop",
+          "top": 1010,
+          "bottom": 1224,
+          "height": 214,
+          "width": 292,
+          "children": [
+            {
+              "top": 1029,
+              "bottom": 1071,
+              "height": 42
+            },
+            {
+              "top": 1089,
+              "bottom": 1114,
+              "height": 25
+            },
+            {
+              "top": 1132,
+              "bottom": 1205,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-first-year",
+          "top": 1151,
+          "bottom": 1205,
+          "height": 54,
+          "width": 120.9375,
+          "children": [
+            {
+              "top": 1151,
+              "bottom": 1169,
+              "height": 18
+            },
+            {
+              "top": 1175,
+              "bottom": 1205,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-renewal",
+          "top": 1151,
+          "bottom": 1205,
+          "height": 54,
+          "width": 121.0625,
+          "children": [
+            {
+              "top": 1151,
+              "bottom": 1169,
+              "height": 18
+            },
+            {
+              "top": 1175,
+              "bottom": 1205,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io",
+          "top": 1240,
+          "bottom": 1454,
+          "height": 214,
+          "width": 292,
+          "children": [
+            {
+              "top": 1259,
+              "bottom": 1301,
+              "height": 42
+            },
+            {
+              "top": 1319,
+              "bottom": 1344,
+              "height": 25
+            },
+            {
+              "top": 1362,
+              "bottom": 1435,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-first-year",
+          "top": 1381,
+          "bottom": 1435,
+          "height": 54,
+          "width": 120.9375,
+          "children": [
+            {
+              "top": 1381,
+              "bottom": 1399,
+              "height": 18
+            },
+            {
+              "top": 1405,
+              "bottom": 1435,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-renewal",
+          "top": 1381,
+          "bottom": 1435,
+          "height": 54,
+          "width": 121.0625,
+          "children": [
+            {
+              "top": 1381,
+              "bottom": 1399,
+              "height": 18
+            },
+            {
+              "top": 1405,
+              "bottom": 1435,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org",
+          "top": 1470,
+          "bottom": 1684,
+          "height": 214,
+          "width": 292,
+          "children": [
+            {
+              "top": 1489,
+              "bottom": 1531,
+              "height": 42
+            },
+            {
+              "top": 1549,
+              "bottom": 1574,
+              "height": 25
+            },
+            {
+              "top": 1592,
+              "bottom": 1665,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-first-year",
+          "top": 1611,
+          "bottom": 1665,
+          "height": 54,
+          "width": 120.9375,
+          "children": [
+            {
+              "top": 1611,
+              "bottom": 1629,
+              "height": 18
+            },
+            {
+              "top": 1635,
+              "bottom": 1665,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-renewal",
+          "top": 1611,
+          "bottom": 1665,
+          "height": 54,
+          "width": 121.0625,
+          "children": [
+            {
+              "top": 1611,
+              "bottom": 1629,
+              "height": 18
+            },
+            {
+              "top": 1635,
+              "bottom": 1665,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local",
+          "top": 1700,
+          "bottom": 1914,
+          "height": 214,
+          "width": 292,
+          "children": [
+            {
+              "top": 1719,
+              "bottom": 1761,
+              "height": 42
+            },
+            {
+              "top": 1779,
+              "bottom": 1804,
+              "height": 25
+            },
+            {
+              "top": 1822,
+              "bottom": 1895,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-first-year",
+          "top": 1841,
+          "bottom": 1895,
+          "height": 54,
+          "width": 120.9375,
+          "children": [
+            {
+              "top": 1841,
+              "bottom": 1859,
+              "height": 18
+            },
+            {
+              "top": 1865,
+              "bottom": 1895,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-renewal",
+          "top": 1841,
+          "bottom": 1895,
+          "height": 54,
+          "width": 121.0625,
+          "children": [
+            {
+              "top": 1841,
+              "bottom": 1859,
+              "height": 18
+            },
+            {
+              "top": 1865,
+              "bottom": 1895,
+              "height": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/platform/ai-studio",
+    "phase": "after",
+    "width": 390,
+    "theme": "light",
+    "file": "studio-after-390-light.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollClient": 390,
+      "headerBottom": 70,
+      "rows": [
+        {
+          "id": "platform-capability-fact-0",
+          "top": 316,
+          "bottom": 572,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 342,
+              "bottom": 390,
+              "height": 48
+            },
+            {
+              "top": 408,
+              "bottom": 545,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-1",
+          "top": 596,
+          "bottom": 823,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 622,
+              "bottom": 670,
+              "height": 48
+            },
+            {
+              "top": 688,
+              "bottom": 796,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-2",
+          "top": 847,
+          "bottom": 1074,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 873,
+              "bottom": 921,
+              "height": 48
+            },
+            {
+              "top": 939,
+              "bottom": 1047,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-3",
+          "top": 1098,
+          "bottom": 1325,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1124,
+              "bottom": 1172,
+              "height": 48
+            },
+            {
+              "top": 1190,
+              "bottom": 1298,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-4",
+          "top": 1349,
+          "bottom": 1576,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1375,
+              "bottom": 1423,
+              "height": 48
+            },
+            {
+              "top": 1441,
+              "bottom": 1549,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-5",
+          "top": 1600,
+          "bottom": 1827,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1626,
+              "bottom": 1674,
+              "height": 48
+            },
+            {
+              "top": 1692,
+              "bottom": 1800,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-6",
+          "top": 1851,
+          "bottom": 2078,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1877,
+              "bottom": 1925,
+              "height": 48
+            },
+            {
+              "top": 1943,
+              "bottom": 2051,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-7",
+          "top": 2102,
+          "bottom": 2329,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 2128,
+              "bottom": 2176,
+              "height": 48
+            },
+            {
+              "top": 2194,
+              "bottom": 2302,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-8",
+          "top": 2353,
+          "bottom": 2580,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 2379,
+              "bottom": 2427,
+              "height": 48
+            },
+            {
+              "top": 2445,
+              "bottom": 2553,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-9",
+          "top": 2604,
+          "bottom": 2860,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 2630,
+              "bottom": 2678,
+              "height": 48
+            },
+            {
+              "top": 2696,
+              "bottom": 2833,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-10",
+          "top": 2884,
+          "bottom": 3140,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 2910,
+              "bottom": 2958,
+              "height": 48
+            },
+            {
+              "top": 2976,
+              "bottom": 3113,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-11",
+          "top": 3164,
+          "bottom": 3420,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 3190,
+              "bottom": 3238,
+              "height": 48
+            },
+            {
+              "top": 3256,
+              "bottom": 3393,
+              "height": 137
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/solutions/domains",
+    "phase": "after",
+    "width": 390,
+    "theme": "light",
+    "file": "domains-after-390-light.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollClient": 390,
+      "headerBottom": 70,
+      "rows": [
+        {
+          "id": "domain-price-com",
+          "top": 501,
+          "bottom": 715,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 520,
+              "bottom": 562,
+              "height": 42
+            },
+            {
+              "top": 580,
+              "bottom": 605,
+              "height": 25
+            },
+            {
+              "top": 623,
+              "bottom": 696,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-first-year",
+          "top": 642,
+          "bottom": 696,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 642,
+              "bottom": 660,
+              "height": 18
+            },
+            {
+              "top": 666,
+              "bottom": 696,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-renewal",
+          "top": 642,
+          "bottom": 696,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 642,
+              "bottom": 660,
+              "height": 18
+            },
+            {
+              "top": 666,
+              "bottom": 696,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co",
+          "top": 731,
+          "bottom": 945,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 750,
+              "bottom": 792,
+              "height": 42
+            },
+            {
+              "top": 810,
+              "bottom": 835,
+              "height": 25
+            },
+            {
+              "top": 853,
+              "bottom": 926,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-first-year",
+          "top": 872,
+          "bottom": 926,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 872,
+              "bottom": 890,
+              "height": 18
+            },
+            {
+              "top": 896,
+              "bottom": 926,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-renewal",
+          "top": 872,
+          "bottom": 926,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 872,
+              "bottom": 890,
+              "height": 18
+            },
+            {
+              "top": 896,
+              "bottom": 926,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop",
+          "top": 961,
+          "bottom": 1175,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 980,
+              "bottom": 1022,
+              "height": 42
+            },
+            {
+              "top": 1040,
+              "bottom": 1065,
+              "height": 25
+            },
+            {
+              "top": 1083,
+              "bottom": 1156,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-first-year",
+          "top": 1102,
+          "bottom": 1156,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1102,
+              "bottom": 1120,
+              "height": 18
+            },
+            {
+              "top": 1126,
+              "bottom": 1156,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-renewal",
+          "top": 1102,
+          "bottom": 1156,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1102,
+              "bottom": 1120,
+              "height": 18
+            },
+            {
+              "top": 1126,
+              "bottom": 1156,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io",
+          "top": 1191,
+          "bottom": 1405,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 1210,
+              "bottom": 1252,
+              "height": 42
+            },
+            {
+              "top": 1270,
+              "bottom": 1295,
+              "height": 25
+            },
+            {
+              "top": 1313,
+              "bottom": 1386,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-first-year",
+          "top": 1332,
+          "bottom": 1386,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1332,
+              "bottom": 1350,
+              "height": 18
+            },
+            {
+              "top": 1356,
+              "bottom": 1386,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-renewal",
+          "top": 1332,
+          "bottom": 1386,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1332,
+              "bottom": 1350,
+              "height": 18
+            },
+            {
+              "top": 1356,
+              "bottom": 1386,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org",
+          "top": 1421,
+          "bottom": 1635,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 1440,
+              "bottom": 1482,
+              "height": 42
+            },
+            {
+              "top": 1500,
+              "bottom": 1525,
+              "height": 25
+            },
+            {
+              "top": 1543,
+              "bottom": 1616,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-first-year",
+          "top": 1562,
+          "bottom": 1616,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1562,
+              "bottom": 1580,
+              "height": 18
+            },
+            {
+              "top": 1586,
+              "bottom": 1616,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-renewal",
+          "top": 1562,
+          "bottom": 1616,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1562,
+              "bottom": 1580,
+              "height": 18
+            },
+            {
+              "top": 1586,
+              "bottom": 1616,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local",
+          "top": 1651,
+          "bottom": 1865,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 1670,
+              "bottom": 1712,
+              "height": 42
+            },
+            {
+              "top": 1730,
+              "bottom": 1755,
+              "height": 25
+            },
+            {
+              "top": 1773,
+              "bottom": 1846,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-first-year",
+          "top": 1792,
+          "bottom": 1846,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1792,
+              "bottom": 1810,
+              "height": 18
+            },
+            {
+              "top": 1816,
+              "bottom": 1846,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-renewal",
+          "top": 1792,
+          "bottom": 1846,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1792,
+              "bottom": 1810,
+              "height": 18
+            },
+            {
+              "top": 1816,
+              "bottom": 1846,
+              "height": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/platform/ai-studio",
+    "phase": "after",
+    "width": 430,
+    "theme": "light",
+    "file": "studio-after-430-light.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 430,
+      "scrollWidth": 430,
+      "scrollClient": 430,
+      "headerBottom": 70,
+      "rows": [
+        {
+          "id": "platform-capability-fact-0",
+          "top": 316,
+          "bottom": 543,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 342,
+              "bottom": 390,
+              "height": 48
+            },
+            {
+              "top": 408,
+              "bottom": 516,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-1",
+          "top": 567,
+          "bottom": 794,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 593,
+              "bottom": 641,
+              "height": 48
+            },
+            {
+              "top": 659,
+              "bottom": 767,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-2",
+          "top": 818,
+          "bottom": 1045,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 844,
+              "bottom": 892,
+              "height": 48
+            },
+            {
+              "top": 910,
+              "bottom": 1018,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-3",
+          "top": 1069,
+          "bottom": 1296,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 1095,
+              "bottom": 1143,
+              "height": 48
+            },
+            {
+              "top": 1161,
+              "bottom": 1269,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-4",
+          "top": 1320,
+          "bottom": 1547,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 1346,
+              "bottom": 1394,
+              "height": 48
+            },
+            {
+              "top": 1412,
+              "bottom": 1520,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-5",
+          "top": 1571,
+          "bottom": 1798,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 1597,
+              "bottom": 1645,
+              "height": 48
+            },
+            {
+              "top": 1663,
+              "bottom": 1771,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-6",
+          "top": 1822,
+          "bottom": 2049,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 1848,
+              "bottom": 1896,
+              "height": 48
+            },
+            {
+              "top": 1914,
+              "bottom": 2022,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-7",
+          "top": 2073,
+          "bottom": 2300,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 2099,
+              "bottom": 2147,
+              "height": 48
+            },
+            {
+              "top": 2165,
+              "bottom": 2273,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-8",
+          "top": 2324,
+          "bottom": 2551,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 2350,
+              "bottom": 2398,
+              "height": 48
+            },
+            {
+              "top": 2416,
+              "bottom": 2524,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-9",
+          "top": 2575,
+          "bottom": 2802,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 2601,
+              "bottom": 2649,
+              "height": 48
+            },
+            {
+              "top": 2667,
+              "bottom": 2775,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-10",
+          "top": 2826,
+          "bottom": 3053,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 2852,
+              "bottom": 2900,
+              "height": 48
+            },
+            {
+              "top": 2918,
+              "bottom": 3026,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-11",
+          "top": 3077,
+          "bottom": 3304,
+          "height": 227,
+          "width": 402,
+          "children": [
+            {
+              "top": 3103,
+              "bottom": 3151,
+              "height": 48
+            },
+            {
+              "top": 3169,
+              "bottom": 3277,
+              "height": 108
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/solutions/domains",
+    "phase": "after",
+    "width": 430,
+    "theme": "light",
+    "file": "domains-after-430-light.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 430,
+      "scrollWidth": 430,
+      "scrollClient": 430,
+      "headerBottom": 70,
+      "rows": [
+        {
+          "id": "domain-price-com",
+          "top": 424,
+          "bottom": 638,
+          "height": 214,
+          "width": 402,
+          "children": [
+            {
+              "top": 443,
+              "bottom": 485,
+              "height": 42
+            },
+            {
+              "top": 503,
+              "bottom": 528,
+              "height": 25
+            },
+            {
+              "top": 546,
+              "bottom": 619,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-first-year",
+          "top": 565,
+          "bottom": 619,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 565,
+              "bottom": 583,
+              "height": 18
+            },
+            {
+              "top": 589,
+              "bottom": 619,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-renewal",
+          "top": 565,
+          "bottom": 619,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 565,
+              "bottom": 583,
+              "height": 18
+            },
+            {
+              "top": 589,
+              "bottom": 619,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co",
+          "top": 654,
+          "bottom": 868,
+          "height": 214,
+          "width": 402,
+          "children": [
+            {
+              "top": 673,
+              "bottom": 715,
+              "height": 42
+            },
+            {
+              "top": 733,
+              "bottom": 758,
+              "height": 25
+            },
+            {
+              "top": 776,
+              "bottom": 849,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-first-year",
+          "top": 795,
+          "bottom": 849,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 795,
+              "bottom": 813,
+              "height": 18
+            },
+            {
+              "top": 819,
+              "bottom": 849,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-renewal",
+          "top": 795,
+          "bottom": 849,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 795,
+              "bottom": 813,
+              "height": 18
+            },
+            {
+              "top": 819,
+              "bottom": 849,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop",
+          "top": 884,
+          "bottom": 1098,
+          "height": 214,
+          "width": 402,
+          "children": [
+            {
+              "top": 903,
+              "bottom": 945,
+              "height": 42
+            },
+            {
+              "top": 963,
+              "bottom": 988,
+              "height": 25
+            },
+            {
+              "top": 1006,
+              "bottom": 1079,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-first-year",
+          "top": 1025,
+          "bottom": 1079,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 1025,
+              "bottom": 1043,
+              "height": 18
+            },
+            {
+              "top": 1049,
+              "bottom": 1079,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-renewal",
+          "top": 1025,
+          "bottom": 1079,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 1025,
+              "bottom": 1043,
+              "height": 18
+            },
+            {
+              "top": 1049,
+              "bottom": 1079,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io",
+          "top": 1114,
+          "bottom": 1328,
+          "height": 214,
+          "width": 402,
+          "children": [
+            {
+              "top": 1133,
+              "bottom": 1175,
+              "height": 42
+            },
+            {
+              "top": 1193,
+              "bottom": 1218,
+              "height": 25
+            },
+            {
+              "top": 1236,
+              "bottom": 1309,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-first-year",
+          "top": 1255,
+          "bottom": 1309,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 1255,
+              "bottom": 1273,
+              "height": 18
+            },
+            {
+              "top": 1279,
+              "bottom": 1309,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-renewal",
+          "top": 1255,
+          "bottom": 1309,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 1255,
+              "bottom": 1273,
+              "height": 18
+            },
+            {
+              "top": 1279,
+              "bottom": 1309,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org",
+          "top": 1344,
+          "bottom": 1558,
+          "height": 214,
+          "width": 402,
+          "children": [
+            {
+              "top": 1363,
+              "bottom": 1405,
+              "height": 42
+            },
+            {
+              "top": 1423,
+              "bottom": 1448,
+              "height": 25
+            },
+            {
+              "top": 1466,
+              "bottom": 1539,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-first-year",
+          "top": 1485,
+          "bottom": 1539,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 1485,
+              "bottom": 1503,
+              "height": 18
+            },
+            {
+              "top": 1509,
+              "bottom": 1539,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-renewal",
+          "top": 1485,
+          "bottom": 1539,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 1485,
+              "bottom": 1503,
+              "height": 18
+            },
+            {
+              "top": 1509,
+              "bottom": 1539,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local",
+          "top": 1574,
+          "bottom": 1788,
+          "height": 214,
+          "width": 402,
+          "children": [
+            {
+              "top": 1593,
+              "bottom": 1635,
+              "height": 42
+            },
+            {
+              "top": 1653,
+              "bottom": 1678,
+              "height": 25
+            },
+            {
+              "top": 1696,
+              "bottom": 1769,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-first-year",
+          "top": 1715,
+          "bottom": 1769,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 1715,
+              "bottom": 1733,
+              "height": 18
+            },
+            {
+              "top": 1739,
+              "bottom": 1769,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-renewal",
+          "top": 1715,
+          "bottom": 1769,
+          "height": 54,
+          "width": 176,
+          "children": [
+            {
+              "top": 1715,
+              "bottom": 1733,
+              "height": 18
+            },
+            {
+              "top": 1739,
+              "bottom": 1769,
+              "height": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/platform/ai-studio",
+    "phase": "after",
+    "width": 1536,
+    "theme": "light",
+    "file": "studio-after-1536-light.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 1536,
+      "scrollWidth": 1536,
+      "scrollClient": 1536,
+      "headerBottom": 76,
+      "rows": [
+        {
+          "id": "platform-capability-fact-0",
+          "top": 306,
+          "bottom": 502,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 340,
+              "bottom": 388,
+              "height": 48
+            },
+            {
+              "top": 340,
+              "bottom": 467,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-1",
+          "top": 526,
+          "bottom": 722,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 560,
+              "bottom": 608,
+              "height": 48
+            },
+            {
+              "top": 560,
+              "bottom": 687,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-2",
+          "top": 746,
+          "bottom": 908,
+          "height": 162,
+          "width": 1464,
+          "children": [
+            {
+              "top": 780,
+              "bottom": 828,
+              "height": 48
+            },
+            {
+              "top": 780,
+              "bottom": 873,
+              "height": 93
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-3",
+          "top": 932,
+          "bottom": 1128,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 966,
+              "bottom": 1014,
+              "height": 48
+            },
+            {
+              "top": 966,
+              "bottom": 1093,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-4",
+          "top": 1152,
+          "bottom": 1348,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 1186,
+              "bottom": 1234,
+              "height": 48
+            },
+            {
+              "top": 1186,
+              "bottom": 1313,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-5",
+          "top": 1372,
+          "bottom": 1568,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 1406,
+              "bottom": 1454,
+              "height": 48
+            },
+            {
+              "top": 1406,
+              "bottom": 1533,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-6",
+          "top": 1592,
+          "bottom": 1788,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 1626,
+              "bottom": 1674,
+              "height": 48
+            },
+            {
+              "top": 1626,
+              "bottom": 1753,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-7",
+          "top": 1812,
+          "bottom": 2008,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 1846,
+              "bottom": 1894,
+              "height": 48
+            },
+            {
+              "top": 1846,
+              "bottom": 1973,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-8",
+          "top": 2032,
+          "bottom": 2228,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 2066,
+              "bottom": 2114,
+              "height": 48
+            },
+            {
+              "top": 2066,
+              "bottom": 2193,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-9",
+          "top": 2252,
+          "bottom": 2448,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 2286,
+              "bottom": 2334,
+              "height": 48
+            },
+            {
+              "top": 2286,
+              "bottom": 2413,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-10",
+          "top": 2472,
+          "bottom": 2668,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 2506,
+              "bottom": 2554,
+              "height": 48
+            },
+            {
+              "top": 2506,
+              "bottom": 2633,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-11",
+          "top": 2692,
+          "bottom": 2888,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 2726,
+              "bottom": 2774,
+              "height": 48
+            },
+            {
+              "top": 2726,
+              "bottom": 2853,
+              "height": 127
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/solutions/domains",
+    "phase": "after",
+    "width": 1536,
+    "theme": "light",
+    "file": "domains-after-1536-light.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 1536,
+      "scrollWidth": 1536,
+      "scrollClient": 1536,
+      "headerBottom": 76,
+      "rows": [
+        {
+          "id": "domain-price-com",
+          "top": 316,
+          "bottom": 565,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 341,
+              "bottom": 383,
+              "height": 42
+            },
+            {
+              "top": 401,
+              "bottom": 445,
+              "height": 44
+            },
+            {
+              "top": 463,
+              "bottom": 540,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-first-year",
+          "top": 482,
+          "bottom": 540,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 482,
+              "bottom": 500,
+              "height": 18
+            },
+            {
+              "top": 506,
+              "bottom": 540,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-renewal",
+          "top": 482,
+          "bottom": 540,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 482,
+              "bottom": 500,
+              "height": 18
+            },
+            {
+              "top": 506,
+              "bottom": 540,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co",
+          "top": 316,
+          "bottom": 565,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 341,
+              "bottom": 383,
+              "height": 42
+            },
+            {
+              "top": 401,
+              "bottom": 445,
+              "height": 44
+            },
+            {
+              "top": 463,
+              "bottom": 540,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-first-year",
+          "top": 482,
+          "bottom": 540,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 482,
+              "bottom": 500,
+              "height": 18
+            },
+            {
+              "top": 506,
+              "bottom": 540,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-renewal",
+          "top": 482,
+          "bottom": 540,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 482,
+              "bottom": 500,
+              "height": 18
+            },
+            {
+              "top": 506,
+              "bottom": 540,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop",
+          "top": 581,
+          "bottom": 830,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 606,
+              "bottom": 648,
+              "height": 42
+            },
+            {
+              "top": 666,
+              "bottom": 710,
+              "height": 44
+            },
+            {
+              "top": 728,
+              "bottom": 805,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-first-year",
+          "top": 747,
+          "bottom": 805,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 747,
+              "bottom": 765,
+              "height": 18
+            },
+            {
+              "top": 771,
+              "bottom": 805,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-renewal",
+          "top": 747,
+          "bottom": 805,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 747,
+              "bottom": 765,
+              "height": 18
+            },
+            {
+              "top": 771,
+              "bottom": 805,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io",
+          "top": 581,
+          "bottom": 830,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 606,
+              "bottom": 648,
+              "height": 42
+            },
+            {
+              "top": 666,
+              "bottom": 710,
+              "height": 44
+            },
+            {
+              "top": 728,
+              "bottom": 805,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-first-year",
+          "top": 747,
+          "bottom": 805,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 747,
+              "bottom": 765,
+              "height": 18
+            },
+            {
+              "top": 771,
+              "bottom": 805,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-renewal",
+          "top": 747,
+          "bottom": 805,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 747,
+              "bottom": 765,
+              "height": 18
+            },
+            {
+              "top": 771,
+              "bottom": 805,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org",
+          "top": 846,
+          "bottom": 1095,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 871,
+              "bottom": 913,
+              "height": 42
+            },
+            {
+              "top": 931,
+              "bottom": 975,
+              "height": 44
+            },
+            {
+              "top": 993,
+              "bottom": 1070,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-first-year",
+          "top": 1012,
+          "bottom": 1070,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 1012,
+              "bottom": 1030,
+              "height": 18
+            },
+            {
+              "top": 1036,
+              "bottom": 1070,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-renewal",
+          "top": 1012,
+          "bottom": 1070,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 1012,
+              "bottom": 1030,
+              "height": 18
+            },
+            {
+              "top": 1036,
+              "bottom": 1070,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local",
+          "top": 846,
+          "bottom": 1095,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 871,
+              "bottom": 913,
+              "height": 42
+            },
+            {
+              "top": 931,
+              "bottom": 975,
+              "height": 44
+            },
+            {
+              "top": 993,
+              "bottom": 1070,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-first-year",
+          "top": 1012,
+          "bottom": 1070,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 1012,
+              "bottom": 1030,
+              "height": 18
+            },
+            {
+              "top": 1036,
+              "bottom": 1070,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-renewal",
+          "top": 1012,
+          "bottom": 1070,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 1012,
+              "bottom": 1030,
+              "height": 18
+            },
+            {
+              "top": 1036,
+              "bottom": 1070,
+              "height": 34
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/platform/ai-studio",
+    "phase": "after",
+    "width": 390,
+    "theme": "grey",
+    "file": "studio-after-390-grey.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollClient": 390,
+      "headerBottom": 70,
+      "rows": [
+        {
+          "id": "platform-capability-fact-0",
+          "top": 316,
+          "bottom": 572,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 342,
+              "bottom": 390,
+              "height": 48
+            },
+            {
+              "top": 408,
+              "bottom": 545,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-1",
+          "top": 596,
+          "bottom": 823,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 622,
+              "bottom": 670,
+              "height": 48
+            },
+            {
+              "top": 688,
+              "bottom": 796,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-2",
+          "top": 847,
+          "bottom": 1074,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 873,
+              "bottom": 921,
+              "height": 48
+            },
+            {
+              "top": 939,
+              "bottom": 1047,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-3",
+          "top": 1098,
+          "bottom": 1325,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1124,
+              "bottom": 1172,
+              "height": 48
+            },
+            {
+              "top": 1190,
+              "bottom": 1298,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-4",
+          "top": 1349,
+          "bottom": 1576,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1375,
+              "bottom": 1423,
+              "height": 48
+            },
+            {
+              "top": 1441,
+              "bottom": 1549,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-5",
+          "top": 1600,
+          "bottom": 1827,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1626,
+              "bottom": 1674,
+              "height": 48
+            },
+            {
+              "top": 1692,
+              "bottom": 1800,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-6",
+          "top": 1851,
+          "bottom": 2078,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1877,
+              "bottom": 1925,
+              "height": 48
+            },
+            {
+              "top": 1943,
+              "bottom": 2051,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-7",
+          "top": 2102,
+          "bottom": 2329,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 2128,
+              "bottom": 2176,
+              "height": 48
+            },
+            {
+              "top": 2194,
+              "bottom": 2302,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-8",
+          "top": 2353,
+          "bottom": 2580,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 2379,
+              "bottom": 2427,
+              "height": 48
+            },
+            {
+              "top": 2445,
+              "bottom": 2553,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-9",
+          "top": 2604,
+          "bottom": 2860,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 2630,
+              "bottom": 2678,
+              "height": 48
+            },
+            {
+              "top": 2696,
+              "bottom": 2833,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-10",
+          "top": 2884,
+          "bottom": 3140,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 2910,
+              "bottom": 2958,
+              "height": 48
+            },
+            {
+              "top": 2976,
+              "bottom": 3113,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-11",
+          "top": 3164,
+          "bottom": 3420,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 3190,
+              "bottom": 3238,
+              "height": 48
+            },
+            {
+              "top": 3256,
+              "bottom": 3393,
+              "height": 137
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/solutions/domains",
+    "phase": "after",
+    "width": 390,
+    "theme": "grey",
+    "file": "domains-after-390-grey.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollClient": 390,
+      "headerBottom": 70,
+      "rows": [
+        {
+          "id": "domain-price-com",
+          "top": 501,
+          "bottom": 715,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 520,
+              "bottom": 562,
+              "height": 42
+            },
+            {
+              "top": 580,
+              "bottom": 605,
+              "height": 25
+            },
+            {
+              "top": 623,
+              "bottom": 696,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-first-year",
+          "top": 642,
+          "bottom": 696,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 642,
+              "bottom": 660,
+              "height": 18
+            },
+            {
+              "top": 666,
+              "bottom": 696,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-renewal",
+          "top": 642,
+          "bottom": 696,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 642,
+              "bottom": 660,
+              "height": 18
+            },
+            {
+              "top": 666,
+              "bottom": 696,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co",
+          "top": 731,
+          "bottom": 945,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 750,
+              "bottom": 792,
+              "height": 42
+            },
+            {
+              "top": 810,
+              "bottom": 835,
+              "height": 25
+            },
+            {
+              "top": 853,
+              "bottom": 926,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-first-year",
+          "top": 872,
+          "bottom": 926,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 872,
+              "bottom": 890,
+              "height": 18
+            },
+            {
+              "top": 896,
+              "bottom": 926,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-renewal",
+          "top": 872,
+          "bottom": 926,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 872,
+              "bottom": 890,
+              "height": 18
+            },
+            {
+              "top": 896,
+              "bottom": 926,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop",
+          "top": 961,
+          "bottom": 1175,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 980,
+              "bottom": 1022,
+              "height": 42
+            },
+            {
+              "top": 1040,
+              "bottom": 1065,
+              "height": 25
+            },
+            {
+              "top": 1083,
+              "bottom": 1156,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-first-year",
+          "top": 1102,
+          "bottom": 1156,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1102,
+              "bottom": 1120,
+              "height": 18
+            },
+            {
+              "top": 1126,
+              "bottom": 1156,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-renewal",
+          "top": 1102,
+          "bottom": 1156,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1102,
+              "bottom": 1120,
+              "height": 18
+            },
+            {
+              "top": 1126,
+              "bottom": 1156,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io",
+          "top": 1191,
+          "bottom": 1405,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 1210,
+              "bottom": 1252,
+              "height": 42
+            },
+            {
+              "top": 1270,
+              "bottom": 1295,
+              "height": 25
+            },
+            {
+              "top": 1313,
+              "bottom": 1386,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-first-year",
+          "top": 1332,
+          "bottom": 1386,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1332,
+              "bottom": 1350,
+              "height": 18
+            },
+            {
+              "top": 1356,
+              "bottom": 1386,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-renewal",
+          "top": 1332,
+          "bottom": 1386,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1332,
+              "bottom": 1350,
+              "height": 18
+            },
+            {
+              "top": 1356,
+              "bottom": 1386,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org",
+          "top": 1421,
+          "bottom": 1635,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 1440,
+              "bottom": 1482,
+              "height": 42
+            },
+            {
+              "top": 1500,
+              "bottom": 1525,
+              "height": 25
+            },
+            {
+              "top": 1543,
+              "bottom": 1616,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-first-year",
+          "top": 1562,
+          "bottom": 1616,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1562,
+              "bottom": 1580,
+              "height": 18
+            },
+            {
+              "top": 1586,
+              "bottom": 1616,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-renewal",
+          "top": 1562,
+          "bottom": 1616,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1562,
+              "bottom": 1580,
+              "height": 18
+            },
+            {
+              "top": 1586,
+              "bottom": 1616,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local",
+          "top": 1651,
+          "bottom": 1865,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 1670,
+              "bottom": 1712,
+              "height": 42
+            },
+            {
+              "top": 1730,
+              "bottom": 1755,
+              "height": 25
+            },
+            {
+              "top": 1773,
+              "bottom": 1846,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-first-year",
+          "top": 1792,
+          "bottom": 1846,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1792,
+              "bottom": 1810,
+              "height": 18
+            },
+            {
+              "top": 1816,
+              "bottom": 1846,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-renewal",
+          "top": 1792,
+          "bottom": 1846,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1792,
+              "bottom": 1810,
+              "height": 18
+            },
+            {
+              "top": 1816,
+              "bottom": 1846,
+              "height": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/platform/ai-studio",
+    "phase": "after",
+    "width": 390,
+    "theme": "dark",
+    "file": "studio-after-390-dark.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollClient": 390,
+      "headerBottom": 70,
+      "rows": [
+        {
+          "id": "platform-capability-fact-0",
+          "top": 316,
+          "bottom": 572,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 342,
+              "bottom": 390,
+              "height": 48
+            },
+            {
+              "top": 408,
+              "bottom": 545,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-1",
+          "top": 596,
+          "bottom": 823,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 622,
+              "bottom": 670,
+              "height": 48
+            },
+            {
+              "top": 688,
+              "bottom": 796,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-2",
+          "top": 847,
+          "bottom": 1074,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 873,
+              "bottom": 921,
+              "height": 48
+            },
+            {
+              "top": 939,
+              "bottom": 1047,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-3",
+          "top": 1098,
+          "bottom": 1325,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1124,
+              "bottom": 1172,
+              "height": 48
+            },
+            {
+              "top": 1190,
+              "bottom": 1298,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-4",
+          "top": 1349,
+          "bottom": 1576,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1375,
+              "bottom": 1423,
+              "height": 48
+            },
+            {
+              "top": 1441,
+              "bottom": 1549,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-5",
+          "top": 1600,
+          "bottom": 1827,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1626,
+              "bottom": 1674,
+              "height": 48
+            },
+            {
+              "top": 1692,
+              "bottom": 1800,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-6",
+          "top": 1851,
+          "bottom": 2078,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 1877,
+              "bottom": 1925,
+              "height": 48
+            },
+            {
+              "top": 1943,
+              "bottom": 2051,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-7",
+          "top": 2102,
+          "bottom": 2329,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 2128,
+              "bottom": 2176,
+              "height": 48
+            },
+            {
+              "top": 2194,
+              "bottom": 2302,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-8",
+          "top": 2353,
+          "bottom": 2580,
+          "height": 227,
+          "width": 362,
+          "children": [
+            {
+              "top": 2379,
+              "bottom": 2427,
+              "height": 48
+            },
+            {
+              "top": 2445,
+              "bottom": 2553,
+              "height": 108
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-9",
+          "top": 2604,
+          "bottom": 2860,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 2630,
+              "bottom": 2678,
+              "height": 48
+            },
+            {
+              "top": 2696,
+              "bottom": 2833,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-10",
+          "top": 2884,
+          "bottom": 3140,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 2910,
+              "bottom": 2958,
+              "height": 48
+            },
+            {
+              "top": 2976,
+              "bottom": 3113,
+              "height": 137
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-11",
+          "top": 3164,
+          "bottom": 3420,
+          "height": 256,
+          "width": 362,
+          "children": [
+            {
+              "top": 3190,
+              "bottom": 3238,
+              "height": 48
+            },
+            {
+              "top": 3256,
+              "bottom": 3393,
+              "height": 137
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/solutions/domains",
+    "phase": "after",
+    "width": 390,
+    "theme": "dark",
+    "file": "domains-after-390-dark.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollClient": 390,
+      "headerBottom": 70,
+      "rows": [
+        {
+          "id": "domain-price-com",
+          "top": 501,
+          "bottom": 715,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 520,
+              "bottom": 562,
+              "height": 42
+            },
+            {
+              "top": 580,
+              "bottom": 605,
+              "height": 25
+            },
+            {
+              "top": 623,
+              "bottom": 696,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-first-year",
+          "top": 642,
+          "bottom": 696,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 642,
+              "bottom": 660,
+              "height": 18
+            },
+            {
+              "top": 666,
+              "bottom": 696,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-renewal",
+          "top": 642,
+          "bottom": 696,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 642,
+              "bottom": 660,
+              "height": 18
+            },
+            {
+              "top": 666,
+              "bottom": 696,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co",
+          "top": 731,
+          "bottom": 945,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 750,
+              "bottom": 792,
+              "height": 42
+            },
+            {
+              "top": 810,
+              "bottom": 835,
+              "height": 25
+            },
+            {
+              "top": 853,
+              "bottom": 926,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-first-year",
+          "top": 872,
+          "bottom": 926,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 872,
+              "bottom": 890,
+              "height": 18
+            },
+            {
+              "top": 896,
+              "bottom": 926,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-renewal",
+          "top": 872,
+          "bottom": 926,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 872,
+              "bottom": 890,
+              "height": 18
+            },
+            {
+              "top": 896,
+              "bottom": 926,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop",
+          "top": 961,
+          "bottom": 1175,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 980,
+              "bottom": 1022,
+              "height": 42
+            },
+            {
+              "top": 1040,
+              "bottom": 1065,
+              "height": 25
+            },
+            {
+              "top": 1083,
+              "bottom": 1156,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-first-year",
+          "top": 1102,
+          "bottom": 1156,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1102,
+              "bottom": 1120,
+              "height": 18
+            },
+            {
+              "top": 1126,
+              "bottom": 1156,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-renewal",
+          "top": 1102,
+          "bottom": 1156,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1102,
+              "bottom": 1120,
+              "height": 18
+            },
+            {
+              "top": 1126,
+              "bottom": 1156,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io",
+          "top": 1191,
+          "bottom": 1405,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 1210,
+              "bottom": 1252,
+              "height": 42
+            },
+            {
+              "top": 1270,
+              "bottom": 1295,
+              "height": 25
+            },
+            {
+              "top": 1313,
+              "bottom": 1386,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-first-year",
+          "top": 1332,
+          "bottom": 1386,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1332,
+              "bottom": 1350,
+              "height": 18
+            },
+            {
+              "top": 1356,
+              "bottom": 1386,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-renewal",
+          "top": 1332,
+          "bottom": 1386,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1332,
+              "bottom": 1350,
+              "height": 18
+            },
+            {
+              "top": 1356,
+              "bottom": 1386,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org",
+          "top": 1421,
+          "bottom": 1635,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 1440,
+              "bottom": 1482,
+              "height": 42
+            },
+            {
+              "top": 1500,
+              "bottom": 1525,
+              "height": 25
+            },
+            {
+              "top": 1543,
+              "bottom": 1616,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-first-year",
+          "top": 1562,
+          "bottom": 1616,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1562,
+              "bottom": 1580,
+              "height": 18
+            },
+            {
+              "top": 1586,
+              "bottom": 1616,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-renewal",
+          "top": 1562,
+          "bottom": 1616,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1562,
+              "bottom": 1580,
+              "height": 18
+            },
+            {
+              "top": 1586,
+              "bottom": 1616,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local",
+          "top": 1651,
+          "bottom": 1865,
+          "height": 214,
+          "width": 362,
+          "children": [
+            {
+              "top": 1670,
+              "bottom": 1712,
+              "height": 42
+            },
+            {
+              "top": 1730,
+              "bottom": 1755,
+              "height": 25
+            },
+            {
+              "top": 1773,
+              "bottom": 1846,
+              "height": 73
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-first-year",
+          "top": 1792,
+          "bottom": 1846,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1792,
+              "bottom": 1810,
+              "height": 18
+            },
+            {
+              "top": 1816,
+              "bottom": 1846,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-renewal",
+          "top": 1792,
+          "bottom": 1846,
+          "height": 54,
+          "width": 156,
+          "children": [
+            {
+              "top": 1792,
+              "bottom": 1810,
+              "height": 18
+            },
+            {
+              "top": 1816,
+              "bottom": 1846,
+              "height": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/platform/ai-studio",
+    "phase": "after",
+    "width": 1536,
+    "theme": "dark",
+    "file": "studio-after-1536-dark.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 1536,
+      "scrollWidth": 1536,
+      "scrollClient": 1536,
+      "headerBottom": 76,
+      "rows": [
+        {
+          "id": "platform-capability-fact-0",
+          "top": 306,
+          "bottom": 502,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 340,
+              "bottom": 388,
+              "height": 48
+            },
+            {
+              "top": 340,
+              "bottom": 467,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-1",
+          "top": 526,
+          "bottom": 722,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 560,
+              "bottom": 608,
+              "height": 48
+            },
+            {
+              "top": 560,
+              "bottom": 687,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-2",
+          "top": 746,
+          "bottom": 908,
+          "height": 162,
+          "width": 1464,
+          "children": [
+            {
+              "top": 780,
+              "bottom": 828,
+              "height": 48
+            },
+            {
+              "top": 780,
+              "bottom": 873,
+              "height": 93
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-3",
+          "top": 932,
+          "bottom": 1128,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 966,
+              "bottom": 1014,
+              "height": 48
+            },
+            {
+              "top": 966,
+              "bottom": 1093,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-4",
+          "top": 1152,
+          "bottom": 1348,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 1186,
+              "bottom": 1234,
+              "height": 48
+            },
+            {
+              "top": 1186,
+              "bottom": 1313,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-5",
+          "top": 1372,
+          "bottom": 1568,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 1406,
+              "bottom": 1454,
+              "height": 48
+            },
+            {
+              "top": 1406,
+              "bottom": 1533,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-6",
+          "top": 1592,
+          "bottom": 1788,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 1626,
+              "bottom": 1674,
+              "height": 48
+            },
+            {
+              "top": 1626,
+              "bottom": 1753,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-7",
+          "top": 1812,
+          "bottom": 2008,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 1846,
+              "bottom": 1894,
+              "height": 48
+            },
+            {
+              "top": 1846,
+              "bottom": 1973,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-8",
+          "top": 2032,
+          "bottom": 2228,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 2066,
+              "bottom": 2114,
+              "height": 48
+            },
+            {
+              "top": 2066,
+              "bottom": 2193,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-9",
+          "top": 2252,
+          "bottom": 2448,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 2286,
+              "bottom": 2334,
+              "height": 48
+            },
+            {
+              "top": 2286,
+              "bottom": 2413,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-10",
+          "top": 2472,
+          "bottom": 2668,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 2506,
+              "bottom": 2554,
+              "height": 48
+            },
+            {
+              "top": 2506,
+              "bottom": 2633,
+              "height": 127
+            }
+          ]
+        },
+        {
+          "id": "platform-capability-fact-11",
+          "top": 2692,
+          "bottom": 2888,
+          "height": 196,
+          "width": 1464,
+          "children": [
+            {
+              "top": 2726,
+              "bottom": 2774,
+              "height": 48
+            },
+            {
+              "top": 2726,
+              "bottom": 2853,
+              "height": 127
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/solutions/domains",
+    "phase": "after",
+    "width": 1536,
+    "theme": "dark",
+    "file": "domains-after-1536-dark.webp",
+    "errors": [],
+    "axe": [],
+    "geometry": {
+      "width": 1536,
+      "scrollWidth": 1536,
+      "scrollClient": 1536,
+      "headerBottom": 76,
+      "rows": [
+        {
+          "id": "domain-price-com",
+          "top": 316,
+          "bottom": 565,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 341,
+              "bottom": 383,
+              "height": 42
+            },
+            {
+              "top": 401,
+              "bottom": 445,
+              "height": 44
+            },
+            {
+              "top": 463,
+              "bottom": 540,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-first-year",
+          "top": 482,
+          "bottom": 540,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 482,
+              "bottom": 500,
+              "height": 18
+            },
+            {
+              "top": 506,
+              "bottom": 540,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-com-renewal",
+          "top": 482,
+          "bottom": 540,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 482,
+              "bottom": 500,
+              "height": 18
+            },
+            {
+              "top": 506,
+              "bottom": 540,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co",
+          "top": 316,
+          "bottom": 565,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 341,
+              "bottom": 383,
+              "height": 42
+            },
+            {
+              "top": 401,
+              "bottom": 445,
+              "height": 44
+            },
+            {
+              "top": 463,
+              "bottom": 540,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-first-year",
+          "top": 482,
+          "bottom": 540,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 482,
+              "bottom": 500,
+              "height": 18
+            },
+            {
+              "top": 506,
+              "bottom": 540,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-co-renewal",
+          "top": 482,
+          "bottom": 540,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 482,
+              "bottom": 500,
+              "height": 18
+            },
+            {
+              "top": 506,
+              "bottom": 540,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop",
+          "top": 581,
+          "bottom": 830,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 606,
+              "bottom": 648,
+              "height": 42
+            },
+            {
+              "top": 666,
+              "bottom": 710,
+              "height": 44
+            },
+            {
+              "top": 728,
+              "bottom": 805,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-first-year",
+          "top": 747,
+          "bottom": 805,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 747,
+              "bottom": 765,
+              "height": 18
+            },
+            {
+              "top": 771,
+              "bottom": 805,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-shop-renewal",
+          "top": 747,
+          "bottom": 805,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 747,
+              "bottom": 765,
+              "height": 18
+            },
+            {
+              "top": 771,
+              "bottom": 805,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io",
+          "top": 581,
+          "bottom": 830,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 606,
+              "bottom": 648,
+              "height": 42
+            },
+            {
+              "top": 666,
+              "bottom": 710,
+              "height": 44
+            },
+            {
+              "top": 728,
+              "bottom": 805,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-first-year",
+          "top": 747,
+          "bottom": 805,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 747,
+              "bottom": 765,
+              "height": 18
+            },
+            {
+              "top": 771,
+              "bottom": 805,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-io-renewal",
+          "top": 747,
+          "bottom": 805,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 747,
+              "bottom": 765,
+              "height": 18
+            },
+            {
+              "top": 771,
+              "bottom": 805,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org",
+          "top": 846,
+          "bottom": 1095,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 871,
+              "bottom": 913,
+              "height": 42
+            },
+            {
+              "top": 931,
+              "bottom": 975,
+              "height": 44
+            },
+            {
+              "top": 993,
+              "bottom": 1070,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-first-year",
+          "top": 1012,
+          "bottom": 1070,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 1012,
+              "bottom": 1030,
+              "height": 18
+            },
+            {
+              "top": 1036,
+              "bottom": 1070,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-org-renewal",
+          "top": 1012,
+          "bottom": 1070,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 1012,
+              "bottom": 1030,
+              "height": 18
+            },
+            {
+              "top": 1036,
+              "bottom": 1070,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local",
+          "top": 846,
+          "bottom": 1095,
+          "height": 249,
+          "width": 724,
+          "children": [
+            {
+              "top": 871,
+              "bottom": 913,
+              "height": 42
+            },
+            {
+              "top": 931,
+              "bottom": 975,
+              "height": 44
+            },
+            {
+              "top": 993,
+              "bottom": 1070,
+              "height": 77
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-first-year",
+          "top": 1012,
+          "bottom": 1070,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 1012,
+              "bottom": 1030,
+              "height": 18
+            },
+            {
+              "top": 1036,
+              "bottom": 1070,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "id": "domain-price-local-renewal",
+          "top": 1012,
+          "bottom": 1070,
+          "height": 58,
+          "width": 331,
+          "children": [
+            {
+              "top": 1012,
+              "bottom": 1030,
+              "height": 18
+            },
+            {
+              "top": 1036,
+              "bottom": 1070,
+              "height": 34
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

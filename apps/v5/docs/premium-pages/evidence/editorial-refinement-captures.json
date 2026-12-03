@@ -1,0 +1,146 @@
+[
+  {
+    "route": "/resources",
+    "theme": "light",
+    "width": 390,
+    "file": "resources-light-390.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/templates",
+    "theme": "light",
+    "width": 390,
+    "file": "resources--templates-light-390.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/guides",
+    "theme": "light",
+    "width": 390,
+    "file": "resources--guides-light-390.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources",
+    "theme": "light",
+    "width": 1536,
+    "file": "resources-light-1536.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/templates",
+    "theme": "light",
+    "width": 1536,
+    "file": "resources--templates-light-1536.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/guides",
+    "theme": "light",
+    "width": 1536,
+    "file": "resources--guides-light-1536.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources",
+    "theme": "grey",
+    "width": 390,
+    "file": "resources-grey-390.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/templates",
+    "theme": "grey",
+    "width": 390,
+    "file": "resources--templates-grey-390.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/guides",
+    "theme": "grey",
+    "width": 390,
+    "file": "resources--guides-grey-390.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources",
+    "theme": "grey",
+    "width": 1536,
+    "file": "resources-grey-1536.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/templates",
+    "theme": "grey",
+    "width": 1536,
+    "file": "resources--templates-grey-1536.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/guides",
+    "theme": "grey",
+    "width": 1536,
+    "file": "resources--guides-grey-1536.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources",
+    "theme": "dark",
+    "width": 390,
+    "file": "resources-dark-390.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/templates",
+    "theme": "dark",
+    "width": 390,
+    "file": "resources--templates-dark-390.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/guides",
+    "theme": "dark",
+    "width": 390,
+    "file": "resources--guides-dark-390.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources",
+    "theme": "dark",
+    "width": 1536,
+    "file": "resources-dark-1536.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/templates",
+    "theme": "dark",
+    "width": 1536,
+    "file": "resources--templates-dark-1536.webp",
+    "errors": [],
+    "axe": []
+  },
+  {
+    "route": "/resources/guides",
+    "theme": "dark",
+    "width": 1536,
+    "file": "resources--guides-dark-1536.webp",
+    "errors": [],
+    "axe": []
+  }
+]

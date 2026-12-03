@@ -1180,8 +1180,8 @@ function SolutionContent({
                 distance={14}
                 delay={i * 50}
                 style={{
-                  flexGrow: 1,
-                  flexShrink: 1,
+                  flexGrow: stack ? 0 : 1,
+                  flexShrink: stack ? 0 : 1,
                   flexBasis: stack ? "auto" : 0,
                   minWidth: 0,
                   gap: 18,
@@ -1250,33 +1250,187 @@ function SolutionContent({
               and terms are confirmed through the account path, not by this
               preview.
             </Text>
-            <View style={{ gap: 0, borderTopWidth: 1, borderColor: p.line }}>
-              {content.prices.map((row) => (
-                <View
-                  key={row.key}
-                  style={{
-                    paddingVertical: 20,
-                    borderBottomWidth: 1,
-                    borderColor: p.line,
-                    flexDirection: l.isPhone ? "column" : "row",
-                    gap: 12,
-                    alignItems: l.isPhone ? "flex-start" : "center",
-                  }}
-                >
-                  <Text style={[type.h3, { width: l.isPhone ? "100%" : 150 }]}>
-                    {row.tld}
-                  </Text>
-                  <Text style={[type.bodySm, { flexGrow: 1, minWidth: 0 }]}>
-                    {row.note}
-                  </Text>
-                  <Text style={[type.bodySm, { color: t.text }]}>
-                    First year {row.first}
-                  </Text>
-                  <Text style={[type.bodySm, { color: t.text }]}>
-                    Renewal {row.renew}
-                  </Text>
-                </View>
-              ))}
+            <View
+              testID="domain-reference-prices"
+              style={{
+                flexDirection: "row",
+                flexWrap: "wrap",
+                gap: 16,
+                alignItems: "stretch",
+              }}
+            >
+              {content.prices.map((row, i) => {
+                const tint = [
+                  p.signals.electric,
+                  p.signals.turquoise,
+                  p.signals.lavender,
+                  p.signals.champagne,
+                ][i % 4];
+                const ink = [
+                  p.signalInk.electric,
+                  p.signalInk.turquoise,
+                  p.signalInk.lavender,
+                  p.signalInk.champagne,
+                ][i % 4];
+                return (
+                  <View
+                    key={row.key}
+                    testID={`domain-price-${row.key}`}
+                    style={{
+                      width: l.isPhone ? "100%" : undefined,
+                      flexBasis: l.isPhone ? "auto" : "47%",
+                      flexGrow: l.isPhone ? 0 : 1,
+                      flexShrink: 1,
+                      minWidth: 0,
+                      padding: l.isPhone ? 18 : 24,
+                      borderRadius: 20,
+                      borderWidth: 1,
+                      borderColor: hexToRgba(tint, 0.25),
+                      backgroundColor: hexToRgba(t.surfaceRaised, 0.87),
+                      boxShadow: `0 10px 30px ${hexToRgba(tint, 0.07)}`,
+                      gap: 18,
+                      overflow: "hidden",
+                    }}
+                  >
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 12,
+                        minWidth: 0,
+                      }}
+                    >
+                      <View
+                        style={{
+                          width: 42,
+                          height: 42,
+                          borderRadius: 13,
+                          alignItems: "center",
+                          justifyContent: "center",
+                          backgroundColor: hexToRgba(tint, 0.12),
+                          borderWidth: 1,
+                          borderColor: hexToRgba(tint, 0.16),
+                        }}
+                      >
+                        <FontAwesome6
+                          name="globe"
+                          size={18}
+                          color={ink}
+                          aria-hidden
+                        />
+                      </View>
+                      <Text
+                        style={[
+                          type.h3,
+                          {
+                            color: t.text,
+                            fontSize: 30,
+                            lineHeight: 36,
+                            letterSpacing: -0.8,
+                            flexShrink: 1,
+                          },
+                        ]}
+                      >
+                        {row.tld}
+                      </Text>
+                    </View>
+                    <Text
+                      style={[
+                        type.bodySm,
+                        { minHeight: l.isPhone ? undefined : 44 },
+                      ]}
+                    >
+                      {row.note}
+                    </Text>
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        alignItems: "stretch",
+                        borderTopWidth: 1,
+                        borderTopColor: p.line,
+                        paddingTop: 18,
+                        gap: 12,
+                      }}
+                    >
+                      <View
+                        testID={`domain-price-${row.key}-first-year`}
+                        style={{
+                          flexGrow: 1,
+                          flexShrink: 1,
+                          flexBasis: "48%",
+                          minWidth: 0,
+                          gap: 6,
+                        }}
+                      >
+                        <Text
+                          style={[
+                            type.caption,
+                            {
+                              fontSize: 13,
+                              lineHeight: 18,
+                              color: t.textMuted,
+                            },
+                          ]}
+                        >
+                          First year
+                        </Text>
+                        <Text
+                          style={[
+                            type.h3,
+                            {
+                              fontSize: l.isPhone ? 23 : 28,
+                              lineHeight: l.isPhone ? 30 : 34,
+                              color: ink,
+                              letterSpacing: -0.6,
+                            },
+                          ]}
+                        >
+                          {row.first}
+                        </Text>
+                      </View>
+                      <View
+                        testID={`domain-price-${row.key}-renewal`}
+                        style={{
+                          flexGrow: 1,
+                          flexShrink: 1,
+                          flexBasis: "48%",
+                          minWidth: 0,
+                          gap: 6,
+                          borderLeftWidth: 1,
+                          borderLeftColor: p.line,
+                          paddingLeft: 14,
+                        }}
+                      >
+                        <Text
+                          style={[
+                            type.caption,
+                            {
+                              fontSize: 13,
+                              lineHeight: 18,
+                              color: t.textMuted,
+                            },
+                          ]}
+                        >
+                          Renewal
+                        </Text>
+                        <Text
+                          style={[
+                            type.h3,
+                            {
+                              fontSize: l.isPhone ? 23 : 28,
+                              lineHeight: l.isPhone ? 30 : 34,
+                              color: t.text,
+                              letterSpacing: -0.6,
+                            },
+                          ]}
+                        >
+                          {row.renew}
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                );
+              })}
             </View>
           </View>
         </Band>
@@ -1296,8 +1450,12 @@ function SolutionContent({
               </Text>
             </View>
             <View style={[column, panel, { alignItems: "flex-start" }]}>
-              <Text style={[type.h2, { color: p.signalInk.electric }]}>Quoted in credits</Text>
-              <Text style={type.body}>Current plans and usage details stay on the pricing page.</Text>
+              <Text style={[type.h2, { color: p.signalInk.electric }]}>
+                Quoted in credits
+              </Text>
+              <Text style={type.body}>
+                Current plans and usage details stay on the pricing page.
+              </Text>
               <SecondaryButton
                 label="Review pricing"
                 onPress={() => navigate(ROUTES.pricing)}
@@ -1438,11 +1596,11 @@ function DomainIdentity() {
         <ResponsiveArt
           name="commerce-glass"
           alt=""
-          style={{ width: "100%", height: l.isPhone ? 260 : 370 }}
+          style={{ width: "100%", height: l.isPhone ? 220 : 300 }}
         />
         <View
           style={{
-            marginTop: l.isPhone ? -46 : -74,
+            marginTop: 0,
             padding: 20,
             borderRadius: 20,
             borderWidth: 1,
