@@ -1,3 +1,4 @@
+import { EditorialHeroLayout, EditorialProductScene } from '@/components/public/editorial-page-scenes';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
@@ -14,7 +15,6 @@ import {
   PrimaryButton,
   Band,
   OpenSection,
-  SectionAside,
   SectionLabel,
   useTypeScale,
   type TypeScale,
@@ -96,7 +96,8 @@ function Hero({ filter, onFilter }: { filter: Filter; onFilter: (next: Filter) =
   const router = useRouter();
 
   return (
-    <OpenSection style={styles.heroSection} aside={{ variant: 'calendar', color: t.brand, side: 'right', at: 'bottom', height: 200 }}>
+    <OpenSection>
+      <EditorialHeroLayout visual={<EditorialProductScene kind="changelog" />}>
       <Reveal style={styles.heroCopy} distance={16}>
         <SectionLabel>CHANGELOG</SectionLabel>
         <Heading level={1} style={styles.heroTitle}>
@@ -114,16 +115,16 @@ function Hero({ filter, onFilter }: { filter: Filter; onFilter: (next: Filter) =
           />
         </View>
       </Reveal>
+      </EditorialHeroLayout>
 
-      <View style={styles.chipRow} accessibilityRole="tablist">
+      <View style={styles.chipRow}>
         {FILTERS.map((item) => {
           const active = item === filter;
           return (
             <Pressable
               key={item}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: active }}
-              aria-selected={active}
+              accessibilityRole="button"
+              aria-pressed={active}
               accessibilityLabel={`Show ${item} changes`}
               onPress={() => onFilter(item)}
               style={[styles.filterChip, active ? styles.filterChipActive : null]}>
@@ -162,7 +163,7 @@ function Timeline({ filter }: { filter: Filter }) {
   const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
 
   return (
-    <Band tone="surface" art={{ variant: 'people', color: t.brand, side: 'right' }}>
+    <Band tone="surface" art="none">
       <Reveal style={styles.head} distance={14}>
         <Heading level={2} style={styles.headTitle}>
           Release history
@@ -461,6 +462,13 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     },
     entryCard: {
       ...cardBase,
+      borderWidth: 0,
+      borderBottomWidth: 1,
+      borderRadius: 0,
+      backgroundColor: 'transparent',
+      shadowOpacity: 0,
+      paddingBottom: 30,
+      paddingTop: 6,
       gap: 7,
       flexGrow: 1,
       flexShrink: 1,
@@ -477,7 +485,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     chip: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 11, paddingVertical: 5 },
     chipText: { ...type.micro, fontWeight: '800' },
     entryDateInline: { ...type.micro, color: t.textSubtle, fontWeight: '800' },
-    entryTitle: { ...type.h4, color: t.text },
+    entryTitle: { ...type.h3, color: t.text },
     entryLine: { ...type.bodySm, color: t.textMuted },
     /** rendered as an anchor: RNW anchors are inline unless told otherwise */
     moreRow: {

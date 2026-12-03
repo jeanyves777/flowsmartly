@@ -1,3 +1,4 @@
+import { EditorialHeroLayout, EditorialProductScene } from '@/components/public/editorial-page-scenes';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -13,7 +14,6 @@ import {
   SecondaryButton,
   Band,
   OpenSection,
-  SectionAside,
   SectionLabel,
   useTypeScale,
   type TypeScale,
@@ -204,7 +204,8 @@ function Hero({ query, onQuery }: { query: string; onQuery: (next: string) => vo
   const l = useLayout();
 
   return (
-    <OpenSection style={styles.hero}>
+    <OpenSection>
+      <EditorialHeroLayout visual={<EditorialProductScene kind="help" />}>
       <Reveal style={styles.heroInner} distance={16}>
         {/* SectionLabel pins itself to flex-start, so a shrink-to-fit wrapper is
             what actually centres it */}
@@ -241,6 +242,7 @@ function Hero({ query, onQuery }: { query: string; onQuery: (next: string) => vo
           />
         </View>
       </Reveal>
+      </EditorialHeroLayout>
     </OpenSection>
   );
 }
@@ -252,7 +254,7 @@ function SearchResults({ query, results }: { query: string; results: SearchEntry
   const term = query.trim();
 
   return (
-    <Band tone="surface" art={{ variant: 'docs', color: t.brand, side: 'right' }}>
+    <Band tone="surface" art="none">
       <Reveal style={styles.head} distance={14}>
         <Heading level={2} style={styles.headTitle}>
           {`Results for “${term}”`}
@@ -314,10 +316,10 @@ function Topics() {
    * that fits a card with a title, a line of copy and a link, and it needs the
    * full split width; below that the row falls back to two.
    */
-  const columns = l.isPhone ? 1 : l.isStacked ? 2 : 5;
+  const columns = l.isPhone ? 1 : 2;
 
   return (
-    <Band tone="orange" art={{ variant: 'support', color: t.orange, side: 'left' }}>
+    <Band tone="orange" art="none">
       <Reveal style={styles.head} distance={14}>
         <Heading level={2} style={styles.headTitle}>
           Browse help by product
@@ -334,11 +336,11 @@ function Topics() {
             delay={40 + index * 50}
             distance={12}
             style={[styles.cell, { flexBasis: cellBasis(columns) }]}>
-            <Card style={styles.topicCard}>
+            <View style={[styles.topicCard,{flexDirection:'row',alignItems:'flex-start',borderBottomWidth:1,borderColor:t.border}]}>
               <IconTile icon={topic.icon} tone={topic.tone} />
+              <View style={{flexGrow:1,flexShrink:1,flexBasis:0,gap:12,minWidth:0}}>
               <Text style={styles.cardTitle}>{topic.title}</Text>
               <Text style={styles.cardBody}>{topic.body}</Text>
-              <View style={styles.cardSpacer} />
               <Link
                 href={topic.href as never}
                 accessibilityRole="link"
@@ -347,7 +349,8 @@ function Topics() {
                 <Text style={[styles.linkText, { color: accentText(accent(t, topic.tone), t) }]}>Browse articles</Text>
                 <FontAwesome6 name="arrow-right" size={12} color={accent(t, topic.tone)}  aria-hidden={true}/>
               </Link>
-            </Card>
+              </View>
+            </View>
           </Reveal>
         ))}
       </View>
@@ -385,7 +388,7 @@ function StatusPanel() {
   const t = useTokens();
   return (
     <Card style={styles.panelCard}>
-      <PanelHead icon="circle-check" title="All systems operational" tone="green" />
+      <PanelHead icon="circle-check" title="Check service status" tone="green" />
       <View style={styles.rowList}>
         {STATUS.map((system, index) => (
           <View
@@ -395,7 +398,7 @@ function StatusPanel() {
             <Text style={styles.statusName} numberOfLines={1}>
               {system}
             </Text>
-            <Text style={styles.statusState}>Operational</Text>
+            <Text style={styles.statusState}>View status</Text>
           </View>
         ))}
       </View>
@@ -433,7 +436,7 @@ function ContactPanel() {
           </Link>
         ))}
       </View>
-      <Text style={styles.footnote}>We typically reply within a few hours.</Text>
+      <Text style={styles.footnote}>Choose the support route that fits your question.</Text>
     </Card>
   );
 }
@@ -441,7 +444,7 @@ function ContactPanel() {
 function SupportRow() {
   const styles = useStyles();
   const l = useLayout();
-  const columns = l.isCompact ? 1 : 3;
+  const columns = l.isCompact ? 1 : 2;
   const panels = [<PopularPanel key="popular" />, <StatusPanel key="status" />, <ContactPanel key="contact" />];
 
   return (
@@ -548,10 +551,10 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
   return StyleSheet.create({
     /* hero --------------------------------------------------------- */
     hero: { alignItems: 'center', paddingTop: l.isPhone ? 28 : 46, paddingBottom: l.isPhone ? 10 : 22 },
-    heroInner: { alignItems: 'center', gap: 18, maxWidth: 760, width: '100%' },
-    centerSelf: { alignSelf: 'center' },
-    heroTitle: { ...type.display, textAlign: 'center' },
-    heroBody: { ...type.body, textAlign: 'center', maxWidth: 560 },
+    heroInner: { alignItems: 'stretch', gap: 20, width: '100%', minWidth: 0 },
+    centerSelf: { alignSelf: 'flex-start' },
+    heroTitle: { ...type.display, textAlign: 'left' },
+    heroBody: { ...type.body, color: t.textMuted, textAlign: 'left', maxWidth: 560 },
 
     searchRow: {
       flexDirection: l.isPhone ? 'column' : 'row',
@@ -605,9 +608,9 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
       flexGrow: 1,
       flexShrink: 1,
       flexBasis: 'auto',
-      padding: 16,
-      borderRadius: 16,
-      gap: 9,
+      padding: l.isPhone ? 20 : 28,
+      borderRadius: 20,
+      gap: 14,
     },
     cardTitle: { ...type.h4, color: t.text },
     cardBody: { ...type.bodySm, color: t.textMuted },

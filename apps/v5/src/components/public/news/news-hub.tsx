@@ -1,3 +1,5 @@
+import { EditorialHeroLayout, EditorialProductScene } from '../editorial-page-scenes';
+import { Reveal } from '../motion';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocalSearchParams, usePathname } from "expo-router";
@@ -129,21 +131,16 @@ export function NewsHub({
           width: "100%",
         },
         grid: {
-          flexDirection: l.isPhone ? "column" : "row",
-          flexWrap: "wrap",
-          gap: 20,
+          flexDirection: "column",
+          gap: 0,
         },
         card: {
-          gap: 16,
-          borderWidth: 1,
+          gap: 14,
+          borderBottomWidth: 1,
           borderColor: t.border,
-          borderRadius: l.radius,
-          padding: l.sectionPad,
-          backgroundColor: t.surfaceRaised,
-          flexGrow: 0,
-          flexShrink: 1,
-          flexBasis: l.isPhone ? "auto" : l.isTablet ? "48%" : "31%",
+          paddingVertical: l.isPhone ? 26 : 34,
           minWidth: 0,
+          width: '100%',
         },
         link: {
           display: "flex",
@@ -243,6 +240,7 @@ export function NewsHub({
       followOnNoIndex={newsroom.site?.noIndex === true}
     >
       <Section>
+        {!article ? <EditorialHeroLayout visual={<EditorialProductScene kind="news" />}>
         <View style={styles.intro}>
           <SectionLabel>{newsroom.name.toUpperCase()}</SectionLabel>
           <Heading level={1} style={type.display}>
@@ -283,6 +281,12 @@ export function NewsHub({
             </View>
           )}
         </View>
+        </EditorialHeroLayout> : <View {...{dataSet:{editorialComposition:'article-masthead'}}} style={{ gap: 20, maxWidth: 1000, width: '100%', alignSelf: 'center', paddingBottom: 24, borderBottomWidth: 1, borderColor: t.border }}>
+          <SectionLabel>{newsroom.name.toUpperCase()}</SectionLabel>
+          <Text style={styles.meta}>{chosen ? TOPIC_LABELS[chosen.editorial.category] : 'NEWS'} / {chosen ? itemKind(chosen) : 'ARTICLE'}</Text>
+          <Heading level={1} style={[type.display, {color:t.text}]}>{title}</Heading>
+          <View style={styles.row}><Link href="/news" style={styles.link}>← All stories</Link><Link href="/news/briefing" style={styles.link}>Daily briefings →</Link></View>
+        </View>}
       </Section>
       {news.kind === "loading" && (
         <Section>
@@ -485,12 +489,19 @@ export function NewsHub({
               </View>
             ) : (
               <View style={styles.grid}>
-                {filtered.map((a) => (
-                  <View key={a.id} style={styles.card}>
+                {filtered.map((a, index) => (
+                  <Reveal key={a.id} distance={12} delay={Math.min(index, 4) * 35}>
+                  <View {...{dataSet:{editorialComposition:'story-row'}}} style={[styles.card, {flexDirection:l.isPhone?'column':'row', gap:l.isPhone?16:36}]}>
+                    <View style={{width:l.isPhone?'100%':130, gap:8}}>
+                      <Text style={[type.h2,{color:t.textSubtle}]}>{String(index + 1).padStart(2,'0')}</Text>
+                      <Text style={styles.meta}>{TOPIC_LABELS[a.editorial.category]}</Text>
+                      <Text style={styles.meta}>{new Date(a.publishedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})} · UTC</Text>
+                    </View>
+                    <View style={{flexGrow:1,flexShrink:1,flexBasis:l.isPhone?'auto':0,gap:14,minWidth:0}}>
                     <Text style={styles.meta}>
                       {TOPIC_LABELS[a.editorial.category]} · {itemKind(a)}
                     </Text>
-                    <Heading level={2} style={type.h3}>
+                    <Heading level={2} style={index === 0 ? type.h2 : type.h3}>
                       {a.title}
                     </Heading>
                     <Text style={type.bodySm}>{a.excerpt}</Text>
@@ -505,7 +516,10 @@ export function NewsHub({
                     >
                       Read the story →
                     </Link>
+                    </View>
+                    <View style={{width:l.isPhone?'100%':150, gap:8, borderLeftWidth:l.isPhone?0:1, borderColor:t.border, paddingLeft:l.isPhone?0:24, justifyContent:'center'}}><Text style={styles.meta}>SOURCE NOTES</Text><Text style={[type.h3,{color:t.text}]}>{a.editorial.sources.length}</Text><Text style={styles.meta}>Linked sources remain attached to the story.</Text></View>
                   </View>
+                  </Reveal>
                 ))}
               </View>
             )}

@@ -1,3 +1,6 @@
+import { EditorialHeroLayout, EditorialProductScene } from '@/components/public/editorial-page-scenes';
+import { Reveal } from '@/components/public/motion';
+import { useLayout } from '@/theme/use-responsive';
 import { Link } from 'expo-router';
 import { Text, View } from 'react-native';
 import { ROUTES } from '@/components/public/nav';
@@ -28,6 +31,7 @@ const PUBLIC_ENDPOINTS = [
 export default function ApiDocsPage() {
   const tokens = useTokens();
   const type = useTypeScale();
+  const l = useLayout();
   const linkColor = accentText(tokens.brand, tokens);
 
   return (
@@ -42,7 +46,8 @@ export default function ApiDocsPage() {
         ]),
       ]}>
       <OpenSection>
-        <View style={{ gap: 12, maxWidth: 780 }}>
+        <EditorialHeroLayout visual={<EditorialProductScene kind="developer" />}>
+        <View style={{ gap: 20, minWidth: 0 }}>
           <SectionLabel>DEVELOPERS</SectionLabel>
           <Heading level={1} style={[type.display, { color: tokens.text }]}>
             FlowSmartly API documentation
@@ -52,26 +57,27 @@ export default function ApiDocsPage() {
             operations require authentication and the appropriate permissions.
           </Text>
         </View>
+        </EditorialHeroLayout>
       </OpenSection>
 
       <OpenSection>
-        <View style={{ gap: 24, maxWidth: 780 }}>
-          <Heading level={2} style={[type.h2, { color: tokens.text }]}>
-            Public endpoints
-          </Heading>
-          {PUBLIC_ENDPOINTS.map(({ title, url, description }) => (
-            <View key={url} style={{ gap: 6, minWidth: 0 }}>
-              <Heading level={3} style={[type.h3, { color: tokens.text }]}>
-                {title}
-              </Heading>
-              <Text style={[type.body, { color: tokens.textMuted }]}>{description}</Text>
-              <Text selectable style={[type.bodySm, { color: tokens.text }]}>
-                GET {url}
-              </Text>
-              <Link href={url} style={{ color: linkColor }}>
-                Open {title.toLowerCase()}
-              </Link>
-            </View>
+        <View {...{dataSet:{editorialComposition:'endpoint-reference'}}} style={{ gap: 28 }}>
+          <View style={{gap:12}}><SectionLabel>THE PUBLIC REFERENCE</SectionLabel><Heading level={2} style={[type.h2,{color:tokens.text}]}>Three endpoints. Clearly documented.</Heading><Text style={[type.body,{color:tokens.textMuted,maxWidth:720}]}>Read public information without granting access to a workspace. Each reference below opens the existing public destination.</Text></View>
+          {PUBLIC_ENDPOINTS.map(({ title, url, description }, index) => (
+            <Reveal key={url} delay={index * 45} distance={10}>
+              <View style={{flexDirection:l.isPhone?'column':'row',gap:l.isPhone?18:32,borderTopWidth:1,borderColor:tokens.border,paddingTop:26,paddingBottom:20,alignItems:l.isPhone?'stretch':'center'}}>
+                <View style={{flexGrow:1,flexShrink:1,flexBasis:l.isPhone?'auto':0,gap:12,minWidth:0}}>
+                  <Text style={[type.caption,{color:tokens.textSubtle}]}>REFERENCE / {String(index+1).padStart(2,'0')}</Text>
+                  <Heading level={3} style={[type.h3,{color:tokens.text}]}>{title}</Heading>
+                  <Text style={[type.body,{color:tokens.textMuted}]}>{description}</Text>
+                </View>
+                <View style={{flexGrow:1,flexShrink:1,flexBasis:l.isPhone?'auto':0,gap:16,minWidth:0,padding:l.isPhone?18:24,borderRadius:18,borderWidth:1,borderColor:tokens.border,backgroundColor:tokens.surfaceRaised}}>
+                  <Text style={[type.caption,{color:linkColor}]}>GET · READ ONLY</Text>
+                  <Text selectable style={[type.bodySm,{color:tokens.text}]}>{url}</Text>
+                  <Link href={url} style={[type.bodySm,{color:linkColor,minHeight:44,paddingVertical:12}]}>Open {title.toLowerCase()} ↗</Link>
+                </View>
+              </View>
+            </Reveal>
           ))}
         </View>
       </OpenSection>

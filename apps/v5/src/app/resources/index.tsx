@@ -1,3 +1,5 @@
+import { CHANGELOG as PUBLISHED_CHANGELOG } from '@/content/changelog.generated';
+import { EditorialHeroLayout, EditorialProductScene } from '@/components/public/editorial-page-scenes';
 import { PublicControl as Pressable } from '@/components/public/ui';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useRouter } from 'expo-router';
@@ -21,7 +23,6 @@ import { FONT_SANS,
   SecondaryButton,
   Band,
   OpenSection,
-  SectionAside,
   SectionLabel,
   useTypeScale,
   type TypeScale,
@@ -89,11 +90,11 @@ const CATEGORIES: Category[] = [
   },
   {
     title: 'API Docs',
-    body: 'Endpoints, SDKs and webhooks for building on FlowSmartly.',
+    body: 'Public endpoints and authorized workspace connection guidance.',
     icon: 'code',
     tone: 'green',
     href: ROUTES.apiDocs,
-    meta: 'REST + webhooks',
+    meta: 'Public reference',
   },
 ];
 
@@ -174,35 +175,9 @@ const ACADEMY: AcademyPath[] = [
 type Snippet = { id: string; label: string; lines: string[] };
 
 const SNIPPETS: Snippet[] = [
-  {
-    id: 'curl',
-    label: 'cURL',
-    lines: [
-      'curl https://api.flowsmartly.com/v1/contacts \\',
-      '  -H "Authorization: Bearer $FLOWSMARTLY_API_KEY" \\',
-      '  -G -d "limit=20"',
-    ],
-  },
-  {
-    id: 'js',
-    label: 'JavaScript',
-    lines: [
-      "import { FlowSmartly } from '@flowsmartly/sdk';",
-      '',
-      'const flow = new FlowSmartly(process.env.FLOWSMARTLY_API_KEY);',
-      'const contacts = await flow.contacts.list({ limit: 20 });',
-    ],
-  },
-  {
-    id: 'py',
-    label: 'Python',
-    lines: [
-      'from flowsmartly import FlowSmartly',
-      '',
-      'flow = FlowSmartly(api_key=os.environ["FLOWSMARTLY_API_KEY"])',
-      'contacts = flow.contacts.list(limit=20)',
-    ],
-  },
+  { id: 'curl', label: 'cURL', lines: ['curl https://api.flowsmartly.com/health/live'] },
+  { id: 'js', label: 'JavaScript', lines: ["const response = await fetch('https://api.flowsmartly.com/health/live');", 'const status = await response.json();'] },
+  { id: 'py', label: 'Python', lines: ['import json', 'from urllib.request import urlopen', '', "with urlopen('https://api.flowsmartly.com/health/live') as response:", '    status = json.load(response)'] },
 ];
 
 const INTEGRATIONS: { brand: string; name: string; body: string }[] = [
@@ -216,32 +191,12 @@ const INTEGRATIONS: { brand: string; name: string; body: string }[] = [
 
 type Change = { kind: 'New' | 'Improvement' | 'Fix'; title: string; body: string; date: string };
 
-const CHANGELOG: Change[] = [
-  {
-    kind: 'New',
-    title: 'Campaign canvas',
-    body: 'Drag every step of a journey into place and preview the whole thing before it sends.',
-    date: 'May 12, 2024',
-  },
-  {
-    kind: 'Improvement',
-    title: 'Faster Studio renders',
-    body: 'Image and video generations return roughly 40% sooner on average.',
-    date: 'May 6, 2024',
-  },
-  {
-    kind: 'New',
-    title: 'Search across call transcripts',
-    body: 'Find any call by keyword, outcome or contact, and jump to the moment it was said.',
-    date: 'Apr 29, 2024',
-  },
-  {
-    kind: 'Fix',
-    title: 'Quiet hours on scheduled SMS',
-    body: 'Scheduled sends now respect each contact’s local quiet hours, not the workspace timezone.',
-    date: 'Apr 22, 2024',
-  },
-];
+const CHANGELOG: Change[] = PUBLISHED_CHANGELOG.slice(0, 4).map((entry) => ({
+  kind: entry.kind === 'Improved' ? 'Improvement' : entry.kind === 'Fixed' ? 'Fix' : 'New',
+  title: entry.title,
+  body: entry.lines[0] ?? '',
+  date: entry.date,
+}));
 
 /* ------------------------------------------------------------------ */
 /* search                                                              */
@@ -431,7 +386,8 @@ function Hero({ query, onQuery }: { query: string; onQuery: (next: string) => vo
   const router = useRouter();
 
   return (
-    <OpenSection style={styles.heroSection}>
+    <OpenSection>
+      <EditorialHeroLayout visual={<EditorialProductScene kind="resources" />}>
       <Reveal style={styles.heroCopy} distance={16}>
         <SectionLabel>LEARN. BUILD. GROW.</SectionLabel>
         <Heading level={1} style={styles.heroTitle}>
@@ -475,7 +431,6 @@ function Hero({ query, onQuery }: { query: string; onQuery: (next: string) => vo
                   key={term}
                   accessibilityRole="button"
                   accessibilityLabel={`Search for ${term}`}
-                  accessibilityState={{ selected: active }}
                   aria-pressed={active}
                   onPress={() => {
                     trackCta(`resources.hero.popular.${term.toLowerCase().replace(/\s+/g, '-')}`, {
@@ -503,49 +458,13 @@ function Hero({ query, onQuery }: { query: string; onQuery: (next: string) => vo
             })}
           </View>
         </View>
+<View style={{ gap: 8, paddingTop: 8 }}><Text style={styles.featuredTitle}>The Connected Growth Playbook</Text><Text style={styles.featuredBlurb}>Connect content, messaging, commerce and local activity into one coordinated operating system.</Text><PrimaryButton label="Request the playbook" icon="arrow-right" iconRight trackId="resources.hero.playbook" onPress={() => router.push(contactHref('guide', { guide: 'connected-growth-playbook' }) as never)} /></View>
       </Reveal>
 
-      <Reveal style={styles.heroPanel} distance={18} delay={90}>
-        <View {...{dataSet:{publicSurface:"panel"}}} style={styles.featuredCard}>
-          <Media
-            name="editorial/guide-playbook-cover"
-            alt="The cover of the Connected Growth Playbook"
-            style={styles.featuredImage}
-            radius={14}
-          />
-          <Chip label="Featured resource" tone="orange" />
-          <Text style={styles.featuredTitle}>The Connected Growth Playbook</Text>
-          <Text style={styles.featuredBlurb}>
-            How the channels you already run — content, messaging, commerce and local — add up to one
-            operating system instead of five disconnected chores.
-          </Text>
-          <View style={styles.featuredMeta}>
-            <FontAwesome6 name="clock" size={11} color={t.textSubtle}  aria-hidden={true}/>
-            <Text style={styles.metaText}>45 min read</Text>
-            <View style={styles.metaDot} />
-            <FontAwesome6 name="file-lines" size={11} color={t.textSubtle}  aria-hidden={true}/>
-            <Text style={styles.metaText}>Includes templates</Text>
-          </View>
-          {/* The playbook is not a downloadable file on this site yet, so the
-              CTA goes to Contact with the request pre-selected rather than to a
-              404 or a dead button. */}
-          <PrimaryButton
-            label="Request the playbook"
-            icon="arrow-right"
-            iconRight
-            full
-            trackId="resources.hero.playbook"
-            onPress={() => router.push(contactHref('guide', { guide: 'connected-growth-playbook' }) as never)}
-          />
-        </View>
-      </Reveal>
+      </EditorialHeroLayout>
     </OpenSection>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* search results                                                      */
-/* ------------------------------------------------------------------ */
 
 function SearchResults({ query, results }: { query: string; results: SearchEntry[] }) {
   const styles = useStyles();
@@ -554,7 +473,7 @@ function SearchResults({ query, results }: { query: string; results: SearchEntry
   const term = query.trim();
 
   return (
-    <Band tone="surface" art={{ variant: 'tasks', color: t.brand, side: 'right' }}>
+    <Band tone="surface" art="none">
       <Reveal style={styles.head} distance={14}>
         <Heading level={2} style={styles.headTitle}>
           {`Results for “${term}”`}
@@ -610,10 +529,10 @@ function Categories() {
   const styles = useStyles();
   const t = useTokens();
   const l = useLayout();
-  const columns = l.isPhone ? 1 : l.isTablet ? 2 : 4;
+  const columns = l.isPhone ? 1 : 2;
 
   return (
-    <Band tone="violet" art={{ variant: 'media', color: t.violet, side: 'left' }}>
+    <Band tone="violet" art="none">
       <SectionHead
         title="Start where you are."
         body="Four ways in, depending on whether you are stuck, curious, planning or building."
@@ -700,7 +619,7 @@ function PopularGuides() {
   const columns = l.isCompact ? 1 : 2;
 
   return (
-    <Band tone="surface" art={{ variant: 'analytics', color: t.brand, side: 'right' }}>
+    <Band tone="surface" art="none">
       <SectionHead title="Popular guides" body="Short, specific, and written to be finished in one sitting." />
 
       <View style={styles.grid}>
@@ -757,7 +676,7 @@ function AcademyCard({ path, index }: { path: AcademyPath; index: number }) {
 
       <View style={styles.meterTop}>
         <Text style={styles.meterLabel} numberOfLines={1}>
-          {`${path.done} of ${path.total} lessons`}
+          {`Illustrative progress · ${path.done} of ${path.total} lessons`}
         </Text>
         <Text style={[styles.meterValue, { color }]}>{`${path.percent}%`}</Text>
       </View>
@@ -774,9 +693,9 @@ function AcademyCard({ path, index }: { path: AcademyPath; index: number }) {
       <Link
         href={ROUTES.aiFluency as never}
         accessibilityRole="link"
-        accessibilityLabel={`Continue the ${path.name} path`}
+        accessibilityLabel={`Explore the ${path.name} path`}
         style={styles.linkRowLink as never}>
-        <Text style={[styles.linkText, { color }]}>Continue path</Text>
+        <Text style={[styles.linkText, { color }]}>Explore path</Text>
         <FontAwesome6 name="arrow-right" size={12} color={color}  aria-hidden={true}/>
       </Link>
     </View>
@@ -791,13 +710,15 @@ function Academy() {
   const columns = l.isCompact ? 1 : 3;
 
   return (
-    <Band tone="violet" art={{ variant: 'learn', color: t.violet, side: 'left' }}>
+    <Band tone="violet" art="none">
       <View style={styles.academyTop}>
+        <View style={styles.academyIntro}>
         <SectionHead
           label="FLOWSMARTLY ACADEMY"
           title="Learn the platform, one lesson at a time."
-          body="Short lessons with a real task at the end of each one. Your progress follows you across devices."
+          body="Explore the learning paths and the tasks they cover. The progress below is illustrative, not your account activity."
         />
+        </View>
         <View style={styles.academyCta}>
           <SecondaryButton
             label="Open the Academy"
@@ -838,20 +759,19 @@ function Developers() {
       <SectionHead
         label="FOR DEVELOPERS"
         title="Build on the same platform we do."
-        body="A REST API, typed SDKs and webhooks for every event — plus the integrations most teams reach for first."
+        body="Public read-only service references, news feeds and guidance for authorized workspace connections."
       />
 
       <View style={styles.devRow}>
         <View style={styles.devCode}>
           <View {...{dataSet:{publicSurface:"panel"}}} style={styles.codeCard}>
             <View style={styles.codeHead}>
-              <View role="tablist" aria-label="API example language" style={styles.codeTabs}>
+              <View aria-label="API example language" style={styles.codeTabs}>
                 {SNIPPETS.map((item, index) => (
                   <Pressable
                     key={item.id}
-                    accessibilityRole="tab"
-                    accessibilityState={{ selected: index === active }}
-                    aria-selected={index === active}
+                    accessibilityRole="button"
+                    aria-pressed={index === active}
                     accessibilityLabel={`${item.label} example`}
                     onPress={() => setActive(index)}
                     style={[
@@ -870,7 +790,7 @@ function Developers() {
             </View>
 
             <Text style={[styles.codePath, { color: ink.muted }]} numberOfLines={1}>
-              /v1/contacts
+              /health/live
             </Text>
 
             {/* Code must not re-wrap — a broken line reads as a different
@@ -900,8 +820,7 @@ function Developers() {
           <View {...{dataSet:{publicSurface:"panel"}}} style={styles.integrationCard}>
             <Text style={styles.panelTitle}>Popular integrations</Text>
             <Text style={styles.panelBody}>
-              Connect the tools you already run. Data flows both ways and lands on the same customer
-              record.
+              Explore supported connections. Workspace permissions and provider authorization govern the work that can use each connection.
             </Text>
 
             <View style={styles.integrationList}>
@@ -946,7 +865,7 @@ function WhatsNew() {
     kind === 'New' ? 'green' : kind === 'Improvement' ? 'brand' : 'orange';
 
   return (
-    <Band tone="surface" art={{ variant: 'network', color: t.brand, side: 'right' }}>
+    <Band tone="surface" art="none">
       <SectionHead
         label="CHANGELOG"
         title="What’s new at FlowSmartly"
@@ -1163,7 +1082,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     featuredMeta: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 7 },
 
     /* section head ------------------------------------------------- */
-    head: { gap: 11, maxWidth: 720 },
+    head: { gap: 11, maxWidth: 720, width: '100%', minWidth: 0, flexShrink: 1 },
     headTitle: type.h2,
     headBody: type.body,
 
@@ -1238,6 +1157,12 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     /** an anchor, so `display`/`flexDirection` are spelled out */
     categoryCard: {
       ...cardBase,
+      borderWidth: 0,
+      borderBottomWidth: 1,
+      borderRadius: 0,
+      backgroundColor: 'transparent',
+      paddingVertical: 28,
+      shadowOpacity: 0,
       display: 'flex',
       flexDirection: 'column',
       gap: 10,
@@ -1311,12 +1236,16 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
 
     /* academy ------------------------------------------------------ */
     academyTop: {
+      minWidth: 0,
+      width: '100%',
+      flexWrap: 'wrap',
       flexDirection: l.isCompact ? 'column' : 'row',
       alignItems: l.isCompact ? 'stretch' : 'flex-end',
       justifyContent: 'space-between',
       gap: 16,
     },
-    academyCta: { flexGrow: 0, flexShrink: 0 },
+    academyIntro: { minWidth: 0, maxWidth: 720, flexGrow: 1, flexShrink: 1, flexBasis: l.isCompact ? 'auto' : 440, width: l.isCompact ? '100%' : undefined },
+    academyCta: { minWidth: 0, maxWidth: '100%', width: l.isPhone ? '100%' : undefined, flexGrow: 0, flexShrink: 1 },
     academyCard: { ...cardBase, gap: 12, flexGrow: 1, flexShrink: 1, flexBasis: 'auto' },
     academyHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
     academyHeadCopy: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, gap: 4 },

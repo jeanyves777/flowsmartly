@@ -1,3 +1,4 @@
+import { EditorialHeroLayout, EditorialProductScene } from '@/components/public/editorial-page-scenes';
 import FontAwesome6 from '@/components/public/font-awesome';
 import { Link, useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
@@ -131,6 +132,7 @@ function More({ current }: { current: PostMeta }) {
 /* ------------------------------------------------------------------ */
 
 export default function PostPage() {
+  const l = useLayout();
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const styles = useStyles();
   const t = useTokens();
@@ -193,7 +195,8 @@ export default function PostPage() {
           { name: post.title, path: postHref(post.slug) },
         ]),
       ]}>
-      <OpenSection style={styles.head}>
+      <OpenSection>
+        <EditorialHeroLayout visual={post.art ? <Artwork name={post.art} alt={post.artAlt ?? post.title} height={l.isPhone ? 270 : 420} radius={22} /> : <EditorialProductScene kind="blog" />}>
         <Reveal style={styles.headCopy} distance={14}>
           <Link href={ROUTES.blog as never} accessibilityRole="link" style={styles.backLink as never}>
             <Text style={styles.backText}>← Blog</Text>
@@ -210,20 +213,10 @@ export default function PostPage() {
 
           <Byline post={post} />
         </Reveal>
+        </EditorialHeroLayout>
       </OpenSection>
 
       <OpenSection style={styles.article} art="none">
-        {post.art ? (
-          <Reveal distance={12} style={styles.artWrap}>
-            <Artwork
-              name={post.art}
-              alt={post.artAlt ?? post.title}
-              style={styles.artImage}
-              radius={16}
-            />
-          </Reveal>
-        ) : null}
-
         <Takeaways items={post.takeaways} tone={post.tone} />
         <ArticleBody blocks={post.blocks} tone={post.tone} />
       </OpenSection>
@@ -271,7 +264,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     topicChip: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 11, paddingVertical: 5 },
     topicChipText: { ...type.micro, fontWeight: '800' },
 
-    title: type.h1,
+    title: type.display,
     lead: { ...type.body, maxWidth: 660 },
 
     byline: {
