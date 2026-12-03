@@ -1,0 +1,1322 @@
+[
+  {
+    "route": "/company/about",
+    "blockedPosts": [],
+    "availablePreviewControls": 2,
+    "control": "Connect",
+    "selected": true,
+    "links": [],
+    "title": "About — FlowSmartly"
+  },
+  {
+    "route": "/",
+    "blockedPosts": [],
+    "availablePreviewControls": 28,
+    "control": "",
+    "selected": true,
+    "links": [
+      {
+        "label": "Create your account",
+        "href": "/register"
+      },
+      {
+        "label": "Explore Image Studio",
+        "href": "/platform/ai-studio"
+      },
+      {
+        "label": "Explore Video Studio",
+        "href": "/solutions/video-studio"
+      },
+      {
+        "label": "Explore Film Studio",
+        "href": "/solutions/video-studio"
+      },
+      {
+        "label": "Explore Voice Studio",
+        "href": "/solutions/video-studio"
+      },
+      {
+        "label": "Explore connected marketing",
+        "href": "/platform/social"
+      },
+      {
+        "label": "Explore Phone Agent",
+        "href": "/solutions/call-agent"
+      },
+      {
+        "label": "Explore automations",
+        "href": "/solutions/custom-automation"
+      },
+      {
+        "label": "Explore FlowShop",
+        "href": "/solutions/flowshop"
+      },
+      {
+        "label": "Explore FlowAgent",
+        "href": "/platform/flowagent"
+      },
+      {
+        "label": "Business Analytics",
+        "href": "/platform/analytics"
+      },
+      {
+        "label": "Media Library",
+        "href": "/platform/ai-studio"
+      },
+      {
+        "label": "FlowLearner",
+        "href": "/solutions/flowlearner"
+      },
+      {
+        "label": "Create account",
+        "href": "/register"
+      },
+      {
+        "label": "Create account",
+        "href": "/register"
+      },
+      {
+        "label": "Create account",
+        "href": "/register"
+      },
+      {
+        "label": "Compare all plan details",
+        "href": "/pricing"
+      },
+      {
+        "label": "Create your account",
+        "href": "/register"
+      },
+      {
+        "label": "Explore security and governance",
+        "href": "/company/security"
+      }
+    ],
+    "title": "The Agentic Business Operating System — FlowSmartly"
+  },
+  {
+    "route": "/company/careers",
+    "blockedPosts": [],
+    "availablePreviewControls": 7,
+    "control": "Build",
+    "selected": true,
+    "links": [],
+    "title": "Careers — FlowSmartly"
+  },
+  {
+    "route": "/company/contact",
+    "blockedPosts": [],
+    "availablePreviewControls": 2,
+    "control": "A walkthrough",
+    "selected": true,
+    "links": [],
+    "title": "Contact — FlowSmartly"
+  },
+  {
+    "route": "/company/customers",
+    "blockedPosts": [],
+    "availablePreviewControls": 5,
+    "control": "Local services",
+    "selected": true,
+    "links": [
+      {
+        "label": "Explore FlowShop",
+        "href": "/solutions/flowshop"
+      },
+      {
+        "label": "Explore Call Agent",
+        "href": "/solutions/call-agent"
+      },
+      {
+        "label": "Explore Email + SMS",
+        "href": "/platform/email-sms"
+      }
+    ],
+    "title": "Business Use Cases — FlowSmartly"
+  },
+  {
+    "route": "/company/partners",
+    "blockedPosts": [],
+    "availablePreviewControls": 2,
+    "control": "Technology",
+    "selected": true,
+    "links": [],
+    "title": "Partners — FlowSmartly"
+  },
+  {
+    "route": "/company/press",
+    "blockedPosts": [],
+    "availablePreviewControls": 2,
+    "control": "Brand assets",
+    "selected": true,
+    "links": [],
+    "title": "Press — FlowSmartly"
+  },
+  {
+    "route": "/company/security",
+    "blockedPosts": [],
+    "availablePreviewControls": 2,
+    "control": "Review",
+    "selected": true,
+    "links": [],
+    "title": "Security — FlowSmartly"
+  },
+  {
+    "route": "/company/status",
+    "blockedPosts": [],
+    "availablePreviewControls": 2,
+    "control": "Campaigns",
+    "selected": true,
+    "links": [],
+    "title": "Platform Status and Support — FlowSmartly"
+  },
+  {
+    "route": "/legal/cookies",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "privacy@flowsmartly.com",
+        "href": "mailto:privacy@flowsmartly.com"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/legal/privacy"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/legal/terms"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/legal/cookies"
+      },
+      {
+        "label": "GDPR",
+        "href": "/legal/gdpr"
+      },
+      {
+        "label": "SMS Terms",
+        "href": "/legal/sms-terms"
+      }
+    ],
+    "title": "Cookie Policy — FlowSmartly"
+  },
+  {
+    "route": "/education/ai-fluency",
+    "blockedPosts": [],
+    "availablePreviewControls": 5,
+    "control": "Apply",
+    "selected": true,
+    "links": [],
+    "title": "AI Fluency for Small Businesses — FlowSmartly"
+  },
+  {
+    "route": "/legal/gdpr",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "privacy@flowsmartly.com",
+        "href": "mailto:privacy@flowsmartly.com"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/legal/privacy"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/legal/terms"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/legal/cookies"
+      },
+      {
+        "label": "GDPR",
+        "href": "/legal/gdpr"
+      },
+      {
+        "label": "SMS Terms",
+        "href": "/legal/sms-terms"
+      }
+    ],
+    "title": "GDPR & Data Protection — FlowSmartly"
+  },
+  {
+    "route": "/legal/privacy",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "privacy@flowsmartly.com",
+        "href": "mailto:privacy@flowsmartly.com"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/legal/privacy"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/legal/terms"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/legal/cookies"
+      },
+      {
+        "label": "GDPR",
+        "href": "/legal/gdpr"
+      },
+      {
+        "label": "SMS Terms",
+        "href": "/legal/sms-terms"
+      }
+    ],
+    "title": "Privacy Policy — FlowSmartly"
+  },
+  {
+    "route": "/legal/sms-terms",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "compliance@flowsmartly.com",
+        "href": "mailto:compliance@flowsmartly.com"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/legal/privacy"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/legal/terms"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/legal/cookies"
+      },
+      {
+        "label": "GDPR",
+        "href": "/legal/gdpr"
+      },
+      {
+        "label": "SMS Terms",
+        "href": "/legal/sms-terms"
+      }
+    ],
+    "title": "SMS Messaging Terms — FlowSmartly"
+  },
+  {
+    "route": "/news",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "Latest",
+        "href": "/news"
+      },
+      {
+        "label": "Daily briefings",
+        "href": "/news/briefing"
+      },
+      {
+        "label": "Open news feed ↗",
+        "href": "/_news/feed.json"
+      },
+      {
+        "label": "Science",
+        "href": "/news/science"
+      },
+      {
+        "label": "The AI race",
+        "href": "/news/ai-race"
+      },
+      {
+        "label": "Banking",
+        "href": "/news/banking"
+      },
+      {
+        "label": "Business",
+        "href": "/news/business"
+      },
+      {
+        "label": "Technology",
+        "href": "/news/technology"
+      }
+    ],
+    "title": "FlowSmartly News — FlowSmartly"
+  },
+  {
+    "route": "/legal/terms",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "legal@flowsmartly.com",
+        "href": "mailto:legal@flowsmartly.com"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/legal/privacy"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/legal/terms"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/legal/cookies"
+      },
+      {
+        "label": "GDPR",
+        "href": "/legal/gdpr"
+      },
+      {
+        "label": "SMS Terms",
+        "href": "/legal/sms-terms"
+      }
+    ],
+    "title": "Terms of Service — FlowSmartly"
+  },
+  {
+    "route": "/news/ai-race",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "Latest",
+        "href": "/news"
+      },
+      {
+        "label": "Daily briefings",
+        "href": "/news/briefing"
+      },
+      {
+        "label": "Open news feed ↗",
+        "href": "/_news/feed.json"
+      },
+      {
+        "label": "Science",
+        "href": "/news/science"
+      },
+      {
+        "label": "The AI race",
+        "href": "/news/ai-race"
+      },
+      {
+        "label": "Banking",
+        "href": "/news/banking"
+      },
+      {
+        "label": "Business",
+        "href": "/news/business"
+      },
+      {
+        "label": "Technology",
+        "href": "/news/technology"
+      }
+    ],
+    "title": "The AI race — FlowSmartly"
+  },
+  {
+    "route": "/news/banking",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "Latest",
+        "href": "/news"
+      },
+      {
+        "label": "Daily briefings",
+        "href": "/news/briefing"
+      },
+      {
+        "label": "Open news feed ↗",
+        "href": "/_news/feed.json"
+      },
+      {
+        "label": "Science",
+        "href": "/news/science"
+      },
+      {
+        "label": "The AI race",
+        "href": "/news/ai-race"
+      },
+      {
+        "label": "Banking",
+        "href": "/news/banking"
+      },
+      {
+        "label": "Business",
+        "href": "/news/business"
+      },
+      {
+        "label": "Technology",
+        "href": "/news/technology"
+      }
+    ],
+    "title": "Banking — FlowSmartly"
+  },
+  {
+    "route": "/news/briefing",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "Latest",
+        "href": "/news"
+      },
+      {
+        "label": "Daily briefings",
+        "href": "/news/briefing"
+      },
+      {
+        "label": "Open news feed ↗",
+        "href": "/_news/feed.json"
+      },
+      {
+        "label": "Science",
+        "href": "/news/science"
+      },
+      {
+        "label": "The AI race",
+        "href": "/news/ai-race"
+      },
+      {
+        "label": "Banking",
+        "href": "/news/banking"
+      },
+      {
+        "label": "Business",
+        "href": "/news/business"
+      },
+      {
+        "label": "Technology",
+        "href": "/news/technology"
+      }
+    ],
+    "title": "The daily briefing · UTC — FlowSmartly"
+  },
+  {
+    "route": "/news/business",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "Latest",
+        "href": "/news"
+      },
+      {
+        "label": "Daily briefings",
+        "href": "/news/briefing"
+      },
+      {
+        "label": "Open news feed ↗",
+        "href": "/_news/feed.json"
+      },
+      {
+        "label": "Science",
+        "href": "/news/science"
+      },
+      {
+        "label": "The AI race",
+        "href": "/news/ai-race"
+      },
+      {
+        "label": "Banking",
+        "href": "/news/banking"
+      },
+      {
+        "label": "Business",
+        "href": "/news/business"
+      },
+      {
+        "label": "Technology",
+        "href": "/news/technology"
+      }
+    ],
+    "title": "Business — FlowSmartly"
+  },
+  {
+    "route": "/news/technology",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "Latest",
+        "href": "/news"
+      },
+      {
+        "label": "Daily briefings",
+        "href": "/news/briefing"
+      },
+      {
+        "label": "Open news feed ↗",
+        "href": "/_news/feed.json"
+      },
+      {
+        "label": "Science",
+        "href": "/news/science"
+      },
+      {
+        "label": "The AI race",
+        "href": "/news/ai-race"
+      },
+      {
+        "label": "Banking",
+        "href": "/news/banking"
+      },
+      {
+        "label": "Business",
+        "href": "/news/business"
+      },
+      {
+        "label": "Technology",
+        "href": "/news/technology"
+      }
+    ],
+    "title": "Technology — FlowSmartly"
+  },
+  {
+    "route": "/news/science",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "Latest",
+        "href": "/news"
+      },
+      {
+        "label": "Daily briefings",
+        "href": "/news/briefing"
+      },
+      {
+        "label": "Open news feed ↗",
+        "href": "/_news/feed.json"
+      },
+      {
+        "label": "Science",
+        "href": "/news/science"
+      },
+      {
+        "label": "The AI race",
+        "href": "/news/ai-race"
+      },
+      {
+        "label": "Banking",
+        "href": "/news/banking"
+      },
+      {
+        "label": "Business",
+        "href": "/news/business"
+      },
+      {
+        "label": "Technology",
+        "href": "/news/technology"
+      }
+    ],
+    "title": "Science — FlowSmartly"
+  },
+  {
+    "route": "/platform/ads",
+    "blockedPosts": [],
+    "availablePreviewControls": 7,
+    "control": "Social",
+    "selected": true,
+    "links": [],
+    "title": "Ads — FlowSmartly"
+  },
+  {
+    "route": "/platform/ai-studio",
+    "blockedPosts": [],
+    "availablePreviewControls": 10,
+    "control": "Video Studio",
+    "selected": true,
+    "links": [],
+    "title": "AI Studio — FlowSmartly"
+  },
+  {
+    "route": "/platform/email-sms",
+    "blockedPosts": [],
+    "availablePreviewControls": 7,
+    "control": "Social",
+    "selected": true,
+    "links": [],
+    "title": "Email + SMS — FlowSmartly"
+  },
+  {
+    "route": "/platform/flowagent",
+    "blockedPosts": [],
+    "availablePreviewControls": 5,
+    "control": "\nCampaign",
+    "selected": true,
+    "links": [],
+    "title": "FlowAgent — FlowSmartly"
+  },
+  {
+    "route": "/platform/integrations",
+    "blockedPosts": [],
+    "availablePreviewControls": 11,
+    "control": "\nCampaign",
+    "selected": true,
+    "links": [],
+    "title": "Integrations — FlowSmartly"
+  },
+  {
+    "route": "/platform/social",
+    "blockedPosts": [],
+    "availablePreviewControls": 7,
+    "control": "Email",
+    "selected": true,
+    "links": [],
+    "title": "Social — FlowSmartly"
+  },
+  {
+    "route": "/pricing",
+    "blockedPosts": [],
+    "availablePreviewControls": 1,
+    "control": "Annual",
+    "selected": true,
+    "links": [
+      {
+        "label": "Create account",
+        "href": "/register"
+      },
+      {
+        "label": "Create account",
+        "href": "/register"
+      },
+      {
+        "label": "Create account",
+        "href": "/register"
+      }
+    ],
+    "title": "Pricing — FlowSmartly"
+  },
+  {
+    "route": "/resources",
+    "blockedPosts": [],
+    "availablePreviewControls": 9,
+    "control": "\nGetting started",
+    "selected": true,
+    "links": [
+      {
+        "label": "Academy pathGetting StartedYour workspace, your first channel and you",
+        "href": "/education/ai-fluency"
+      },
+      {
+        "label": "Help CenterStep-by-step answers for every part of the platform.Produc",
+        "href": "/resources/help-center"
+      },
+      {
+        "label": "BlogHow we build it, and what we learned doing it.4 articlesOpen",
+        "href": "/resources/blog"
+      },
+      {
+        "label": "GuidesDeep playbooks you can run end to end with your team.PlaybooksO",
+        "href": "/resources/guides"
+      },
+      {
+        "label": "API DocsPublic endpoints and authorized workspace connection guidance",
+        "href": "/resources/api-docs"
+      },
+      {
+        "label": "Behind the buildWe rebuilt the site instead of redesigning itThe previ",
+        "href": "/resources/blog/rebuilt-not-redesigned"
+      },
+      {
+        "label": "Design systemsThree themes, and the day white text stopped being reada",
+        "href": "/resources/blog/three-themes-and-unreadable-white"
+      },
+      {
+        "label": "Behind the buildWe deleted the numbers that made us look successfulA p",
+        "href": "/resources/blog/we-deleted-our-own-numbers"
+      },
+      {
+        "label": "AI visibilityWe let the AI crawlers in, and blocked the ones that don'",
+        "href": "/resources/blog/we-let-the-ai-crawlers-in"
+      },
+      {
+        "label": "1Connect your first channel in under ten minutes",
+        "href": "/platform/integrations"
+      },
+      {
+        "label": "2Build a segment that keeps itself up to date",
+        "href": "/platform/email-sms"
+      },
+      {
+        "label": "3Write a brand voice the AI actually follows",
+        "href": "/platform/ai-studio"
+      },
+      {
+        "label": "4Set up abandoned-cart recovery end to end",
+        "href": "/solutions/flowshop"
+      },
+      {
+        "label": "5Get your Google Business profile in order",
+        "href": "/solutions/listsmartly"
+      },
+      {
+        "label": "6Read the analytics dashboard like an operator",
+        "href": "/platform/analytics"
+      },
+      {
+        "label": "Explore path",
+        "href": "/education/ai-fluency"
+      },
+      {
+        "label": "Explore path",
+        "href": "/education/ai-fluency"
+      },
+      {
+        "label": "Explore path",
+        "href": "/education/ai-fluency"
+      },
+      {
+        "label": "View all integrations",
+        "href": "/platform/integrations"
+      }
+    ],
+    "title": "Resources — FlowSmartly"
+  },
+  {
+    "route": "/resources/api-docs",
+    "blockedPosts": [],
+    "availablePreviewControls": 2,
+    "control": "Feed",
+    "selected": true,
+    "links": [
+      {
+        "label": "Open api version and liveness ↗",
+        "href": "https://api.flowsmartly.com/health/live"
+      },
+      {
+        "label": "Open published flowsmartly news ↗",
+        "href": "https://flowsmartly.com/_news/feed.json"
+      },
+      {
+        "label": "Open news sitemap ↗",
+        "href": "https://flowsmartly.com/_news/sitemap.xml"
+      },
+      {
+        "label": "View integrations",
+        "href": "/platform/integrations"
+      },
+      {
+        "label": "Ask about API access",
+        "href": "/company/contact"
+      }
+    ],
+    "title": "FlowSmartly API documentation — FlowSmartly"
+  },
+  {
+    "route": "/resources/blog",
+    "blockedPosts": [],
+    "availablePreviewControls": 5,
+    "control": "Story 02",
+    "selected": true,
+    "links": [
+      {
+        "label": "Behind the buildWe rebuilt the site instead of redesigning itThe previ",
+        "href": "/resources/blog/rebuilt-not-redesigned"
+      },
+      {
+        "label": "Design systemsThree themes, and the day white text stopped being reada",
+        "href": "/resources/blog/three-themes-and-unreadable-white"
+      },
+      {
+        "label": "AI visibilityWe let the AI crawlers in, and blocked the ones that don'",
+        "href": "/resources/blog/we-let-the-ai-crawlers-in"
+      }
+    ],
+    "title": "Blog — FlowSmartly"
+  },
+  {
+    "route": "/resources/blog/rebuilt-not-redesigned",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "← Blog",
+        "href": "/resources/blog"
+      },
+      {
+        "label": "BEHIND THE BUILDWe deleted the numbers that made us look successfulA p",
+        "href": "/resources/blog/we-deleted-our-own-numbers"
+      },
+      {
+        "label": "DESIGN SYSTEMSThree themes, and the day white text stopped being reada",
+        "href": "/resources/blog/three-themes-and-unreadable-white"
+      },
+      {
+        "label": "AI VISIBILITYWe let the AI crawlers in, and blocked the ones that don'",
+        "href": "/resources/blog/we-let-the-ai-crawlers-in"
+      }
+    ],
+    "title": "We rebuilt the site instead of redesigning it — FlowSmartly"
+  },
+  {
+    "route": "/resources/blog/three-themes-and-unreadable-white",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "← Blog",
+        "href": "/resources/blog"
+      },
+      {
+        "label": "BEHIND THE BUILDWe rebuilt the site instead of redesigning itThe previ",
+        "href": "/resources/blog/rebuilt-not-redesigned"
+      },
+      {
+        "label": "BEHIND THE BUILDWe deleted the numbers that made us look successfulA p",
+        "href": "/resources/blog/we-deleted-our-own-numbers"
+      },
+      {
+        "label": "AI VISIBILITYWe let the AI crawlers in, and blocked the ones that don'",
+        "href": "/resources/blog/we-let-the-ai-crawlers-in"
+      }
+    ],
+    "title": "Three themes, and the day white text stopped being readable — FlowSmartly"
+  },
+  {
+    "route": "/resources/blog/we-deleted-our-own-numbers",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "← Blog",
+        "href": "/resources/blog"
+      },
+      {
+        "label": "BEHIND THE BUILDWe rebuilt the site instead of redesigning itThe previ",
+        "href": "/resources/blog/rebuilt-not-redesigned"
+      },
+      {
+        "label": "DESIGN SYSTEMSThree themes, and the day white text stopped being reada",
+        "href": "/resources/blog/three-themes-and-unreadable-white"
+      },
+      {
+        "label": "AI VISIBILITYWe let the AI crawlers in, and blocked the ones that don'",
+        "href": "/resources/blog/we-let-the-ai-crawlers-in"
+      }
+    ],
+    "title": "We deleted the numbers that made us look successful — FlowSmartly"
+  },
+  {
+    "route": "/resources/blog/we-let-the-ai-crawlers-in",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "← Blog",
+        "href": "/resources/blog"
+      },
+      {
+        "label": "BEHIND THE BUILDWe rebuilt the site instead of redesigning itThe previ",
+        "href": "/resources/blog/rebuilt-not-redesigned"
+      },
+      {
+        "label": "DESIGN SYSTEMSThree themes, and the day white text stopped being reada",
+        "href": "/resources/blog/three-themes-and-unreadable-white"
+      },
+      {
+        "label": "BEHIND THE BUILDWe deleted the numbers that made us look successfulA p",
+        "href": "/resources/blog/we-deleted-our-own-numbers"
+      }
+    ],
+    "title": "We let the AI crawlers in, and blocked the ones that don't cite — FlowSmartly"
+  },
+  {
+    "route": "/resources/changelog",
+    "blockedPosts": [],
+    "availablePreviewControls": 5,
+    "control": "Previous",
+    "selected": true,
+    "links": [
+      {
+        "label": "Read more",
+        "href": "/resources/blog"
+      },
+      {
+        "label": "Read more",
+        "href": "/company/press"
+      },
+      {
+        "label": "Read more",
+        "href": "/product"
+      }
+    ],
+    "title": "Changelog — FlowSmartly"
+  },
+  {
+    "route": "/resources/guides",
+    "blockedPosts": [],
+    "availablePreviewControls": 8,
+    "control": "Explore",
+    "selected": true,
+    "links": [
+      {
+        "label": "Download",
+        "href": "/company/contact?topic=guide&guide=Market+Positioning+That+Wins"
+      },
+      {
+        "label": "Download",
+        "href": "/company/contact?topic=guide&guide=Top-of-Funnel+Playbook"
+      },
+      {
+        "label": "Download",
+        "href": "/company/contact?topic=guide&guide=Discovery+Calls+That+Convert"
+      },
+      {
+        "label": "Download",
+        "href": "/company/contact?topic=guide&guide=Onboarding+for+Long-Term+Value"
+      },
+      {
+        "label": "Download",
+        "href": "/company/contact?topic=guide&guide=Build+Scalable+Processes"
+      },
+      {
+        "label": "Explore the Launch path",
+        "href": "/company/contact?topic=guide&path=Launch"
+      },
+      {
+        "label": "Explore the Grow path",
+        "href": "/company/contact?topic=guide&path=Grow"
+      },
+      {
+        "label": "Explore the Scale path",
+        "href": "/company/contact?topic=guide&path=Scale"
+      }
+    ],
+    "title": "Guides — FlowSmartly"
+  },
+  {
+    "route": "/resources/help-center",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "Browse articles",
+        "href": "/resources/guides"
+      },
+      {
+        "label": "Browse articles",
+        "href": "/pricing"
+      },
+      {
+        "label": "Browse articles",
+        "href": "/platform/ai-studio"
+      },
+      {
+        "label": "Browse articles",
+        "href": "/platform/social"
+      },
+      {
+        "label": "Browse articles",
+        "href": "/platform/email-sms"
+      },
+      {
+        "label": "Browse articles",
+        "href": "/platform/ads"
+      },
+      {
+        "label": "Browse articles",
+        "href": "/platform/analytics"
+      },
+      {
+        "label": "Browse articles",
+        "href": "/solutions/flowshop"
+      },
+      {
+        "label": "Browse articles",
+        "href": "/solutions/listsmartly"
+      },
+      {
+        "label": "Browse articles",
+        "href": "/solutions/call-agent"
+      },
+      {
+        "label": "How to connect your first channel",
+        "href": "/platform/integrations"
+      },
+      {
+        "label": "Setting up your Call Agent in 10 minutes",
+        "href": "/solutions/call-agent"
+      },
+      {
+        "label": "Importing contacts and building segments",
+        "href": "/platform/email-sms"
+      },
+      {
+        "label": "Launching an email + SMS campaign",
+        "href": "/platform/email-sms"
+      },
+      {
+        "label": "Understanding credits and usage",
+        "href": "/pricing"
+      },
+      {
+        "label": "View status page",
+        "href": "/company/status"
+      },
+      {
+        "label": "Contact supportSend us the details and we will take it from there.",
+        "href": "/company/contact?topic=support"
+      },
+      {
+        "label": "Live chatTalk to a person during business hours.",
+        "href": "/company/contact?topic=support&channel=chat"
+      },
+      {
+        "label": "Developer resourcesAPI references, SDKs and webhook guides.",
+        "href": "/resources/api-docs"
+      }
+    ],
+    "title": "Help Center — FlowSmartly"
+  },
+  {
+    "route": "/resources/templates",
+    "blockedPosts": [],
+    "availablePreviewControls": 9,
+    "control": "Email",
+    "selected": true,
+    "links": [],
+    "title": "Templates — FlowSmartly"
+  },
+  {
+    "route": "/solutions",
+    "blockedPosts": [],
+    "availablePreviewControls": 6,
+    "control": "\nCampaign",
+    "selected": true,
+    "links": [],
+    "title": "Solutions — FlowSmartly"
+  },
+  {
+    "route": "/solutions/call-agent",
+    "blockedPosts": [],
+    "availablePreviewControls": 6,
+    "control": "",
+    "selected": true,
+    "links": [],
+    "title": "Phone Agent — FlowSmartly"
+  },
+  {
+    "route": "/solutions/custom-automation",
+    "blockedPosts": [],
+    "availablePreviewControls": 7,
+    "control": "\nCampaign",
+    "selected": true,
+    "links": [],
+    "title": "Custom AI Automation — FlowSmartly"
+  },
+  {
+    "route": "/solutions/domains",
+    "blockedPosts": [],
+    "availablePreviewControls": 9,
+    "control": ".net",
+    "selected": true,
+    "links": [],
+    "title": "Domains — FlowSmartly"
+  },
+  {
+    "route": "/solutions/flowlearner",
+    "blockedPosts": [],
+    "availablePreviewControls": 5,
+    "control": "Build",
+    "selected": true,
+    "links": [],
+    "title": "FlowLearner — FlowSmartly"
+  },
+  {
+    "route": "/solutions/flowlearner/learning-center",
+    "blockedPosts": [],
+    "availablePreviewControls": 4,
+    "control": "Product",
+    "selected": true,
+    "links": [],
+    "title": "Learning Center — FlowSmartly"
+  },
+  {
+    "route": "/solutions/flowlearner/live-room",
+    "blockedPosts": [],
+    "availablePreviewControls": 3,
+    "control": "Poll",
+    "selected": true,
+    "links": [],
+    "title": "Live Room — FlowSmartly"
+  },
+  {
+    "route": "/solutions/flowlearner/training-analytics",
+    "blockedPosts": [],
+    "availablePreviewControls": 4,
+    "control": "Completion",
+    "selected": true,
+    "links": [],
+    "title": "Training Analytics — FlowSmartly"
+  },
+  {
+    "route": "/solutions/flowlearner/training-studio",
+    "blockedPosts": [],
+    "availablePreviewControls": 8,
+    "control": "Explain",
+    "selected": true,
+    "links": [],
+    "title": "Training Studio — FlowSmartly"
+  },
+  {
+    "route": "/solutions/flowshop",
+    "blockedPosts": [],
+    "availablePreviewControls": 5,
+    "control": "\nAttributes\nSize, material, colour, fit, compatibility\n",
+    "selected": true,
+    "links": [],
+    "title": "FlowShop — FlowSmartly"
+  },
+  {
+    "route": "/solutions/listsmartly",
+    "blockedPosts": [],
+    "availablePreviewControls": 2,
+    "control": "\nDuplicates competing with you\nOld or auto-created profiles splitting your reviews and traffic.\n",
+    "selected": true,
+    "links": [],
+    "title": "ListSmartly — FlowSmartly"
+  },
+  {
+    "route": "/solutions/video-studio",
+    "blockedPosts": [],
+    "availablePreviewControls": 7,
+    "control": "Campaign",
+    "selected": true,
+    "links": [],
+    "title": "Video Studio — FlowSmartly"
+  },
+  {
+    "route": "/solutions/website-builder",
+    "blockedPosts": [],
+    "availablePreviewControls": 2,
+    "control": "\nRefine the whole experience\nWork with the pages, sections, typography, images and calls to action.\n",
+    "selected": true,
+    "links": [],
+    "title": "Website Builder — FlowSmartly"
+  },
+  {
+    "route": "/early-access",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [],
+    "title": "Create your account · FlowSmartly"
+  },
+  {
+    "route": "/login",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [],
+    "title": "Sign in · FlowSmartly"
+  },
+  {
+    "route": "/+not-found",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [],
+    "title": "Page not found — FlowSmartly"
+  },
+  {
+    "route": "/register",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [],
+    "title": "Create your account · FlowSmartly"
+  },
+  {
+    "route": "/news/article",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [
+      {
+        "label": "← All stories",
+        "href": "/news"
+      },
+      {
+        "label": "Daily briefings →",
+        "href": "/news/briefing"
+      }
+    ],
+    "title": "Read FlowSmartly News — FlowSmartly"
+  },
+  {
+    "route": "/solutions/agent-marketplace",
+    "blockedPosts": [],
+    "availablePreviewControls": 3,
+    "control": "\nCampaign",
+    "selected": true,
+    "links": [],
+    "title": "Agent Marketplace — FlowSmartly"
+  },
+  {
+    "route": "/platform/analytics",
+    "blockedPosts": [],
+    "availablePreviewControls": 17,
+    "control": "Campaigns",
+    "selected": true,
+    "links": [
+      {
+        "label": "Explore FlowAgent",
+        "href": "/platform/flowagent"
+      }
+    ],
+    "title": "Analytics and Channel Reporting — FlowSmartly"
+  },
+  {
+    "route": "/product",
+    "blockedPosts": [],
+    "availablePreviewControls": 17,
+    "control": "Campaigns",
+    "selected": true,
+    "links": [
+      {
+        "label": "Explore FlowAgent",
+        "href": "/platform/flowagent"
+      }
+    ],
+    "title": "How FlowSmartly works — FlowSmartly"
+  },
+  {
+    "route": "/forgot",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [],
+    "title": "Reset your password · FlowSmartly"
+  },
+  {
+    "route": "/reset",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [],
+    "title": "Choose a new password · FlowSmartly"
+  },
+  {
+    "route": "/verify",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [],
+    "title": "Confirm your email address · FlowSmartly"
+  },
+  {
+    "route": "/accept-invitation",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [],
+    "title": "Accept your invitation · FlowSmartly"
+  },
+  {
+    "route": "/auth/callback",
+    "blockedPosts": [],
+    "availablePreviewControls": 0,
+    "links": [],
+    "title": "Finishing your sign-in · FlowSmartly"
+  }
+]

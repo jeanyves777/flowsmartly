@@ -1,0 +1,141 @@
+{
+  "method": "Sequential idle-browser mobile simulated-throttling Lighthouse. Three alternating Home runs per revision; prior native Sites artifact a8861960 exported before phase2 versus current source; same gzip server, Chromium and machine. Current About/Privacy after first-fold decorative-art priority fix. Lab measurements, not field Core Web Vitals.",
+  "rows": [
+    {
+      "phase": "before",
+      "route": "/",
+      "run": 1,
+      "measuredAt": "2026-12-03T17:18:14.806Z",
+      "scores": {
+        "performance": 0.54,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 9131.940600000002,
+      "tbtMs": 804.5,
+      "cls": 0.00009475598555760579,
+      "transferBytes": 1548301,
+      "benchmark": 2193
+    },
+    {
+      "phase": "after",
+      "route": "/",
+      "run": 1,
+      "measuredAt": "2026-12-03T17:18:30.797Z",
+      "scores": {
+        "performance": 0.53,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 9416.0988,
+      "tbtMs": 859,
+      "cls": 0,
+      "transferBytes": 1605042,
+      "benchmark": 2332.5
+    },
+    {
+      "phase": "before",
+      "route": "/",
+      "run": 2,
+      "measuredAt": "2026-12-03T17:18:46.101Z",
+      "scores": {
+        "performance": 0.53,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 9246.683783626271,
+      "tbtMs": 904,
+      "cls": 0.00009475598555760579,
+      "transferBytes": 1548301,
+      "benchmark": 2001.5
+    },
+    {
+      "phase": "after",
+      "route": "/",
+      "run": 2,
+      "measuredAt": "2026-12-03T17:19:01.494Z",
+      "scores": {
+        "performance": 0.54,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 8747.934,
+      "tbtMs": 808.5,
+      "cls": 0.00009475598555760579,
+      "transferBytes": 1605042,
+      "benchmark": 2190.5
+    },
+    {
+      "phase": "before",
+      "route": "/",
+      "run": 3,
+      "measuredAt": "2026-12-03T17:19:17.187Z",
+      "scores": {
+        "performance": 0.5,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 9589.0548,
+      "tbtMs": 1163.5,
+      "cls": 0.007644233830336455,
+      "transferBytes": 1548301,
+      "benchmark": 1846
+    },
+    {
+      "phase": "after",
+      "route": "/",
+      "run": 3,
+      "measuredAt": "2026-12-03T17:19:32.742Z",
+      "scores": {
+        "performance": 0.52,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 9594.6412,
+      "tbtMs": 931.5,
+      "cls": 0.00009475598555760579,
+      "transferBytes": 1605042,
+      "benchmark": 1992.5
+    },
+    {
+      "phase": "after",
+      "route": "/company/about",
+      "run": 1,
+      "measuredAt": "2026-12-03T17:19:48.121Z",
+      "scores": {
+        "performance": 0.56,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 7721.39675,
+      "tbtMs": 803.5,
+      "cls": 0.00000614049048771483,
+      "transferBytes": 1270542,
+      "benchmark": 2350.5
+    },
+    {
+      "phase": "after",
+      "route": "/legal/privacy",
+      "run": 1,
+      "measuredAt": "2026-12-03T17:20:01.562Z",
+      "scores": {
+        "performance": 0.55,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 8033.7605,
+      "tbtMs": 835.1521000000002,
+      "cls": 0.00000614049048771483,
+      "transferBytes": 1314593,
+      "benchmark": 1916.5
+    }
+  ]
+}

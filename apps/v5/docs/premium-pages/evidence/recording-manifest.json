@@ -1,0 +1,266 @@
+[
+  {
+    "route": "/company/about",
+    "video": "company--about.webm"
+  },
+  {
+    "route": "/company/contact",
+    "video": "company--contact.webm"
+  },
+  {
+    "route": "/company/careers",
+    "video": "company--careers.webm"
+  },
+  {
+    "route": "/",
+    "video": "home.webm"
+  },
+  {
+    "route": "/company/customers",
+    "video": "company--customers.webm"
+  },
+  {
+    "route": "/company/partners",
+    "video": "company--partners.webm"
+  },
+  {
+    "route": "/company/press",
+    "video": "company--press.webm"
+  },
+  {
+    "route": "/company/security",
+    "video": "company--security.webm"
+  },
+  {
+    "route": "/company/status",
+    "video": "company--status.webm"
+  },
+  {
+    "route": "/education/ai-fluency",
+    "video": "education--ai-fluency.webm"
+  },
+  {
+    "route": "/legal/cookies",
+    "video": "legal--cookies.webm"
+  },
+  {
+    "route": "/legal/gdpr",
+    "video": "legal--gdpr.webm"
+  },
+  {
+    "route": "/legal/privacy",
+    "video": "legal--privacy.webm"
+  },
+  {
+    "route": "/news",
+    "video": "news.webm"
+  },
+  {
+    "route": "/legal/sms-terms",
+    "video": "legal--sms-terms.webm"
+  },
+  {
+    "route": "/legal/terms",
+    "video": "legal--terms.webm"
+  },
+  {
+    "route": "/news/ai-race",
+    "video": "news--ai-race.webm"
+  },
+  {
+    "route": "/news/banking",
+    "video": "news--banking.webm"
+  },
+  {
+    "route": "/news/briefing",
+    "video": "news--briefing.webm"
+  },
+  {
+    "route": "/news/business",
+    "video": "news--business.webm"
+  },
+  {
+    "route": "/news/science",
+    "video": "news--science.webm"
+  },
+  {
+    "route": "/news/technology",
+    "video": "news--technology.webm"
+  },
+  {
+    "route": "/platform/ads",
+    "video": "platform--ads.webm"
+  },
+  {
+    "route": "/platform/ai-studio",
+    "video": "platform--ai-studio.webm"
+  },
+  {
+    "route": "/platform/analytics",
+    "video": "platform--analytics.webm"
+  },
+  {
+    "route": "/platform/email-sms",
+    "video": "platform--email-sms.webm"
+  },
+  {
+    "route": "/platform/flowagent",
+    "video": "platform--flowagent.webm"
+  },
+  {
+    "route": "/platform/integrations",
+    "video": "platform--integrations.webm"
+  },
+  {
+    "route": "/platform/social",
+    "video": "platform--social.webm"
+  },
+  {
+    "route": "/pricing",
+    "video": "pricing.webm"
+  },
+  {
+    "route": "/product",
+    "video": "product.webm"
+  },
+  {
+    "route": "/resources",
+    "video": "resources.webm"
+  },
+  {
+    "route": "/resources/api-docs",
+    "video": "resources--api-docs.webm"
+  },
+  {
+    "route": "/resources/blog",
+    "video": "resources--blog.webm"
+  },
+  {
+    "route": "/resources/blog/rebuilt-not-redesigned",
+    "video": "resources--blog--rebuilt-not-redesigned.webm"
+  },
+  {
+    "route": "/resources/blog/three-themes-and-unreadable-white",
+    "video": "resources--blog--three-themes-and-unreadable-white.webm"
+  },
+  {
+    "route": "/resources/blog/we-deleted-our-own-numbers",
+    "video": "resources--blog--we-deleted-our-own-numbers.webm"
+  },
+  {
+    "route": "/resources/blog/we-let-the-ai-crawlers-in",
+    "video": "resources--blog--we-let-the-ai-crawlers-in.webm"
+  },
+  {
+    "route": "/resources/changelog",
+    "video": "resources--changelog.webm"
+  },
+  {
+    "route": "/resources/guides",
+    "video": "resources--guides.webm"
+  },
+  {
+    "route": "/resources/help-center",
+    "video": "resources--help-center.webm"
+  },
+  {
+    "route": "/resources/templates",
+    "video": "resources--templates.webm"
+  },
+  {
+    "route": "/solutions",
+    "video": "solutions.webm"
+  },
+  {
+    "route": "/solutions/call-agent",
+    "video": "solutions--call-agent.webm"
+  },
+  {
+    "route": "/solutions/custom-automation",
+    "video": "solutions--custom-automation.webm"
+  },
+  {
+    "route": "/solutions/domains",
+    "video": "solutions--domains.webm"
+  },
+  {
+    "route": "/solutions/flowlearner",
+    "video": "solutions--flowlearner.webm"
+  },
+  {
+    "route": "/solutions/flowlearner/learning-center",
+    "video": "solutions--flowlearner--learning-center.webm"
+  },
+  {
+    "route": "/solutions/flowlearner/live-room",
+    "video": "solutions--flowlearner--live-room.webm"
+  },
+  {
+    "route": "/solutions/flowlearner/training-analytics",
+    "video": "solutions--flowlearner--training-analytics.webm"
+  },
+  {
+    "route": "/solutions/flowlearner/training-studio",
+    "video": "solutions--flowlearner--training-studio.webm"
+  },
+  {
+    "route": "/solutions/flowshop",
+    "video": "solutions--flowshop.webm"
+  },
+  {
+    "route": "/solutions/listsmartly",
+    "video": "solutions--listsmartly.webm"
+  },
+  {
+    "route": "/early-access",
+    "video": "early-access.webm"
+  },
+  {
+    "route": "/solutions/video-studio",
+    "video": "solutions--video-studio.webm"
+  },
+  {
+    "route": "/login",
+    "video": "login.webm"
+  },
+  {
+    "route": "/solutions/website-builder",
+    "video": "solutions--website-builder.webm"
+  },
+  {
+    "route": "/register",
+    "video": "register.webm"
+  },
+  {
+    "route": "/+not-found",
+    "video": "not-found.webm"
+  },
+  {
+    "route": "/forgot",
+    "video": "forgot.webm"
+  },
+  {
+    "route": "/news/article",
+    "video": "news--article.webm"
+  },
+  {
+    "route": "/solutions/agent-marketplace",
+    "video": "solutions--agent-marketplace.webm"
+  },
+  {
+    "route": "/reset",
+    "video": "reset.webm"
+  },
+  {
+    "route": "/accept-invitation",
+    "video": "accept-invitation.webm"
+  },
+  {
+    "route": "/verify",
+    "video": "verify.webm"
+  },
+  {
+    "route": "/auth/callback",
+    "video": "auth--callback.webm"
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "route": "/platform/ads",
+    "errors": [],
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "left": 0,
+    "violations": []
+  },
+  {
+    "route": "/solutions/flowlearner/live-room",
+    "errors": [],
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "left": 0,
+    "violations": []
+  },
+  {
+    "route": "/legal/privacy",
+    "errors": [],
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "left": 0,
+    "violations": [],
+    "anchor": {
+      "hash": "#how-we-use",
+      "y": 290,
+      "scroll": 2253
+    }
+  }
+]

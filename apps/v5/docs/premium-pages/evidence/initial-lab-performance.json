@@ -1,0 +1,77 @@
+{
+  "method": "Lighthouse simulated-throttling laboratory measurements, sequential Chromium runs after route sweep. Local gzip review serving; not field Core Web Vitals or a new before/after baseline.",
+  "rows": [
+    {
+      "route": "/",
+      "form": "mobile",
+      "measuredAt": "2026-12-03T17:13:37.173Z",
+      "source": "db0fa6e8",
+      "scores": {
+        "performance": 0.45,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 10286.495599999998,
+      "fcpMs": 1152.8739,
+      "tbtMs": 1915.5,
+      "cls": 0.00250269164773391,
+      "transferBytes": 1605009,
+      "benchmark": 2085.5
+    },
+    {
+      "route": "/company/about",
+      "form": "mobile",
+      "measuredAt": "2026-12-03T17:13:54.079Z",
+      "source": "db0fa6e8",
+      "scores": {
+        "performance": 0.56,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 7659.7832,
+      "fcpMs": 1063.4458,
+      "tbtMs": 766.3313000000003,
+      "cls": 0.00000614049048771483,
+      "transferBytes": 1270526,
+      "benchmark": 2083
+    },
+    {
+      "route": "/legal/privacy",
+      "form": "mobile",
+      "measuredAt": "2026-12-03T17:14:07.884Z",
+      "source": "db0fa6e8",
+      "scores": {
+        "performance": 0.53,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 7946.991,
+      "fcpMs": 806.74775,
+      "tbtMs": 1009,
+      "cls": 0.00000614049048771483,
+      "transferBytes": 1314577,
+      "benchmark": 1220
+    },
+    {
+      "route": "/",
+      "form": "desktop",
+      "measuredAt": "2026-12-03T17:14:22.104Z",
+      "source": "db0fa6e8",
+      "scores": {
+        "performance": 0.93,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1
+      },
+      "lcpMs": 1008.1705999999999,
+      "fcpMs": 261.08529999999996,
+      "tbtMs": 194.5,
+      "cls": 0.00003893879695298136,
+      "transferBytes": 1753060,
+      "benchmark": 2058.5
+    }
+  ]
+}

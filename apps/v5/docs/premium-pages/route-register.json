@@ -7,1047 +7,1655 @@
       "route": "/",
       "owner": "root (approved Home retained; global QA)",
       "scope": "public page",
-      "status": "approved Home retained; shared chat regression underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "prior approved presentation retained; regression checked",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/index.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/",
+        "screenshots": "final/",
+        "recording": "home.webm"
+      }
     },
     {
       "route": "/company/about",
       "owner": "company_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/company/about.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Connect",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/company/about",
+        "screenshots": "final/",
+        "recording": "company--about.webm"
+      }
     },
     {
       "route": "/company/careers",
       "owner": "company_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/company/careers.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Build",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/company/careers",
+        "screenshots": "final/",
+        "recording": "company--careers.webm"
+      }
     },
     {
       "route": "/company/contact",
       "owner": "company_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/company/contact.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "A walkthrough",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/company/contact",
+        "screenshots": "final/",
+        "recording": "company--contact.webm"
+      }
     },
     {
       "route": "/company/customers",
       "owner": "company_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/company/customers.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Local services",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/company/customers",
+        "screenshots": "final/",
+        "recording": "company--customers.webm"
+      }
     },
     {
       "route": "/company/partners",
       "owner": "company_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/company/partners.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Technology",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/company/partners",
+        "screenshots": "final/",
+        "recording": "company--partners.webm"
+      }
     },
     {
       "route": "/company/press",
       "owner": "company_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/company/press.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Brand assets",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/company/press",
+        "screenshots": "final/",
+        "recording": "company--press.webm"
+      }
     },
     {
       "route": "/company/security",
       "owner": "company_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/company/security.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Review",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/company/security",
+        "screenshots": "final/",
+        "recording": "company--security.webm"
+      }
     },
     {
       "route": "/company/status",
       "owner": "company_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/company/status.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Campaigns",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/company/status",
+        "screenshots": "final/",
+        "recording": "company--status.webm"
+      }
     },
     {
       "route": "/education/ai-fluency",
       "owner": "learning_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/education/ai-fluency.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Apply",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/education/ai-fluency",
+        "screenshots": "final/",
+        "recording": "education--ai-fluency.webm"
+      }
     },
     {
       "route": "/legal/cookies",
       "owner": "company_pages (page review) + root (shared legal composition)",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/legal/cookies.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/legal/cookies",
+        "screenshots": "final/",
+        "recording": "legal--cookies.webm"
+      }
     },
     {
       "route": "/legal/gdpr",
       "owner": "company_pages (page review) + root (shared legal composition)",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/legal/gdpr.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/legal/gdpr",
+        "screenshots": "final/",
+        "recording": "legal--gdpr.webm"
+      }
     },
     {
       "route": "/legal/privacy",
       "owner": "company_pages (page review) + root (shared legal composition)",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/legal/privacy.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/legal/privacy",
+        "screenshots": "final/",
+        "recording": "legal--privacy.webm"
+      }
     },
     {
       "route": "/legal/sms-terms",
       "owner": "company_pages (page review) + root (shared legal composition)",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/legal/sms-terms.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/legal/sms-terms",
+        "screenshots": "final/",
+        "recording": "legal--sms-terms.webm"
+      }
     },
     {
       "route": "/legal/terms",
       "owner": "company_pages (page review) + root (shared legal composition)",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/legal/terms.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/legal/terms",
+        "screenshots": "final/",
+        "recording": "legal--terms.webm"
+      }
     },
     {
       "route": "/news",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/news/index.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/news",
+        "screenshots": "final/",
+        "recording": "news.webm"
+      }
     },
     {
       "route": "/news/ai-race",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/news/ai-race.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/news/ai-race",
+        "screenshots": "final/",
+        "recording": "news--ai-race.webm"
+      }
     },
     {
       "route": "/news/banking",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/news/banking.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/news/banking",
+        "screenshots": "final/",
+        "recording": "news--banking.webm"
+      }
     },
     {
       "route": "/news/briefing",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/news/briefing.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/news/briefing",
+        "screenshots": "final/",
+        "recording": "news--briefing.webm"
+      }
     },
     {
       "route": "/news/business",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/news/business.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/news/business",
+        "screenshots": "final/",
+        "recording": "news--business.webm"
+      }
     },
     {
       "route": "/news/science",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/news/science.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/news/science",
+        "screenshots": "final/",
+        "recording": "news--science.webm"
+      }
     },
     {
       "route": "/news/technology",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/news/technology.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/news/technology",
+        "screenshots": "final/",
+        "recording": "news--technology.webm"
+      }
     },
     {
       "route": "/platform/ads",
       "owner": "platform_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/platform/ads.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Social",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/platform/ads",
+        "screenshots": "final/",
+        "recording": "platform--ads.webm"
+      }
     },
     {
       "route": "/platform/ai-studio",
       "owner": "platform_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/platform/ai-studio.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Video Studio",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/platform/ai-studio",
+        "screenshots": "final/",
+        "recording": "platform--ai-studio.webm"
+      }
     },
     {
       "route": "/platform/analytics",
       "owner": "platform_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/platform/analytics.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Campaigns",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/platform/analytics",
+        "screenshots": "final/",
+        "recording": "platform--analytics.webm"
+      }
     },
     {
       "route": "/platform/email-sms",
       "owner": "platform_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/platform/email-sms.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Social",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/platform/email-sms",
+        "screenshots": "final/",
+        "recording": "platform--email-sms.webm"
+      }
     },
     {
       "route": "/platform/flowagent",
       "owner": "platform_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/platform/flowagent.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "\uf0a1\nCampaign",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/platform/flowagent",
+        "screenshots": "final/",
+        "recording": "platform--flowagent.webm"
+      }
     },
     {
       "route": "/platform/integrations",
       "owner": "platform_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/platform/integrations.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "\uf0a1\nCampaign",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/platform/integrations",
+        "screenshots": "final/",
+        "recording": "platform--integrations.webm"
+      }
     },
     {
       "route": "/platform/social",
       "owner": "platform_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/platform/social.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Email",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/platform/social",
+        "screenshots": "final/",
+        "recording": "platform--social.webm"
+      }
     },
     {
       "route": "/pricing",
       "owner": "platform_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/pricing.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Annual",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/pricing",
+        "screenshots": "final/",
+        "recording": "pricing.webm"
+      }
     },
     {
       "route": "/product",
       "owner": "platform_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/product.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Campaigns",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/product",
+        "screenshots": "final/",
+        "recording": "product.webm"
+      }
     },
     {
       "route": "/resources",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/resources/index.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "\uf002\nGetting started",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/resources",
+        "screenshots": "final/",
+        "recording": "resources.webm"
+      }
     },
     {
       "route": "/resources/api-docs",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/resources/api-docs.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Feed",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/resources/api-docs",
+        "screenshots": "final/",
+        "recording": "resources--api-docs.webm"
+      }
     },
     {
       "route": "/resources/blog",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/resources/blog/index.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Story 02",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/resources/blog",
+        "screenshots": "final/",
+        "recording": "resources--blog.webm"
+      }
     },
     {
       "route": "/resources/blog/rebuilt-not-redesigned",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/resources/blog/rebuilt-not-redesigned",
+        "screenshots": "final/",
+        "recording": "resources--blog--rebuilt-not-redesigned.webm"
+      }
     },
     {
       "route": "/resources/blog/three-themes-and-unreadable-white",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/resources/blog/three-themes-and-unreadable-white",
+        "screenshots": "final/",
+        "recording": "resources--blog--three-themes-and-unreadable-white.webm"
+      }
     },
     {
       "route": "/resources/blog/we-deleted-our-own-numbers",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/resources/blog/we-deleted-our-own-numbers",
+        "screenshots": "final/",
+        "recording": "resources--blog--we-deleted-our-own-numbers.webm"
+      }
     },
     {
       "route": "/resources/blog/we-let-the-ai-crawlers-in",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/resources/blog/we-let-the-ai-crawlers-in",
+        "screenshots": "final/",
+        "recording": "resources--blog--we-let-the-ai-crawlers-in.webm"
+      }
     },
     {
       "route": "/resources/changelog",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/resources/changelog.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Previous",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/resources/changelog",
+        "screenshots": "final/",
+        "recording": "resources--changelog.webm"
+      }
     },
     {
       "route": "/resources/guides",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/resources/guides.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Explore",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/resources/guides",
+        "screenshots": "final/",
+        "recording": "resources--guides.webm"
+      }
     },
     {
       "route": "/resources/help-center",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/resources/help-center.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/resources/help-center",
+        "screenshots": "final/",
+        "recording": "resources--help-center.webm"
+      }
     },
     {
       "route": "/resources/templates",
       "owner": "editorial_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/resources/templates.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Email",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/resources/templates",
+        "screenshots": "final/",
+        "recording": "resources--templates.webm"
+      }
     },
     {
       "route": "/solutions",
       "owner": "business_solutions",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/index.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "\uf0a1\nCampaign",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions",
+        "screenshots": "final/",
+        "recording": "solutions.webm"
+      }
     },
     {
       "route": "/solutions/call-agent",
       "owner": "business_solutions",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/call-agent.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "\uf130",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/call-agent",
+        "screenshots": "final/",
+        "recording": "solutions--call-agent.webm"
+      }
     },
     {
       "route": "/solutions/custom-automation",
       "owner": "business_solutions",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/custom-automation.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "\uf0a1\nCampaign",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/custom-automation",
+        "screenshots": "final/",
+        "recording": "solutions--custom-automation.webm"
+      }
     },
     {
       "route": "/solutions/domains",
       "owner": "business_solutions",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/domains.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": ".net",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/domains",
+        "screenshots": "final/",
+        "recording": "solutions--domains.webm"
+      }
     },
     {
       "route": "/solutions/flowlearner",
       "owner": "learning_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/flowlearner.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Build",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/flowlearner",
+        "screenshots": "final/",
+        "recording": "solutions--flowlearner.webm"
+      }
     },
     {
       "route": "/solutions/flowlearner/learning-center",
       "owner": "learning_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/flowlearner/learning-center.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Product",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/flowlearner/learning-center",
+        "screenshots": "final/",
+        "recording": "solutions--flowlearner--learning-center.webm"
+      }
     },
     {
       "route": "/solutions/flowlearner/live-room",
       "owner": "learning_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/flowlearner/live-room.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Poll",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/flowlearner/live-room",
+        "screenshots": "final/",
+        "recording": "solutions--flowlearner--live-room.webm"
+      }
     },
     {
       "route": "/solutions/flowlearner/training-analytics",
       "owner": "learning_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/flowlearner/training-analytics.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Completion",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/flowlearner/training-analytics",
+        "screenshots": "final/",
+        "recording": "solutions--flowlearner--training-analytics.webm"
+      }
     },
     {
       "route": "/solutions/flowlearner/training-studio",
       "owner": "learning_pages",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/flowlearner/training-studio.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Explain",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/flowlearner/training-studio",
+        "screenshots": "final/",
+        "recording": "solutions--flowlearner--training-studio.webm"
+      }
     },
     {
       "route": "/solutions/flowshop",
       "owner": "business_solutions",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/flowshop.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "\uf02c\nAttributes\nSize, material, colour, fit, compatibility\n\uf054",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/flowshop",
+        "screenshots": "final/",
+        "recording": "solutions--flowshop.webm"
+      }
     },
     {
       "route": "/solutions/listsmartly",
       "owner": "business_solutions",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/listsmartly.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "\uf24d\nDuplicates competing with you\nOld or auto-created profiles splitting your reviews and traffic.\n\uf054",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/listsmartly",
+        "screenshots": "final/",
+        "recording": "solutions--listsmartly.webm"
+      }
     },
     {
       "route": "/solutions/video-studio",
       "owner": "business_solutions",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/video-studio.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "Campaign",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/video-studio",
+        "screenshots": "final/",
+        "recording": "solutions--video-studio.webm"
+      }
     },
     {
       "route": "/solutions/website-builder",
       "owner": "business_solutions",
       "scope": "public page",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/website-builder.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "\uf2d0\nRefine the whole experience\nWork with the pages, sections, typography, images and calls to action.\n\uf054",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/website-builder",
+        "screenshots": "final/",
+        "recording": "solutions--website-builder.webm"
+      }
     },
     {
       "route": "/early-access",
       "owner": "learning_pages",
       "scope": "redirect",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "existing retirement redirect preserved",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/early-access.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/early-access",
+        "screenshots": "final/",
+        "recording": "early-access.webm"
+      }
     },
     {
       "route": "/login",
       "owner": "portal auth authority (prior phase; regression only)",
       "scope": "redirect",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "prior approved presentation retained; regression checked",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after.",
+        "Existing auth service is unconfigured in staging and remains fail-closed.",
+        "The existing portal theme authority maps retired grey preference to system; grey-labelled auth capture uses its dark system fallback. No authenticated-workspace theme authority was changed."
       ],
       "source": "apps/v5/src/app/login.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/login",
+        "screenshots": "final/",
+        "recording": "login.webm"
+      }
     },
     {
       "route": "/register",
       "owner": "portal auth authority (prior phase; regression only)",
       "scope": "redirect",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "prior approved presentation retained; regression checked",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after.",
+        "Existing auth service is unconfigured in staging and remains fail-closed.",
+        "The existing portal theme authority maps retired grey preference to system; grey-labelled auth capture uses its dark system fallback. No authenticated-workspace theme authority was changed."
       ],
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/register",
+        "screenshots": "final/",
+        "recording": "register.webm"
+      }
     },
     {
       "route": "/+not-found",
       "owner": "learning_pages",
       "scope": "unmatched URL renderer; not a new destination",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/+not-found.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/+not-found",
+        "screenshots": "final/",
+        "recording": "not-found.webm"
+      }
     },
     {
       "route": "/solutions/agent-marketplace",
       "owner": "business_solutions",
       "scope": "non-indexed public route",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/solutions/agent-marketplace.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": "\uf0a1\nCampaign",
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/solutions/agent-marketplace",
+        "screenshots": "final/",
+        "recording": "solutions--agent-marketplace.webm"
+      }
     },
     {
       "route": "/news/article",
       "owner": "editorial_pages",
       "scope": "non-indexed public route",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "implemented; owner visual review pending",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after."
       ],
       "source": "apps/v5/src/app/news/article.tsx",
-      "reviewer": "independent_qa + root route matrix"
+      "reviewer": "independent_qa + root route matrix",
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/news/article",
+        "screenshots": "final/",
+        "recording": "news--article.webm"
+      }
     },
     {
       "route": "/forgot",
       "owner": "portal auth authority (prior phase; regression only)",
       "reviewer": "independent_qa + root route matrix",
       "scope": "existing portal public auth route",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "prior approved presentation retained; regression checked",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
-      ]
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after.",
+        "Existing auth service is unconfigured in staging and remains fail-closed.",
+        "The existing portal theme authority maps retired grey preference to system; grey-labelled auth capture uses its dark system fallback. No authenticated-workspace theme authority was changed."
+      ],
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/forgot",
+        "screenshots": "final/",
+        "recording": "forgot.webm"
+      }
     },
     {
       "route": "/reset",
       "owner": "portal auth authority (prior phase; regression only)",
       "reviewer": "independent_qa + root route matrix",
       "scope": "existing portal public auth route",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "prior approved presentation retained; regression checked",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
-      ]
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after.",
+        "Existing auth service is unconfigured in staging and remains fail-closed.",
+        "The existing portal theme authority maps retired grey preference to system; grey-labelled auth capture uses its dark system fallback. No authenticated-workspace theme authority was changed."
+      ],
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/reset",
+        "screenshots": "final/",
+        "recording": "reset.webm"
+      }
     },
     {
       "route": "/verify",
       "owner": "portal auth authority (prior phase; regression only)",
       "reviewer": "independent_qa + root route matrix",
       "scope": "existing portal public auth route",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "prior approved presentation retained; regression checked",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
-      ]
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after.",
+        "Existing auth service is unconfigured in staging and remains fail-closed.",
+        "The existing portal theme authority maps retired grey preference to system; grey-labelled auth capture uses its dark system fallback. No authenticated-workspace theme authority was changed."
+      ],
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/verify",
+        "screenshots": "final/",
+        "recording": "verify.webm"
+      }
     },
     {
       "route": "/accept-invitation",
       "owner": "portal auth authority (prior phase; regression only)",
       "reviewer": "independent_qa + root route matrix",
       "scope": "existing portal public auth route",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "prior approved presentation retained; regression checked",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
-      ]
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after.",
+        "Existing auth service is unconfigured in staging and remains fail-closed.",
+        "The existing portal theme authority maps retired grey preference to system; grey-labelled auth capture uses its dark system fallback. No authenticated-workspace theme authority was changed."
+      ],
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/accept-invitation",
+        "screenshots": "final/",
+        "recording": "accept-invitation.webm"
+      }
     },
     {
       "route": "/auth/callback",
       "owner": "portal auth authority (prior phase; regression only)",
       "reviewer": "independent_qa + root route matrix",
       "scope": "existing portal public auth route",
-      "status": "implemented; final rendered verification underway",
-      "desktop": false,
-      "mobile": false,
-      "animation": false,
-      "accessibility": false,
-      "functional": false,
+      "status": "prior approved presentation retained; regression checked",
+      "desktop": true,
+      "mobile": true,
+      "animation": true,
+      "accessibility": true,
+      "functional": true,
       "remainingIssues": [
-        "Owner visual review pending. Physical iOS keyboard testing is not represented by headless viewport resize."
-      ]
+        "Owner visual acceptance pending; physical iOS keyboard behavior was approximated using viewport resize.",
+        "Mobile simulated-throttling performance remains an open issue; Home median53 before/after.",
+        "Existing auth service is unconfigured in staging and remains fail-closed.",
+        "The existing portal theme authority maps retired grey preference to system; grey-labelled auth capture uses its dark system fallback. No authenticated-workspace theme authority was changed."
+      ],
+      "ownerVisualApproved": false,
+      "previewControlsChecked": null,
+      "artworkInventory": "ARTWORK.md (registered original assets and existing scene/media authorities)",
+      "evidence": {
+        "before": "/auth/callback",
+        "screenshots": "final/",
+        "recording": "auth--callback.webm"
+      }
     }
   ],
   "reviewer": "independent_qa",
@@ -1133,5 +1741,41 @@
         "apps/v5/src/components/public/learning-page-scenes.tsx"
       ]
     }
-  }
+  },
+  "implementationCommit": "d155aabf8bacfc4d961912dd7bc632c64efa3c4b",
+  "caseConfigurations": [
+    {
+      "theme": "light",
+      "width": 320
+    },
+    {
+      "theme": "light",
+      "width": 390
+    },
+    {
+      "theme": "light",
+      "width": 768
+    },
+    {
+      "theme": "light",
+      "width": 1536
+    },
+    {
+      "theme": "grey",
+      "width": 390
+    },
+    {
+      "theme": "grey",
+      "width": 1536
+    },
+    {
+      "theme": "dark",
+      "width": 390
+    },
+    {
+      "theme": "dark",
+      "width": 1536
+    }
+  ],
+  "evidenceBase": "https://flowsmartly-premium-auth-review.keurtyves.chatgpt.site/__public_review__/"
 }
