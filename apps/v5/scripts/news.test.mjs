@@ -20,7 +20,11 @@ import {
   decodeNewsroom,
   isStagedNewsTopic,
   itemKind,
+  newsCount,
+  newsLongDate,
+  newsRelativeDate,
   newsroomTopics,
+  relatedNews,
   selectNews,
 } from '../src/lib/news.ts';
 
@@ -81,6 +85,14 @@ export function item(mode, n = 1) {
       ],
       uncertainty: [],
       corrections: [],
+    },
+    // NEWS-DESIGN r1: the core's `newsArticleView`, exactly as `publicNewsFeed` emits it.
+    view: {
+      publisher: 'Example Publisher',
+      reuse: 'excerpt_only',
+      standfirst: 'The feed’s own description, capped.',
+      body: [],
+      original: { publisher: 'Example Publisher', url: link },
     },
   };
 }
@@ -181,6 +193,7 @@ test('the customer publication keeps its own canonical and indexability', () => 
 });
 
 const editorialImage = {
+  kind: 'licensed',
   url: 'https://flowsmartly.com/_news/image?sha=' + 'a'.repeat(64),
   width: 1440,
   height: 810,
@@ -231,4 +244,52 @@ test('the nav names the newsroom FlowSmartly News, headlines from public sources
   assert.match(line, /label: 'FlowSmartly News'/);
   assert.match(line, /description: 'Headlines from public sources'/);
   for (const bad of FIRST_PARTY_FORBIDDEN) assert.doesNotMatch(line, bad);
+});
+
+// ── NEWS-DESIGN r1 (2026-12-08) ─────────────────────────────────────────────────────────
+
+test('a feed without the core view still gets one standfirst and no summary/source block in the body', () => {
+  const { view, ...older } = item('source_summary', 3);
+  const [decoded] = decodeNews(feed([older]));
+  assert.equal(decoded.view.standfirst, 'The feed’s own description, capped.');
+  assert.deepEqual(decoded.view.body, []);
+  assert.equal(decoded.view.original.url, 'https://www.example-publisher.com/story-3');
+});
+
+test('the agency image and the native cover decode with their kind; an unknown kind is dropped', () => {
+  const agency = { ...editorialImage, kind: 'agency', credit: 'Image: NASA', licenseName: 'Public domain (U.S. government work)', licenseUrl: 'https://www.nasa.gov/nasa-brand-center/images-and-media/' };
+  const cover = { ...editorialImage, kind: 'cover', credit: 'FlowSmartly', licenseName: 'FlowSmartly News cover', licenseUrl: 'https://flowsmartly.com/news', sourceUrl: 'https://flowsmartly.com/news', width: 1200, height: 675 };
+  for (const image of [agency, cover]) {
+    const [decoded] = decodeNews(feed([{ ...item('source_summary'), editorialImage: image }]));
+    assert.deepEqual(decoded.editorialImage, image);
+  }
+  const [unknown] = decodeNews(feed([{ ...item('source_summary'), editorialImage: { ...editorialImage, kind: 'stock' } }]));
+  assert.equal(unknown.editorialImage, undefined);
+});
+
+test('human dates and plurals: the same cases as the core (news-dates.test.ts)', () => {
+  const now = new Date('2026-12-08T15:00:00Z');
+  assert.equal(newsRelativeDate('2026-12-08T14:59:40Z', now), 'Just now');
+  assert.equal(newsRelativeDate('2026-12-08T14:59:00Z', now), '1 minute ago');
+  assert.equal(newsRelativeDate('2026-12-08T14:15:00Z', now), '45 minutes ago');
+  assert.equal(newsRelativeDate('2026-12-08T14:00:00Z', now), '1 hour ago');
+  assert.equal(newsRelativeDate('2026-12-08T12:00:00Z', now), '3 hours ago');
+  assert.equal(newsRelativeDate('2026-12-06T12:00:00Z', now), 'Dec 6');
+  assert.equal(newsRelativeDate('2025-12-06T12:00:00Z', now), 'Dec 6, 2025');
+  assert.equal(newsLongDate('2026-12-08T03:48:00Z'), 'December 8, 2026');
+  assert.equal(newsCount(1, 'source', 'sources'), '1 source');
+  assert.equal(newsCount(2, 'source', 'sources'), '2 sources');
+});
+
+test('related stories are three others from the same topic', () => {
+  const articles = decodeNews(feed([1, 2, 3, 4, 5].map((n) => ({ ...item('source_summary', n), slug: `story-${n}` }))));
+  const related = relatedNews(articles, articles[0]);
+  assert.equal(related.length, 3);
+  assert.ok(related.every((a) => a.slug !== articles[0].slug && a.editorial.category === 'science'));
+});
+
+test('the newsroom page never prints a raw GMT string, a Researched time or the decorative wave on an article', () => {
+  const hub = fs.readFileSync(path.join(here, '../src/components/public/news/news-hub.tsx'), 'utf8');
+  assert.doesNotMatch(hub, /toUTCString|Researched/);
+  assert.doesNotMatch(hub, /sources\}?\s*sources|\.length\} sources/);
 });
