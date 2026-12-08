@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocalSearchParams, usePathname } from "expo-router";
-import { Pressable, StyleSheet, Text, TextInput, View, type ViewStyle } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ViewStyle } from "react-native";
 import { ImageAsset } from "../media";
 import { PageShell } from "../page-shell";
 import { SITE } from "../seo";
@@ -18,6 +18,7 @@ import {
   articleHref,
   decodeNews,
   decodeNewsroom,
+  decodeWithdrawn,
   FIRST_PARTY_NEWSROOM,
   isStagedNewsTopic,
   newsCount,
@@ -31,7 +32,10 @@ import {
   type NewsBlock,
   type NewsEditorialImage,
   type Newsroom,
+  type NewsWithdrawal,
 } from "@/lib/news";
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const TOPIC_DESCRIPTIONS: Record<string, string> = {
   briefing: "Browse the daily briefing of public news headlines by UTC date, with a link to the original reporting for every story.",
@@ -51,7 +55,8 @@ function useNews() {
     kind: "loading" | "ready" | "failed";
     articles: NewsArticle[];
     newsroom: Newsroom;
-  }>({ kind: "loading", articles: [], newsroom: FIRST_PARTY_NEWSROOM });
+    withdrawn: NewsWithdrawal[];
+  }>({ kind: "loading", articles: [], newsroom: FIRST_PARTY_NEWSROOM, withdrawn: [] });
   const [attempt, retry] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
@@ -73,18 +78,19 @@ function useNews() {
           kind: "ready",
           articles: decodeNews(feed),
           newsroom: decodeNewsroom(feed),
+          withdrawn: decodeWithdrawn(feed),
         }),
       )
       .catch(() => {
         if (!controller.signal.aborted)
-          setState({ kind: "failed", articles: [], newsroom: FIRST_PARTY_NEWSROOM });
+          setState({ kind: "failed", articles: [], newsroom: FIRST_PARTY_NEWSROOM, withdrawn: [] });
       });
     return () => controller.abort();
   }, [attempt]);
   return {
     ...state,
     retry: () => {
-      setState({ kind: "loading", articles: [], newsroom: FIRST_PARTY_NEWSROOM });
+      setState({ kind: "loading", articles: [], newsroom: FIRST_PARTY_NEWSROOM, withdrawn: [] });
       retry((x) => x + 1);
     },
   };
@@ -122,8 +128,13 @@ export function NewsHub({
   const styles = useMemo(
     () =>
       StyleSheet.create({
+        page: { gap: 28 },
         intro: { gap: 14 },
         tabs: { flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" },
+        // Below BP.chipRow the tabs are one row that scrolls sideways. It reaches the viewport
+        // edges (the open section's gutter is l.gutter) so a cut-off chip says "there is more".
+        tabScroller: { flexGrow: 0, marginHorizontal: -l.gutter },
+        tabScrollRow: { flexDirection: "row", gap: 8, alignItems: "center", paddingHorizontal: l.gutter },
         tab: {
           display: "flex",
           minHeight: 44,
@@ -138,6 +149,7 @@ export function NewsHub({
           color: t.text,
           fontWeight: "600",
         },
+        tabFixed: { flexShrink: 0 },
         tabOn: { backgroundColor: t.brand, borderColor: t.brand, color: t.textOnBrand },
         search: {
           color: t.text,
@@ -241,6 +253,7 @@ export function NewsHub({
     [t, l, type],
   );
   const params = useLocalSearchParams<{ slug?: string; date?: string }>();
+  const tabScroll = useRef<ScrollView>(null);
   const pathname = usePathname();
   const news = useNews();
   const newsroom = news.newsroom;
@@ -251,12 +264,15 @@ export function NewsHub({
   const chosen = article
     ? news.articles.find((a) => a.slug === params.slug)
     : undefined;
+  const withdrawal = article && !chosen
+    ? news.withdrawn.find((w) => w.slug === params.slug)
+    : undefined;
   const image = chosen?.editorialImage;
   const modifiedTime = chosen?.editorial.corrections.at(-1)?.at;
   const date =
     briefing && typeof params.date === "string" ? params.date : undefined;
   const title = article
-    ? (chosen?.title ?? `Read ${newsroom.name}`)
+    ? (chosen?.title ?? (withdrawal ? "This article was withdrawn" : `Read ${newsroom.name}`))
     : briefing
       ? "The daily briefing"
       : topic
@@ -323,6 +339,39 @@ export function NewsHub({
         },
       ];
   const now = new Date();
+  const tabItems = [
+    { key: "latest", href: "/news", label: "Latest", on: !topic && !briefing },
+    ...newsroomTopics(newsroom).map((key) => ({
+      key,
+      href: `/news/${key}`,
+      label: TOPIC_LABELS[key],
+      on: topic === key,
+    })),
+    { key: "briefing", href: "/news/briefing", label: "Daily briefings", on: briefing },
+  ];
+  const activeTab = tabItems.findIndex((x) => x.on);
+  // The scrolling chip row opens with the reader's own topic in view, centred where the row
+  // allows. Measured from the painted boxes, so a font that loads late cannot strand it.
+  useIsomorphicLayoutEffect(() => {
+    if (!l.isChipScroll || activeTab < 0) return;
+    const scroller = (tabScroll.current as unknown as { getScrollableNode?: () => unknown } | null)
+      ?.getScrollableNode?.() as HTMLElement | undefined;
+    if (!scroller || typeof scroller.querySelectorAll !== "function") return;
+    const chip = scroller.querySelectorAll("a")[activeTab];
+    if (!chip) return;
+    const box = scroller.getBoundingClientRect();
+    const at = chip.getBoundingClientRect();
+    scroller.scrollLeft += at.left - box.left - (box.width - at.width) / 2;
+  }, [l.isChipScroll, activeTab, tabItems.length]);
+  const tabLinks = tabItems.map((x) => (
+    <Link
+      key={x.key}
+      href={x.href as never}
+      style={[styles.tab, l.isChipScroll ? styles.tabFixed : {}, x.on ? styles.tabOn : {}]}
+    >
+      {x.label}
+    </Link>
+  ));
 
   const meta = (a: NewsArticle, long = false) => (
     <View style={styles.metaRow}>
@@ -470,6 +519,91 @@ export function NewsHub({
     : [];
   const related = chosen ? relatedNews(news.articles, chosen) : [];
   const noArt = "none" as const;
+  const unavailable = (
+    <View style={styles.empty}>
+      <Heading level={2} style={type.h3}>
+        The newsroom is temporarily unavailable.
+      </Heading>
+      <Text style={type.body}>We couldn’t load published stories. Please try again.</Text>
+      <Pressable accessibilityRole="button" onPress={news.retry} style={styles.button as ViewStyle}>
+        <Text style={{ color: t.textOnBrand, fontWeight: "700" }}>Try again</Text>
+      </Pressable>
+    </View>
+  );
+  const listing = (
+    <View style={{ gap: 28 }}>
+      {briefing && (
+        <View style={styles.tabs}>
+          {dates.map((day) => (
+            <Link
+              key={day}
+              href={`/news/briefing?date=${day}` as never}
+              style={[styles.tab, date === day ? styles.tabOn : {}]}
+            >
+              {`${newsLongDate(`${day}T12:00:00Z`)} · ${newsCount(
+                news.articles.filter((a) => new Date(a.publishedAt).toISOString().startsWith(day)).length,
+                "story",
+                "stories",
+              )}`}
+            </Link>
+          ))}
+        </View>
+      )}
+      <Text accessibilityLiveRegion="polite" style={styles.meta}>
+        {date ? `${newsLongDate(`${date}T12:00:00Z`)} · ` : ""}
+        {newsCount(filtered.length, "story", "stories")}
+      </Text>
+      {!filtered.length ? (
+        <View style={styles.empty}>
+          <Heading level={2} style={type.h3}>
+            {query
+              ? "No stories match your search."
+              : topic
+                ? `No ${TOPIC_LABELS[topic] ?? "topic"} stories yet.`
+                : "No stories yet."}
+          </Heading>
+          <Text style={type.body}>
+            {query
+              ? "Try another word, topic or date."
+              : "New stories from public sources are published through the day. This page fills in as they arrive."}
+          </Text>
+          {topic || query ? (
+            <Link href="/news" style={styles.link}>See the latest stories →</Link>
+          ) : null}
+        </View>
+      ) : (
+        <>
+          {(() => {
+            const lead = filtered[0] as NewsArticle;
+            return (
+              <View style={styles.lead}>
+                <View style={styles.leadImage}>{picture(lead, true)}</View>
+                <View style={styles.leadText}>
+                  {meta(lead)}
+                  <Link href={articleHref(lead.slug) as never}>
+                    <Heading level={2} style={[type.h2, { fontSize: l.isPhone ? 26 : 32, lineHeight: l.isPhone ? 32 : 40 }]}>
+                      {lead.title}
+                    </Heading>
+                  </Link>
+                  {lead.view.standfirst ?? lead.excerpt ? (
+                    <Text numberOfLines={4} style={[type.body, { color: t.textMuted }]}>
+                      {lead.view.standfirst ?? lead.excerpt}
+                    </Text>
+                  ) : null}
+                </View>
+              </View>
+            );
+          })()}
+          {filtered.length > 1 && grid(filtered.slice(1))}
+        </>
+      )}
+      <Text style={styles.meta}>
+        {firstParty
+          ? "Stories from public sources, each linked to its publisher. Federal agencies’ public-domain releases are carried in full."
+          : "Created by FlowAgent using public sources. Source timestamps and corrections stay attached to every story."}
+      </Text>
+    </View>
+  );
 
   return (
     <PageShell
@@ -490,64 +624,61 @@ export function NewsHub({
         : undefined}
     >
       <Section art={article ? noArt : undefined}>
-        <View style={styles.intro}>
-          {!article && (
-            <>
-              <SectionLabel>{newsroom.name.toUpperCase()}</SectionLabel>
-              <Heading level={1} style={type.h1}>
-                {title}
-              </Heading>
-              <Text style={[type.body, { color: t.textMuted }]}>
-                {sectionDescription ?? newsroom.description}
-              </Text>
-              <View style={styles.tabs} accessibilityRole="tablist">
-                <Link href="/news" style={[styles.tab, !topic && !briefing ? styles.tabOn : {}]}>
-                  Latest
-                </Link>
-                {newsroomTopics(newsroom).map((key) => (
-                  <Link
-                    key={key}
-                    href={`/news/${key}` as never}
-                    style={[styles.tab, topic === key ? styles.tabOn : {}]}
+        {/*
+          The listing shares the intro's section. It used to open a section of its own, and the
+          two sections' padding painted an empty band (80px at 390, 152px at 1440) between the
+          search box and the story count.
+        */}
+        <View style={styles.page}>
+          <View style={styles.intro}>
+            {!article && (
+              <>
+                <SectionLabel>{newsroom.name.toUpperCase()}</SectionLabel>
+                <Heading level={1} style={type.h1}>
+                  {title}
+                </Heading>
+                <Text style={[type.body, { color: t.textMuted }]}>
+                  {sectionDescription ?? newsroom.description}
+                </Text>
+                {l.isChipScroll ? (
+                  <ScrollView
+                    ref={tabScroll}
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    accessibilityRole="tablist"
+                    style={styles.tabScroller}
+                    contentContainerStyle={styles.tabScrollRow}
                   >
-                    {TOPIC_LABELS[key]}
-                  </Link>
-                ))}
-                <Link href="/news/briefing" style={[styles.tab, briefing ? styles.tabOn : {}]}>
-                  Daily briefings
-                </Link>
-              </View>
-              <TextInput
-                accessibilityLabel="Search published news"
-                placeholder="Search stories, companies and topics"
-                placeholderTextColor={t.textMuted}
-                value={query}
-                onChangeText={setQuery}
-                style={styles.search}
-              />
-            </>
-          )}
-          {article && (
-            <Link href="/news" style={styles.link}>
-              ← {newsroom.name}
-            </Link>
-          )}
+                    {tabLinks}
+                  </ScrollView>
+                ) : (
+                  <View style={styles.tabs} accessibilityRole="tablist">
+                    {tabLinks}
+                  </View>
+                )}
+                <TextInput
+                  accessibilityLabel="Search published news"
+                  placeholder="Search stories, companies and topics"
+                  placeholderTextColor={t.textMuted}
+                  value={query}
+                  onChangeText={setQuery}
+                  style={styles.search}
+                />
+              </>
+            )}
+            {article && (
+              <Link href="/news" style={styles.link}>
+                ← {newsroom.name}
+              </Link>
+            )}
+          </View>
+          {!article && news.kind === "loading" && skeleton}
+          {!article && news.kind === "failed" && unavailable}
+          {!article && news.kind === "ready" && listing}
         </View>
       </Section>
-      {news.kind === "loading" && <Section art={noArt}>{skeleton}</Section>}
-      {news.kind === "failed" && (
-        <Section art={noArt}>
-          <View style={styles.empty}>
-            <Heading level={2} style={type.h3}>
-              The newsroom is temporarily unavailable.
-            </Heading>
-            <Text style={type.body}>We couldn’t load published stories. Please try again.</Text>
-            <Pressable accessibilityRole="button" onPress={news.retry} style={styles.button as ViewStyle}>
-              <Text style={{ color: t.textOnBrand, fontWeight: "700" }}>Try again</Text>
-            </Pressable>
-          </View>
-        </Section>
-      )}
+      {article && news.kind === "loading" && <Section art={noArt}>{skeleton}</Section>}
+      {article && news.kind === "failed" && <Section art={noArt}>{unavailable}</Section>}
       {news.kind === "ready" &&
         article &&
         (chosen ? (
@@ -654,6 +785,17 @@ export function NewsHub({
               </View>
             </View>
           </Section>
+        ) : withdrawal ? (
+          <Section art={noArt}>
+            <View style={styles.empty}>
+              <Heading level={1} style={type.h3}>
+                This article was withdrawn
+              </Heading>
+              <Text style={styles.meta}>Withdrawn on {newsLongDate(withdrawal.at)}</Text>
+              {withdrawal.note ? <Text style={type.body}>{withdrawal.note}</Text> : null}
+              <Link href="/news" style={styles.link}>Latest news</Link>
+            </View>
+          </Section>
         ) : (
           <Section art={noArt}>
             <View style={styles.empty}>
@@ -672,82 +814,6 @@ export function NewsHub({
               More in {TOPIC_LABELS[chosen.editorial.category]}
             </Heading>
             {grid(related)}
-          </View>
-        </Section>
-      )}
-      {news.kind === "ready" && !article && (
-        <Section art={noArt}>
-          <View style={{ gap: 28 }}>
-            {briefing && (
-              <View style={styles.tabs}>
-                {dates.map((day) => (
-                  <Link
-                    key={day}
-                    href={`/news/briefing?date=${day}` as never}
-                    style={[styles.tab, date === day ? styles.tabOn : {}]}
-                  >
-                    {`${newsLongDate(`${day}T12:00:00Z`)} · ${newsCount(
-                      news.articles.filter((a) => new Date(a.publishedAt).toISOString().startsWith(day)).length,
-                      "story",
-                      "stories",
-                    )}`}
-                  </Link>
-                ))}
-              </View>
-            )}
-            <Text accessibilityLiveRegion="polite" style={styles.meta}>
-              {date ? `${newsLongDate(`${date}T12:00:00Z`)} · ` : ""}
-              {newsCount(filtered.length, "story", "stories")}
-            </Text>
-            {!filtered.length ? (
-              <View style={styles.empty}>
-                <Heading level={2} style={type.h3}>
-                  {query
-                    ? "No stories match your search."
-                    : topic
-                      ? `No ${TOPIC_LABELS[topic] ?? "topic"} stories yet.`
-                      : "No stories yet."}
-                </Heading>
-                <Text style={type.body}>
-                  {query
-                    ? "Try another word, topic or date."
-                    : "New stories from public sources are published through the day. This page fills in as they arrive."}
-                </Text>
-                {topic || query ? (
-                  <Link href="/news" style={styles.link}>See the latest stories →</Link>
-                ) : null}
-              </View>
-            ) : (
-              <>
-                {(() => {
-                  const lead = filtered[0] as NewsArticle;
-                  return (
-                    <View style={styles.lead}>
-                      <View style={styles.leadImage}>{picture(lead, true)}</View>
-                      <View style={styles.leadText}>
-                        {meta(lead)}
-                        <Link href={articleHref(lead.slug) as never}>
-                          <Heading level={2} style={[type.h2, { fontSize: l.isPhone ? 26 : 32, lineHeight: l.isPhone ? 32 : 40 }]}>
-                            {lead.title}
-                          </Heading>
-                        </Link>
-                        {lead.view.standfirst ?? lead.excerpt ? (
-                          <Text numberOfLines={4} style={[type.body, { color: t.textMuted }]}>
-                            {lead.view.standfirst ?? lead.excerpt}
-                          </Text>
-                        ) : null}
-                      </View>
-                    </View>
-                  );
-                })()}
-                {filtered.length > 1 && grid(filtered.slice(1))}
-              </>
-            )}
-            <Text style={styles.meta}>
-              {firstParty
-                ? "Stories from public sources, each linked to its publisher. Federal agencies’ public-domain releases are carried in full."
-                : "Created by FlowAgent using public sources. Source timestamps and corrections stay attached to every story."}
-            </Text>
           </View>
         </Section>
       )}
