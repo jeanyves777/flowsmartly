@@ -232,3 +232,29 @@ test('the nav names the newsroom FlowSmartly News, headlines from public sources
   assert.match(line, /description: 'Headlines from public sources'/);
   for (const bad of FIRST_PARTY_FORBIDDEN) assert.doesNotMatch(line, bad);
 });
+
+// Live 2026-12-08: "Open news feed" was an in-app <Link> to /_news/feed.json. The app's router
+// opened it as one of its own pages and drew the export's 404, although the server answers 200.
+// A server-only resource (an underscore path, or a file with an extension) is never an in-app
+// route, so no <Link> anywhere in the export may point at one.
+test('no in-app link points at a server-only file', () => {
+  const src = path.join(here, '..', 'src');
+  const files = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(tsx|ts)$/.test(entry.name)) files.push(full);
+    }
+  };
+  walk(src);
+  const serverOnly = /<Link\b[^>]*\bhref=\{?\s*["'`](\/_[^"'`]*|\/[^"'`?#]*\.[a-z0-9]{2,5})["'`]/g;
+  const found = [];
+  for (const file of files) {
+    for (const m of fs.readFileSync(file, 'utf8').matchAll(serverOnly)) {
+      found.push(`${path.relative(src, file).split(path.sep).join('/')}: ${m[1]}`);
+    }
+  }
+  assert.ok(files.length > 50, 'the export source was found');
+  assert.deepEqual(found, []);
+});

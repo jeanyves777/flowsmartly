@@ -307,9 +307,6 @@ export function NewsHub({
             <Link href="/news/briefing" style={[styles.chip, styles.link]}>
               Daily briefings
             </Link>
-            <Link href="/_news/feed.json" style={[styles.chip, styles.link]}>
-              Open news feed ↗
-            </Link>
             {firstParty && !article && (
               <Link href="/resources/blog" style={[styles.chip, styles.link]}>
                 FlowSmartly journal
