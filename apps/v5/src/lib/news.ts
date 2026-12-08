@@ -330,6 +330,32 @@ function decodeView(a: NewsArticle): NewsArticleView {
   };
 }
 
+/**
+ * A story taken down after publication, from the feed's top-level `withdrawn`. Its article is
+ * gone from `articles`; this is what lets its address say so honestly instead of "not found".
+ */
+export type NewsWithdrawal = { slug: string; at: string; note: string };
+
+/**
+ * The feed's `withdrawn` list. Older feeds do not carry it, so its absence is an empty list,
+ * and a malformed entry is dropped rather than failing the feed: a withdrawal notice is an
+ * add-on, and must never turn the newsroom "temporarily unavailable".
+ */
+export function decodeWithdrawn(value: unknown): NewsWithdrawal[] {
+  const raw = (value as { withdrawn?: unknown } | null)?.withdrawn;
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((entry: Partial<NewsWithdrawal> | null) =>
+    entry &&
+    typeof entry.slug === "string" &&
+    /^[a-z0-9-]+$/.test(entry.slug) &&
+    typeof entry.at === "string" &&
+    Number.isFinite(Date.parse(entry.at)) &&
+    typeof entry.note === "string"
+      ? [{ slug: entry.slug, at: entry.at, note: entry.note.trim() }]
+      : [],
+  );
+}
+
 /** Up to `count` other stories from the same topic, newest first. */
 export function relatedNews(articles: readonly NewsArticle[], chosen: NewsArticle, count = 3) {
   return articles

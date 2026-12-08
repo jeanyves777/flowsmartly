@@ -18,6 +18,7 @@ import {
   articleHref,
   decodeNews,
   decodeNewsroom,
+  decodeWithdrawn,
   isStagedNewsTopic,
   itemKind,
   newsCount,
@@ -292,6 +293,52 @@ test('the newsroom page never prints a raw GMT string, a Researched time or the 
   const hub = fs.readFileSync(path.join(here, '../src/components/public/news/news-hub.tsx'), 'utf8');
   assert.doesNotMatch(hub, /toUTCString|Researched/);
   assert.doesNotMatch(hub, /sources\}?\s*sources|\.length\} sources/);
+});
+
+// NEWS-DESIGN r2: the core feed gains a top-level `withdrawn` list. Older feeds do not carry
+// it, and neither its absence nor a malformed entry may cost the reader the newsroom.
+const WITHDRAWN = [
+  { slug: 'story-withdrawn-1', at: '2026-12-08T10:00:00.000Z', note: 'The publisher retracted the report.' },
+];
+
+test('the decoder accepts a feed carrying withdrawn, and reads each withdrawal', () => {
+  const value = { ...feed([item('source_summary')]), withdrawn: WITHDRAWN };
+  assert.equal(decodeNews(value).length, 1);
+  assert.deepEqual(decodeWithdrawn(value), WITHDRAWN);
+  assert.equal(newsLongDate(decodeWithdrawn(value)[0].at), 'December 8, 2026');
+});
+
+test('a feed without withdrawn decodes as before, with no withdrawals', () => {
+  const value = feed([item('source_summary')]);
+  assert.equal('withdrawn' in value, false);
+  assert.equal(decodeNews(value).length, 1);
+  assert.deepEqual(decodeWithdrawn(value), []);
+  assert.deepEqual(decodeWithdrawn(null), []);
+  assert.deepEqual(decodeWithdrawn({ ...value, withdrawn: null }), []);
+});
+
+test('a malformed withdrawal is dropped; the rest of the list and the feed survive', () => {
+  const value = {
+    ...feed([item('source_summary')]),
+    withdrawn: [
+      ...WITHDRAWN,
+      { slug: 'Bad Slug', at: '2026-12-08T10:00:00.000Z', note: 'x' },
+      { slug: 'no-date', at: 'yesterday', note: 'x' },
+      { slug: 'no-note', at: '2026-12-08T10:00:00.000Z' },
+      null,
+      'story-withdrawn-2',
+    ],
+  };
+  assert.equal(decodeNews(value).length, 1);
+  assert.deepEqual(decodeWithdrawn(value), WITHDRAWN);
+});
+
+test('a withdrawn address says so honestly, with its note, its date and a way back', () => {
+  const hub = fs.readFileSync(path.join(here, '../src/components/public/news/news-hub.tsx'), 'utf8');
+  assert.match(hub, /This article was withdrawn/);
+  assert.match(hub, /withdrawal\.note/);
+  assert.match(hub, /newsLongDate\(withdrawal\.at\)/);
+  assert.match(hub, /<Link href="\/news"[^>]*>Latest news<\/Link>/);
 });
 
 // Live 2026-12-08: "Open news feed" was an in-app <Link> to /_news/feed.json. The app's router
