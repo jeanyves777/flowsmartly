@@ -8,6 +8,7 @@
 //   empty      first-party feed with no articles        -> empty state
 //   headlines  first-party feed of source_summary items -> headlines, labelled by publisher
 //   failed     feed returns 503                         -> "temporarily unavailable" (and only then)
+//   articles  published first-party and customer metadata, with optional editorial art
 //   nav        the Resources menu names "FlowSmartly News"
 import http from 'node:http';
 import fs from 'node:fs';
@@ -17,6 +18,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
+const { STAGED_NEWS_TOPICS } = require('../src/lib/news.ts');
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(here, '../dist');
 const shotsAt = process.argv.indexOf('--shots');
@@ -65,6 +67,32 @@ const HEADLINES = feed([
   headline(3, 'Example Tech Review', 'Chipmakers outline new packaging roadmap for data-centre parts', 'technology'),
   headline(4, 'Example Business Post', 'Small retailers lean on local delivery partnerships this season', 'business'),
 ]);
+const art = {
+  url: 'https://flowsmartly.com/_news/image?sha=' + 'a'.repeat(64),
+  width: 1600,
+  height: 900,
+  alt: 'Fixture artwork',
+  credit: 'Fixture photo credit',
+  licenseName: 'CC BY 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+  sourceUrl: 'https://publisher.example/asset',
+};
+const withImage = { ...HEADLINES.articles[3], editorialImage: art };
+const customerOrigin = 'https://merchant.example';
+const customerPost = {
+  ...HEADLINES.articles[0],
+  title: 'Customer fixture with literal </script> text',
+  canonicalUrl: `${customerOrigin}/blog/${HEADLINES.articles[0].slug}`,
+  editorial: { ...HEADLINES.articles[0].editorial, mode: 'analysis' },
+};
+const CUSTOMER = {
+  ...feed([customerPost]),
+  _newsroom: {
+    kind: 'flowagent', name: 'FlowAgent News', author: 'FlowAgent · FlowSmartly',
+    description: 'Original source-grounded reporting and analysis from FlowAgent.',
+    site: { origin: customerOrigin, noIndex: true },
+  },
+};
 
 // Static server with the export's clean URLs (/news -> news/index.html, /x -> x.html).
 const server = http.createServer((req, res) => {
@@ -90,6 +118,13 @@ const check = (ok, label) => {
   if (!ok) failures++;
 };
 
+const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+for (const category of STAGED_NEWS_TOPICS) {
+  const page = fs.readFileSync(path.join(dist, 'news', `${category}.html`), 'utf8');
+  check(!sitemap.includes(`/news/${category}</loc>`) && /<meta[^>]+name="robots"[^>]+content="noindex, follow"/u.test(page),
+    `static ${category}: topic template is noindex and omitted from the sitemap`);
+}
+
 async function words(page) {
   return page.evaluate(() => {
     const meta = (sel) => [...document.querySelectorAll(sel)].map((m) => m.getAttribute('content') ?? '').join(' | ');
@@ -105,7 +140,7 @@ function forbiddenIn(w) {
   return Object.entries(w).flatMap(([k, v]) => FORBIDDEN.filter((re) => re.test(v)).map((re) => `${k} ${re}`));
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.QA_NEWS_CHROMIUM_EXECUTABLE });
 const viewports = [
   ['desktop', { viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2 }],
   ['phone', { ...devices['iPhone 13'] }],
@@ -148,6 +183,84 @@ for (const [vpName, ctxOptions] of viewports) {
       await page.waitForTimeout(400);
       await page.screenshot({ path: path.join(shots, `news-${vpName}-${arm}-list.png`) });
     }
+    await context.close();
+  }
+}
+
+for (const [vpName, ctxOptions] of viewports) {
+  for (const [name, snapshot, canonical, robots, hasArt] of [
+    ['licensed', feed([withImage]), withImage.url, 'index, follow', true],
+    ['artless', HEADLINES, HEADLINES.articles[0].url, 'index, follow', false],
+    ['customer', CUSTOMER, customerPost.canonicalUrl, 'noindex, follow', false],
+  ]) {
+    const context = await browser.newContext(ctxOptions);
+    const page = await context.newPage();
+    const article = snapshot.articles[0];
+    await page.route('**/_news/feed.json', (route) => route.fulfill({ json: snapshot }));
+    await page.route(art.url, (route) => route.fulfill({
+      path: path.join(here, '../assets/images/v5w/editorial/template-library.webp'),
+      contentType: 'image/webp',
+    }));
+    await page.goto(`${origin}/news/article?slug=${article.slug}`, { waitUntil: 'networkidle' });
+    await page.getByRole('heading', { name: article.title }).first().waitFor({ timeout: 15000 });
+    const head = await page.evaluate(() => {
+      const property = (name) => document.querySelector(`meta[property="${name}"]`)?.getAttribute('content');
+      return {
+        canonicals: [...document.querySelectorAll('link[rel="canonical"]')].map(link => link.getAttribute('href')),
+        robots: document.querySelector('meta[name="robots"]')?.getAttribute('content'),
+        googlebot: document.querySelector('meta[name="googlebot"]')?.getAttribute('content'),
+        image: property('og:image'),
+        width: property('og:image:width'),
+        height: property('og:image:height'),
+        published: property('article:published_time'),
+        modified: property('article:modified_time'),
+        schema: [...document.querySelectorAll('script[type="application/ld+json"]')]
+          .map(script => JSON.parse(script.textContent ?? '{}'))
+          .filter(data => data['@type'] === 'NewsArticle'),
+      };
+    });
+    const schema = head.schema[0];
+    check(head.canonicals.length === 1 && head.canonicals[0] === canonical &&
+      head.schema.length === 1 && schema.url === canonical && schema.headline === article.title,
+    `${vpName}/${name}: canonical and NewsArticle describe the published article`);
+    check(head.robots === robots && head.published === article.publishedAt && !head.modified,
+      `${vpName}/${name}: article indexing and dates match the publication`);
+    if (hasArt) {
+      const image = page.getByRole('img', { name: art.alt });
+      await image.scrollIntoViewIfNeeded();
+      const pixels = await image.evaluate((node) => ({ width: node.naturalWidth, height: node.naturalHeight }));
+      check(await image.isVisible() && pixels.width === art.width && pixels.height === art.height &&
+        (await page.getByRole('link', { name: `Image credited to ${art.credit}` }).getAttribute('href')) === art.sourceUrl &&
+        (await page.getByRole('link', { name: art.licenseName }).getAttribute('href')) === art.licenseUrl,
+      `${vpName}/${name}: article paints the image and its credit and license`);
+      check(head.image === art.url && Number(head.width) === art.width && Number(head.height) === art.height &&
+        head.googlebot?.includes('max-image-preview:large') &&
+        schema.image?.license === art.licenseUrl && schema.image?.isBasedOn === art.sourceUrl,
+      `${vpName}/${name}: image preview and schema describe the licensed asset`);
+      await page.getByRole('button', { name: 'Reject optional' }).click({ timeout: 2000 }).catch(() => {});
+      if (shots) await page.screenshot({ path: path.join(shots, `news-${vpName}-licensed-article.png`) });
+    } else if (name === 'artless') {
+      check(!head.image && !schema.image && !head.googlebot?.includes('max-image-preview:large'),
+        `${vpName}/${name}: a source summary without art has no image claim`);
+    }
+    await context.close();
+  }
+}
+
+for (const [vpName, ctxOptions] of viewports) {
+  const story = headline(5, 'Example Marketing Post', 'Public marketing news', 'marketing');
+  for (const [name, articles, robots] of [
+    ['empty', [], 'noindex, follow'],
+    ['populated', [story], 'index, follow'],
+  ]) {
+    const context = await browser.newContext(ctxOptions);
+    const page = await context.newPage();
+    await page.route('**/_news/feed.json', (route) => route.fulfill({ json: feed(articles) }));
+    await page.goto(`${origin}/news/marketing`, { waitUntil: 'networkidle' });
+    await page.getByText(`${articles.length} published ${articles.length === 1 ? 'article' : 'articles'}`, { exact: true })
+      .waitFor({ timeout: 15000 });
+    check(await page.locator('meta[name="robots"]').getAttribute('content') === robots,
+      `${vpName}/${name}: staged topic follows links and indexes only with published articles`);
     await context.close();
   }
 }

@@ -17,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 // Node22.18+ strips this public-only TypeScript module; same facts as rendered pricing.
 const { BILLING_OFFERS } = require('../src/content/billing-offers.ts');
+const { STAGED_NEWS_TOPICS } = require('../src/lib/news.ts');
 
 const DIST = path.join(__dirname, '..', 'dist');
 const ORIGIN = 'https://flowsmartly.com';
@@ -570,7 +571,12 @@ const redirects = writeRedirects();
 // /news/article is a rendering template, not a canonical article. The backend
 // requires ?slug= and advertises only published URLs via /_news/sitemap.xml.
 // Retain its HTML for the backend renderer; omit it from public discovery.
-const list = routes().sort().filter((route) => !isMoved(route) && route !== '/news/article');
+// New topic templates have no published inventory at export time. The live
+// projection can index a topic once it has articles, and links from the news
+// hub give crawlers a path to it.
+const stagedNewsTopics = new Set(STAGED_NEWS_TOPICS.map((topic) => `/news/${topic}`));
+const list = routes().sort().filter((route) =>
+  !isMoved(route) && route !== '/news/article' && !stagedNewsTopics.has(route));
 const urls = writeSitemap(list);
 const groups = writeLlms(list);
 const feed = writeFeed();

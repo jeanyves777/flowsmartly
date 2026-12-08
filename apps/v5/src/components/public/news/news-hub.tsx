@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLocalSearchParams } from "expo-router";
+import { Link, useLocalSearchParams, usePathname } from "expo-router";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { ImageAsset } from "../media";
 import { PageShell } from "../page-shell";
+import { SITE } from "../seo";
 import {
   Heading,
   OpenSection as Section,
@@ -12,17 +14,32 @@ import { useTokens } from "@/theme/v5-theme-provider";
 import { useLayout } from "@/theme/use-responsive";
 import { softFill } from "@/theme/tokens";
 import {
+  articleCanonicalPath,
   articleHref,
   decodeNews,
   decodeNewsroom,
   FIRST_PARTY_NEWSROOM,
+  isStagedNewsTopic,
   itemKind,
-  NEWS_TOPICS,
+  newsroomTopics,
   selectNews,
   TOPIC_LABELS,
   type NewsArticle,
   type Newsroom,
 } from "@/lib/news";
+
+const TOPIC_DESCRIPTIONS: Record<string, string> = {
+  briefing: "Browse the daily briefing of public news headlines by UTC date, with a link to the original reporting for every story.",
+  science: "Read science headlines from public sources, with links to the original publishers and the dates they reported each story.",
+  "ai-race": "Follow public reporting on AI companies, models, and competition. Each headline links to its original publisher.",
+  banking: "Find banking headlines from public sources with publication dates and direct links to the original stories.",
+  business: "Browse business headlines and public reporting on companies and markets. Each story links to its original publisher.",
+  technology: "Follow technology headlines from public sources, with publication dates and links to the original reporting.",
+  marketing: "Browse public marketing news on advertising, audience measurement, and digital publishing.",
+  entrepreneurship: "Follow public news about starting a business, entrepreneurship, funding, and new ventures.",
+  "business-automation": "Read public news about business automation, workflow tools, and how teams use them.",
+  "small-business": "Browse small business news from public sources, including policy, operating costs, and resources for employers.",
+};
 
 function useNews() {
   const [state, setState] = useState<{
@@ -141,6 +158,17 @@ export function NewsHub({
           paddingVertical: 12,
         },
         reader: { maxWidth: 760, width: "100%", alignSelf: "center", gap: 24 },
+        editorialImage: {
+          width: "100%",
+          borderRadius: l.radius,
+          backgroundColor: t.surfaceMuted,
+        },
+        imageLinks: {
+          flexDirection: "row",
+          flexWrap: "wrap",
+          columnGap: 16,
+          alignItems: "center",
+        },
         paragraph: { ...type.body, color: t.text, lineHeight: 30 },
         divider: {
           borderTopWidth: 1,
@@ -161,13 +189,18 @@ export function NewsHub({
     [t, l, type],
   );
   const params = useLocalSearchParams<{ slug?: string; date?: string }>();
+  const pathname = usePathname();
   const news = useNews();
   const newsroom = news.newsroom;
   const firstParty = newsroom.kind === "first_party";
+  const emptyStagedTopic = firstParty && isStagedNewsTopic(topic) &&
+    !news.articles.some((entry) => entry.editorial.category === topic);
   const [query, setQuery] = useState("");
   const chosen = article
     ? news.articles.find((a) => a.slug === params.slug)
     : undefined;
+  const image = chosen?.editorialImage;
+  const modifiedTime = chosen?.editorial.corrections.at(-1)?.at;
   const date =
     briefing && typeof params.date === "string" ? params.date : undefined;
   const title = article
@@ -185,27 +218,48 @@ export function NewsHub({
       ),
     ),
   ];
-  const canonical =
-    article &&
-    typeof params.slug === "string" &&
-    /^[a-z0-9-]+$/.test(params.slug)
-      ? articleHref(params.slug)
-      : briefing && date
-        ? `/news/briefing?date=${encodeURIComponent(date)}`
-        : undefined;
+  const canonical = chosen
+    ? articleCanonicalPath(chosen, newsroom)
+    : briefing && date
+      ? `/news/briefing?date=${encodeURIComponent(date)}`
+      : undefined;
+  const canonicalOrigin = newsroom.site?.origin ?? SITE.origin;
+  const canonicalUrl = `${canonicalOrigin}${canonical ?? pathname}`;
+  const sectionDescription = firstParty
+    ? TOPIC_DESCRIPTIONS[briefing ? "briefing" : (topic ?? "")]
+    : undefined;
+  const description = chosen?.excerpt ?? sectionDescription ?? newsroom.description;
   const jsonLd = chosen
     ? [
         {
           "@context": "https://schema.org",
           "@type": "NewsArticle",
           headline: chosen.title,
+          description,
           datePublished: chosen.publishedAt,
-          dateModified:
-            chosen.editorial.corrections.at(-1)?.at ?? chosen.publishedAt,
-          url: `https://flowsmartly.com${articleHref(chosen.slug)}`,
-          articleSection: TOPIC_LABELS[chosen.editorial.category],
+          ...(modifiedTime ? { dateModified: modifiedTime } : {}),
+          url: canonicalUrl,
+          mainEntityOfPage: canonicalUrl,
+          articleSection: chosen.editorial.category,
           author: { "@type": "Organization", name: newsroom.author },
           citation: chosen.editorial.sources.map((s) => s.url),
+          ...(firstParty && chosen.editorial.mode === "source_summary"
+            ? { isBasedOn: chosen.editorial.sources[0]?.url }
+            : {}),
+          ...(image
+            ? {
+                image: {
+                  "@type": "ImageObject",
+                  contentUrl: image.url,
+                  width: image.width,
+                  height: image.height,
+                  caption: image.alt,
+                  creditText: image.credit,
+                  license: image.licenseUrl,
+                  isBasedOn: image.sourceUrl,
+                },
+              }
+            : {}),
         },
       ]
     : [
@@ -213,20 +267,26 @@ export function NewsHub({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: newsroom.name,
-          url: "https://flowsmartly.com/news",
+          url: canonicalUrl,
         },
       ];
   return (
     <PageShell
-      title={title}
-      description={
-        chosen?.excerpt ?? newsroom.description
-      }
+      title={firstParty && !article && !topic && !briefing ? newsroom.name : title}
+      description={description}
       cta={false}
       canonicalPath={canonical}
+      canonicalOrigin={canonicalOrigin}
       type={chosen ? "article" : "website"}
       jsonLd={jsonLd}
-      noIndex={news.kind === "ready" && article && !chosen}
+      noIndex={emptyStagedTopic || newsroom.site?.noIndex === true || (news.kind === "ready" && article && !chosen)}
+      followOnNoIndex={emptyStagedTopic || newsroom.site?.noIndex === true}
+      image={image?.url ?? (firstParty ? null : undefined)}
+      imageAlt={image?.alt}
+      imageDimensions={image}
+      article={chosen
+        ? { publishedTime: chosen.publishedAt, modifiedTime, section: chosen.editorial.category }
+        : undefined}
     >
       <Section>
         <View style={styles.intro}>
@@ -250,10 +310,15 @@ export function NewsHub({
             <Link href="/_news/feed.json" style={[styles.chip, styles.link]}>
               Open news feed ↗
             </Link>
+            {firstParty && !article && (
+              <Link href="/resources/blog" style={[styles.chip, styles.link]}>
+                FlowSmartly journal
+              </Link>
+            )}
           </View>
           {!article && (
             <View style={styles.row}>
-              {NEWS_TOPICS.map((key) => (
+              {newsroomTopics(newsroom).map((key) => (
                 <Link
                   key={key}
                   href={`/news/${key}` as never}
@@ -308,6 +373,25 @@ export function NewsHub({
                 Researched{" "}
                 {new Date(chosen.editorial.researchedAt).toUTCString()}
               </Text>
+              {image && (
+                <View>
+                  <ImageAsset
+                    source={{ uri: image.url }}
+                    style={[styles.editorialImage, { aspectRatio: image.width / image.height }]}
+                    alt={image.alt}
+                    priority="high"
+                    contentFit="contain"
+                  />
+                  <View style={styles.imageLinks}>
+                    <Link href={image.sourceUrl as never} style={styles.link}>
+                      Image credited to {image.credit}
+                    </Link>
+                    <Link href={image.licenseUrl as never} style={styles.link}>
+                      {image.licenseName}
+                    </Link>
+                  </View>
+                </View>
+              )}
               {chosen.excerpt && <Text style={type.h3}>{chosen.excerpt}</Text>}
               {chosen.blocks?.length
                 ? chosen.blocks.map((block, index) =>

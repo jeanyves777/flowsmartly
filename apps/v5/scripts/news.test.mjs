@@ -14,9 +14,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   FIRST_PARTY_NEWSROOM,
+  articleCanonicalPath,
+  articleHref,
   decodeNews,
   decodeNewsroom,
+  isStagedNewsTopic,
   itemKind,
+  newsroomTopics,
   selectNews,
 } from '../src/lib/news.ts';
 
@@ -143,6 +147,73 @@ test('the newsroom words come from _newsroom, with the first-party words as the 
   assert.deepEqual(decodeNewsroom(null), FIRST_PARTY_NEWSROOM);
   assert.deepEqual(decodeNewsroom({ _newsroom: { kind: 'something-else' } }), FIRST_PARTY_NEWSROOM);
   assert.deepEqual(FIRST_PARTY_NEWSROOM, FIRST_PARTY, 'the static default matches the core first-party words');
+});
+
+test('the business topics work in the first-party newsroom and its article filter', () => {
+  const topics = ['marketing', 'entrepreneurship', 'business-automation', 'small-business'];
+  const entries = topics.map((category, i) => {
+    const article = item('source_summary', i);
+    return { ...article, editorial: { ...article.editorial, category } };
+  });
+  const decoded = decodeNews(feed(entries));
+  for (const [index, topic] of topics.entries()) {
+    assert.ok(newsroomTopics(FIRST_PARTY).includes(topic));
+    assert.ok(!newsroomTopics(FLOWAGENT).includes(topic));
+    assert.equal(isStagedNewsTopic(topic), true);
+    assert.deepEqual(selectNews(decoded, '', topic), [entries[index]]);
+  }
+  assert.equal(isStagedNewsTopic('business'), false);
+  assert.equal(isStagedNewsTopic(undefined), false);
+});
+
+test('the customer publication keeps its own canonical and indexability', () => {
+  const origin = 'https://publisher.example.test';
+  const room = decodeNewsroom(feed([], { ...FLOWAGENT, site: { origin, noIndex: true } }));
+  assert.deepEqual(room.site, { origin, noIndex: true });
+  const article = item('analysis');
+  const path = `/blog/${article.slug}`;
+  assert.equal(articleCanonicalPath({ ...article, canonicalUrl: origin + path }, room), path);
+  assert.equal(
+    articleCanonicalPath({ ...article, canonicalUrl: `https://foreign.example.test${path}` }, room),
+    articleHref(article.slug),
+  );
+  assert.equal(decodeNewsroom(feed([], { ...FLOWAGENT, site: { origin: origin + '/path' } })).site, undefined);
+});
+
+const editorialImage = {
+  url: 'https://flowsmartly.com/_news/image?sha=' + 'a'.repeat(64),
+  width: 1440,
+  height: 810,
+  alt: 'Editorial image description',
+  credit: 'Example photographer',
+  licenseName: 'CC BY 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+  sourceUrl: 'https://publisher.example.test/story-photo',
+};
+
+test('licensed editorial image and dimensions survive the feed projection', () => {
+  const article = { ...item('source_summary'), editorialImage };
+  assert.deepEqual(decodeNews(feed([article])), [article]);
+});
+
+test('malformed image data leaves an otherwise valid source summary readable', () => {
+  const source = item('source_summary');
+  for (const bad of [
+    { width: 1199 },
+    { height: 0 },
+    { width: 1440.25 },
+    { alt: '  ' },
+    { credit: '' },
+    { licenseName: '' },
+    { licenseUrl: 'javascript:alert(1)' },
+    { sourceUrl: 'https://person@example.test/photo' },
+    { url: 'http://publisher.example.test/image' },
+    { url: editorialImage.url.replace('flowsmartly.com', 'foreign.example.test') },
+    { url: editorialImage.url + '&token=other' },
+    { url: editorialImage.url.replace('/_news/image', '/media/pull') },
+  ]) {
+    assert.deepEqual(decodeNews(feed([{ ...source, editorialImage: { ...editorialImage, ...bad } }])), [source]);
+  }
 });
 
 /** What the first-party newsroom must never claim: it is software, no AI, no writing. */

@@ -10,6 +10,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { STAGED_NEWS_TOPICS } = require('../src/lib/news.ts');
 
 const DIST = path.join(__dirname, '..', 'dist');
 const STRICT = process.argv.includes('--strict');
@@ -152,8 +153,15 @@ guard('Redirect stubs are noindex and canonical to their target',
 guard('404 is noindex', notFound.every((p) => /noindex/.test(read(p.file) || '')),
   'the not-found page must never be indexed');
 
-guard('No page is accidentally noindex', !perPage.some((p) => p.robots && /noindex/.test(p.robots)),
-  perPage.filter((p) => p.robots && /noindex/.test(p.robots)).map((p) => p.route).join(', ') || 'none');
+const stagedNewsTopics = new Set(STAGED_NEWS_TOPICS.map((topic) => `/news/${topic}`));
+const otherNoindex = perPage.filter((p) => !stagedNewsTopics.has(p.route) && p.robots && /noindex/.test(p.robots));
+guard('No page is accidentally noindex', otherNoindex.length === 0,
+  otherNoindex.map((p) => p.route).join(', ') || 'none');
+const badStagedTopics = [...stagedNewsTopics].filter((route) =>
+  perPage.find((page) => page.route === route)?.robots !== 'noindex, follow' ||
+  !site.sitemap || site.sitemap.includes(`${route}</loc>`));
+guard('Staged news templates are noindex and omitted from the sitemap', badStagedTopics.length === 0,
+  badStagedTopics.join(', '));
 
 guard('Canonical points at the production origin',
   perPage.every((p) => !p.canonical || p.canonical.startsWith('https://flowsmartly.com')),
