@@ -47,13 +47,15 @@
  *   - exactly one apex server block listens on 443, with no include inside it
  *     and nothing at server level (return, rewrite, if) that this emulation
  *     would not see — otherwise the view would be a guess, so it fails;
- *   - every route of this export resolves, in that server, to a static location
- *     whose root is the marketing root, i.e. the link the publish flips; a
- *     try_files that ends in a named location is refused for every route;
- *   - the one exception is the asset prefix both apps share, /_expo/, which must
- *     be exactly `^~ /_expo/` under the portal root, `try_files $uri
- *     @marketing_assets`, and that named location under the marketing root as
- *     `$uri =404`: portal first, this export second (see `assetChain`);
+ *   - every route of this export resolves to the marketing root, i.e. the link
+ *     the publish flips, except the explicit governed news routes below; a
+ *     try_files that ends in a named location is refused for ordinary routes;
+ *   - news may remain static during rollout. The reviewed proxy locations
+ *     use exact Host and credential stripping. Only the known news templates
+ *     can use the public API and its scoped static fallback;
+ *   - the shared asset prefix, /_expo/, must read the portal first and the
+ *     current marketing export second. The previous marketing export can
+ *     complete the same guarded asset lookup (see `assetChain`);
  *   - /login, /register and /flowagent resolve to a static location whose root
  *     is the portal root — not this export, not a proxy, not a redirect.
  * The roots are operator values, passed at run time and never printed, so no
@@ -63,7 +65,7 @@
  * Exit code is 0 only if every check passes.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { join, resolve, dirname, relative, sep } from 'node:path';
+import { join, resolve, dirname, posix, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -803,12 +805,75 @@ function servingOf(view, loc, serverRoot) {
   return { kind, root: root.replace(/\/+$/, ''), tryFiles };
 }
 
+/** The only dynamic marketing namespace: governed, read-only storefront news.
+ * Static routing remains valid before rollout and on rollback. Once any of the
+ * four proxy locations exists, all four must have this exact reviewed shape.
+ * Never teach servingOf to accept nested blocks or arbitrary proxies.
+ */
+const NEWS_LOCATIONS = [
+  ['=', '/news'], ['^~', '/news/'],
+  ['=', '/_news/feed.json'], ['=', '/_news/sitemap.xml'],
+];
+const FIRST_PARTY_NEWS_LOCATIONS = [['=', '/news/article'], ['=', '/_news/feed.json'], ['=', '/_news/sitemap.xml']];
+const FIRST_PARTY_NEWS_LISTINGS = new Set([
+  '/news', '/news/briefing', '/news/science', '/news/ai-race', '/news/banking', '/news/business',
+  '/news/technology', '/news/marketing', '/news/entrepreneurship', '/news/business-automation', '/news/small-business',
+]);
+const NEWS_EXPORT_ROUTES = new Set(['/news/article', ...FIRST_PARTY_NEWS_LISTINGS]);
+const FIRST_PARTY_NEWS_IMAGE = '/_news/image';
+const NEWS_FALLBACK = '@news_export';
+function governedNewsLocation(view, loc, firstParty = false) {
+  if (!loc) return 'not an explicit governed news location';
+  const listing = firstParty && FIRST_PARTY_NEWS_LISTINGS.has(loc.pattern);
+  const image = firstParty && loc.pattern === FIRST_PARTY_NEWS_IMAGE;
+  const allowed = firstParty ? FIRST_PARTY_NEWS_LOCATIONS : NEWS_LOCATIONS;
+  const admitted = listing || image ? loc.modifier === '=' : allowed.some(([modifier, pattern]) =>
+    loc.modifier === modifier && loc.pattern === pattern);
+  if (!admitted) return 'not an explicit governed news location';
+  const kids = children(view, loc.start, loc.end);
+  const blocks = kids.filter((k) => k.block);
+  const guard = blocks[0];
+  if (blocks.length !== 1 || guard.name !== 'limit_except' || guard.args.join(' ') !== 'GET HEAD')
+    return 'method guard must allow only GET HEAD';
+  const denied = children(view, guard.start, guard.end);
+  if (denied.length !== 1 || denied[0].block || denied[0].name !== 'deny' || denied[0].args.join(' ') !== 'all')
+    return 'other methods must deny all';
+  const expected = [
+    ['proxy_pass', firstParty ? 'http://127.0.0.1:3210' : 'http://127.0.0.1:3230'],
+    ['proxy_set_header', 'Host', '$host'],
+    ['proxy_set_header', 'Authorization', ''],
+    ['proxy_set_header', 'Cookie', ''],
+    ['proxy_hide_header', 'Set-Cookie'],
+    ['proxy_read_timeout', '30s'],
+    ...(listing ? [['proxy_intercept_errors', 'on'], ['error_page', '502', '503', '504', '=', NEWS_FALLBACK]] : []),
+  ].map((args) => JSON.stringify(args)).sort();
+  const actual = kids.filter((k) => !k.block).map((k) => JSON.stringify([k.name, ...k.args])).sort();
+  if (JSON.stringify(actual) !== JSON.stringify(expected))
+    return 'proxy target, public headers or directives drift from the governed reader';
+  return null;
+}
+
+function governedNewsFallback(view, locations, serverRoot, marketingRoot) {
+  const named = locations.find((location) => location.modifier === '' && location.pattern === NEWS_FALLBACK);
+  if (!named) return false;
+  const directives = children(view, named.start, named.end);
+  const expected = ['$uri', '$uri.html', '$uri/index.html', '=404'];
+  return directives.length === 1 &&
+    !directives[0].block &&
+    directives[0].name === 'try_files' &&
+    JSON.stringify(directives[0].args) === JSON.stringify(expected) &&
+    servingOf(view, named, serverRoot).root === marketingRoot;
+}
+
 /**
  * The shared asset prefix: the one fallback chain this gate accepts, and only
  * in exactly the shape measured on the loaded config (#184 6240257505):
  *
  *   location ^~ /_expo/        root = the PORTAL root,     try_files $uri @marketing_assets;
  *   location @marketing_assets root = the MARKETING root,  try_files $uri =404;
+ *
+ * During cutover, the second lookup may use the reviewed previous-release
+ * location to serve deferred assets from a tab opened on the preceding export.
  *
  * Both apps' exports put their bundles under /_expo/. The portal's are looked
  * up first and a miss goes on to this export's, so the portal keeps priority
@@ -821,7 +886,9 @@ function servingOf(view, loc, serverRoot) {
  * rewrites, nests or falls back again. The exception is this one prefix: an
  * ordinary route that ends in a named fallback is refused by `servingOf`.
  */
-const ASSET_CHAIN = { modifier: '^~', prefix: '/_expo/', name: '@marketing_assets' };
+const ASSET_CHAIN = {
+  modifier: '^~', prefix: '/_expo/', name: '@marketing_assets', previous: '@marketing_previous_assets',
+};
 
 function assetChain(view, locations, serverRoot, path, roots) {
   const loc = selectLocation(locations, path);
@@ -839,11 +906,27 @@ function assetChain(view, locations, serverRoot, path, roots) {
   const named = locations.find((l) => l.modifier === '' && l.pattern === ASSET_CHAIN.name);
   if (!named) return `the named location ${ASSET_CHAIN.name} does not exist`;
   const second = servingOf(view, named, serverRoot);
-  if (second.kind !== 'static') return `the marketing lookup is lost: ${ASSET_CHAIN.name} is ${second.kind}`;
+  if (second.kind !== 'static' && second.kind !== 'named fallback') {
+    return `the marketing lookup is lost: ${ASSET_CHAIN.name} is ${second.kind}`;
+  }
   if (second.root !== roots.marketing) return `${ASSET_CHAIN.name} is rooted at ${roots(second)}, not the marketing root`;
   const tf2 = second.tryFiles;
-  if (!(tf2?.length === 2 && tf2[0] === '$uri' && tf2[1] === '=404')) {
-    return `${ASSET_CHAIN.name}'s try_files is not "$uri =404"`;
+  if (!(tf2?.length === 2 && tf2[0] === '$uri' && ['=404', ASSET_CHAIN.previous].includes(tf2[1]))) {
+    return `${ASSET_CHAIN.name}'s try_files is not "$uri =404" or "$uri ${ASSET_CHAIN.previous}"`;
+  }
+  if (tf2[1] === '=404') return null;
+  const previousLocation = locations.find((l) => l.modifier === '' && l.pattern === ASSET_CHAIN.previous);
+  if (!previousLocation) return `the named location ${ASSET_CHAIN.previous} does not exist`;
+  const previous = servingOf(view, previousLocation, serverRoot);
+  if (previous.kind !== 'static') return `${ASSET_CHAIN.previous} is ${previous.kind}`;
+  if (previous.root !== roots.previousMarketing) return `${ASSET_CHAIN.previous} is not rooted at the previous marketing release`;
+  const directives = children(view, previousLocation.start, previousLocation.end);
+  if (directives.some((d) => !['root', 'try_files', 'expires', 'add_header'].includes(d.name))) {
+    return `${ASSET_CHAIN.previous} has an unexpected directive`;
+  }
+  const tf3 = previous.tryFiles;
+  if (!(tf3?.length === 2 && tf3[0] === '$uri' && tf3[1] === '=404')) {
+    return `${ASSET_CHAIN.previous}'s try_files is not "$uri =404"`;
   }
   return null;
 }
@@ -892,8 +975,45 @@ function checkConfPublicStatic() {
   // Root values are operator-side: a detail says which root, never prints it.
   const rootName = (b) => (b.root === marketing ? 'marketing root' : b.root === portal ? 'portal root' : 'another root');
   const whose = (b) => (b.kind !== 'static' ? b.kind : rootName(b));
-  const roots = Object.assign(rootName, { marketing, portal });
+  const previousMarketing = posix.join(posix.dirname(marketing), 'previous');
+  const roots = Object.assign(rootName, { marketing, portal, previousMarketing });
+  const firstPartyNewsMode = locations.some(loc => loc.modifier === '=' && loc.pattern === '/news/article');
+  const proxiedListings = firstPartyNewsMode
+    ? locations.filter((loc) =>
+        loc.modifier === '=' && FIRST_PARTY_NEWS_LISTINGS.has(loc.pattern) &&
+        children(view, loc.start, loc.end).some((k) => !k.block && /_pass$/.test(k.name)))
+      .map((loc) => loc.pattern)
+    : [];
+  const hasImageRoute = firstPartyNewsMode && locations.some((loc) =>
+    loc.modifier === '=' && loc.pattern === FIRST_PARTY_NEWS_IMAGE);
+  const firstPartyRoutes = [
+    ...FIRST_PARTY_NEWS_LOCATIONS,
+    ...proxiedListings.map((pattern) => ['=', pattern]),
+    ...(hasImageRoute ? [['=', FIRST_PARTY_NEWS_IMAGE]] : []),
+  ];
+  const newsProxyMode = locations.some((loc) =>
+    NEWS_LOCATIONS.some(([, pattern]) => loc.pattern === pattern) &&
+    children(view, loc.start, loc.end).some((k) => !k.block && /_pass$/.test(k.name)));
+  if (newsProxyMode || firstPartyNewsMode) {
+    for (const [modifier, pattern] of (firstPartyNewsMode ? firstPartyRoutes : NEWS_LOCATIONS)) {
+      const loc = selectLocation(locations, pattern);
+      const why = governedNewsLocation(view, loc, firstPartyNewsMode);
+      check('nginx', `${pattern} uses the governed read-only news proxy`,
+        loc?.modifier === modifier && loc?.pattern === pattern && why === null, why ?? '');
+    }
+    const extra = locations.filter((loc) => /^\/(?:news(?:\/|$)|_news(?:\/|$))/.test(loc.pattern) &&
+      ![...NEWS_LOCATIONS, ...(firstPartyNewsMode ? firstPartyRoutes : [])].some(([modifier, pattern]) => loc.modifier === modifier && loc.pattern === pattern));
+    check('nginx', 'news namespace has no additional location overrides', extra.length === 0, '');
+    if (proxiedListings.length > 0) {
+      check('nginx', 'news fallback serves only the local marketing export', governedNewsFallback(view, locations, serverRoot, marketing), '');
+    }
+  }
   const fromMarketing = (path) => {
+    if ((firstPartyNewsMode && (path === '/news/article' || proxiedListings.includes(path))) ||
+      (!firstPartyNewsMode && newsProxyMode && NEWS_EXPORT_ROUTES.has(path))) {
+      const why = governedNewsLocation(view, selectLocation(locations, path), firstPartyNewsMode);
+      return { ok: why === null, detail: why ?? 'governed news proxy with exported template' };
+    }
     const b = at(path);
     return { ok: b.kind === 'static' && b.root === marketing, detail: whose(b) };
   };
@@ -915,7 +1035,7 @@ function checkConfPublicStatic() {
   const { expected } = expectedRoutes();
   const exportRoutes = [...expected].filter((r) => !PORTAL_ROUTES.includes(r) && r !== '/flow-ai').sort();
   const wrong = exportRoutes.map((r) => [r, fromMarketing(r)]).filter(([, r]) => !r.ok);
-  check('nginx', `every route of this export is served from the marketing root (${exportRoutes.length} routes)`,
+  check('nginx', `every route of this export is served from the marketing root (${exportRoutes.length} routes) or its explicit governed news proxy`,
     exportRoutes.length > 0 && wrong.length === 0,
     wrong.length ? wrong.map(([route, r]) => `${route}: ${r.detail}`).join('; ') : '');
   for (const section of CONTRACT_SECTIONS) {

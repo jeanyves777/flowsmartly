@@ -22,15 +22,19 @@ export const SITE = {
 export type SeoProps = {
   /** page title without the site suffix */
   title: string;
+  canonicalPath?: string;
+  canonicalOrigin?: string;
   description?: string;
-  /** absolute or root-relative image for the social unfurl */
-  image?: string;
+  /** Absolute or root-relative social image. Null omits the image metadata. */
+  image?: string | null;
   /** what the unfurl image shows — read aloud when the link is shared */
   imageAlt?: string;
+  imageDimensions?: { width: number; height: number };
   /** 'website' for pages, 'article' for a post */
   type?: 'website' | 'article';
   /** keep this page out of the index (thank-you pages, 404) */
   noIndex?: boolean;
+  followOnNoIndex?: boolean;
   /** JSON-LD objects to embed */
   jsonLd?: object[];
   article?: {
@@ -41,22 +45,39 @@ export type SeoProps = {
   };
 };
 
-export function Seo({ title, description, image, imageAlt, type = 'website', noIndex, jsonLd, article }: SeoProps) {
+export function Seo({
+  title,
+  description,
+  image,
+  imageAlt,
+  imageDimensions,
+  type = 'website',
+  noIndex,
+  followOnNoIndex,
+  jsonLd,
+  article,
+  canonicalPath,
+  canonicalOrigin = SITE.origin,
+}: SeoProps) {
   const pathname = usePathname();
-  const canonical = `${SITE.origin}${pathname === '/' ? '' : pathname}`;
+  const canonical = `${canonicalOrigin}${canonicalPath ?? (pathname === '/' ? '' : pathname)}`;
   const fullTitle = `${title} — ${SITE.name}`;
-  const ogImage = image
-    ? image.startsWith('http')
-      ? image
-      : `${SITE.origin}${image}`
-    : `${SITE.origin}${SITE.ogImage}`;
+  const ogImage =
+    image === null
+      ? undefined
+      : image?.startsWith('http')
+        ? image
+        : `${SITE.origin}${image ?? SITE.ogImage}`;
+  const imageDescription = imageAlt ?? `${SITE.name} — ${SITE.tagline}`;
+  const dimensions = imageDimensions ?? { width: 1200, height: 630 };
+  const preview = ogImage ? ', max-image-preview:large' : '';
 
   return (
     <Head>
       <title>{fullTitle}</title>
       {description ? <meta name="description" content={description} /> : null}
       <link rel="canonical" href={canonical} />
-      {noIndex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
+      <meta name="robots" content={noIndex ? `noindex, ${followOnNoIndex ? 'follow' : 'nofollow'}` : 'index, follow'} />
 
       {/* An unfurl card without dimensions is laid out only after the image
           downloads, and several scrapers skip it entirely; without alt text it
@@ -67,25 +88,25 @@ export function Seo({ title, description, image, imageAlt, type = 'website', noI
       <meta property="og:title" content={fullTitle} />
       {description ? <meta property="og:description" content={description} /> : null}
       <meta property="og:url" content={canonical} />
-      <meta property="og:image" content={ogImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={imageAlt ?? `${SITE.name} — ${SITE.tagline}`} />
+      {ogImage ? <meta property="og:image" content={ogImage} /> : null}
+      {ogImage ? <meta property="og:image:width" content={String(dimensions.width)} /> : null}
+      {ogImage ? <meta property="og:image:height" content={String(dimensions.height)} /> : null}
+      {ogImage ? <meta property="og:image:alt" content={imageDescription} /> : null}
 
-      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
       <meta name="twitter:site" content={SITE.twitter} />
       <meta name="twitter:creator" content={SITE.twitter} />
       <meta name="twitter:title" content={fullTitle} />
       {description ? <meta name="twitter:description" content={description} /> : null}
-      <meta name="twitter:image" content={ogImage} />
-      <meta name="twitter:image:alt" content={imageAlt ?? `${SITE.name} — ${SITE.tagline}`} />
+      {ogImage ? <meta name="twitter:image" content={ogImage} /> : null}
+      {ogImage ? <meta name="twitter:image:alt" content={imageDescription} /> : null}
 
       {/* Read by Google for the SERP snippet: allow a full-size preview image
           and an untruncated text snippet rather than the conservative default. */}
       {noIndex ? null : (
         <meta
           name="googlebot"
-          content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+          content={`index, follow, max-snippet:-1${preview}, max-video-preview:-1`}
         />
       )}
       <meta name="author" content={SITE.name} />
@@ -112,11 +133,9 @@ export function Seo({ title, description, image, imageAlt, type = 'website', noI
       {article?.section ? <meta property="article:section" content={article.section} /> : null}
 
       {(jsonLd ?? []).map((block, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }}
-        />
+        <script key={index} type="application/ld+json">
+          {JSON.stringify(block).replace(/</g, '\\u003c')}
+        </script>
       ))}
     </Head>
   );
