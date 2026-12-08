@@ -98,10 +98,22 @@ const FIRST_PARTY = ALLOW.replace('#SERVER_EXTRA', NEWS.replaceAll(':3230;', ':3
   .replace(/location = \/news \{[\s\S]*?\n {2}\}/, `location = /news { ${TF} }`)
   .replace(/location \^~ \/news\/ \{[\s\S]*?\n {2}\}/, `location ^~ /news/ { ${TF} }`)
   + `\n location = /news/article { limit_except GET HEAD { deny all; } proxy_pass http://127.0.0.1:3210; proxy_set_header Host $host; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_hide_header Set-Cookie; proxy_read_timeout 30s; }`);
+const READ_ONLY_CORE = 'limit_except GET HEAD { deny all; } proxy_pass http://127.0.0.1:3210; proxy_set_header Host $host; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_hide_header Set-Cookie; proxy_read_timeout 30s;';
+const LISTING_FALLBACK = 'proxy_intercept_errors on; error_page 502 503 504 = @news_export;';
+const NEWS_UPGRADE = FIRST_PARTY.replace(`location = /news { ${TF} }`, [
+  `location = /news { ${READ_ONLY_CORE} ${LISTING_FALLBACK} }`,
+  `location = /news/marketing { ${READ_ONLY_CORE} ${LISTING_FALLBACK} }`,
+  `location = /_news/image { ${READ_ONLY_CORE} }`,
+  `location @news_export { ${TF} }`,
+].join('\n'));
 
 
 const PORTAL_LOC = /location ~ \^\/\(login\|register\|flowagent\)\/\?\$ \{[\s\S]*?\n {4}\}/;
 const NAMED_LOC = /location @marketing_assets \{[\s\S]*?\n {4}\}/;
+const PREVIOUS_ROOT = '/srv/example/marketing/previous';
+const PREVIOUS_ASSET = `location @marketing_previous_assets { root ${PREVIOUS_ROOT}; try_files $uri =404; }`;
+const WITH_PREVIOUS = ALLOW.replace(NAMED_LOC,
+  `location @marketing_assets { root ${MKT}; try_files $uri @marketing_previous_assets; }\n    ${PREVIOUS_ASSET}`);
 const EXPO_LOC = `location ^~ /_expo/ { root ${PORTAL}; try_files $uri @marketing_assets; }`;
 const EARLY_LOC = /location ~ \^\/early-access\/\?\$ \{[\s\S]*?\n {4}\}/;
 const MAIN_SERVER = /server \{\n {4}listen 443[\s\S]*?#SERVER_EXTRA\n\}/;
@@ -145,9 +157,27 @@ try {
   const combined = gate(COMBINED);
   arm('ALLOW final combined static + governed news routing', combined.status === 0 && combined.failed.length === 0,
     `exit ${combined.status}; failed: ${combined.failed.join(' | ')}`);
+  const previousAssets = gate(WITH_PREVIOUS);
+  arm('ALLOW previous-release fallback in the exact asset chain', previousAssets.status === 0,
+    `exit ${previousAssets.status}; ${previousAssets.failed.join(' | ')}`);
+  denies('previous-release asset fallback under another root', WITH_PREVIOUS.replace(PREVIOUS_ROOT, PORTAL),
+    CHAIN, /not rooted at the previous marketing release/);
+  denies('previous-release asset fallback proxies the request',
+    WITH_PREVIOUS.replace(PREVIOUS_ASSET, 'location @marketing_previous_assets { proxy_pass http://127.0.0.1:3210; }'),
+    CHAIN, /@marketing_previous_assets is proxy/);
   const NEWS_CHECK = /uses the governed read-only news proxy/;
   const firstParty = gate(FIRST_PARTY);
   arm('ALLOW first-party marketing hub + core API article/feeds', firstParty.status === 0, `exit ${firstParty.status}; ${firstParty.failed.join(' | ')}`);
+  const upgrade = gate(NEWS_UPGRADE);
+  arm('ALLOW read-only article images and selected static-backed listings', upgrade.status === 0, `exit ${upgrade.status}; ${upgrade.failed.join(' | ')}`);
+  denies('news listing redirects upstream errors to another location',
+    NEWS_UPGRADE.replaceAll('error_page 502 503 504 = @news_export;', 'error_page 502 503 504 = @other;'), NEWS_CHECK);
+  denies('news fallback proxies the request',
+    NEWS_UPGRADE.replace(`location @news_export { ${TF} }`, 'location @news_export { proxy_pass http://127.0.0.1:3210; }'),
+    /news fallback serves only the local marketing export/);
+  denies('article images accept inherited cookies',
+    NEWS_UPGRADE.replace(`location = /_news/image { ${READ_ONLY_CORE} }`, `location = /_news/image { ${READ_ONLY_CORE.replace('Cookie "";', 'Cookie $http_cookie;')} }`),
+    /\/_news\/image uses the governed read-only news proxy/);
   denies('first-party projection points back to storefront', FIRST_PARTY.replaceAll(':3210;', ':3230;'), NEWS_CHECK);
   denies('first-party projection allows POST', FIRST_PARTY.replaceAll('limit_except GET HEAD', 'limit_except GET HEAD POST'), NEWS_CHECK);
   denies('first-party projection passes credentials', FIRST_PARTY.replaceAll('Authorization "";', 'Authorization $http_authorization;'), NEWS_CHECK);
