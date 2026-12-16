@@ -46,7 +46,7 @@ export default function TermsOfServicePage() {
             </LegalText>
           </AsideCard>
         }>
-        <LegalSection number={1} title="Agreement">
+        <LegalSection id="agreement">
           <LegalText>
             These Terms form a binding agreement between you and {LEGAL_ENTITY}, the company that
             provides FlowSmartly, with its principal place of business at {REGISTERED_ADDRESS}. If
@@ -61,7 +61,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={2} title="Accounts">
+        <LegalSection id="accounts">
           <LegalText>
             You must provide accurate account information and keep it current. You are responsible for
             everything that happens under your account, including the activity of team members you
@@ -70,7 +70,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={3} title="Subscriptions and Credits">
+        <LegalSection id="subscriptions">
           <LegalText>
             Paid plans renew automatically until cancelled, and usage-based features are billed in
             credits at the rates shown in your account. Credits have no cash value, are not redeemable
@@ -79,7 +79,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={4} title="Acceptable Use">
+        <LegalSection id="acceptable-use">
           <LegalText>
             You will not use the Services to send unlawful, deceptive, harassing, or infringing content,
             to send messages without the consent required by law, or to impersonate another person or
@@ -89,7 +89,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={5} title="AI-Generated Content">
+        <LegalSection id="ai-content">
           <LegalText>
             The Services use AI to generate text, images, audio, video, and recommendations. AI output
             may be inaccurate, incomplete, or unsuitable for your situation, and similar output may be
@@ -99,7 +99,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={6} title="Commerce and Call Agent Services">
+        <LegalSection id="commerce">
           <LegalText>
             If you sell through FlowSmartly, you are the merchant of record for your orders and are
             responsible for your products, pricing, taxes, fulfillment, refunds, and customer support.
@@ -109,7 +109,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={7} title="Third-Party Services">
+        <LegalSection id="third-party">
           <LegalText>
             The Services connect to third-party platforms such as social networks, ad networks,
             marketplaces, payment processors, and carriers. Your use of those platforms is governed by
@@ -118,7 +118,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={8} title="Intellectual Property">
+        <LegalSection id="ip">
           <LegalText>
             We own the Services, including our software, models, designs, and trademarks; these Terms
             grant you a limited, non-exclusive, non-transferable right to use them during your
@@ -128,7 +128,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={9} title="Termination">
+        <LegalSection id="termination">
           <LegalText>
             You may stop using the Services and cancel your subscription at any time from your account.
             We may suspend or terminate access if you breach these Terms, if your payment fails, or if
@@ -138,7 +138,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={10} title="Disclaimers">
+        <LegalSection id="disclaimers">
           <LegalText>
             The Services are provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without
             warranties of any kind, whether express, implied, or statutory, including merchantability,
@@ -148,7 +148,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={11} title="Limitation of Liability">
+        <LegalSection id="liability">
           <LegalText>
             To the maximum extent permitted by law, neither party is liable for indirect, incidental,
             special, consequential, or punitive damages, or for lost profits, revenue, data, or
@@ -157,7 +157,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={12} title="Disputes">
+        <LegalSection id="disputes">
           <LegalText>
             These Terms are governed by the laws of the Commonwealth of Massachusetts, without
             regard to its conflict-of-laws rules. Any dispute will be brought exclusively in the
@@ -166,7 +166,7 @@ export default function TermsOfServicePage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={13} title="Contact">
+        <LegalSection id="contact">
           <LegalText>For questions about these Terms, reach out to us:</LegalText>
           <LegalContactCard
             name={LEGAL_ENTITY}

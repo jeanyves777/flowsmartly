@@ -1,5 +1,5 @@
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
-import { useMemo } from 'react';
+import { createContext, useContext, useEffect, useMemo } from 'react';
 import { Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { accentText, elevation, type ThemeTokens } from '@/theme/tokens';
 import { useLayout, type Layout } from '@/theme/use-responsive';
@@ -24,6 +24,44 @@ export const LEGAL_ENTITY = 'General Computing Solutions';
 export const REGISTERED_ADDRESS = '9 Pearl St, Adams, MA 01220, USA';
 
 export type DocSection = { id: string; title: string };
+
+/**
+ * ⭐ **One list per page.** A page's `SECTIONS` drives the "On this page" rail AND
+ * every section's number, title and anchor: `<LegalSection id="…">` reads them
+ * from the list its layout was given. Before (2026-12-16) each body section
+ * restated its own number and title and rendered no anchor at all, so a link such
+ * as `/gdpr#data-deletion` (Meta's data-deletion instructions) went nowhere.
+ * Inserting a section now renumbers the rest, and an id the list does not hold
+ * fails the render. Held by `scripts/legal-anchors.test.mjs`.
+ */
+const SectionsContext = createContext<readonly DocSection[] | null>(null);
+
+/** Leaves room for the site header when the browser scrolls to an anchor. */
+const ANCHOR_OFFSET = 96;
+
+/** Scroll to a section's anchor, on the web only (native has no URL fragment). */
+function scrollToSection(id: string, smooth: boolean) {
+  if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+  document.getElementById(id)?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+}
+
+/**
+ * A visit to `…#section` lands on that section, after hydration as well as from
+ * the static HTML, and a later change of the fragment follows it.
+ */
+function useScrollToFragment() {
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+    const go = (smooth: boolean) => {
+      const id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      if (id !== '') requestAnimationFrame(() => scrollToSection(id, smooth));
+    };
+    go(false);
+    const onHash = () => go(true);
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+}
 
 /* ------------------------------------------------------------------ */
 /* layout                                                              */
@@ -53,8 +91,10 @@ export function LegalLayout({
   const type = useTypeScale();
   const l = useLayout();
   const open = useOpenSection();
+  useScrollToFragment();
 
   return (
+    <SectionsContext.Provider value={sections}>
     <View style={[open, styles.shell]}>
       <View style={styles.frame}>
         {!l.isStacked ? (
@@ -63,7 +103,11 @@ export function LegalLayout({
               <Text style={styles.railHeading}>On this page</Text>
               {sections.map((section, index) => (
                 <View key={section.id} style={styles.railRow}>
-                  <Text style={[styles.railLink, index === 0 && styles.railLinkActive]} numberOfLines={2}>
+                  <Text
+                    {...({ href: `#${section.id}` } as object)}
+                    role="link"
+                    style={[styles.railLink, index === 0 && styles.railLinkActive]}
+                    numberOfLines={2}>
                     {index + 1}. {section.title}
                   </Text>
                 </View>
@@ -90,6 +134,7 @@ export function LegalLayout({
       {/* On narrow widths the rail cards drop below the body rather than vanish */}
       {aside && l.isCompact ? <View style={styles.asideStacked}>{aside}</View> : null}
     </View>
+    </SectionsContext.Provider>
   );
 }
 
@@ -97,18 +142,17 @@ export function LegalLayout({
 /* pieces                                                              */
 /* ------------------------------------------------------------------ */
 
-export function LegalSection({
-  number,
-  title,
-  children,
-}: {
-  number: number;
-  title: string;
-  children: React.ReactNode;
-}) {
+export function LegalSection({ id, children }: { id: string; children: React.ReactNode }) {
   const styles = useDocStyles();
   const type = useTypeScale();
+  const sections = useContext(SectionsContext);
+  const index = sections?.findIndex((section) => section.id === id) ?? -1;
+  if (sections === null || index < 0)
+    throw new Error(`Legal section "${id}" is not in its page's SECTIONS list.`);
+  const number = index + 1;
+  const { title } = sections[index]!;
   return (
+    <View nativeID={id} style={styles.anchor}>
     <Reveal style={styles.section} distance={14}>
       <View style={styles.sectionHead}>
         <View style={styles.sectionNumber}>
@@ -120,6 +164,7 @@ export function LegalSection({
       </View>
       <View style={styles.sectionBody}>{children}</View>
     </Reveal>
+    </View>
   );
 }
 
@@ -278,6 +323,7 @@ function createStyles(t: ThemeTokens, l: Layout, type: TypeScale) {
     sections: { marginTop: 26, gap: l.isPhone ? 26 : 30 },
 
     section: { gap: 10 },
+    anchor: (Platform.OS === 'web' ? { scrollMarginTop: ANCHOR_OFFSET } : {}) as ViewStyle,
     sectionHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
     sectionNumber: {
       width: 26,

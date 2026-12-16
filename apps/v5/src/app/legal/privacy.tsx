@@ -27,6 +27,7 @@ const SECTIONS: DocSection[] = [
   { id: 'children', title: "Children's Privacy" },
   { id: 'transfers', title: 'International Transfers' },
   { id: 'google-user-data', title: 'Google User Data' },
+  { id: 'meta-platform-data', title: 'Facebook and Instagram Data' },
   { id: 'changes', title: 'Changes' },
   { id: 'contact', title: 'Contact Us' },
 ];
@@ -206,6 +207,47 @@ const CCPA_RIGHTS: readonly [string, string][] = [
   ],
 ];
 
+/**
+ * What FlowSmartly receives from Meta, by what the person connects — read from the
+ * permissions the product's Meta doors ask for (Pages, Instagram, ads, WhatsApp),
+ * so the policy names nothing the product does not do. Meta's App Review reads
+ * this section; the deletion steps it points to are on the GDPR page
+ * (`/gdpr#data-deletion`).
+ */
+const META_DATA: readonly [string, string][] = [
+  [
+    'Your Meta account —',
+    'its ID and name, so we can show which account is connected.',
+  ],
+  [
+    'The Facebook Pages you select —',
+    'their names, IDs and pictures. We publish the posts you create or schedule in FlowSmartly, and read their engagement and insights, such as reach, reactions, comment counts and followers, to show your results.',
+  ],
+  [
+    'The Instagram professional accounts you select —',
+    'their username, ID and profile picture. We publish your posts, remove a post when you ask us to take it down, and read its insights.',
+  ],
+  [
+    'Business portfolios and ad accounts —',
+    'their names and IDs, so you can choose a Page or ad account a business portfolio owns, launch the ad campaigns you approve, and read their results.',
+  ],
+  [
+    'WhatsApp Business accounts —',
+    'the numbers and message templates of the account you connect, and the messages exchanged with your customers on it, so FlowSmartly can answer them for you.',
+  ],
+  [
+    'Access tokens —',
+    'stored encrypted and used only to carry out the actions above, for the workspace that connected them.',
+  ],
+];
+
+const META_LIMITS = [
+  'We use Facebook and Instagram data only to provide the features you connected, for you, inside your FlowSmartly workspace.',
+  'We never sell it, never build advertising profiles from it, and never give it to data brokers.',
+  'We share it only with the service providers that host and run FlowSmartly for us, including the AI services that process a request you or your automations make, each limited by contract to that purpose, or where the law requires it.',
+  'People in your workspace see it according to the roles you give them.',
+];
+
 export default function PrivacyPolicyPage() {
   return (
     <PageShell
@@ -214,7 +256,7 @@ export default function PrivacyPolicyPage() {
       cta={false}>
       <LegalLayout
         title="Privacy Policy"
-        updated="November 29, 2026"
+        updated="December 16, 2026"
         intro="At FlowSmartly, your privacy is important to us. This Privacy Policy explains how we collect, use, share, and protect your information when you use our website, platform, and services."
         sections={SECTIONS}
         aside={
@@ -225,7 +267,7 @@ export default function PrivacyPolicyPage() {
             </LegalText>
           </AsideCard>
         }>
-        <LegalSection number={1} title="Overview and Who We Are">
+        <LegalSection id="overview">
           <LegalText>
             The controller of the personal data described in this policy is {LEGAL_ENTITY}, the
             company that provides FlowSmartly, with its principal place of business at{' '}
@@ -247,17 +289,17 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={2} title="Information We Collect">
+        <LegalSection id="information-we-collect">
           <LegalText>We collect information in three ways:</LegalText>
           <LegalBullets items={COLLECTED} />
         </LegalSection>
 
-        <LegalSection number={3} title="How We Use Information">
+        <LegalSection id="how-we-use">
           <LegalText>We use the information we collect to:</LegalText>
           <LegalBullets items={USES} />
         </LegalSection>
 
-        <LegalSection number={4} title="Legal Bases for Processing">
+        <LegalSection id="legal-bases">
           <LegalText>
             If you are in the European Economic Area, the United Kingdom or Switzerland, we must have
             a legal basis for every purpose we process your data for. These are ours, purpose by
@@ -271,7 +313,7 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={5} title="How We Share Information">
+        <LegalSection id="how-we-share">
           <LegalText>
             We do not sell personal information for money, and we have never done so. We share
             information in these limited circumstances:
@@ -285,7 +327,7 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={6} title="Text Messaging (SMS)">
+        <LegalSection id="sms">
           <LegalText>
             When you opt in to FlowSmartly text messages, we collect your mobile number, the time and
             IP address of your opt-in, and the consent wording you agreed to. We use them only to send
@@ -300,7 +342,7 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={7} title="Data Retention">
+        <LegalSection id="retention">
           <LegalText>
             We keep personal information only as long as it is needed for the purpose it was collected
             for. In practice that means:
@@ -313,7 +355,7 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={8} title="Your Privacy Rights">
+        <LegalSection id="rights">
           <LegalText>
             Depending on where you live, you may have the right to access, correct, delete, restrict,
             object to, or port your personal information, and to withdraw consent where we rely on it.
@@ -342,7 +384,7 @@ export default function PrivacyPolicyPage() {
           </LegalCallout>
         </LegalSection>
 
-        <LegalSection number={9} title="California Privacy Rights">
+        <LegalSection id="california">
           <LegalText>
             This section is for California residents and describes our practices under the CCPA as
             amended by the CPRA. In the preceding twelve months we collected the following categories
@@ -367,7 +409,7 @@ export default function PrivacyPolicyPage() {
           <LegalBullets items={CCPA_RIGHTS} />
         </LegalSection>
 
-        <LegalSection number={10} title="Security">
+        <LegalSection id="security">
           <LegalText>
             We use administrative, technical, and physical safeguards to protect your information. While
             we strive to use commercially reasonable measures, no method of transmission or storage is
@@ -375,7 +417,7 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={11} title="Children's Privacy">
+        <LegalSection id="children">
           <LegalText>
             Our services are not directed to children under 16, and we do not knowingly collect personal
             information from children under 16. If we learn that we have collected such information, we
@@ -383,7 +425,7 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={12} title="International Transfers">
+        <LegalSection id="transfers">
           <LegalText>
             FlowSmartly is based in the United States, and some of the subprocessors that deliver parts
             of the service operate elsewhere. Personal data originating in the EEA, the United Kingdom
@@ -403,7 +445,7 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={13} title="Google User Data">
+        <LegalSection id="google-user-data">
           <LegalText>
             Some FlowSmartly features work with a Google account that you choose to connect. We reach
             only the data that belongs to a feature you connected, and only after you allow it on
@@ -430,7 +472,29 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={14} title="Changes">
+        <LegalSection id="meta-platform-data">
+          <LegalText>
+            Some FlowSmartly features work with a Meta account that you choose to connect through
+            Facebook Login for Business. We receive only what you allow on Meta&apos;s own consent
+            screen, and only for the Pages and accounts you select there:
+          </LegalText>
+          <LegalBullets items={META_DATA} />
+          <LegalBullets items={META_LIMITS} />
+          <LegalText>
+            We keep this data while the connection is in place. Disconnecting the account in
+            Connections ends our access straight away and destroys the stored access token. You can
+            also remove FlowSmartly at any time in your Facebook settings (Business integrations, or
+            Apps and websites) or your Instagram settings (Website permissions).
+          </LegalText>
+          <LegalCallout icon="trash">
+            To have the data we received from Meta deleted, follow the steps on our GDPR &amp; Data
+            Protection page (https://flowsmartly.com/gdpr#data-deletion), or email
+            privacy@flowsmartly.com with the subject &ldquo;Facebook data deletion&rdquo;. We delete
+            it within 30 days of confirming the request and tell you when it is done.
+          </LegalCallout>
+        </LegalSection>
+
+        <LegalSection id="changes">
           <LegalText>
             We may update this policy from time to time. We will post the updated policy and update the
             &ldquo;Last updated&rdquo; date above. Material changes will be communicated where required
@@ -438,7 +502,7 @@ export default function PrivacyPolicyPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={15} title="Contact Us">
+        <LegalSection id="contact">
           <LegalText>
             For questions about this Privacy Policy or our privacy practices, reach out to us:
           </LegalText>
