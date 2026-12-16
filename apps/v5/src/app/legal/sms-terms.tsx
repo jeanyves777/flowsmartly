@@ -111,7 +111,7 @@ export default function SmsTermsPage() {
             </AsideCard>
           </>
         }>
-        <LegalSection number={1} title="FlowSmartly Text Messages">
+        <LegalSection id="program">
           <LegalText>
             FlowSmartly sends its own text messages to people who use the FlowSmartly platform and
             opted in to receive them. This program is separate from the messages businesses send to
@@ -120,7 +120,7 @@ export default function SmsTermsPage() {
           <LegalBullets items={PROGRAM} />
         </LegalSection>
 
-        <LegalSection number={2} title="Consent and Enrollment">
+        <LegalSection id="consent">
           <LegalText>
             You must obtain clear, express, and informed consent from recipients before sending SMS
             messages. Consent must not be a condition of purchase. Recipients must know what they are
@@ -128,21 +128,21 @@ export default function SmsTermsPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={3} title="Message Frequency">
+        <LegalSection id="frequency">
           <LegalText>
             Message frequency may vary. We recommend setting clear expectations during opt-in. You are
             responsible for honoring the frequency you disclose.
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={4} title="Carrier Fees">
+        <LegalSection id="fees">
           <LegalText>
             Message and data rates may apply. Recipients are responsible for any charges imposed by
             their mobile carrier.
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={5} title="Opting Out with STOP">
+        <LegalSection id="stop">
           <LegalText>
             Recipients can opt out at any time by replying STOP. You agree to honor opt-out requests
             promptly and not send further messages, except as required by law (e.g., transactional
@@ -150,28 +150,28 @@ export default function SmsTermsPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={6} title="Getting Help with HELP">
+        <LegalSection id="help">
           <LegalText>
             Recipients can reply HELP for assistance. You agree to respond with information on how to
             get help, including your business name and contact information.
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={7} title="Quiet Hours">
+        <LegalSection id="quiet">
           <LegalText>
             You agree to respect quiet hours between 8:00 PM and 8:00 AM recipient local time.
             Transactional or critical messages may be sent outside these hours when necessary.
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={8} title="Prohibited Content">
+        <LegalSection id="prohibited">
           <LegalText>
             You will not send unlawful, deceptive, harassing, or abusive content. You will not send
             messages that violate any law, regulation, or carrier policy.
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={9} title="Compliance Responsibilities">
+        <LegalSection id="responsibilities">
           <LegalText>
             You are solely responsible for your messaging content, obtaining and managing consent,
             honoring opt-outs, and complying with all applicable laws, including the TCPA and CTIA
@@ -179,7 +179,7 @@ export default function SmsTermsPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={10} title="Records and Auditability">
+        <LegalSection id="records">
           <LegalText>
             You agree to maintain accurate records of consent, message content, opt-outs, and related
             data for at least 24 months and make them available to FlowSmartly or regulators upon
@@ -187,7 +187,7 @@ export default function SmsTermsPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={11} title="Updates">
+        <LegalSection id="updates">
           <LegalText>
             We may update these Terms from time to time. Material changes will be communicated via
             email or through the platform. Continued use of SMS services after updates constitutes
@@ -195,7 +195,7 @@ export default function SmsTermsPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={12} title="Contact">
+        <LegalSection id="contact">
           <LegalText>
             If you received a message and want it to stop, reply STOP to that message. Reply HELP to
             it for the sender&apos;s name and contact details — the business that messaged you is

@@ -53,7 +53,8 @@
     "audit:agent": "node scripts/agent-readiness.js --strict",
     "qa:web": "npm run build:web && node scripts/agent-readiness.js --strict && node scripts/mirror-routes.js",
     "content": "node scripts/build-content.js",
-    "content:check": "node scripts/build-content.js --check"
+    "content:check": "node scripts/build-content.js --check",
+    "test:legal": "node --test scripts/legal-anchors.test.mjs"
   },
   "private": true
 }

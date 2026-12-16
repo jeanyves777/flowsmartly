@@ -34,6 +34,7 @@ const SECTIONS: DocSection[] = [
   { id: 'security', title: 'Security Measures' },
   { id: 'breach', title: 'Breach Response' },
   { id: 'retention', title: 'Retention and Deletion' },
+  { id: 'data-deletion', title: 'Deleting Your Facebook and Instagram Data' },
   { id: 'complaints', title: 'Complaints and Supervisory Authorities' },
   { id: 'contact', title: 'Contact the Data Protection Team' },
 ];
@@ -63,6 +64,28 @@ const LAWFUL_BASES: readonly [string, string][] = [
   [
     'Processing carried out for a customer —',
     'the customer’s own lawful basis. We act on their documented instructions and never for purposes of our own.',
+  ],
+];
+
+/**
+ * Meta's Data Deletion Instructions URL points here (`/gdpr#data-deletion`), so
+ * the steps are the ones a Facebook or Instagram user can actually follow. What
+ * Disconnect does is what `platform.tool.end_connection` does in the product:
+ * the grant is revoked and its stored token destroyed at once; nothing is sent to
+ * Meta, which is why step 2 is the person's own.
+ */
+const META_DELETION_STEPS: readonly [string, string][] = [
+  [
+    '1. Disconnect in FlowSmartly.',
+    'Sign in, open Connections, choose the Meta account and press Disconnect. FlowSmartly stops acting through it at once, and the stored access token is destroyed. Only a workspace owner or admin can do this.',
+  ],
+  [
+    '2. Remove FlowSmartly from Facebook and Instagram.',
+    'On Facebook, open Settings & privacy → Settings → Business integrations (or Apps and websites), find FlowSmartly and press Remove. On Instagram, open Settings → Website permissions → Apps and websites and remove FlowSmartly. This withdraws the permissions on Meta’s side too.',
+  ],
+  [
+    '3. Ask us to delete the data.',
+    'Email privacy@flowsmartly.com with the subject “Facebook data deletion”, from the email address on your FlowSmartly account, and name the Facebook Pages, Instagram accounts or WhatsApp numbers concerned. We acknowledge your request within 2 business days and tell you when the deletion is done.',
   ],
 ];
 
@@ -118,7 +141,7 @@ export default function GdprPage() {
       ]}>
       <LegalLayout
         title="GDPR & Data Protection"
-        updated="August 3, 2026"
+        updated="December 16, 2026"
         intro="FlowSmartly is committed to protecting personal data and helping our customers comply with the General Data Protection Regulation (EU) 2016/679 (GDPR) and other applicable data protection laws."
         sections={SECTIONS}
         sidebarCard={
@@ -129,7 +152,7 @@ export default function GdprPage() {
             </LegalText>
           </AsideCard>
         }>
-        <LegalSection number={1} title="Our Role">
+        <LegalSection id="role">
           <LegalText>
             Our role depends on whose data it is, and the difference decides who answers a request.
           </LegalText>
@@ -151,7 +174,7 @@ export default function GdprPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={2} title="Lawful Bases">
+        <LegalSection id="lawful-bases">
           <LegalText>
             Every purpose needs its own lawful basis, so here they are purpose by purpose rather than
             as a list of bases in the abstract:
@@ -163,7 +186,7 @@ export default function GdprPage() {
           </LegalCallout>
         </LegalSection>
 
-        <LegalSection number={3} title="Data Subject Rights">
+        <LegalSection id="rights">
           <LegalText>
             Data subjects whose personal data is processed through FlowSmartly have the following
             rights under GDPR:
@@ -186,11 +209,11 @@ export default function GdprPage() {
           <LegalCallout icon="circle-question">
             You can also withdraw consent at any time where we rely on it, which is no harder than
             giving it and does not affect processing that already happened. And whatever we decide,
-            you keep the right to complain to a supervisory authority — see section 10.
+            you keep the right to complain to a supervisory authority — see section 11.
           </LegalCallout>
         </LegalSection>
 
-        <LegalSection number={4} title="Data Processing Agreement">
+        <LegalSection id="dpa">
           <LegalText>
             We maintain a Data Processing Agreement (DPA) with our customers governing the processing
             of personal data in accordance with GDPR. It sets out our responsibilities as a
@@ -206,7 +229,7 @@ export default function GdprPage() {
           />
         </LegalSection>
 
-        <LegalSection number={5} title="Subprocessors">
+        <LegalSection id="subprocessors">
           <LegalText>
             We use a small number of carefully selected subprocessors to deliver our services. Each
             one is contractually bound to protect personal data and to process it only on our behalf
@@ -224,7 +247,7 @@ export default function GdprPage() {
           />
         </LegalSection>
 
-        <LegalSection number={6} title="International Transfers">
+        <LegalSection id="transfers">
           <LegalText>
             FlowSmartly is established in the United States and some subprocessors operate elsewhere,
             so personal data does leave the European Economic Area. For those transfers we rely on the
@@ -242,7 +265,7 @@ export default function GdprPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={7} title="Security Measures">
+        <LegalSection id="security">
           <LegalText>
             We protect personal data with encryption in transit and at rest, role-based access
             controls, regular security testing, and continuous monitoring of our infrastructure and
@@ -250,7 +273,7 @@ export default function GdprPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={8} title="Breach Response">
+        <LegalSection id="breach">
           <LegalText>
             If a personal data breach occurs, we notify affected customers without undue delay and,
             where required, the relevant supervisory authority within 72 hours of becoming aware of
@@ -258,7 +281,7 @@ export default function GdprPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={9} title="Retention and Deletion">
+        <LegalSection id="retention">
           <LegalText>
             Where we are the controller, we keep personal data on the schedule published in our
             Privacy Policy: account data for the life of the account and then up to 90 days, billing
@@ -274,7 +297,31 @@ export default function GdprPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={10} title="Complaints and Supervisory Authorities">
+        <LegalSection id="data-deletion">
+          <LegalText>
+            If you connected a Facebook account, a Facebook Page, an Instagram professional account,
+            a Meta ad account or a WhatsApp Business account to FlowSmartly, you can end our access
+            and have the data we received from Meta deleted. Section 14 of our Privacy Policy lists
+            exactly what that data is.
+          </LegalText>
+          <LegalBullets items={META_DELETION_STEPS} />
+          <LegalText>
+            Once your request is confirmed, we delete within 30 days: the access tokens, the records
+            of the Pages and accounts you connected, the statistics and ad results we read from them,
+            your WhatsApp conversations and templates, and the publishing history kept for them. Any
+            copy in our backups is overwritten within a further 35 days. Posts that FlowSmartly
+            published for you stay on Facebook and Instagram until you delete them there, because
+            they belong to your Page or account, not to us.
+          </LegalText>
+          <LegalCallout icon="circle-question">
+            Closing your FlowSmartly account ends every connection at once, and the data we received
+            from Meta is then deleted with the rest of your account data, on the schedule in section
+            9. If you can no longer sign in, you can still send the request: name the Facebook
+            account, Page or Instagram account concerned and we will find it.
+          </LegalCallout>
+        </LegalSection>
+
+        <LegalSection id="complaints">
           <LegalText>
             If you think we have handled personal data badly, tell us first if you are willing —
             privacy@flowsmartly.com reaches the people who can actually investigate it. That is an
@@ -290,7 +337,7 @@ export default function GdprPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={11} title="Contact the Data Protection Team">
+        <LegalSection id="contact">
           <LegalText>
             For questions about this policy, our processing activities, or to raise a data protection
             concern, contact us:
