@@ -96,6 +96,13 @@ const SITE_STORAGE: StoreRow[] = [
       'The channel, referrer and first page of your first visit, so we can tell which marketing actually works. First touch only — a later visit never overwrites it. The campaign and ad-click fields are kept only if you also allow Marketing.',
     life: 'Written only once you allow Analytics; removed the moment you withdraw',
   },
+  {
+    key: 'fs.visits.v1',
+    category: 'Analytics',
+    purpose:
+      'Two random ids, one for this browser and one for this visit, so we can count visits rather than page loads. They name nobody and are sent only to this website, with the page you opened and the buttons you press.',
+    life: 'Written only once you allow Analytics; removed the moment you withdraw',
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -219,7 +226,7 @@ export default function CookiesPage() {
       cta={false}>
       <LegalLayout
         title="Cookie Policy"
-        updated="August 4, 2026"
+        updated="December 20, 2026"
         intro="Cookies are small files a site stores in your browser so it can recognise you the next time you visit. This policy explains exactly which ones FlowSmartly sets, what each of them is for, how long it lasts, and how to turn off everything that is not strictly necessary."
         sections={SECTIONS}
         aside={
@@ -230,7 +237,7 @@ export default function CookiesPage() {
             </LegalText>
           </AsideCard>
         }>
-        <LegalSection number={1} title="What Cookies Are">
+        <LegalSection id="what">
           <LegalText>
             A cookie is a small text file that a website asks your browser to store, so the site can
             recognise the same browser the next time it is used. Related technologies — local storage,
@@ -243,7 +250,7 @@ export default function CookiesPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={2} title="How We Use Cookies">
+        <LegalSection id="how">
           <LegalText>
             FlowSmartly uses cookies to keep you signed in, to keep your workspace secure, to remember
             how you like the product set up, to understand which parts of the platform are actually
@@ -259,7 +266,7 @@ export default function CookiesPage() {
           </LegalCallout>
         </LegalSection>
 
-        <LegalSection number={3} title="Categories We Set">
+        <LegalSection id="categories">
           <LegalText>
             Every cookie we set belongs to exactly one of three categories, and two of them are yours to
             switch on or off:
@@ -268,18 +275,18 @@ export default function CookiesPage() {
           <CategoryTable />
         </LegalSection>
 
-        <LegalSection number={4} title="What This Website Stores">
+        <LegalSection id="storage">
           <LegalText>
             The table above covers the FlowSmartly platform. This public website is smaller and simpler,
             so here is the complete, exact list of what it puts in your browser. It sets no cookies at
-            all — it uses local storage, which is not sent with any network request. You can check every
+            all — it uses local storage, which browsers do not attach to requests. You can check every
             row of this in your browser&apos;s developer tools.
           </LegalText>
           <SiteStorageTable />
           <LegalText>
             Until you make a choice, only the strictly necessary row exists. Anything measured before
             that point is held in memory and discarded if you decline — it is never written down and
-            never sent. Withdrawing later removes the analytics row again, immediately.
+            never sent. Withdrawing later removes the analytics rows again, immediately.
           </LegalText>
           <LegalText>
             Two things are deliberately absent from that list. The light, grey or dark appearance you
@@ -290,7 +297,7 @@ export default function CookiesPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={5} title="Third-Party Cookies">
+        <LegalSection id="third-party">
           <LegalText>
             Some cookies are set by companies that deliver part of the service for us — payment
             processing, error reporting, embedded video, live chat and advertising measurement. Each of
@@ -309,7 +316,7 @@ export default function CookiesPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={6} title="How Long Cookies Last">
+        <LegalSection id="duration">
           <LegalText>
             Session cookies are deleted the moment you close your browser. Persistent cookies stay until
             they expire or you delete them; we set each one to the shortest life that still does its
@@ -318,9 +325,9 @@ export default function CookiesPage() {
           </LegalText>
           <LegalText>
             Local storage works differently and it is worth being exact about it: a local storage entry
-            carries no expiry date, so the two entries in section 4 last until something removes them.
+            carries no expiry date, so the entries in section 4 last until something removes them.
             The consent record carries its own date and we treat it as expired after 12 months. The
-            attribution record is removed the instant you withdraw consent, and otherwise when you clear
+            analytics records are removed the instant you withdraw consent, and otherwise when you clear
             site data for this domain. The 24-month figure above is how long we keep analytics data in
             our own systems, which is a separate promise from what sits on your device.
           </LegalText>
@@ -331,7 +338,7 @@ export default function CookiesPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={7} title="Managing Your Preferences">
+        <LegalSection id="preferences">
           <LegalText>
             Open cookie settings from the footer of any page to see every category we set and switch the
             optional ones on or off. The change takes effect straight away — nothing needs to be
@@ -352,7 +359,7 @@ export default function CookiesPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={8} title="Browser Controls">
+        <LegalSection id="browser">
           <LegalText>
             Every major browser can block cookies, delete them on exit, or clear them on demand — look
             for Privacy or Site settings in Chrome, Safari, Firefox or Edge. Private and incognito
@@ -365,7 +372,7 @@ export default function CookiesPage() {
           </LegalCallout>
         </LegalSection>
 
-        <LegalSection number={9} title="Do Not Track">
+        <LegalSection id="dnt">
           <LegalText>
             There is still no agreed standard for how a website should answer a browser “Do Not Track”
             header, so we do not claim to honour it. We do honour the Global Privacy Control signal
@@ -378,7 +385,7 @@ export default function CookiesPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={10} title="Changes to This Policy">
+        <LegalSection id="changes">
           <LegalText>
             We update this policy whenever the cookies we set change. Material changes are announced in
             the product and by email before they take effect, and the date at the top of this page
@@ -386,7 +393,7 @@ export default function CookiesPage() {
           </LegalText>
         </LegalSection>
 
-        <LegalSection number={11} title="Contact">
+        <LegalSection id="contact">
           <LegalText>
             For questions about this policy or about anything we store in your browser, reach out to us:
           </LegalText>

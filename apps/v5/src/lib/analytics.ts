@@ -3,13 +3,13 @@ import { Platform } from 'react-native';
 /**
  * Attribution and event tracking for the public site.
  *
- * **There is no analytics backend, and this module never talks to the network.**
- * There is no `fetch`, no `sendBeacon`, no image ping and no third-party script
- * anywhere in this file, and none may be added without a consent review. Events
- * are captured correctly, held, and handed to whatever sink is installed — so
- * adding a real provider later is one call to `setAnalyticsSink`, not a rewrite
- * of every call site. With no sink installed, events are held in memory and go
- * away with the tab. `installDebugSink()` exists so that "nothing happens" is
+ * **This module never talks to the network.** There is no `fetch`, no
+ * `sendBeacon`, no image ping and no third-party script anywhere in this file,
+ * and none may be added without a consent review. Events are captured correctly,
+ * held, and handed to whatever sink is installed. The site's sink is
+ * `visits.ts`: our own first-party counter, on this same address, handed only
+ * what was recorded with analytics allowed. With no sink installed, events are
+ * held in memory and go away with the tab. `installDebugSink()` exists so that "nothing happens" is
  * observable rather than mysterious (see the debug section at the bottom).
  *
  * The storage and consent rules this file enforces, because the cookie policy
@@ -526,7 +526,7 @@ export function installDebugSink(): void {
   }
   if (typeof console !== 'undefined') {
     console.info(
-      '[fs-analytics] debug sink installed. Events are logged here and never sent — this site has no analytics backend.',
+      '[fs-analytics] debug sink installed. Events are logged here and not sent.',
     );
   }
 }

@@ -6,10 +6,15 @@ import { Platform, useWindowDimensions } from 'react-native';
  *
  * Before this module every section invented its own threshold (700 / 760 / 1100 /
  * 1180 / 1424 / 640 / 390), so at a given viewport one section would stack while
- * its neighbour stayed side-by-side. Everything now derives from these four.
+ * its neighbour stayed side-by-side. Everything now derives from these.
  */
 export const BP = {
   phone: 640,
+  /**
+   * below this a row of filter chips (the newsroom's topic tabs) is one row that scrolls
+   * sideways instead of wrapping; wrapped, ten chips filled a 390px phone's first screen
+   */
+  chipRow: 768,
   tablet: 1024,
   /** two-column "copy + visual" feature sections collapse below this */
   split: 1120,
@@ -27,6 +32,8 @@ export type Layout = {
   isPhone: boolean;
   /** 640–1023 */
   isTablet: boolean;
+  /** < 768 — a row of chips scrolls sideways instead of wrapping */
+  isChipScroll: boolean;
   /** < 1024 — dense desktop dashboards must simplify */
   isCompact: boolean;
   /** < 1120 — feature sections stack copy above visual */
@@ -68,6 +75,7 @@ export function resolveLayout(width: number): Layout {
     bp,
     isPhone: bp === 'phone',
     isTablet: bp === 'tablet',
+    isChipScroll: width < BP.chipRow,
     isCompact: width < BP.tablet,
     isStacked: width < BP.split,
     isDesktop: bp === 'desktop',

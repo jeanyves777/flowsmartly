@@ -1,0 +1,35 @@
+# The FlowSmartly Connector for flowsmartly.com: the same package a client installs on their site.
+# It keeps this site's visits and shares only their counts, signed, with the FlowSmartly workspace.
+#
+# Code:  /opt/flowsmartly-site-connector  (connectors/node of jeanyves777/flowsmartly-v5)
+# Data:  /var/lib/flowsmartly-site-connector  (the key and the visits; never in the web root)
+[Unit]
+Description=FlowSmartly Connector for flowsmartly.com
+After=network.target
+
+[Service]
+Type=simple
+User=fsconnector
+Group=fsconnector
+Environment=FLOWSMARTLY_SITE_URL=https://flowsmartly.com
+Environment=FLOWSMARTLY_ADAPTER=static
+Environment=FLOWSMARTLY_KEY_FILE=/var/lib/flowsmartly-site-connector/connector.key
+Environment=FLOWSMARTLY_CONTENT_ROOT=/var/lib/flowsmartly-site-connector/content
+Environment=FLOWSMARTLY_VISITS=on
+Environment=FLOWSMARTLY_VISITS_ROOT=/var/lib/flowsmartly-site-connector/visits
+Environment=FLOWSMARTLY_OFFER=analytics
+Environment=FLOWSMARTLY_HOST=127.0.0.1
+Environment=FLOWSMARTLY_PORT=8787
+ExecStart=/opt/node24/bin/node /opt/flowsmartly-site-connector/bin/flowsmartly-connector.mjs
+Restart=on-failure
+RestartSec=5
+MemoryMax=256M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/flowsmartly-site-connector
+SyslogIdentifier=flowsmartly-site-connector
+
+[Install]
+WantedBy=multi-user.target
