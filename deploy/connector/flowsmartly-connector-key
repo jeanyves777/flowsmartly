@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Gives the site's connector its key (FlowSmartly, Connections, Connect a website, Get connector key).
+# The key is typed or pasted here, never shown, and kept only in the connector's own folder.
+set -euo pipefail
+file=/var/lib/flowsmartly-site-connector/connector.key
+printf 'Paste the connector key, then press Enter (it will not show): ' >&2
+IFS= read -rs key
+printf '\n' >&2
+key=${key//[[:space:]]/}
+if [[ ! $key =~ ^fsc1\.[^.]+\..+$ ]]; then
+  echo 'That is not a connector key. It starts with fsc1. Nothing was changed.' >&2
+  exit 1
+fi
+umask 077
+printf '%s' "$key" > "$file.new"
+unset key
+chown fsconnector:fsconnector "$file.new"
+mv "$file.new" "$file"
+systemctl restart flowsmartly-site-connector
+sleep 1
+if journalctl -u flowsmartly-site-connector -n 3 --no-pager -o cat | grep -q '(paired)'; then
+  echo 'Done. Now press Test connection in FlowSmartly.'
+else
+  echo 'The connector did not accept the key. Press Get connector key again and repeat.' >&2
+  exit 1
+fi

@@ -96,6 +96,13 @@ const SITE_STORAGE: StoreRow[] = [
       'The channel, referrer and first page of your first visit, so we can tell which marketing actually works. First touch only — a later visit never overwrites it. The campaign and ad-click fields are kept only if you also allow Marketing.',
     life: 'Written only once you allow Analytics; removed the moment you withdraw',
   },
+  {
+    key: 'fs.visits.v1',
+    category: 'Analytics',
+    purpose:
+      'Two random ids, one for this browser and one for this visit, so we can count visits rather than page loads. They name nobody and are sent only to this website, with the page you opened and the buttons you press.',
+    life: 'Written only once you allow Analytics; removed the moment you withdraw',
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -219,7 +226,7 @@ export default function CookiesPage() {
       cta={false}>
       <LegalLayout
         title="Cookie Policy"
-        updated="August 4, 2026"
+        updated="December 20, 2026"
         intro="Cookies are small files a site stores in your browser so it can recognise you the next time you visit. This policy explains exactly which ones FlowSmartly sets, what each of them is for, how long it lasts, and how to turn off everything that is not strictly necessary."
         sections={SECTIONS}
         aside={
@@ -272,14 +279,14 @@ export default function CookiesPage() {
           <LegalText>
             The table above covers the FlowSmartly platform. This public website is smaller and simpler,
             so here is the complete, exact list of what it puts in your browser. It sets no cookies at
-            all — it uses local storage, which is not sent with any network request. You can check every
+            all — it uses local storage, which browsers do not attach to requests. You can check every
             row of this in your browser&apos;s developer tools.
           </LegalText>
           <SiteStorageTable />
           <LegalText>
             Until you make a choice, only the strictly necessary row exists. Anything measured before
             that point is held in memory and discarded if you decline — it is never written down and
-            never sent. Withdrawing later removes the analytics row again, immediately.
+            never sent. Withdrawing later removes the analytics rows again, immediately.
           </LegalText>
           <LegalText>
             Two things are deliberately absent from that list. The light, grey or dark appearance you
@@ -318,9 +325,9 @@ export default function CookiesPage() {
           </LegalText>
           <LegalText>
             Local storage works differently and it is worth being exact about it: a local storage entry
-            carries no expiry date, so the two entries in section 4 last until something removes them.
+            carries no expiry date, so the entries in section 4 last until something removes them.
             The consent record carries its own date and we treat it as expired after 12 months. The
-            attribution record is removed the instant you withdraw consent, and otherwise when you clear
+            analytics records are removed the instant you withdraw consent, and otherwise when you clear
             site data for this domain. The 24-month figure above is how long we keep analytics data in
             our own systems, which is a separate promise from what sits on your device.
           </LegalText>
