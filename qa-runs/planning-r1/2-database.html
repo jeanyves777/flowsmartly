@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0f172a;font:14px/1.5 Consolas,'Cascadia Mono',monospace;color:#cbd5e1}
+h1{font:600 15px system-ui,sans-serif;color:#f8fafc;background:#1e293b;margin:0;padding:12px 18px}
+pre{margin:0;padding:14px 18px;white-space:pre-wrap;word-break:break-word}
+.ok{color:#4ade80}.cmd{color:#facc15}.bad{color:#f87171}
+</style></head><body><h1>Planning r1 — database tests on PostgreSQL 18.7 (all migrations through 0464), run locally 2026-12-23</h1><pre><span class="cmd">$ DATABASE_URL=postgres://127.0.0.1:55491 (PostgreSQL 18.7, throwaway) vitest run --config vitest.integration.config.ts tests/planning-r1.integration.test.ts</span>
+
+ RUN  v3.2.7 E:/fs/wt/call-followups
+
+<span class="ok"> ✓  integration  tests/planning-r1.integration.test.ts &gt; PLANNING r1 — a board is kept by its revisions &gt; starts blank, saves, skips a repeat, refuses a stale or invalid save 271ms</span>
+<span class="ok"> ✓  integration  tests/planning-r1.integration.test.ts &gt; PLANNING r1 — Plans, Knowledge Books and Recent canvases &gt; lists, renames, moves, duplicates and deletes 40ms</span>
+<span class="ok"> ✓  integration  tests/planning-r1.integration.test.ts &gt; PLANNING r1 — workspace isolation &gt; another workspace can neither read nor write the board 29ms</span>
+
+<span class="ok"> Test Files  1 passed (1)</span>
+<span class="ok">      Tests  3 passed (3)</span>
+   Start at  14:46:22
+   Duration  37.53s (transform 9.87s, setup 55ms, collect 14.31s, tests 9.96s, environment 0ms, prepare 241ms)
+
+<span class="ok">exit 0</span></pre></body></html>
