@@ -1,0 +1,14 @@
+$ DATABASE_URL=postgres://127.0.0.1:55491 (PostgreSQL 18.7, throwaway) vitest run --config vitest.integration.config.ts tests/planning-r1.integration.test.ts
+
+ RUN  v3.2.7 E:/fs/wt/call-followups
+
+ ✓  integration  tests/planning-r1.integration.test.ts > PLANNING r1 — a board is kept by its revisions > starts blank, saves, skips a repeat, refuses a stale or invalid save 271ms
+ ✓  integration  tests/planning-r1.integration.test.ts > PLANNING r1 — Plans, Knowledge Books and Recent canvases > lists, renames, moves, duplicates and deletes 40ms
+ ✓  integration  tests/planning-r1.integration.test.ts > PLANNING r1 — workspace isolation > another workspace can neither read nor write the board 29ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:46:22
+   Duration  37.53s (transform 9.87s, setup 55ms, collect 14.31s, tests 9.96s, environment 0ms, prepare 241ms)
+
+exit 0
