@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0f172a;font:14px/1.5 Consolas,'Cascadia Mono',monospace;color:#cbd5e1}
+h1{font:600 15px system-ui,sans-serif;color:#f8fafc;background:#1e293b;margin:0;padding:12px 18px}
+pre{margin:0;padding:14px 18px;white-space:pre-wrap;word-break:break-word}
+.ok{color:#4ade80}.cmd{color:#facc15}.bad{color:#f87171}
+</style></head><body><h1>Planning r1 — unit tests (board rules + page header), run locally 2026-12-23</h1><pre><span class="cmd">$ vitest run packages/contracts/src/planning-board.test.ts apps/portal/src/page-header-standard.test.ts</span>
+
+ RUN  v3.2.7 E:/fs/wt/call-followups
+
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — what a board may hold &gt; accepts a good board and the empty one 6ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — what a board may hold &gt; refuses not an object 2ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — what a board may hold &gt; refuses an unknown version 1ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — what a board may hold &gt; refuses an unknown key 0ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — what a board may hold &gt; refuses an element with an unknown key 0ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — what a board may hold &gt; refuses a repeated id 1ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — what a board may hold &gt; refuses an arrow to nothing 0ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — what a board may hold &gt; refuses an unknown tone 1ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — what a board may hold &gt; refuses a size below zero 1ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — what a board may hold &gt; refuses a coordinate off the board 1ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — what a board may hold &gt; refuses too much text 0ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — arrows meet their elements at the border, and follow them &gt; starts and ends on the facing borders 2ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — arrows meet their elements at the border, and follow them &gt; moving an element moves the arrow; a locked element stays 2ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — arrows meet their elements at the border, and follow them &gt; a free arrow end moves with the selection 2ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — the pure edits &gt; delete takes the attached arrows and clears what grew from it 3ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — the pure edits &gt; duplicate copies with new ids and links the copies to each other 3ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — the pure edits &gt; front and back keep the others in order 1ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — the record views &gt; bounds, preview, change summary and key-order-free equality 5ms</span>
+<span class="ok"> ✓  unit  packages/contracts/src/planning-board.test.ts &gt; PLANNING r1 — the words &gt; every language says every word 95ms</span>
+<span class="ok"> ✓  unit  apps/portal/src/page-header-standard.test.ts &gt; the page-header standard holds across every portal page &gt; each head-when-iconed draws PageGlyphTile and PageHeaderTitle in its own file 19ms</span>
+<span class="ok"> ✓  unit  apps/portal/src/page-header-standard.test.ts &gt; the page-header standard holds across every portal page &gt; enumerates what it guards — floors, so an emptied glob fails 10ms</span>
+<span class="ok"> ✓  unit  apps/portal/src/page-header-standard.test.ts &gt; the page-header standard holds across every portal page &gt; R1 + R2: every header names its glyph, and no page title is drawn outside the shared parts 14ms</span>
+<span class="ok"> ✓  unit  apps/portal/src/page-header-standard.test.ts &gt; the page-header standard holds across every portal page &gt; the allow-list matches something — an exception that excuses nothing is removed 20ms</span>
+<span class="ok"> ✓  unit  apps/portal/src/page-header-standard.test.ts &gt; the page-header standard holds across every portal page &gt; R3: every route file reaches a header, through a checked delegate or a named exception 1ms</span>
+
+<span class="ok"> Test Files  2 passed (2)</span>
+<span class="ok">      Tests  24 passed (24)</span>
+   Start at  14:45:13
+   Duration  14.94s (transform 417ms, setup 152ms, collect 11.67s, tests 199ms, environment 1ms, prepare 545ms)
+
+<span class="ok">exit 0</span></pre></body></html>
