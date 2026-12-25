@@ -1,0 +1,35 @@
+$ vitest run packages/contracts/src/planning-board.test.ts apps/portal/src/page-header-standard.test.ts
+
+ RUN  v3.2.7 E:/fs/wt/call-followups
+
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — what a board may hold > accepts a good board and the empty one 6ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — what a board may hold > refuses not an object 2ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — what a board may hold > refuses an unknown version 1ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — what a board may hold > refuses an unknown key 0ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — what a board may hold > refuses an element with an unknown key 0ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — what a board may hold > refuses a repeated id 1ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — what a board may hold > refuses an arrow to nothing 0ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — what a board may hold > refuses an unknown tone 1ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — what a board may hold > refuses a size below zero 1ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — what a board may hold > refuses a coordinate off the board 1ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — what a board may hold > refuses too much text 0ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — arrows meet their elements at the border, and follow them > starts and ends on the facing borders 2ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — arrows meet their elements at the border, and follow them > moving an element moves the arrow; a locked element stays 2ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — arrows meet their elements at the border, and follow them > a free arrow end moves with the selection 2ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — the pure edits > delete takes the attached arrows and clears what grew from it 3ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — the pure edits > duplicate copies with new ids and links the copies to each other 3ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — the pure edits > front and back keep the others in order 1ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — the record views > bounds, preview, change summary and key-order-free equality 5ms
+ ✓  unit  packages/contracts/src/planning-board.test.ts > PLANNING r1 — the words > every language says every word 95ms
+ ✓  unit  apps/portal/src/page-header-standard.test.ts > the page-header standard holds across every portal page > each head-when-iconed draws PageGlyphTile and PageHeaderTitle in its own file 19ms
+ ✓  unit  apps/portal/src/page-header-standard.test.ts > the page-header standard holds across every portal page > enumerates what it guards — floors, so an emptied glob fails 10ms
+ ✓  unit  apps/portal/src/page-header-standard.test.ts > the page-header standard holds across every portal page > R1 + R2: every header names its glyph, and no page title is drawn outside the shared parts 14ms
+ ✓  unit  apps/portal/src/page-header-standard.test.ts > the page-header standard holds across every portal page > the allow-list matches something — an exception that excuses nothing is removed 20ms
+ ✓  unit  apps/portal/src/page-header-standard.test.ts > the page-header standard holds across every portal page > R3: every route file reaches a header, through a checked delegate or a named exception 1ms
+
+ Test Files  2 passed (2)
+      Tests  24 passed (24)
+   Start at  14:45:13
+   Duration  14.94s (transform 417ms, setup 152ms, collect 11.67s, tests 199ms, environment 1ms, prepare 545ms)
+
+exit 0

@@ -1,0 +1,26 @@
+{
+  "box": [
+    233.046875,
+    723.6875,
+    123.953125,
+    40
+  ],
+  "inner": [
+    390,
+    844
+  ],
+  "hitIsButton": true,
+  "hit": "Use selected (1)",
+  "dialogs": [
+    [
+      "Add mediaFiles to pl",
+      228,
+      388
+    ],
+    [
+      "Media libraryAll med",
+      63.296875,
+      717.390625
+    ]
+  ]
+}
